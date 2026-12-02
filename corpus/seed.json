@@ -1,0 +1,72 @@
+[
+  {
+    "arxiv_id": "2210.03629v3",
+    "document_id": "react",
+    "sha256": "f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topic": "agent reasoning and actions"
+  },
+  {
+    "arxiv_id": "2303.11366v4",
+    "document_id": "reflexion",
+    "sha256": "6059b6f89fea9959bd3dab553fbb97756a3dfb1b15e3cbab2fbf3ab6664333bd",
+    "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+    "topic": "feedback and episodic memory"
+  },
+  {
+    "arxiv_id": "2005.11401v4",
+    "document_id": "rag",
+    "sha256": "23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "topic": "retrieval-augmented generation baseline"
+  },
+  {
+    "arxiv_id": "2004.04906v3",
+    "document_id": "dpr",
+    "sha256": "3e67fc1a9977715acf722d85f0b7d124b03715e975f6310a4d6c12094190912f",
+    "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+    "topic": "dense retrieval"
+  },
+  {
+    "arxiv_id": "2007.01282v2",
+    "document_id": "fid",
+    "sha256": "f1ee7e927c3fb31beb2146f8c205692a91b40dadd65d80e025c6686e4d430953",
+    "title": "Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering",
+    "topic": "multi-passage evidence aggregation"
+  },
+  {
+    "arxiv_id": "2310.11511v1",
+    "document_id": "self-rag",
+    "sha256": "d9eaa1398abac0df67a9d0933a5bf8b6d9d83d2e72da2a486073cd842dd52978",
+    "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+    "topic": "adaptive retrieval and reflection"
+  },
+  {
+    "arxiv_id": "2401.15884v3",
+    "document_id": "crag",
+    "sha256": "975aa1fd3c1b603126e93ff99d6504858b61301bf1d34c9df88ebe53a0b026cb",
+    "title": "Corrective Retrieval Augmented Generation",
+    "topic": "retrieval evaluation and correction"
+  },
+  {
+    "arxiv_id": "2212.10509v2",
+    "document_id": "ircot",
+    "sha256": "8bb43c0bd11fafc8bdac7655eef0649b28fd9fbb44fca877b1d31d7b4527759a",
+    "title": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions",
+    "topic": "iterative multi-hop retrieval"
+  },
+  {
+    "arxiv_id": "2307.03172v3",
+    "document_id": "lost-in-the-middle",
+    "sha256": "653b29619eae2ae4b361d7bdcdc06db4bedcb1b0eabe31814036beca8c1af0b1",
+    "title": "Lost in the Middle: How Language Models Use Long Contexts",
+    "topic": "context placement and evaluation"
+  },
+  {
+    "arxiv_id": "2302.04761v1",
+    "document_id": "toolformer",
+    "sha256": "6d7483d94653008e40c2058a1c22441c92e3713dae278b6361e8efc447c99522",
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topic": "tool selection"
+  }
+]

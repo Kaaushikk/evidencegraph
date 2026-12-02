@@ -1,0 +1,179 @@
+{
+  "blank_page_count": 0,
+  "corpus_id": "581b633b5c00aed51e6bd2241e7c3c79294408727f1641ba70fcb84e47728554",
+  "document_count": 10,
+  "documents": [
+    {
+      "arxiv_id": "2401.15884v3",
+      "blank_pages": [],
+      "document_id": "crag",
+      "filename": "crag-2401.15884v3.pdf",
+      "low_text_pages": [],
+      "page_count": 16,
+      "passage_count": 64,
+      "pdf_url": "https://arxiv.org/pdf/2401.15884v3",
+      "quarantined_pages": [],
+      "sha256": "975aa1fd3c1b603126e93ff99d6504858b61301bf1d34c9df88ebe53a0b026cb",
+      "source_url": "https://arxiv.org/abs/2401.15884v3",
+      "title": "Corrective Retrieval Augmented Generation",
+      "topic": "retrieval evaluation and correction"
+    },
+    {
+      "arxiv_id": "2004.04906v3",
+      "blank_pages": [],
+      "document_id": "dpr",
+      "filename": "dpr-2004.04906v3.pdf",
+      "low_text_pages": [],
+      "page_count": 13,
+      "passage_count": 56,
+      "pdf_url": "https://arxiv.org/pdf/2004.04906v3",
+      "quarantined_pages": [
+        6
+      ],
+      "sha256": "3e67fc1a9977715acf722d85f0b7d124b03715e975f6310a4d6c12094190912f",
+      "source_url": "https://arxiv.org/abs/2004.04906v3",
+      "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+      "topic": "dense retrieval"
+    },
+    {
+      "arxiv_id": "2007.01282v2",
+      "blank_pages": [],
+      "document_id": "fid",
+      "filename": "fid-2007.01282v2.pdf",
+      "low_text_pages": [],
+      "page_count": 6,
+      "passage_count": 24,
+      "pdf_url": "https://arxiv.org/pdf/2007.01282v2",
+      "quarantined_pages": [],
+      "sha256": "f1ee7e927c3fb31beb2146f8c205692a91b40dadd65d80e025c6686e4d430953",
+      "source_url": "https://arxiv.org/abs/2007.01282v2",
+      "title": "Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering",
+      "topic": "multi-passage evidence aggregation"
+    },
+    {
+      "arxiv_id": "2212.10509v2",
+      "blank_pages": [],
+      "document_id": "ircot",
+      "filename": "ircot-2212.10509v2.pdf",
+      "low_text_pages": [],
+      "page_count": 22,
+      "passage_count": 98,
+      "pdf_url": "https://arxiv.org/pdf/2212.10509v2",
+      "quarantined_pages": [],
+      "sha256": "8bb43c0bd11fafc8bdac7655eef0649b28fd9fbb44fca877b1d31d7b4527759a",
+      "source_url": "https://arxiv.org/abs/2212.10509v2",
+      "title": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions",
+      "topic": "iterative multi-hop retrieval"
+    },
+    {
+      "arxiv_id": "2307.03172v3",
+      "blank_pages": [],
+      "document_id": "lost-in-the-middle",
+      "filename": "lost-in-the-middle-2307.03172v3.pdf",
+      "low_text_pages": [],
+      "page_count": 18,
+      "passage_count": 69,
+      "pdf_url": "https://arxiv.org/pdf/2307.03172v3",
+      "quarantined_pages": [],
+      "sha256": "653b29619eae2ae4b361d7bdcdc06db4bedcb1b0eabe31814036beca8c1af0b1",
+      "source_url": "https://arxiv.org/abs/2307.03172v3",
+      "title": "Lost in the Middle: How Language Models Use Long Contexts",
+      "topic": "context placement and evaluation"
+    },
+    {
+      "arxiv_id": "2005.11401v4",
+      "blank_pages": [],
+      "document_id": "rag",
+      "filename": "rag-2005.11401v4.pdf",
+      "low_text_pages": [],
+      "page_count": 19,
+      "passage_count": 71,
+      "pdf_url": "https://arxiv.org/pdf/2005.11401v4",
+      "quarantined_pages": [],
+      "sha256": "23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+      "source_url": "https://arxiv.org/abs/2005.11401v4",
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "topic": "retrieval-augmented generation baseline"
+    },
+    {
+      "arxiv_id": "2210.03629v3",
+      "blank_pages": [],
+      "document_id": "react",
+      "filename": "react-2210.03629v3.pdf",
+      "low_text_pages": [],
+      "page_count": 33,
+      "passage_count": 114,
+      "pdf_url": "https://arxiv.org/pdf/2210.03629v3",
+      "quarantined_pages": [
+        2,
+        14,
+        15
+      ],
+      "sha256": "f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+      "source_url": "https://arxiv.org/abs/2210.03629v3",
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "topic": "agent reasoning and actions"
+    },
+    {
+      "arxiv_id": "2303.11366v4",
+      "blank_pages": [],
+      "document_id": "reflexion",
+      "filename": "reflexion-2303.11366v4.pdf",
+      "low_text_pages": [],
+      "page_count": 19,
+      "passage_count": 65,
+      "pdf_url": "https://arxiv.org/pdf/2303.11366v4",
+      "quarantined_pages": [
+        3
+      ],
+      "sha256": "6059b6f89fea9959bd3dab553fbb97756a3dfb1b15e3cbab2fbf3ab6664333bd",
+      "source_url": "https://arxiv.org/abs/2303.11366v4",
+      "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+      "topic": "feedback and episodic memory"
+    },
+    {
+      "arxiv_id": "2310.11511v1",
+      "blank_pages": [],
+      "document_id": "self-rag",
+      "filename": "self-rag-2310.11511v1.pdf",
+      "low_text_pages": [],
+      "page_count": 30,
+      "passage_count": 117,
+      "pdf_url": "https://arxiv.org/pdf/2310.11511v1",
+      "quarantined_pages": [],
+      "sha256": "d9eaa1398abac0df67a9d0933a5bf8b6d9d83d2e72da2a486073cd842dd52978",
+      "source_url": "https://arxiv.org/abs/2310.11511v1",
+      "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+      "topic": "adaptive retrieval and reflection"
+    },
+    {
+      "arxiv_id": "2302.04761v1",
+      "blank_pages": [],
+      "document_id": "toolformer",
+      "filename": "toolformer-2302.04761v1.pdf",
+      "low_text_pages": [],
+      "page_count": 17,
+      "passage_count": 76,
+      "pdf_url": "https://arxiv.org/pdf/2302.04761v1",
+      "quarantined_pages": [
+        10
+      ],
+      "sha256": "6d7483d94653008e40c2058a1c22441c92e3713dae278b6361e8efc447c99522",
+      "source_url": "https://arxiv.org/abs/2302.04761v1",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "topic": "tool selection"
+    }
+  ],
+  "low_text_page_count": 0,
+  "page_count": 193,
+  "passage_count": 754,
+  "pipeline": {
+    "chunking": {
+      "max_words": 180,
+      "overlap_words": 30
+    },
+    "pypdf_version": "7.2.0",
+    "version": "page-words-v1"
+  },
+  "quarantined_page_count": 6
+}

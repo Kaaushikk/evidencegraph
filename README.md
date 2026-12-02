@@ -2,8 +2,9 @@
 
 An evidence-grounded research assistant with adaptive retrieval and claim verification.
 
-**Current milestone: Day 1 — backend and local service foundation.** Research, ingestion,
-and answer generation are planned and are not implemented yet.
+**Current milestone: Day 2 — paper ingestion and traceable passages.** The backend,
+service health checks, and local ingestion pipeline are implemented. Embeddings,
+search, agent workflow, and answer generation are planned.
 
 ## Local setup (Windows PowerShell)
 
@@ -59,6 +60,27 @@ Tests cover dependency failures, readiness status, real probe behavior through m
 connections, timeout handling, and credential redaction. They do not require Docker.
 An optional GitHub Actions template is in `docs/ci.yaml.example`. To enable it, authorize GitHub CLI with the `workflow` scope, copy the template to `.github/workflows/ci.yaml`, and push.
 
+## Ingest the first 10 papers
+
+```powershell
+.\.venv\Scripts\python -m backend.ingestion --download
+# Repeat using cached PDFs, without network access:
+.\.venv\Scripts\python -m backend.ingestion
+```
+
+The versioned manifest in `corpus/seed.json` selects ReAct, Reflexion, RAG, DPR,
+Fusion-in-Decoder, Self-RAG, CRAG, IRCoT, Lost in the Middle, and Toolformer. Downloads
+are sequential and cached; the manifest pins paper versions and PDF checksums.
+
+`data/processed/current.json` points to an immutable snapshot containing document
+metadata, page text, passages, and an ingestion report. Each passage retains its paper
+version, source URL, physical PDF page number, character offsets, and file checksum.
+Repeating ingestion with the same inputs produces the same IDs and snapshot.
+PDFs and extracted text stay local under ignored `data/`; metadata is committed.
+
+See [the ingestion guide](docs/day-2-ingestion.md) for data contracts, inspection commands,
+and extraction limitations. No LLM key, GPU, or running database is required for this step.
+
 Stop local services with `docker compose stop`; named volumes preserve database data.
 If Docker cannot connect, open Docker Desktop and wait for its engine to be ready.
 
@@ -76,10 +98,11 @@ claimed before evaluation.
 ## Layout
 
 ```text
-backend/       FastAPI application, settings, service probes
-tests/         Day 1 automated checks
+backend/       FastAPI, settings, health probes, PDF ingestion
+corpus/        Pinned source-paper manifest
+tests/         Health, ingestion, provenance, and failure checks
 compose.yaml   PostgreSQL and Qdrant with persistent volumes
-docs/          Optional continuous integration template
+docs/          Ingestion guide, metadata report, optional CI template
 ```
 
 ## Technical references
