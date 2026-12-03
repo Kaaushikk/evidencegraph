@@ -1,0 +1,44 @@
+{
+  "bm25": {
+    "average_length": 91.22231614539307,
+    "b": 0.75,
+    "document_count": 1183,
+    "k1": 1.2,
+    "lexicon_sha256": "cc808304907795b49d71899c7263425160767acc9b4c0f6207971aa26a82dddc",
+    "tokenizer": "nfkc-casefold-alnum-stopwords-v1",
+    "version": "bm25-v1",
+    "vocabulary_size": 9749
+  },
+  "collection": "eg_hybrid_ee80edd9c8d10bc1eace25c96d758c26b55caadc4708f3121f3dacdf56cda14a",
+  "corpus_id": "581b633b5c00aed51e6bd2241e7c3c79294408727f1641ba70fcb84e47728554",
+  "encoder": {
+    "device": "cpu",
+    "dimension": 384,
+    "max_tokens": 256,
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "normalize_embeddings": true,
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "sentence_transformers": "5.7.0",
+    "torch": "2.15.0",
+    "transformers": "5.25.1"
+  },
+  "index_id": "ee80edd9c8d10bc1eace25c96d758c26b55caadc4708f3121f3dacdf56cda14a",
+  "max_window_tokens": 256,
+  "passage_count": 754,
+  "split_passage_count": 392,
+  "validation": {
+    "all_dense_vectors_normalized": true,
+    "all_sparse_weights_match_bm25": true,
+    "all_window_offsets_match": true,
+    "covered_parent_passages": 754,
+    "live_api_all_modes_pass": true,
+    "repeat_build_cache_misses": 0,
+    "repeat_build_identical": true,
+    "unique_windows": 1183
+  },
+  "window_count": 1183,
+  "windowing": {
+    "overlap_words": 20,
+    "version": "token-windows-v1"
+  }
+}

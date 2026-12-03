@@ -1,0 +1,1534 @@
+{
+  "fusion": {
+    "algorithm": "Qdrant RRF",
+    "k": 60,
+    "unit": "search window, then parent-passage deduplication"
+  },
+  "index": {
+    "bm25": {
+      "average_length": 91.22231614539307,
+      "b": 0.75,
+      "document_count": 1183,
+      "k1": 1.2,
+      "lexicon_sha256": "cc808304907795b49d71899c7263425160767acc9b4c0f6207971aa26a82dddc",
+      "tokenizer": "nfkc-casefold-alnum-stopwords-v1",
+      "version": "bm25-v1",
+      "vocabulary_size": 9749
+    },
+    "collection": "eg_hybrid_ee80edd9c8d10bc1eace25c96d758c26b55caadc4708f3121f3dacdf56cda14a",
+    "corpus_id": "581b633b5c00aed51e6bd2241e7c3c79294408727f1641ba70fcb84e47728554",
+    "encoder": {
+      "device": "cpu",
+      "dimension": 384,
+      "max_tokens": 256,
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "normalize_embeddings": true,
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "sentence_transformers": "5.7.0",
+      "torch": "2.15.0",
+      "transformers": "5.25.1"
+    },
+    "index_id": "ee80edd9c8d10bc1eace25c96d758c26b55caadc4708f3121f3dacdf56cda14a",
+    "max_window_tokens": 256,
+    "passage_count": 754,
+    "split_passage_count": 392,
+    "window_count": 1183,
+    "windowing": {
+      "overlap_words": 20,
+      "version": "token-windows-v1"
+    }
+  },
+  "modes": {
+    "dense": {
+      "expected_paper_hits_at_5": 10,
+      "queries": [
+        {
+          "expected_document": "react",
+          "first_expected_paper_rank": 1,
+          "id": "dev-01",
+          "latency_seconds": 58.23,
+          "query": "How can an agent alternate reasoning with actions to obtain external information during a task?",
+          "results": [
+            {
+              "document_id": "react",
+              "page_number": 3,
+              "passage_id": "passage-e9cbc08eac5d8e6b692c1cd46fd2429fed354b51dbeabe4663e8e1df9ea212ba",
+              "score": 0.6513478,
+              "score_type": "cosine",
+              "window_id": "493aeddf541f296568ed66841a688f90fe8ae13296e7cfc0613f439d0f2f4dfb"
+            },
+            {
+              "document_id": "react",
+              "page_number": 1,
+              "passage_id": "passage-93fa4aff32b800783ec67d996ede29e25370e19cf22bf3bdf6b7230ee6b0600d",
+              "score": 0.645581,
+              "score_type": "cosine",
+              "window_id": "8faba0a5bb82d5b65a5ebaed5cb1a9236a9156168d3a97a43ee419387e12fcf5"
+            },
+            {
+              "document_id": "react",
+              "page_number": 8,
+              "passage_id": "passage-a3bb6c9399cad6ed0b2c7a8c9a4be7c728f9bf6c4ac4068dd3ccfe3916b3c8b5",
+              "score": 0.60382885,
+              "score_type": "cosine",
+              "window_id": "52949ad107178544a3cbb202cf726afbca6166151f987db940c894f48863e4ec"
+            },
+            {
+              "document_id": "react",
+              "page_number": 3,
+              "passage_id": "passage-c37378cd3611f0422a6796dfa6d47e45bb3b64d8d3fbb0b322e2ca7eb9bcf1dc",
+              "score": 0.5917157,
+              "score_type": "cosine",
+              "window_id": "f658416d378fd20c5f62fee49746f6b9c13ffc9604e4640967d965488566177b"
+            },
+            {
+              "document_id": "reflexion",
+              "page_number": 2,
+              "passage_id": "passage-70718f3ab84d522cc3a89f1c65bd9cbd5f8bf4baa14b44e259f1576220c01519",
+              "score": 0.591304,
+              "score_type": "cosine",
+              "window_id": "8a82d6ebf6fb3e38d0d4e249632b32cd02c1d8a8358a47b1657b005d232c30a6"
+            }
+          ]
+        },
+        {
+          "expected_document": "reflexion",
+          "first_expected_paper_rank": 1,
+          "id": "dev-02",
+          "latency_seconds": 0.0408,
+          "query": "How can an agent improve across attempts by keeping verbal feedback in episodic memory without updating model weights?",
+          "results": [
+            {
+              "document_id": "reflexion",
+              "page_number": 2,
+              "passage_id": "passage-70718f3ab84d522cc3a89f1c65bd9cbd5f8bf4baa14b44e259f1576220c01519",
+              "score": 0.64880025,
+              "score_type": "cosine",
+              "window_id": "8a82d6ebf6fb3e38d0d4e249632b32cd02c1d8a8358a47b1657b005d232c30a6"
+            },
+            {
+              "document_id": "reflexion",
+              "page_number": 4,
+              "passage_id": "passage-2e7ee652483ee3d61a31b5d4ac1c0e451e3f989e689c6f7dfc5c3c8ad3364536",
+              "score": 0.6032448,
+              "score_type": "cosine",
+              "window_id": "3d9379f192e91782dec10846d540699941078f1fb58aa96052191a6e174218a6"
+            },
+            {
+              "document_id": "reflexion",
+              "page_number": 1,
+              "passage_id": "passage-efdba9d6348713ecf00d33264919bfb2a86672e3c0fb569bcb5349b9e37e066b",
+              "score": 0.5928192,
+              "score_type": "cosine",
+              "window_id": "a7df0b28d3f0e73ec024adb55b31bda997934a41878fb93899b2157ad83d70aa"
+            },
+            {
+              "document_id": "reflexion",
+              "page_number": 6,
+              "passage_id": "passage-7d6c0eb3d90b155aec5760a251fb9b23faaafe1ddb3d914cacf6f2df1d96f6ec",
+              "score": 0.57204205,
+              "score_type": "cosine",
+              "window_id": "985e73b8086ff769b01d11becf20040ad4aad1afa000142d48b90dd32a17a1ff"
+            },
+            {
+              "document_id": "reflexion",
+              "page_number": 2,
+              "passage_id": "passage-66e04649d74f83e37ddf69c55f1565bdd86bbd54959560176c990e27f6ac097d",
+              "score": 0.5527228,
+              "score_type": "cosine",
+              "window_id": "f37556bb47e463cdf6fe7f7a17d418877bcede6feac33b7d81bffe3706e8ff02"
+            }
+          ]
+        },
+        {
+          "expected_document": "rag",
+          "first_expected_paper_rank": 1,
+          "id": "dev-03",
+          "latency_seconds": 0.0174,
+          "query": "How do a parametric language model and a non-parametric document memory work together for knowledge-intensive generation?",
+          "results": [
+            {
+              "document_id": "rag",
+              "page_number": 9,
+              "passage_id": "passage-63f560fcc62bee628721e4e3e23de61bd499a37a05f6ead9a96765d2ae7b3154",
+              "score": 0.7222235,
+              "score_type": "cosine",
+              "window_id": "6caf3e044e8e1e1727847911f813f6e6f4e17c5aeb86bf437ec837b338e5a230"
+            },
+            {
+              "document_id": "self-rag",
+              "page_number": 13,
+              "passage_id": "passage-e4bb8a4813dccb744414500185ca0626028c12674ab1289202df7a747a1e758d",
+              "score": 0.7064247,
+              "score_type": "cosine",
+              "window_id": "18400933ee4ee99868079ef8377882b595275b4d9ee5f8592b00c0b251c416cc"
+            },
+            {
+              "document_id": "rag",
+              "page_number": 1,
+              "passage_id": "passage-0134f7aa712544251d5d5c17ee6fc083ed29756465d36354d2ca9cda3364dbf6",
+              "score": 0.70270133,
+              "score_type": "cosine",
+              "window_id": "79d6eeb30b8ca473dae1717e68a8863a08c7468177f3f6bd4a26be444977fb39"
+            },
+            {
+              "document_id": "rag",
+              "page_number": 2,
+              "passage_id": "passage-bb2ee5a30d302453fd48760ee956dd834514abba11907a4449a64fbe433f7e79",
+              "score": 0.67948616,
+              "score_type": "cosine",
+              "window_id": "f9c098dbf0980f4f66bda95d9291ea814ebfeeaf0b9f234ddb0bc12f9a95a82f"
+            },
+            {
+              "document_id": "rag",
+              "page_number": 1,
+              "passage_id": "passage-7caa64fa2bf108a365191b6a124a084e0e8e9e806f4f4ac10012ca1222ae2b11",
+              "score": 0.67947185,
+              "score_type": "cosine",
+              "window_id": "612dd91dd6c3d37f2f64523a2f64117cae745941b3b988398a06f526f9f18fdb"
+            }
+          ]
+        },
+        {
+          "expected_document": "dpr",
+          "first_expected_paper_rank": 1,
+          "id": "dev-04",
+          "latency_seconds": 0.0148,
+          "query": "How are question and passage encoders trained with negative examples for open-domain retrieval?",
+          "results": [
+            {
+              "document_id": "dpr",
+              "page_number": 9,
+              "passage_id": "passage-af2d028a7d3f62172d281d4487d4a8c50a5f27fe3ba6fc0c63464e83214f9802",
+              "score": 0.6946856,
+              "score_type": "cosine",
+              "window_id": "71ac8feadd1a2069653746cfb460c9fe9403db984877dcf4f1ea02768c6964b0"
+            },
+            {
+              "document_id": "dpr",
+              "page_number": 3,
+              "passage_id": "passage-0026cab0616d6b2c672a2da05d63c1b6b90b1acd54afa260f98f260c56fdb87d",
+              "score": 0.6942897,
+              "score_type": "cosine",
+              "window_id": "03b16b64ece3f64d8bd0406ed75f5b1ac633586169b447a41bf06c4a4e1ec7f1"
+            },
+            {
+              "document_id": "dpr",
+              "page_number": 1,
+              "passage_id": "passage-7b12d20e35cd72f7870d264a2f2f5b4270284ab56e0f7375a980a4af01da0ff2",
+              "score": 0.6542227,
+              "score_type": "cosine",
+              "window_id": "d8826668d65412ad7faa43f43816e1e8a735b1cfc075b03d4d141d6b7c7c877c"
+            },
+            {
+              "document_id": "fid",
+              "page_number": 6,
+              "passage_id": "passage-6e306c0c141a106efa814ec9a69404b3fe818150346ba15d8a1dbe476844bea8",
+              "score": 0.6522192,
+              "score_type": "cosine",
+              "window_id": "3de6adcc2282acb69618ebf2a1c7e164774db0f40c02410ac4211948bfe2e923"
+            },
+            {
+              "document_id": "rag",
+              "page_number": 2,
+              "passage_id": "passage-01256046703b711bbdc397189700db6d785809d2911a67e412f6d79cc483bfcc",
+              "score": 0.64865714,
+              "score_type": "cosine",
+              "window_id": "170ec6dc5d0952142f34ac53b3c01c27e89df2b82b0a674189b7fad78b3f31ad"
+            }
+          ]
+        },
+        {
+          "expected_document": "fid",
+          "first_expected_paper_rank": 1,
+          "id": "dev-05",
+          "latency_seconds": 0.0183,
+          "query": "What happens when a generative question-answering system combines more retrieved passages using a decoder?",
+          "results": [
+            {
+              "document_id": "fid",
+              "page_number": 2,
+              "passage_id": "passage-1e7e159425d0b8609c1fb34e6a59099780a5933d1fba375925372c5f7b46542b",
+              "score": 0.74750984,
+              "score_type": "cosine",
+              "window_id": "0fac30b2b64a5bf210de1aec48fa3b94e3e2ae21e996cb70a5feed6a07b60054"
+            },
+            {
+              "document_id": "fid",
+              "page_number": 3,
+              "passage_id": "passage-fc67c306fd9c753437eacbe271aee5b4e80e007d09d40b16b30c8dd84ab4827f",
+              "score": 0.69689345,
+              "score_type": "cosine",
+              "window_id": "996d1b406c7ca9dbfd08388d92cc842e91d24bc9ccc013b6f506880cc5d59618"
+            },
+            {
+              "document_id": "fid",
+              "page_number": 4,
+              "passage_id": "passage-3facda4bba0e8014ea5b61f5c08ab59a3b352766de0840565ba1bb90d9bbbbb3",
+              "score": 0.6759128,
+              "score_type": "cosine",
+              "window_id": "02c1bb107adb324683920ff38ea6feaff1ac7d9e8ca0d07029fae1934cc53c68"
+            },
+            {
+              "document_id": "fid",
+              "page_number": 4,
+              "passage_id": "passage-6affdecbe1cd9702393834229fd54c166d8c30cd36767633626c8a4fe568da87",
+              "score": 0.66868544,
+              "score_type": "cosine",
+              "window_id": "87efe628c24b7e81be64653cdcbdca4e6ea94f03b40ffcafe8b089ba4e7b0439"
+            },
+            {
+              "document_id": "fid",
+              "page_number": 1,
+              "passage_id": "passage-c676d278ccdcbb77639806be5749c0612603360de237e437edff6d671e120df6",
+              "score": 0.66193795,
+              "score_type": "cosine",
+              "window_id": "042ccdbbf7c889fbeefddbc971f1959cc280c785ac0ee14d394d268668c83695"
+            }
+          ]
+        },
+        {
+          "expected_document": "self-rag",
+          "first_expected_paper_rank": 1,
+          "id": "dev-06",
+          "latency_seconds": 0.0321,
+          "query": "How do reflection tokens indicate whether retrieval is needed and whether generated text is supported?",
+          "results": [
+            {
+              "document_id": "self-rag",
+              "page_number": 17,
+              "passage_id": "passage-a0f10e09d4e623626b21bd7eb287fd22573fe4dcdde979c6469b81556a537caa",
+              "score": 0.69051063,
+              "score_type": "cosine",
+              "window_id": "c27915783d9c667ed8a594e2b8c78d839204bec9544806ba4f90c0f47c0aafab"
+            },
+            {
+              "document_id": "self-rag",
+              "page_number": 3,
+              "passage_id": "passage-a094de3afc2c0129c56630c4cf8653d1cbfed6f948958b5ba63343f474ee07c3",
+              "score": 0.6414069,
+              "score_type": "cosine",
+              "window_id": "fe7af4e5bb0640c7296c3052b9bfa2eb03617d5cfbc16b60ef070e2094f44b27"
+            },
+            {
+              "document_id": "self-rag",
+              "page_number": 3,
+              "passage_id": "passage-bbc0bebc8fbe1d5650b6aa819d1095d50b7c9409c1bde3330a25e20401744a65",
+              "score": 0.6337991,
+              "score_type": "cosine",
+              "window_id": "a658d7e9bf2af75561fdd75a7955354ebe8e4c7322a8e9b5e3decdf358bfe444"
+            },
+            {
+              "document_id": "self-rag",
+              "page_number": 4,
+              "passage_id": "passage-8773ea30a8e2c30a7d6140cea4e5bfdb3e21505c2cf366973b2fc41ceaec6270",
+              "score": 0.6277104,
+              "score_type": "cosine",
+              "window_id": "0f018b574dd7471a9bbded493ca375f3dcf86da647693c911619dd41c0b9cd26"
+            },
+            {
+              "document_id": "self-rag",
+              "page_number": 5,
+              "passage_id": "passage-3b86836e5397ca964c971a4df9196b78b6e902fce647d04d3b33d35aa4970c1a",
+              "score": 0.60257506,
+              "score_type": "cosine",
+              "window_id": "f8c0e3583864edbcb6d5021d5e65c8bb07d903ead06438cc64e9ca754b1a4cd9"
+            }
+          ]
+        },
+        {
+          "expected_document": "crag",
+          "first_expected_paper_rank": 1,
+          "id": "dev-07",
+          "latency_seconds": 0.033,
+          "query": "How can a retrieval evaluator trigger corrective actions when retrieved documents are unreliable?",
+          "results": [
+            {
+              "document_id": "crag",
+              "page_number": 3,
+              "passage_id": "passage-c76eb32283b35082ac175472bb6a25586ad74f9a3ed7ba28721c9839a2b2f163",
+              "score": 0.6910167,
+              "score_type": "cosine",
+              "window_id": "6027082616fd48547ba6c0d009e698e6a892fed0e76d0f3bb805bf06fc2116f4"
+            },
+            {
+              "document_id": "crag",
+              "page_number": 5,
+              "passage_id": "passage-63ab9f04ceb57e19eb5b7596c8ad0f164b840a6b5a9fca58043c9b247e7fa44f",
+              "score": 0.652741,
+              "score_type": "cosine",
+              "window_id": "5b9ea5b0b0808ed34b26b1b00ce1fae335e60d11a00a8902100a078b482f6410"
+            },
+            {
+              "document_id": "crag",
+              "page_number": 8,
+              "passage_id": "passage-b1e41ccfe72129343d9248745630e1438156dd99733439006008e8439ea54c79",
+              "score": 0.6328914,
+              "score_type": "cosine",
+              "window_id": "03b80cd09d9264b04ea3aeebd6e369a28dfa75b627df8560868c0198f5e6e50b"
+            },
+            {
+              "document_id": "crag",
+              "page_number": 5,
+              "passage_id": "passage-a37fd7c0c603cf98cea334f130d1c3f323216c1d92bc8098aea028d1d2e7daa2",
+              "score": 0.6070428,
+              "score_type": "cosine",
+              "window_id": "ab0a5ae7a2c7aaad78a75ecba8d3d645168a66febeec81d12347d60055dd01fd"
+            },
+            {
+              "document_id": "crag",
+              "page_number": 5,
+              "passage_id": "passage-c9baeb3a6cc948f25f7d5294086ded347431a3b6b4ae113a0ac6d88d4cbcdee2",
+              "score": 0.59932953,
+              "score_type": "cosine",
+              "window_id": "9741bdc2ac676d40a6400d7df1a278357dc0ca123f77e7cb2ab90682bd570443"
+            }
+          ]
+        },
+        {
+          "expected_document": "ircot",
+          "first_expected_paper_rank": 1,
+          "id": "dev-08",
+          "latency_seconds": 0.0764,
+          "query": "Why interleave evidence retrieval with intermediate reasoning steps on multi-hop questions?",
+          "results": [
+            {
+              "document_id": "ircot",
+              "page_number": 1,
+              "passage_id": "passage-1d830d784ddf23e095096a90774b121d2d0f15ec703c277d86ad36b609cea7cc",
+              "score": 0.6927479,
+              "score_type": "cosine",
+              "window_id": "744538553d51ebfc3ec99d000d08114723e9816c23023451e5143577774bcc3f"
+            },
+            {
+              "document_id": "ircot",
+              "page_number": 2,
+              "passage_id": "passage-5a82774e3ba2f7e58b1bce6c6796a83f0dbdb95810075ebe739e57ce731db605",
+              "score": 0.67044795,
+              "score_type": "cosine",
+              "window_id": "59a82396f817e37e098272b1cc9499879683cd737388219f5d46fb7d57c99a86"
+            },
+            {
+              "document_id": "ircot",
+              "page_number": 1,
+              "passage_id": "passage-9551873bf7c97b42c9d7847d38e621337a58095aee214f6eb9a982fcf3a7baaf",
+              "score": 0.6607115,
+              "score_type": "cosine",
+              "window_id": "800f5f11cfe59a56817027263bc6849307c37c2ed54a207c1da2b3a6e7040b27"
+            },
+            {
+              "document_id": "ircot",
+              "page_number": 3,
+              "passage_id": "passage-1fcaa194259f6b576c10c063eab1f4ddf2657815696ddb8b2cf340c1a0bf8894",
+              "score": 0.6315353,
+              "score_type": "cosine",
+              "window_id": "e9dcce5b2cd886f50dbac66d58266d42bf5b30835d831ef239c987530ca765fa"
+            },
+            {
+              "document_id": "ircot",
+              "page_number": 11,
+              "passage_id": "passage-37a1b638ba55bbb19a1ec573ad8ce6306eb868a7d50b1323ac712252244323a2",
+              "score": 0.6313889,
+              "score_type": "cosine",
+              "window_id": "8af95928b8e16e34bc53eba5353b225cede085c874eb1b896f60b397f19cf132"
+            }
+          ]
+        },
+        {
+          "expected_document": "lost-in-the-middle",
+          "first_expected_paper_rank": 1,
+          "id": "dev-09",
+          "latency_seconds": 0.0395,
+          "query": "How does the position of relevant information within a long context affect question-answering performance?",
+          "results": [
+            {
+              "document_id": "lost-in-the-middle",
+              "page_number": 1,
+              "passage_id": "passage-0822429d2f0703d47057e9db33b992bd768b170aff3f9c051471bb94822a065c",
+              "score": 0.65934205,
+              "score_type": "cosine",
+              "window_id": "fe4357fbb8b9e519fc44a74f23fa0c19e86e7891bc4a0ee911591047d8d6e771"
+            },
+            {
+              "document_id": "lost-in-the-middle",
+              "page_number": 1,
+              "passage_id": "passage-4e24cfcf2936e3d02e466e0e5216e1826d2c2d6fdcd61126c40a55596cd4717d",
+              "score": 0.65439844,
+              "score_type": "cosine",
+              "window_id": "d9e12e0126fed74b0495f4bd56881d6fe6fdf01842dcc36ca2e49754ea6b8066"
+            },
+            {
+              "document_id": "lost-in-the-middle",
+              "page_number": 2,
+              "passage_id": "passage-d93940cee4ec555a1b1c491eddbd2a30b04b5ab56b03058534d3eb9e2ef2c7fe",
+              "score": 0.65190697,
+              "score_type": "cosine",
+              "window_id": "80b24c974e9c590a73ed016612f7ce69be2bca9b95199f4ecefa0d9f046cfc51"
+            },
+            {
+              "document_id": "lost-in-the-middle",
+              "page_number": 5,
+              "passage_id": "passage-94a306206a163810be29a7f06519fafaf46810d93f46dca9cdbdfc8751ed53a2",
+              "score": 0.64931786,
+              "score_type": "cosine",
+              "window_id": "4fb750cc5c7fd3a6ee431daabf69aa76e1132d12e7b7cd6220608c0fff9846ba"
+            },
+            {
+              "document_id": "lost-in-the-middle",
+              "page_number": 5,
+              "passage_id": "passage-3d63771572c91d4041c382d3f6aca24b2c40cb315b2c97675cf9f02bbc0dce82",
+              "score": 0.63477355,
+              "score_type": "cosine",
+              "window_id": "f945fa4bfd910ac569605149c512473565919ec618024c9fe5c70bed69d7a85d"
+            }
+          ]
+        },
+        {
+          "expected_document": "toolformer",
+          "first_expected_paper_rank": 1,
+          "id": "dev-10",
+          "latency_seconds": 0.0687,
+          "query": "How can self-supervised training teach a language model when to invoke external APIs?",
+          "results": [
+            {
+              "document_id": "toolformer",
+              "page_number": 2,
+              "passage_id": "passage-c89d1ba30dd67a048f5ec8b6c0cb1899e673930b6567f6e6a3c29c27ca28e6c9",
+              "score": 0.62131286,
+              "score_type": "cosine",
+              "window_id": "581b599d352f5bb34ad52274849c5aa9d3cbec5d2f87d79f7adfcc7edc3ba850"
+            },
+            {
+              "document_id": "toolformer",
+              "page_number": 2,
+              "passage_id": "passage-94e38d387429b94cf8a33673b7cdaf0f78b4e3c1f2c7f686ca68aea3de292bca",
+              "score": 0.60528815,
+              "score_type": "cosine",
+              "window_id": "5a4edc9663af1d941f84a27067cecb7b4b8ea89fc18f82be4df3fb4e672b6c91"
+            },
+            {
+              "document_id": "toolformer",
+              "page_number": 11,
+              "passage_id": "passage-0b436101a94bda465e184791aa27d67512ab9c182d2902f6bbb4b811223f1598",
+              "score": 0.5889626,
+              "score_type": "cosine",
+              "window_id": "27c9659acf13a4fe7a05a970c97ca686ab62e47d48e6cb19840060dd3ab10147"
+            },
+            {
+              "document_id": "toolformer",
+              "page_number": 1,
+              "passage_id": "passage-5ebde4abcea9c37ac148c43264e7d7760823838b84edd5b32f19e03d1478c4c6",
+              "score": 0.5860841,
+              "score_type": "cosine",
+              "window_id": "626261ea4be60e5b4ce5d6dd2cda0520e40d9c3925c2858bd2ed007eaf53f396"
+            },
+            {
+              "document_id": "self-rag",
+              "page_number": 7,
+              "passage_id": "passage-0f3ab9dc4ebdf872fec793b9f21ccd6f92073395be95e1ee76e4da5067b0bc02",
+              "score": 0.55366075,
+              "score_type": "cosine",
+              "window_id": "3fb53c352dbb41f278d2dd762a5d13e93c0f88ad5046dc3f57981d7e1f2fbe6f"
+            }
+          ]
+        }
+      ],
+      "source_paper_mrr_at_5": 1.0
+    },
+    "hybrid": {
+      "expected_paper_hits_at_5": 10,
+      "queries": [
+        {
+          "expected_document": "react",
+          "first_expected_paper_rank": 1,
+          "id": "dev-01",
+          "latency_seconds": 0.0148,
+          "query": "How can an agent alternate reasoning with actions to obtain external information during a task?",
+          "results": [
+            {
+              "document_id": "react",
+              "page_number": 3,
+              "passage_id": "passage-e9cbc08eac5d8e6b692c1cd46fd2429fed354b51dbeabe4663e8e1df9ea212ba",
+              "score": 0.03306011,
+              "score_type": "rrf",
+              "window_id": "493aeddf541f296568ed66841a688f90fe8ae13296e7cfc0613f439d0f2f4dfb"
+            },
+            {
+              "document_id": "react",
+              "page_number": 3,
+              "passage_id": "passage-c37378cd3611f0422a6796dfa6d47e45bb3b64d8d3fbb0b322e2ca7eb9bcf1dc",
+              "score": 0.032539684,
+              "score_type": "rrf",
+              "window_id": "f658416d378fd20c5f62fee49746f6b9c13ffc9604e4640967d965488566177b"
+            },
+            {
+              "document_id": "react",
+              "page_number": 1,
+              "passage_id": "passage-93fa4aff32b800783ec67d996ede29e25370e19cf22bf3bdf6b7230ee6b0600d",
+              "score": 0.031544957,
+              "score_type": "rrf",
+              "window_id": "8faba0a5bb82d5b65a5ebaed5cb1a9236a9156168d3a97a43ee419387e12fcf5"
+            },
+            {
+              "document_id": "react",
+              "page_number": 8,
+              "passage_id": "passage-a3490f06d17932030b420808966d7e4fe9bc7c4b49cc92afc495da8f521871f5",
+              "score": 0.030834913,
+              "score_type": "rrf",
+              "window_id": "8df245eb3e6d79db53cc2b37da5ff6dc0e967e30af64eae9c9be2853cef7e52d"
+            },
+            {
+              "document_id": "react",
+              "page_number": 8,
+              "passage_id": "passage-a3bb6c9399cad6ed0b2c7a8c9a4be7c728f9bf6c4ac4068dd3ccfe3916b3c8b5",
+              "score": 0.03001792,
+              "score_type": "rrf",
+              "window_id": "52949ad107178544a3cbb202cf726afbca6166151f987db940c894f48863e4ec"
+            }
+          ]
+        },
+        {
+          "expected_document": "reflexion",
+          "first_expected_paper_rank": 1,
+          "id": "dev-02",
+          "latency_seconds": 0.0069,
+          "query": "How can an agent improve across attempts by keeping verbal feedback in episodic memory without updating model weights?",
+          "results": [
+            {
+              "document_id": "reflexion",
+              "page_number": 2,
+              "passage_id": "passage-70718f3ab84d522cc3a89f1c65bd9cbd5f8bf4baa14b44e259f1576220c01519",
+              "score": 0.03306011,
+              "score_type": "rrf",
+              "window_id": "8a82d6ebf6fb3e38d0d4e249632b32cd02c1d8a8358a47b1657b005d232c30a6"
+            },
+            {
+              "document_id": "reflexion",
+              "page_number": 1,
+              "passage_id": "passage-efdba9d6348713ecf00d33264919bfb2a86672e3c0fb569bcb5349b9e37e066b",
+              "score": 0.032795697,
+              "score_type": "rrf",
+              "window_id": "a7df0b28d3f0e73ec024adb55b31bda997934a41878fb93899b2157ad83d70aa"
+            },
+            {
+              "document_id": "reflexion",
+              "page_number": 4,
+              "passage_id": "passage-2e7ee652483ee3d61a31b5d4ac1c0e451e3f989e689c6f7dfc5c3c8ad3364536",
+              "score": 0.032522473,
+              "score_type": "rrf",
+              "window_id": "3d9379f192e91782dec10846d540699941078f1fb58aa96052191a6e174218a6"
+            },
+            {
+              "document_id": "reflexion",
+              "page_number": 2,
+              "passage_id": "passage-66e04649d74f83e37ddf69c55f1565bdd86bbd54959560176c990e27f6ac097d",
+              "score": 0.029910713,
+              "score_type": "rrf",
+              "window_id": "f37556bb47e463cdf6fe7f7a17d418877bcede6feac33b7d81bffe3706e8ff02"
+            },
+            {
+              "document_id": "reflexion",
+              "page_number": 2,
+              "passage_id": "passage-cdf3f3cbbc15c7e1a61fddd87a07ee8a112ef8aa481ce1f266b39e225b3dba42",
+              "score": 0.029850746,
+              "score_type": "rrf",
+              "window_id": "371f6d49d23af12247aa8d6ff8d205d0aa3d130d2517d56e8148b8b93aa44bd4"
+            }
+          ]
+        },
+        {
+          "expected_document": "rag",
+          "first_expected_paper_rank": 1,
+          "id": "dev-03",
+          "latency_seconds": 0.0293,
+          "query": "How do a parametric language model and a non-parametric document memory work together for knowledge-intensive generation?",
+          "results": [
+            {
+              "document_id": "rag",
+              "page_number": 9,
+              "passage_id": "passage-63f560fcc62bee628721e4e3e23de61bd499a37a05f6ead9a96765d2ae7b3154",
+              "score": 0.032291666,
+              "score_type": "rrf",
+              "window_id": "6caf3e044e8e1e1727847911f813f6e6f4e17c5aeb86bf437ec837b338e5a230"
+            },
+            {
+              "document_id": "rag",
+              "page_number": 1,
+              "passage_id": "passage-0134f7aa712544251d5d5c17ee6fc083ed29756465d36354d2ca9cda3364dbf6",
+              "score": 0.032002047,
+              "score_type": "rrf",
+              "window_id": "79d6eeb30b8ca473dae1717e68a8863a08c7468177f3f6bd4a26be444977fb39"
+            },
+            {
+              "document_id": "rag",
+              "page_number": 2,
+              "passage_id": "passage-bb2ee5a30d302453fd48760ee956dd834514abba11907a4449a64fbe433f7e79",
+              "score": 0.032002047,
+              "score_type": "rrf",
+              "window_id": "f9c098dbf0980f4f66bda95d9291ea814ebfeeaf0b9f234ddb0bc12f9a95a82f"
+            },
+            {
+              "document_id": "rag",
+              "page_number": 2,
+              "passage_id": "passage-01256046703b711bbdc397189700db6d785809d2911a67e412f6d79cc483bfcc",
+              "score": 0.031778056,
+              "score_type": "rrf",
+              "window_id": "170ec6dc5d0952142f34ac53b3c01c27e89df2b82b0a674189b7fad78b3f31ad"
+            },
+            {
+              "document_id": "rag",
+              "page_number": 1,
+              "passage_id": "passage-7caa64fa2bf108a365191b6a124a084e0e8e9e806f4f4ac10012ca1222ae2b11",
+              "score": 0.031009614,
+              "score_type": "rrf",
+              "window_id": "612dd91dd6c3d37f2f64523a2f64117cae745941b3b988398a06f526f9f18fdb"
+            }
+          ]
+        },
+        {
+          "expected_document": "dpr",
+          "first_expected_paper_rank": 1,
+          "id": "dev-04",
+          "latency_seconds": 0.0305,
+          "query": "How are question and passage encoders trained with negative examples for open-domain retrieval?",
+          "results": [
+            {
+              "document_id": "dpr",
+              "page_number": 3,
+              "passage_id": "passage-0026cab0616d6b2c672a2da05d63c1b6b90b1acd54afa260f98f260c56fdb87d",
+              "score": 0.032786883,
+              "score_type": "rrf",
+              "window_id": "03b16b64ece3f64d8bd0406ed75f5b1ac633586169b447a41bf06c4a4e1ec7f1"
+            },
+            {
+              "document_id": "dpr",
+              "page_number": 9,
+              "passage_id": "passage-d3a55a6ca634ce6c297a78d8e80f824a72f3b5df516d82a9799bc283977797bd",
+              "score": 0.030776516,
+              "score_type": "rrf",
+              "window_id": "fdbbdc2bf32d943097950f857beae9b42bc657c0cf330c41a2be4c5ab028d883"
+            },
+            {
+              "document_id": "dpr",
+              "page_number": 9,
+              "passage_id": "passage-af2d028a7d3f62172d281d4487d4a8c50a5f27fe3ba6fc0c63464e83214f9802",
+              "score": 0.030751174,
+              "score_type": "rrf",
+              "window_id": "71ac8feadd1a2069653746cfb460c9fe9403db984877dcf4f1ea02768c6964b0"
+            },
+            {
+              "document_id": "dpr",
+              "page_number": 1,
+              "passage_id": "passage-7b12d20e35cd72f7870d264a2f2f5b4270284ab56e0f7375a980a4af01da0ff2",
+              "score": 0.030414745,
+              "score_type": "rrf",
+              "window_id": "d8826668d65412ad7faa43f43816e1e8a735b1cfc075b03d4d141d6b7c7c877c"
+            },
+            {
+              "document_id": "dpr",
+              "page_number": 2,
+              "passage_id": "passage-b10b58facb3f65372f80a91e37025b1a906484013f3a28136b03f4982add1e74",
+              "score": 0.03036577,
+              "score_type": "rrf",
+              "window_id": "86aa5155f917f617de840e242b1d6afa898e7b2e675d0bab7a9e238938c9101c"
+            }
+          ]
+        },
+        {
+          "expected_document": "fid",
+          "first_expected_paper_rank": 1,
+          "id": "dev-05",
+          "latency_seconds": 0.032,
+          "query": "What happens when a generative question-answering system combines more retrieved passages using a decoder?",
+          "results": [
+            {
+              "document_id": "fid",
+              "page_number": 2,
+              "passage_id": "passage-1e7e159425d0b8609c1fb34e6a59099780a5933d1fba375925372c5f7b46542b",
+              "score": 0.033333335,
+              "score_type": "rrf",
+              "window_id": "0fac30b2b64a5bf210de1aec48fa3b94e3e2ae21e996cb70a5feed6a07b60054"
+            },
+            {
+              "document_id": "fid",
+              "page_number": 3,
+              "passage_id": "passage-fc67c306fd9c753437eacbe271aee5b4e80e007d09d40b16b30c8dd84ab4827f",
+              "score": 0.03201844,
+              "score_type": "rrf",
+              "window_id": "996d1b406c7ca9dbfd08388d92cc842e91d24bc9ccc013b6f506880cc5d59618"
+            },
+            {
+              "document_id": "fid",
+              "page_number": 1,
+              "passage_id": "passage-7b23125b07082c13df18812f83ecb0314d072e7a35d412b7e5ef13b058f0e207",
+              "score": 0.031778056,
+              "score_type": "rrf",
+              "window_id": "6bc29f72d84470fcb79a71fb2527765175199833c4d2fdadfd1ae1937ff002c9"
+            },
+            {
+              "document_id": "fid",
+              "page_number": 4,
+              "passage_id": "passage-6affdecbe1cd9702393834229fd54c166d8c30cd36767633626c8a4fe568da87",
+              "score": 0.031024532,
+              "score_type": "rrf",
+              "window_id": "87efe628c24b7e81be64653cdcbdca4e6ea94f03b40ffcafe8b089ba4e7b0439"
+            },
+            {
+              "document_id": "fid",
+              "page_number": 1,
+              "passage_id": "passage-c676d278ccdcbb77639806be5749c0612603360de237e437edff6d671e120df6",
+              "score": 0.030550372,
+              "score_type": "rrf",
+              "window_id": "042ccdbbf7c889fbeefddbc971f1959cc280c785ac0ee14d394d268668c83695"
+            }
+          ]
+        },
+        {
+          "expected_document": "self-rag",
+          "first_expected_paper_rank": 1,
+          "id": "dev-06",
+          "latency_seconds": 0.0093,
+          "query": "How do reflection tokens indicate whether retrieval is needed and whether generated text is supported?",
+          "results": [
+            {
+              "document_id": "self-rag",
+              "page_number": 17,
+              "passage_id": "passage-a0f10e09d4e623626b21bd7eb287fd22573fe4dcdde979c6469b81556a537caa",
+              "score": 0.032539684,
+              "score_type": "rrf",
+              "window_id": "c27915783d9c667ed8a594e2b8c78d839204bec9544806ba4f90c0f47c0aafab"
+            },
+            {
+              "document_id": "self-rag",
+              "page_number": 4,
+              "passage_id": "passage-8773ea30a8e2c30a7d6140cea4e5bfdb3e21505c2cf366973b2fc41ceaec6270",
+              "score": 0.032539684,
+              "score_type": "rrf",
+              "window_id": "0f018b574dd7471a9bbded493ca375f3dcf86da647693c911619dd41c0b9cd26"
+            },
+            {
+              "document_id": "self-rag",
+              "page_number": 3,
+              "passage_id": "passage-bbc0bebc8fbe1d5650b6aa819d1095d50b7c9409c1bde3330a25e20401744a65",
+              "score": 0.032258064,
+              "score_type": "rrf",
+              "window_id": "a658d7e9bf2af75561fdd75a7955354ebe8e4c7322a8e9b5e3decdf358bfe444"
+            },
+            {
+              "document_id": "self-rag",
+              "page_number": 10,
+              "passage_id": "passage-7e66558e0aa791066bb5476eb537b7ae3c4b912bbcb82b5bd5c7cdb8c776aab1",
+              "score": 0.030886196,
+              "score_type": "rrf",
+              "window_id": "e5b712b487c21cf371387bb24481f19b08045eb6ad9ff944d95e34eb790648c0"
+            },
+            {
+              "document_id": "self-rag",
+              "page_number": 3,
+              "passage_id": "passage-a094de3afc2c0129c56630c4cf8653d1cbfed6f948958b5ba63343f474ee07c3",
+              "score": 0.030679155,
+              "score_type": "rrf",
+              "window_id": "fe7af4e5bb0640c7296c3052b9bfa2eb03617d5cfbc16b60ef070e2094f44b27"
+            }
+          ]
+        },
+        {
+          "expected_document": "crag",
+          "first_expected_paper_rank": 1,
+          "id": "dev-07",
+          "latency_seconds": 0.0205,
+          "query": "How can a retrieval evaluator trigger corrective actions when retrieved documents are unreliable?",
+          "results": [
+            {
+              "document_id": "crag",
+              "page_number": 3,
+              "passage_id": "passage-c76eb32283b35082ac175472bb6a25586ad74f9a3ed7ba28721c9839a2b2f163",
+              "score": 0.03181818,
+              "score_type": "rrf",
+              "window_id": "6027082616fd48547ba6c0d009e698e6a892fed0e76d0f3bb805bf06fc2116f4"
+            },
+            {
+              "document_id": "crag",
+              "page_number": 5,
+              "passage_id": "passage-c9baeb3a6cc948f25f7d5294086ded347431a3b6b4ae113a0ac6d88d4cbcdee2",
+              "score": 0.03175403,
+              "score_type": "rrf",
+              "window_id": "9741bdc2ac676d40a6400d7df1a278357dc0ca123f77e7cb2ab90682bd570443"
+            },
+            {
+              "document_id": "crag",
+              "page_number": 3,
+              "passage_id": "passage-be2161800c57e632d4f19e72e778c932a940275ffc74b1d05f0a1c685aa1e0b8",
+              "score": 0.031024532,
+              "score_type": "rrf",
+              "window_id": "15d843f036d6ddd45f3e03da4cfa7b9979c31f4844901d835a02c77d097697da"
+            },
+            {
+              "document_id": "crag",
+              "page_number": 8,
+              "passage_id": "passage-b1e41ccfe72129343d9248745630e1438156dd99733439006008e8439ea54c79",
+              "score": 0.030834913,
+              "score_type": "rrf",
+              "window_id": "03b80cd09d9264b04ea3aeebd6e369a28dfa75b627df8560868c0198f5e6e50b"
+            },
+            {
+              "document_id": "crag",
+              "page_number": 5,
+              "passage_id": "passage-63ab9f04ceb57e19eb5b7596c8ad0f164b840a6b5a9fca58043c9b247e7fa44f",
+              "score": 0.030679155,
+              "score_type": "rrf",
+              "window_id": "5b9ea5b0b0808ed34b26b1b00ce1fae335e60d11a00a8902100a078b482f6410"
+            }
+          ]
+        },
+        {
+          "expected_document": "ircot",
+          "first_expected_paper_rank": 1,
+          "id": "dev-08",
+          "latency_seconds": 0.0084,
+          "query": "Why interleave evidence retrieval with intermediate reasoning steps on multi-hop questions?",
+          "results": [
+            {
+              "document_id": "ircot",
+              "page_number": 3,
+              "passage_id": "passage-1fcaa194259f6b576c10c063eab1f4ddf2657815696ddb8b2cf340c1a0bf8894",
+              "score": 0.032291666,
+              "score_type": "rrf",
+              "window_id": "e9dcce5b2cd886f50dbac66d58266d42bf5b30835d831ef239c987530ca765fa"
+            },
+            {
+              "document_id": "ircot",
+              "page_number": 2,
+              "passage_id": "passage-5a82774e3ba2f7e58b1bce6c6796a83f0dbdb95810075ebe739e57ce731db605",
+              "score": 0.031099323,
+              "score_type": "rrf",
+              "window_id": "59a82396f817e37e098272b1cc9499879683cd737388219f5d46fb7d57c99a86"
+            },
+            {
+              "document_id": "ircot",
+              "page_number": 11,
+              "passage_id": "passage-37a1b638ba55bbb19a1ec573ad8ce6306eb868a7d50b1323ac712252244323a2",
+              "score": 0.03076923,
+              "score_type": "rrf",
+              "window_id": "8af95928b8e16e34bc53eba5353b225cede085c874eb1b896f60b397f19cf132"
+            },
+            {
+              "document_id": "ircot",
+              "page_number": 12,
+              "passage_id": "passage-580cdc9801212a799c61e85127ff0c20a00f18190e385926cba7d5e0974e7a40",
+              "score": 0.030550372,
+              "score_type": "rrf",
+              "window_id": "9f2c09aa2ce54e81539750165cc7fb70d53ed3f12a9cef5b33ceef3921cc8b07"
+            },
+            {
+              "document_id": "ircot",
+              "page_number": 1,
+              "passage_id": "passage-1d830d784ddf23e095096a90774b121d2d0f15ec703c277d86ad36b609cea7cc",
+              "score": 0.030158732,
+              "score_type": "rrf",
+              "window_id": "b97b62cd9000efcd95eba21a0b6ac426f0275992c59b57553466a99f5e4a2de5"
+            }
+          ]
+        },
+        {
+          "expected_document": "lost-in-the-middle",
+          "first_expected_paper_rank": 1,
+          "id": "dev-09",
+          "latency_seconds": 0.0076,
+          "query": "How does the position of relevant information within a long context affect question-answering performance?",
+          "results": [
+            {
+              "document_id": "lost-in-the-middle",
+              "page_number": 2,
+              "passage_id": "passage-d93940cee4ec555a1b1c491eddbd2a30b04b5ab56b03058534d3eb9e2ef2c7fe",
+              "score": 0.032258064,
+              "score_type": "rrf",
+              "window_id": "80b24c974e9c590a73ed016612f7ce69be2bca9b95199f4ecefa0d9f046cfc51"
+            },
+            {
+              "document_id": "lost-in-the-middle",
+              "page_number": 3,
+              "passage_id": "passage-a4d7453b55900b2db2e6f8e7d85f264659c576cf43c30f80db314188b2291e4a",
+              "score": 0.032051284,
+              "score_type": "rrf",
+              "window_id": "d69c08c36dec8c742f5c3cdc3dd90f50ae6c2825c1f1920cfdedc0197f5afd29"
+            },
+            {
+              "document_id": "lost-in-the-middle",
+              "page_number": 1,
+              "passage_id": "passage-0822429d2f0703d47057e9db33b992bd768b170aff3f9c051471bb94822a065c",
+              "score": 0.032051284,
+              "score_type": "rrf",
+              "window_id": "fe4357fbb8b9e519fc44a74f23fa0c19e86e7891bc4a0ee911591047d8d6e771"
+            },
+            {
+              "document_id": "lost-in-the-middle",
+              "page_number": 1,
+              "passage_id": "passage-4e24cfcf2936e3d02e466e0e5216e1826d2c2d6fdcd61126c40a55596cd4717d",
+              "score": 0.031099323,
+              "score_type": "rrf",
+              "window_id": "d9e12e0126fed74b0495f4bd56881d6fe6fdf01842dcc36ca2e49754ea6b8066"
+            },
+            {
+              "document_id": "lost-in-the-middle",
+              "page_number": 5,
+              "passage_id": "passage-3d63771572c91d4041c382d3f6aca24b2c40cb315b2c97675cf9f02bbc0dce82",
+              "score": 0.030776516,
+              "score_type": "rrf",
+              "window_id": "f945fa4bfd910ac569605149c512473565919ec618024c9fe5c70bed69d7a85d"
+            }
+          ]
+        },
+        {
+          "expected_document": "toolformer",
+          "first_expected_paper_rank": 1,
+          "id": "dev-10",
+          "latency_seconds": 0.0315,
+          "query": "How can self-supervised training teach a language model when to invoke external APIs?",
+          "results": [
+            {
+              "document_id": "toolformer",
+              "page_number": 2,
+              "passage_id": "passage-c89d1ba30dd67a048f5ec8b6c0cb1899e673930b6567f6e6a3c29c27ca28e6c9",
+              "score": 0.032539684,
+              "score_type": "rrf",
+              "window_id": "581b599d352f5bb34ad52274849c5aa9d3cbec5d2f87d79f7adfcc7edc3ba850"
+            },
+            {
+              "document_id": "toolformer",
+              "page_number": 1,
+              "passage_id": "passage-5ebde4abcea9c37ac148c43264e7d7760823838b84edd5b32f19e03d1478c4c6",
+              "score": 0.032539684,
+              "score_type": "rrf",
+              "window_id": "626261ea4be60e5b4ce5d6dd2cda0520e40d9c3925c2858bd2ed007eaf53f396"
+            },
+            {
+              "document_id": "toolformer",
+              "page_number": 11,
+              "passage_id": "passage-0b436101a94bda465e184791aa27d67512ab9c182d2902f6bbb4b811223f1598",
+              "score": 0.032258064,
+              "score_type": "rrf",
+              "window_id": "27c9659acf13a4fe7a05a970c97ca686ab62e47d48e6cb19840060dd3ab10147"
+            },
+            {
+              "document_id": "toolformer",
+              "page_number": 2,
+              "passage_id": "passage-94e38d387429b94cf8a33673b7cdaf0f78b4e3c1f2c7f686ca68aea3de292bca",
+              "score": 0.03201844,
+              "score_type": "rrf",
+              "window_id": "5a4edc9663af1d941f84a27067cecb7b4b8ea89fc18f82be4df3fb4e672b6c91"
+            },
+            {
+              "document_id": "self-rag",
+              "page_number": 5,
+              "passage_id": "passage-ab4b18d74edb61b2cb002c5b302581eb9051a5d899e5234d8065124920b721ec",
+              "score": 0.028438887,
+              "score_type": "rrf",
+              "window_id": "284054f1558b6aa4b56ae34c76350a52283ca21fc5426cc3f877b2a63f047f51"
+            }
+          ]
+        }
+      ],
+      "source_paper_mrr_at_5": 1.0
+    },
+    "keyword": {
+      "expected_paper_hits_at_5": 10,
+      "queries": [
+        {
+          "expected_document": "react",
+          "first_expected_paper_rank": 1,
+          "id": "dev-01",
+          "latency_seconds": 0.0327,
+          "query": "How can an agent alternate reasoning with actions to obtain external information during a task?",
+          "results": [
+            {
+              "document_id": "react",
+              "page_number": 3,
+              "passage_id": "passage-c37378cd3611f0422a6796dfa6d47e45bb3b64d8d3fbb0b322e2ca7eb9bcf1dc",
+              "score": 18.740314,
+              "score_type": "bm25",
+              "window_id": "f658416d378fd20c5f62fee49746f6b9c13ffc9604e4640967d965488566177b"
+            },
+            {
+              "document_id": "react",
+              "page_number": 3,
+              "passage_id": "passage-e9cbc08eac5d8e6b692c1cd46fd2429fed354b51dbeabe4663e8e1df9ea212ba",
+              "score": 16.555101,
+              "score_type": "bm25",
+              "window_id": "493aeddf541f296568ed66841a688f90fe8ae13296e7cfc0613f439d0f2f4dfb"
+            },
+            {
+              "document_id": "react",
+              "page_number": 8,
+              "passage_id": "passage-a3490f06d17932030b420808966d7e4fe9bc7c4b49cc92afc495da8f521871f5",
+              "score": 14.772365,
+              "score_type": "bm25",
+              "window_id": "8df245eb3e6d79db53cc2b37da5ff6dc0e967e30af64eae9c9be2853cef7e52d"
+            },
+            {
+              "document_id": "react",
+              "page_number": 3,
+              "passage_id": "passage-cf0d9baea645d544b6495a3055e0c2e34ecaa9dca2ef7bb1231d6f1ccd11e079",
+              "score": 14.769558,
+              "score_type": "bm25",
+              "window_id": "06ef836182208f3f92c698ce2d3abc853108cf17b4f84e40bf3836809669de89"
+            },
+            {
+              "document_id": "react",
+              "page_number": 5,
+              "passage_id": "passage-9ebc71342e7cdf0a3bd98e9efef5e6b4cccf0662ef4d00c78b164486b433a315",
+              "score": 14.373965,
+              "score_type": "bm25",
+              "window_id": "e05be0ea6485a0223c64a294db59d17efaf59a1297531d1b02347bb158f882b2"
+            }
+          ]
+        },
+        {
+          "expected_document": "reflexion",
+          "first_expected_paper_rank": 1,
+          "id": "dev-02",
+          "latency_seconds": 0.0243,
+          "query": "How can an agent improve across attempts by keeping verbal feedback in episodic memory without updating model weights?",
+          "results": [
+            {
+              "document_id": "reflexion",
+              "page_number": 1,
+              "passage_id": "passage-efdba9d6348713ecf00d33264919bfb2a86672e3c0fb569bcb5349b9e37e066b",
+              "score": 23.262987,
+              "score_type": "bm25",
+              "window_id": "a7df0b28d3f0e73ec024adb55b31bda997934a41878fb93899b2157ad83d70aa"
+            },
+            {
+              "document_id": "reflexion",
+              "page_number": 2,
+              "passage_id": "passage-70718f3ab84d522cc3a89f1c65bd9cbd5f8bf4baa14b44e259f1576220c01519",
+              "score": 21.273445,
+              "score_type": "bm25",
+              "window_id": "8a82d6ebf6fb3e38d0d4e249632b32cd02c1d8a8358a47b1657b005d232c30a6"
+            },
+            {
+              "document_id": "reflexion",
+              "page_number": 4,
+              "passage_id": "passage-2e7ee652483ee3d61a31b5d4ac1c0e451e3f989e689c6f7dfc5c3c8ad3364536",
+              "score": 20.169083,
+              "score_type": "bm25",
+              "window_id": "3d9379f192e91782dec10846d540699941078f1fb58aa96052191a6e174218a6"
+            },
+            {
+              "document_id": "reflexion",
+              "page_number": 7,
+              "passage_id": "passage-bdd9dbd09ff81d8c3ba86996bd80784a06721236184c473084f1044054b15fd3",
+              "score": 18.119644,
+              "score_type": "bm25",
+              "window_id": "4c95f309e23d0c03c51d7f82cd61e48d6343fbba31fa6c8831283443eff5ad9e"
+            },
+            {
+              "document_id": "reflexion",
+              "page_number": 2,
+              "passage_id": "passage-535cc034179b28457872219440d7f7d15cea893ca1917950414798ba84c261ee",
+              "score": 17.756975,
+              "score_type": "bm25",
+              "window_id": "bd1acf639e66fbbe6324a02da7a5c36b47d80bf0ab2270496d48b85182dc6b24"
+            }
+          ]
+        },
+        {
+          "expected_document": "rag",
+          "first_expected_paper_rank": 1,
+          "id": "dev-03",
+          "latency_seconds": 0.0344,
+          "query": "How do a parametric language model and a non-parametric document memory work together for knowledge-intensive generation?",
+          "results": [
+            {
+              "document_id": "rag",
+              "page_number": 6,
+              "passage_id": "passage-caf0474a41d60a14985940723656f4e5295e94de87d54938988655b500a3f7a0",
+              "score": 28.476513,
+              "score_type": "bm25",
+              "window_id": "40477483f1c2f96e35b720962974775643ec816f05d68413f3da7ca1a42462e2"
+            },
+            {
+              "document_id": "rag",
+              "page_number": 2,
+              "passage_id": "passage-01256046703b711bbdc397189700db6d785809d2911a67e412f6d79cc483bfcc",
+              "score": 25.336868,
+              "score_type": "bm25",
+              "window_id": "170ec6dc5d0952142f34ac53b3c01c27e89df2b82b0a674189b7fad78b3f31ad"
+            },
+            {
+              "document_id": "rag",
+              "page_number": 2,
+              "passage_id": "passage-bb2ee5a30d302453fd48760ee956dd834514abba11907a4449a64fbe433f7e79",
+              "score": 23.940039,
+              "score_type": "bm25",
+              "window_id": "f9c098dbf0980f4f66bda95d9291ea814ebfeeaf0b9f234ddb0bc12f9a95a82f"
+            },
+            {
+              "document_id": "rag",
+              "page_number": 1,
+              "passage_id": "passage-0134f7aa712544251d5d5c17ee6fc083ed29756465d36354d2ca9cda3364dbf6",
+              "score": 22.338503,
+              "score_type": "bm25",
+              "window_id": "79d6eeb30b8ca473dae1717e68a8863a08c7468177f3f6bd4a26be444977fb39"
+            },
+            {
+              "document_id": "rag",
+              "page_number": 9,
+              "passage_id": "passage-63f560fcc62bee628721e4e3e23de61bd499a37a05f6ead9a96765d2ae7b3154",
+              "score": 22.238691,
+              "score_type": "bm25",
+              "window_id": "6caf3e044e8e1e1727847911f813f6e6f4e17c5aeb86bf437ec837b338e5a230"
+            }
+          ]
+        },
+        {
+          "expected_document": "dpr",
+          "first_expected_paper_rank": 1,
+          "id": "dev-04",
+          "latency_seconds": 0.0183,
+          "query": "How are question and passage encoders trained with negative examples for open-domain retrieval?",
+          "results": [
+            {
+              "document_id": "dpr",
+              "page_number": 5,
+              "passage_id": "passage-af5a386301b138be5473d5f99b19432ea7c8dac295a2d321c4cd8870aebe791a",
+              "score": 23.561457,
+              "score_type": "bm25",
+              "window_id": "3d4014e52223fc44a95726b335fa20fc9d7e5f48a5b58afc5a57287d39bebf50"
+            },
+            {
+              "document_id": "dpr",
+              "page_number": 3,
+              "passage_id": "passage-0026cab0616d6b2c672a2da05d63c1b6b90b1acd54afa260f98f260c56fdb87d",
+              "score": 18.061478,
+              "score_type": "bm25",
+              "window_id": "03b16b64ece3f64d8bd0406ed75f5b1ac633586169b447a41bf06c4a4e1ec7f1"
+            },
+            {
+              "document_id": "dpr",
+              "page_number": 5,
+              "passage_id": "passage-c7cd1e4315cbacb90825ea20b61d79fd4bac1bfdcfae4a2a97fc2c125d79c881",
+              "score": 17.666872,
+              "score_type": "bm25",
+              "window_id": "77f66d0b499a288f38fc09ac382bc01b336c4db0bb78a90659005244f9e5f874"
+            },
+            {
+              "document_id": "dpr",
+              "page_number": 2,
+              "passage_id": "passage-b10b58facb3f65372f80a91e37025b1a906484013f3a28136b03f4982add1e74",
+              "score": 15.950396,
+              "score_type": "bm25",
+              "window_id": "86aa5155f917f617de840e242b1d6afa898e7b2e675d0bab7a9e238938c9101c"
+            },
+            {
+              "document_id": "dpr",
+              "page_number": 9,
+              "passage_id": "passage-d3a55a6ca634ce6c297a78d8e80f824a72f3b5df516d82a9799bc283977797bd",
+              "score": 15.699425,
+              "score_type": "bm25",
+              "window_id": "fdbbdc2bf32d943097950f857beae9b42bc657c0cf330c41a2be4c5ab028d883"
+            }
+          ]
+        },
+        {
+          "expected_document": "fid",
+          "first_expected_paper_rank": 1,
+          "id": "dev-05",
+          "latency_seconds": 0.0125,
+          "query": "What happens when a generative question-answering system combines more retrieved passages using a decoder?",
+          "results": [
+            {
+              "document_id": "fid",
+              "page_number": 2,
+              "passage_id": "passage-1e7e159425d0b8609c1fb34e6a59099780a5933d1fba375925372c5f7b46542b",
+              "score": 24.268545,
+              "score_type": "bm25",
+              "window_id": "0fac30b2b64a5bf210de1aec48fa3b94e3e2ae21e996cb70a5feed6a07b60054"
+            },
+            {
+              "document_id": "fid",
+              "page_number": 1,
+              "passage_id": "passage-7b23125b07082c13df18812f83ecb0314d072e7a35d412b7e5ef13b058f0e207",
+              "score": 22.049692,
+              "score_type": "bm25",
+              "window_id": "6bc29f72d84470fcb79a71fb2527765175199833c4d2fdadfd1ae1937ff002c9"
+            },
+            {
+              "document_id": "crag",
+              "page_number": 3,
+              "passage_id": "passage-c76eb32283b35082ac175472bb6a25586ad74f9a3ed7ba28721c9839a2b2f163",
+              "score": 19.397055,
+              "score_type": "bm25",
+              "window_id": "6027082616fd48547ba6c0d009e698e6a892fed0e76d0f3bb805bf06fc2116f4"
+            },
+            {
+              "document_id": "fid",
+              "page_number": 5,
+              "passage_id": "passage-37156e9ad72548bfe584ee05baf09ff04c4f043f5fe73f2d2de53f28817fad55",
+              "score": 18.547066,
+              "score_type": "bm25",
+              "window_id": "b1257521ffb825dff531073215b1ca407fecc40ca61bce01f1babe7d9aa6c89f"
+            },
+            {
+              "document_id": "fid",
+              "page_number": 3,
+              "passage_id": "passage-fc67c306fd9c753437eacbe271aee5b4e80e007d09d40b16b30c8dd84ab4827f",
+              "score": 16.853905,
+              "score_type": "bm25",
+              "window_id": "996d1b406c7ca9dbfd08388d92cc842e91d24bc9ccc013b6f506880cc5d59618"
+            }
+          ]
+        },
+        {
+          "expected_document": "self-rag",
+          "first_expected_paper_rank": 1,
+          "id": "dev-06",
+          "latency_seconds": 0.0106,
+          "query": "How do reflection tokens indicate whether retrieval is needed and whether generated text is supported?",
+          "results": [
+            {
+              "document_id": "self-rag",
+              "page_number": 4,
+              "passage_id": "passage-8773ea30a8e2c30a7d6140cea4e5bfdb3e21505c2cf366973b2fc41ceaec6270",
+              "score": 21.80552,
+              "score_type": "bm25",
+              "window_id": "0f018b574dd7471a9bbded493ca375f3dcf86da647693c911619dd41c0b9cd26"
+            },
+            {
+              "document_id": "self-rag",
+              "page_number": 10,
+              "passage_id": "passage-7e66558e0aa791066bb5476eb537b7ae3c4b912bbcb82b5bd5c7cdb8c776aab1",
+              "score": 20.890305,
+              "score_type": "bm25",
+              "window_id": "e5b712b487c21cf371387bb24481f19b08045eb6ad9ff944d95e34eb790648c0"
+            },
+            {
+              "document_id": "self-rag",
+              "page_number": 3,
+              "passage_id": "passage-bbc0bebc8fbe1d5650b6aa819d1095d50b7c9409c1bde3330a25e20401744a65",
+              "score": 18.29609,
+              "score_type": "bm25",
+              "window_id": "a658d7e9bf2af75561fdd75a7955354ebe8e4c7322a8e9b5e3decdf358bfe444"
+            },
+            {
+              "document_id": "self-rag",
+              "page_number": 17,
+              "passage_id": "passage-a0f10e09d4e623626b21bd7eb287fd22573fe4dcdde979c6469b81556a537caa",
+              "score": 18.089323,
+              "score_type": "bm25",
+              "window_id": "c27915783d9c667ed8a594e2b8c78d839204bec9544806ba4f90c0f47c0aafab"
+            },
+            {
+              "document_id": "rag",
+              "page_number": 5,
+              "passage_id": "passage-ba9aaf2fe60d0832815555855103e0f1549abae1b5ef1e01f3ab1085746b4eec",
+              "score": 16.582954,
+              "score_type": "bm25",
+              "window_id": "8d76c61b9ee3f026f57df9130d95ba67f7ba3cffd725993da9daad86b75994c0"
+            }
+          ]
+        },
+        {
+          "expected_document": "crag",
+          "first_expected_paper_rank": 1,
+          "id": "dev-07",
+          "latency_seconds": 0.0376,
+          "query": "How can a retrieval evaluator trigger corrective actions when retrieved documents are unreliable?",
+          "results": [
+            {
+              "document_id": "crag",
+              "page_number": 10,
+              "passage_id": "passage-c7f033fa7b27e1bf74acffeb86bf5baca9e39ca6873721b8843fb77e6e579661",
+              "score": 26.27784,
+              "score_type": "bm25",
+              "window_id": "ce4f8c80b49a469bb3c77132ad6664daa70e65b543ab615df2c3614a839d8f46"
+            },
+            {
+              "document_id": "crag",
+              "page_number": 1,
+              "passage_id": "passage-9210760178c68964eca5fe3e8a9ba0344b5d98632d29c4116346ac7945ea3eab",
+              "score": 22.259554,
+              "score_type": "bm25",
+              "window_id": "134829f13cb570d5525b6ce4372384fe5d414b5c0d313d283c7665f147a16b09"
+            },
+            {
+              "document_id": "crag",
+              "page_number": 5,
+              "passage_id": "passage-c9baeb3a6cc948f25f7d5294086ded347431a3b6b4ae113a0ac6d88d4cbcdee2",
+              "score": 20.016327,
+              "score_type": "bm25",
+              "window_id": "9741bdc2ac676d40a6400d7df1a278357dc0ca123f77e7cb2ab90682bd570443"
+            },
+            {
+              "document_id": "crag",
+              "page_number": 3,
+              "passage_id": "passage-be2161800c57e632d4f19e72e778c932a940275ffc74b1d05f0a1c685aa1e0b8",
+              "score": 19.385033,
+              "score_type": "bm25",
+              "window_id": "15d843f036d6ddd45f3e03da4cfa7b9979c31f4844901d835a02c77d097697da"
+            },
+            {
+              "document_id": "crag",
+              "page_number": 4,
+              "passage_id": "passage-876d070e010aa97609be7c11082d4cacb7e2eae184c03ef4854ffbad56f63f6e",
+              "score": 18.039549,
+              "score_type": "bm25",
+              "window_id": "8cbe7e62477e9bd5f42643a7e6efd7af9b15ce845d8f9f2a84fe43dd9f225e78"
+            }
+          ]
+        },
+        {
+          "expected_document": "ircot",
+          "first_expected_paper_rank": 1,
+          "id": "dev-08",
+          "latency_seconds": 0.0127,
+          "query": "Why interleave evidence retrieval with intermediate reasoning steps on multi-hop questions?",
+          "results": [
+            {
+              "document_id": "ircot",
+              "page_number": 3,
+              "passage_id": "passage-1fcaa194259f6b576c10c063eab1f4ddf2657815696ddb8b2cf340c1a0bf8894",
+              "score": 18.36931,
+              "score_type": "bm25",
+              "window_id": "e9dcce5b2cd886f50dbac66d58266d42bf5b30835d831ef239c987530ca765fa"
+            },
+            {
+              "document_id": "ircot",
+              "page_number": 3,
+              "passage_id": "passage-07be59df58d9da504cf9ba6cd3368cb9c0108dc52e3b5bf2714b63a8c67343c0",
+              "score": 17.27412,
+              "score_type": "bm25",
+              "window_id": "ec67d97fcccc6a5c512f033c4e400f24e4bd8bcf0bc5ca77c3439e7043f106ed"
+            },
+            {
+              "document_id": "react",
+              "page_number": 9,
+              "passage_id": "passage-68774e1507352670db7b744437a310cc92e72e3565b34d54268afd1df26fa1e8",
+              "score": 15.937225,
+              "score_type": "bm25",
+              "window_id": "83b222c21adcd7212981d45ebe789810a7a19745d0dab298e64d54964e440659"
+            },
+            {
+              "document_id": "ircot",
+              "page_number": 12,
+              "passage_id": "passage-580cdc9801212a799c61e85127ff0c20a00f18190e385926cba7d5e0974e7a40",
+              "score": 14.649964,
+              "score_type": "bm25",
+              "window_id": "9f2c09aa2ce54e81539750165cc7fb70d53ed3f12a9cef5b33ceef3921cc8b07"
+            },
+            {
+              "document_id": "ircot",
+              "page_number": 11,
+              "passage_id": "passage-37a1b638ba55bbb19a1ec573ad8ce6306eb868a7d50b1323ac712252244323a2",
+              "score": 13.808033,
+              "score_type": "bm25",
+              "window_id": "8af95928b8e16e34bc53eba5353b225cede085c874eb1b896f60b397f19cf132"
+            }
+          ]
+        },
+        {
+          "expected_document": "lost-in-the-middle",
+          "first_expected_paper_rank": 1,
+          "id": "dev-09",
+          "latency_seconds": 0.0254,
+          "query": "How does the position of relevant information within a long context affect question-answering performance?",
+          "results": [
+            {
+              "document_id": "lost-in-the-middle",
+              "page_number": 3,
+              "passage_id": "passage-a4d7453b55900b2db2e6f8e7d85f264659c576cf43c30f80db314188b2291e4a",
+              "score": 30.291973,
+              "score_type": "bm25",
+              "window_id": "d69c08c36dec8c742f5c3cdc3dd90f50ae6c2825c1f1920cfdedc0197f5afd29"
+            },
+            {
+              "document_id": "lost-in-the-middle",
+              "page_number": 4,
+              "passage_id": "passage-00b8b181baf0a6d1aca09e7da5d05bead178cec5455caa63ed8adb81cb87ea00",
+              "score": 29.75174,
+              "score_type": "bm25",
+              "window_id": "63dda6d89f3bd0b7f050f09a46e02cff56b417fd99e65f8e7e148dffbcf303a3"
+            },
+            {
+              "document_id": "lost-in-the-middle",
+              "page_number": 2,
+              "passage_id": "passage-d93940cee4ec555a1b1c491eddbd2a30b04b5ab56b03058534d3eb9e2ef2c7fe",
+              "score": 28.943438,
+              "score_type": "bm25",
+              "window_id": "80b24c974e9c590a73ed016612f7ce69be2bca9b95199f4ecefa0d9f046cfc51"
+            },
+            {
+              "document_id": "lost-in-the-middle",
+              "page_number": 2,
+              "passage_id": "passage-5d2be0bddad23de47af4f1790ce18f15719b7ef9d318904cdb56e64c116c750b",
+              "score": 27.13057,
+              "score_type": "bm25",
+              "window_id": "8be3191c80cf282699ec7588a62b8c71bee79f9ee2f4290fb6fc66f4bda675ed"
+            },
+            {
+              "document_id": "lost-in-the-middle",
+              "page_number": 11,
+              "passage_id": "passage-c10773b355059fb627b5df9f57512258502b042378f71a271cce7f56b8da630e",
+              "score": 26.751907,
+              "score_type": "bm25",
+              "window_id": "e25a14360beb20fc6f3e527488815a5cd06fb94d93b40d63f9fcb245eb98fbc9"
+            }
+          ]
+        },
+        {
+          "expected_document": "toolformer",
+          "first_expected_paper_rank": 1,
+          "id": "dev-10",
+          "latency_seconds": 0.0095,
+          "query": "How can self-supervised training teach a language model when to invoke external APIs?",
+          "results": [
+            {
+              "document_id": "toolformer",
+              "page_number": 1,
+              "passage_id": "passage-5ebde4abcea9c37ac148c43264e7d7760823838b84edd5b32f19e03d1478c4c6",
+              "score": 25.562824,
+              "score_type": "bm25",
+              "window_id": "626261ea4be60e5b4ce5d6dd2cda0520e40d9c3925c2858bd2ed007eaf53f396"
+            },
+            {
+              "document_id": "reflexion",
+              "page_number": 9,
+              "passage_id": "passage-46ca5249db0f5d188aedc2e353102cd9b994663be201af4441fce89c4060f7ee",
+              "score": 14.717676,
+              "score_type": "bm25",
+              "window_id": "624a0ecb559c01f0e4ac4f4c656c4d83bc383786440e1ccfdab995502b97754d"
+            },
+            {
+              "document_id": "toolformer",
+              "page_number": 11,
+              "passage_id": "passage-0b436101a94bda465e184791aa27d67512ab9c182d2902f6bbb4b811223f1598",
+              "score": 14.506613,
+              "score_type": "bm25",
+              "window_id": "27c9659acf13a4fe7a05a970c97ca686ab62e47d48e6cb19840060dd3ab10147"
+            },
+            {
+              "document_id": "toolformer",
+              "page_number": 2,
+              "passage_id": "passage-c89d1ba30dd67a048f5ec8b6c0cb1899e673930b6567f6e6a3c29c27ca28e6c9",
+              "score": 13.973387,
+              "score_type": "bm25",
+              "window_id": "581b599d352f5bb34ad52274849c5aa9d3cbec5d2f87d79f7adfcc7edc3ba850"
+            },
+            {
+              "document_id": "toolformer",
+              "page_number": 2,
+              "passage_id": "passage-94e38d387429b94cf8a33673b7cdaf0f78b4e3c1f2c7f686ca68aea3de292bca",
+              "score": 13.206686,
+              "score_type": "bm25",
+              "window_id": "5a4edc9663af1d941f84a27067cecb7b4b8ea89fc18f82be4df3fb4e672b6c91"
+            }
+          ]
+        }
+      ],
+      "source_paper_mrr_at_5": 1.0
+    }
+  },
+  "purpose": "Unchanged development questions; not held-out evaluation or answer accuracy",
+  "query_count": 10,
+  "timing_note": "Includes query-model warmup and cache reuse across modes; not a fair latency benchmark"
+}

@@ -1,4 +1,4 @@
-"""Application health and dense semantic search."""
+"""Application health and dense, keyword, and hybrid search."""
 
 import logging
 from contextlib import asynccontextmanager
@@ -27,7 +27,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(
         title="EvidenceGraph",
         version="0.1.0",
-        description="Evidence-grounded research assistant. Day 3: dense semantic search.",
+        description="Evidence-grounded research assistant. Day 4: keyword and hybrid search.",
         lifespan=lifespan,
     )
     app.state.search_engine = None

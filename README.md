@@ -2,9 +2,9 @@
 
 An evidence-grounded research assistant with adaptive retrieval and claim verification.
 
-**Current milestone: Day 3 — dense semantic search.** The backend, ingestion, local
-embeddings, and Qdrant search are implemented. Keyword/hybrid retrieval, the agent
-workflow, and answer generation are planned.
+**Current milestone: Day 4 — dense, keyword, and hybrid search.** The backend,
+ingestion, local embeddings, BM25 retrieval, and rank fusion are implemented.
+The agent workflow and answer generation are planned.
 
 ## Local setup (Windows PowerShell)
 
@@ -107,6 +107,28 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8013/search -ContentType ap
 
 See [the dense retrieval guide](docs/day-3-dense-retrieval.md) for filtering, caching,
 index versioning, evaluation limitations, and troubleshooting.
+
+## Keyword and hybrid search
+
+Rebuild once after upgrading from Day 3, then restart the API:
+
+```powershell
+.\.venv\Scripts\python -m backend.retrieval index
+.\.venv\Scripts\python -m backend.retrieval search "ALFWorld" --mode keyword
+.\.venv\Scripts\python -m backend.retrieval search "How do agents learn from feedback?" --mode hybrid
+.\.venv\Scripts\python -m evaluations.run_hybrid
+```
+
+`POST /search` accepts `"mode": "dense"`, `"keyword"`, or `"hybrid"`. The default remains
+`dense` for compatibility. Keyword retrieval uses corpus-fitted BM25 sparse vectors;
+hybrid uses Qdrant reciprocal rank fusion. Both vector types share the same 1,183
+source windows. Paper filters and parent-passage deduplication apply to every mode.
+Keyword requests do not load or call the embedding model. Responses label similarity,
+BM25, and fusion scores separately; these scores are not interchangeable confidence values.
+
+See [the hybrid guide](docs/day-4-hybrid-retrieval.md) and the measured comparison in
+`docs/hybrid-dev-results.json`. This is a development source-paper check, not an
+answer-accuracy benchmark.
 
 Stop local services with `docker compose stop`; named volumes preserve database data.
 If Docker cannot connect, open Docker Desktop and wait for its engine to be ready.

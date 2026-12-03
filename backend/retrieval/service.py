@@ -1,15 +1,24 @@
-"""Lazy local-model search with unique parent passages and optional document filtering."""
+"""Dense, BM25, and native rank fusion over identical citation-bearing windows."""
 
 import hashlib
 import json
 import re
+from threading import Lock
 
 from qdrant_client import QdrantClient, models
 
 from backend.config import Settings
 from backend.ingestion.pipeline import json_text
+from backend.retrieval.bm25 import BM25
 from backend.retrieval.encoder import SentenceEncoder
-from backend.retrieval.models import SearchHit, SearchRequest, SearchResponse, SearchUnavailable
+from backend.retrieval.models import (
+    SearchHit,
+    SearchRequest,
+    SearchResponse,
+    SearchUnavailable,
+)
+
+RRF_K = 60
 
 
 class SearchEngine:
@@ -17,29 +26,34 @@ class SearchEngine:
         self.client = (
             client if client is not None else QdrantClient(url=settings.qdrant_url, timeout=10)
         )
+        self.settings = settings
+        self._encoder = encoder
+        self.encoder_lock = Lock()
         try:
             self.report = json.loads(
                 (settings.retrieval_dir / "current.json").read_text(encoding="utf-8")
             )
-            if not re.fullmatch(r"eg_dense_[0-9a-f]{64}", self.report["collection"]):
-                raise ValueError("Invalid index collection")
-            specification = {key: self.report[key] for key in ["corpus_id", "encoder", "windowing"]}
+            if not re.fullmatch(r"eg_hybrid_[0-9a-f]{64}", self.report["collection"]):
+                raise ValueError("Rebuild the index to add dense and BM25 vectors")
+            specification = {
+                key: self.report[key] for key in ["corpus_id", "encoder", "windowing", "bm25"]
+            }
             expected_id = hashlib.sha256(json_text(specification).encode()).hexdigest()
             if (
                 self.report["index_id"] != expected_id
-                or self.report["collection"] != f"eg_dense_{expected_id}"
+                or self.report["collection"] != f"eg_hybrid_{expected_id}"
             ):
                 raise ValueError("Index metadata checksum failed")
-            self.encoder = (
-                encoder
-                if encoder is not None
-                else SentenceEncoder(
-                    settings.model_cache_dir,
-                    settings.retrieval_dir / "vectors.sqlite3",
-                    local_only=True,
-                )
+            lexicon_text = (settings.retrieval_dir / f"{expected_id}.bm25.json").read_text(
+                encoding="utf-8"
             )
-            if self.report["encoder"] != self.encoder.signature:
+            if (
+                hashlib.sha256(lexicon_text.encode()).hexdigest()
+                != self.report["bm25"]["lexicon_sha256"]
+            ):
+                raise ValueError("BM25 lexicon checksum failed")
+            self.bm25 = BM25(json.loads(lexicon_text))
+            if encoder is not None and encoder.signature != self.report["encoder"]:
                 raise ValueError("Embedding configuration changed; rebuild the index")
             if not self.client.collection_exists(self.report["collection"]):
                 raise ValueError("Indexed collection is missing")
@@ -51,18 +65,39 @@ class SearchEngine:
                 raise ValueError("Indexed collection is incomplete")
         except Exception as exc:
             self.client.close()
-            raise SearchUnavailable("Build the local search index and check Qdrant") from exc
+            raise SearchUnavailable("Build the hybrid search index and check Qdrant") from exc
+
+    @property
+    def encoder(self):
+        with self.encoder_lock:
+            if self._encoder is None:
+                candidate = SentenceEncoder(
+                    self.settings.model_cache_dir,
+                    self.settings.retrieval_dir / "vectors.sqlite3",
+                    local_only=True,
+                )
+                if candidate.signature != self.report["encoder"]:
+                    raise SearchUnavailable("Embedding configuration changed; rebuild the index")
+                self._encoder = candidate
+        return self._encoder
 
     def close(self):
         self.client.close()
 
     def search(self, request: SearchRequest) -> SearchResponse:
-        if self.encoder.token_count(request.query) > self.encoder.max_tokens:
-            raise ValueError(f"Query exceeds the model's {self.encoder.max_tokens}-token limit")
-        try:
-            vector = self.encoder.encode([request.query])[0].tolist()
-        except Exception as exc:
-            raise SearchUnavailable("Local embedding model is unavailable") from exc
+        sparse = self.bm25.query_vector(request.query)
+        dense = None
+        if request.mode != "keyword":
+            try:
+                encoder = self.encoder
+            except Exception as exc:
+                raise SearchUnavailable("Local embedding model is unavailable") from exc
+            if encoder.token_count(request.query) > encoder.max_tokens:
+                raise ValueError(f"Query exceeds the model's {encoder.max_tokens}-token limit")
+            try:
+                dense = encoder.encode([request.query])[0].tolist()
+            except Exception as exc:
+                raise SearchUnavailable("Local embedding model is unavailable") from exc
         query_filter = None
         if request.document_id:
             query_filter = models.Filter(
@@ -73,19 +108,48 @@ class SearchEngine:
                     )
                 ]
             )
-        limit = min(self.report["window_count"], request.top_k * 4)
         hits = {}
+        score_type = {"dense": "cosine", "keyword": "bm25", "hybrid": "rrf"}[request.mode]
+        limit = min(self.report["window_count"], max(20, request.top_k * 4))
         try:
-            while True:
-                points = self.client.query_points(
-                    collection_name=self.report["collection"],
-                    query=vector,
-                    query_filter=query_filter,
-                    limit=limit,
-                    with_payload=True,
-                ).points
+            while request.mode != "keyword" or sparse.indices:
+                if request.mode == "hybrid":
+                    prefetch = [
+                        models.Prefetch(
+                            query=dense, using="dense", filter=query_filter, limit=limit
+                        )
+                    ]
+                    if sparse.indices:
+                        prefetch.append(
+                            models.Prefetch(
+                                query=sparse,
+                                using="bm25",
+                                filter=query_filter,
+                                limit=limit,
+                                score_threshold=1e-12,
+                            )
+                        )
+                    points = self.client.query_points(
+                        collection_name=self.report["collection"],
+                        prefetch=prefetch,
+                        query=models.RrfQuery(rrf=models.Rrf(k=RRF_K)),
+                        limit=limit,
+                        with_payload=True,
+                    ).points
+                else:
+                    points = self.client.query_points(
+                        collection_name=self.report["collection"],
+                        query=dense if request.mode == "dense" else sparse,
+                        using="dense" if request.mode == "dense" else "bm25",
+                        query_filter=query_filter,
+                        limit=limit,
+                        with_payload=True,
+                        score_threshold=1e-12 if request.mode == "keyword" else None,
+                    ).points
+                # A larger fusion pool may reorder results, so rebuild the ranked map.
+                hits = {}
                 for point in points:
-                    hit = SearchHit(**point.payload, score=point.score)
+                    hit = SearchHit(**point.payload, score=point.score, score_type=score_type)
                     hits.setdefault(hit.passage_id, hit)
                     if len(hits) >= request.top_k:
                         break
@@ -102,7 +166,10 @@ class SearchEngine:
             query=request.query,
             corpus_id=self.report["corpus_id"],
             index_id=self.report["index_id"],
-            model=self.report["encoder"]["model"],
-            model_revision=self.report["encoder"]["revision"],
+            model=self.report["encoder"]["model"] if request.mode != "keyword" else None,
+            model_revision=self.report["encoder"]["revision"]
+            if request.mode != "keyword"
+            else None,
             hits=list(hits.values())[: request.top_k],
+            mode=request.mode,
         )
