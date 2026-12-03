@@ -1,0 +1,12 @@
+[
+  {"id":"dev-01","query":"How can an agent alternate reasoning with actions to obtain external information during a task?","expected_document":"react"},
+  {"id":"dev-02","query":"How can an agent improve across attempts by keeping verbal feedback in episodic memory without updating model weights?","expected_document":"reflexion"},
+  {"id":"dev-03","query":"How do a parametric language model and a non-parametric document memory work together for knowledge-intensive generation?","expected_document":"rag"},
+  {"id":"dev-04","query":"How are question and passage encoders trained with negative examples for open-domain retrieval?","expected_document":"dpr"},
+  {"id":"dev-05","query":"What happens when a generative question-answering system combines more retrieved passages using a decoder?","expected_document":"fid"},
+  {"id":"dev-06","query":"How do reflection tokens indicate whether retrieval is needed and whether generated text is supported?","expected_document":"self-rag"},
+  {"id":"dev-07","query":"How can a retrieval evaluator trigger corrective actions when retrieved documents are unreliable?","expected_document":"crag"},
+  {"id":"dev-08","query":"Why interleave evidence retrieval with intermediate reasoning steps on multi-hop questions?","expected_document":"ircot"},
+  {"id":"dev-09","query":"How does the position of relevant information within a long context affect question-answering performance?","expected_document":"lost-in-the-middle"},
+  {"id":"dev-10","query":"How can self-supervised training teach a language model when to invoke external APIs?","expected_document":"toolformer"}
+]

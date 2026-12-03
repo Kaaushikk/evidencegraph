@@ -2,9 +2,9 @@
 
 An evidence-grounded research assistant with adaptive retrieval and claim verification.
 
-**Current milestone: Day 2 — paper ingestion and traceable passages.** The backend,
-service health checks, and local ingestion pipeline are implemented. Embeddings,
-search, agent workflow, and answer generation are planned.
+**Current milestone: Day 3 — dense semantic search.** The backend, ingestion, local
+embeddings, and Qdrant search are implemented. Keyword/hybrid retrieval, the agent
+workflow, and answer generation are planned.
 
 ## Local setup (Windows PowerShell)
 
@@ -81,6 +81,33 @@ PDFs and extracted text stay local under ignored `data/`; metadata is committed.
 See [the ingestion guide](docs/day-2-ingestion.md) for data contracts, inspection commands,
 and extraction limitations. No LLM key, GPU, or running database is required for this step.
 
+## Build and query semantic search
+
+With Qdrant running and ingestion complete:
+
+```powershell
+.\.venv\Scripts\python -m backend.retrieval index
+.\.venv\Scripts\python -m backend.retrieval search "How do agents use feedback to improve across attempts?" --top-k 5
+```
+
+The first indexing run downloads a pinned `all-MiniLM-L6-v2` model and uses the CPU.
+Later runs reuse cached embeddings. Long passages are split into token-safe search
+windows without changing the original corpus. Results include matching text, page
+links, original passage IDs, and exact character offsets.
+
+Restart the API after building or changing the index. Search loads the cached model
+on its first request; normal queries do not download a model or call an LLM API.
+
+```powershell
+$body = @{ query = "How do agents use feedback to improve across attempts?"; top_k = 5 } | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8013/search -ContentType application/json -Body $body
+# Initial development smoke check (not a held-out benchmark):
+.\.venv\Scripts\python -m evaluations.run_dense
+```
+
+See [the dense retrieval guide](docs/day-3-dense-retrieval.md) for filtering, caching,
+index versioning, evaluation limitations, and troubleshooting.
+
 Stop local services with `docker compose stop`; named volumes preserve database data.
 If Docker cannot connect, open Docker Desktop and wait for its engine to be ready.
 
@@ -98,11 +125,12 @@ claimed before evaluation.
 ## Layout
 
 ```text
-backend/       FastAPI, settings, health probes, PDF ingestion
+backend/       FastAPI, health probes, PDF ingestion, dense retrieval
 corpus/        Pinned source-paper manifest
-tests/         Health, ingestion, provenance, and failure checks
+evaluations/   Development retrieval questions and runner
+tests/         Health, ingestion, retrieval, provenance, and failure checks
 compose.yaml   PostgreSQL and Qdrant with persistent volumes
-docs/          Ingestion guide, metadata report, optional CI template
+docs/          Guides, measured reports, optional CI template
 ```
 
 ## Technical references

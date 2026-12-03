@@ -1,0 +1,32 @@
+{
+  "collection": "eg_dense_65c1e5f3f10d7c8affc15cb5de9318b9dfa68037d30625999a3102c32f09a4a2",
+  "corpus_id": "581b633b5c00aed51e6bd2241e7c3c79294408727f1641ba70fcb84e47728554",
+  "encoder": {
+    "device": "cpu",
+    "dimension": 384,
+    "max_tokens": 256,
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "normalize_embeddings": true,
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "sentence_transformers": "5.7.0",
+    "torch": "2.15.0",
+    "transformers": "5.25.1"
+  },
+  "index_id": "65c1e5f3f10d7c8affc15cb5de9318b9dfa68037d30625999a3102c32f09a4a2",
+  "max_window_tokens": 256,
+  "passage_count": 754,
+  "split_passage_count": 392,
+  "validation": {
+    "all_offsets_match": true,
+    "all_parent_text_covered": true,
+    "all_vectors_normalized": true,
+    "all_windows_within_token_budget": true,
+    "repeat_build_cache_misses": 0,
+    "repeat_build_identical": true
+  },
+  "window_count": 1183,
+  "windowing": {
+    "overlap_words": 20,
+    "version": "token-windows-v1"
+  }
+}
