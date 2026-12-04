@@ -1,0 +1,20 @@
+{
+  "blocked_by": "credit_balance_exhausted",
+  "live_generation_verified": false,
+  "prompt_version": "grounded-baseline-v1",
+  "purpose": "Four live smoke cases, not a benchmark or proof of entailment",
+  "results": [
+    {
+      "detail": "Model API quota or rate limit reached; check the provider dashboard",
+      "http_status": 429,
+      "id": "comparison"
+    },
+    {
+      "answer_status": "insufficient_evidence",
+      "generation_calls": 0,
+      "http_status": 200,
+      "id": "no-keyword-match",
+      "retrieval_calls": 1
+    }
+  ]
+}

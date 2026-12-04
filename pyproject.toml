@@ -16,6 +16,7 @@ dependencies = [
   "pypdf>=6,<8",
   "sentence-transformers>=5.7,<6",
   "qdrant-client>=1.20,<2",
+  "openai>=2,<3",
 ]
 
 [project.optional-dependencies]

@@ -2,9 +2,10 @@
 
 An evidence-grounded research assistant with adaptive retrieval and claim verification.
 
-**Current milestone: Day 4 — dense, keyword, and hybrid search.** The backend,
-ingestion, local embeddings, BM25 retrieval, and rank fusion are implemented.
-The agent workflow and answer generation are planned.
+**Current milestone: Day 5 — single-pass answers with checked citations.** Ingestion,
+dense/keyword/hybrid retrieval, and baseline answer generation are implemented.
+Live generation requires a configured API key and available API credits. The bounded
+agent workflow and semantic evidence verification are later milestones.
 
 ## Local setup (Windows PowerShell)
 
@@ -129,6 +130,28 @@ BM25, and fusion scores separately; these scores are not interchangeable confide
 See [the hybrid guide](docs/day-4-hybrid-retrieval.md) and the measured comparison in
 `docs/hybrid-dev-results.json`. This is a development source-paper check, not an
 answer-accuracy benchmark.
+
+## Ask a question with citations
+
+Add `EG_OPENAI_API_KEY=your_key_here` to the local `.env` file, then restart the API.
+Never put the real key in `.env.example`, source code, or Git. API credits and spending
+limits are managed in the provider's dashboard.
+
+```powershell
+$body = @{ question = "How do ReAct and Reflexion differ in their use of feedback?"; mode = "hybrid"; top_k = 8 } | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8013/ask -ContentType application/json -Body $body
+```
+
+`/ask` retrieves once and makes at most one model request. Answers include short claims,
+`[S1]` source labels, verbatim supporting quotes, source/page links and passages, corpus
+and index IDs, prompt/model versions, and token usage. Invalid references or non-matching
+quotes fail closed rather than appearing as a successful answer. Reference/quote checks
+do not establish that a claim is entailed by its evidence; that is a later evaluation step.
+
+With no usable passages, the endpoint abstains without calling the model. The model can
+also abstain when retrieved text cannot answer the question. A missing key returns 503;
+exhausted API credit/quota returns 429; timeout returns 504. Search remains usable without
+generation credits. See [the answer guide](docs/day-5-grounded-answers.md).
 
 Stop local services with `docker compose stop`; named volumes preserve database data.
 If Docker cannot connect, open Docker Desktop and wait for its engine to be ready.
