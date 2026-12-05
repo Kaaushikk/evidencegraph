@@ -2,7 +2,7 @@
 
 An evidence-grounded research assistant with adaptive retrieval and claim verification.
 
-**Current milestone: Day 5 — single-pass answers with checked citations.** Ingestion,
+**Current milestone: Day 6 — evidence-based development evaluation.** Ingestion,
 dense/keyword/hybrid retrieval, and baseline answer generation are implemented.
 Live generation requires a configured API key and available API credits. The bounded
 agent workflow and semantic evidence verification are later milestones.
@@ -183,3 +183,25 @@ docs/          Guides, measured reports, optional CI template
 - [FastAPI testing](https://fastapi.tiangolo.com/tutorial/testing/)
 - [Pydantic settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/)
 - [Qdrant service API](https://api.qdrant.tech/api-reference/service/healthz)
+
+## Development evidence evaluation
+
+```powershell
+.\.venv\Scripts\python -m evaluations.run_development
+.\.venv\Scripts\python -m evaluations.run_development --inspect dev-11
+```
+
+The 20-question development set contains 10 single-paper, 6 multi-paper, and 4
+unanswerable cases. Its 24 positive evidence groups use source/page character spans.
+Evaluation checks that returned windows contain those spans, including when the
+same span appears in overlapping parent passages. The labels are assistant-reviewed,
+seeded by filtered hybrid search, and still require independent human review.
+
+The current top-five comparison covers 4/24 annotated groups with dense search and
+8/24 with keyword or hybrid search. This measures known-span coverage, not answer
+accuracy or exhaustive relevance recall. Unanswerable cases are reserved for answer
+evaluation and do not enter retrieval-coverage denominators. The runner makes no
+paid model requests. Live answer verification remains pending API credit.
+
+See [the evaluation guide](docs/day-6-evaluation.md), `evaluations/development.json`,
+and `docs/development-retrieval-results.json` for methodology, limitations, and results.
