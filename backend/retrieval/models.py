@@ -12,6 +12,7 @@ class SearchRequest(BaseModel):
     top_k: int = Field(default=5, ge=1, le=20)
     document_id: str | None = Field(default=None, pattern=r"^[a-z][a-z0-9-]{0,79}$")
     mode: Literal["dense", "keyword", "hybrid"] = "dense"
+    expand_parent: bool = False
 
 
 class SearchWindow(Passage):
@@ -22,6 +23,7 @@ class SearchWindow(Passage):
 class SearchHit(SearchWindow):
     score: float
     score_type: Literal["cosine", "bm25", "rrf"] = "cosine"
+    context_passage: Passage | None = None
 
 
 class SearchResponse(BaseModel):
@@ -32,6 +34,7 @@ class SearchResponse(BaseModel):
     model_revision: str | None
     hits: list[SearchHit]
     mode: Literal["dense", "keyword", "hybrid"] = "dense"
+    context_policy: Literal["matched_window", "parent_passage"] = "matched_window"
 
 
 class SearchUnavailable(RuntimeError):

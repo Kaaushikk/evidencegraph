@@ -14,6 +14,7 @@ from backend.answers.models import (
 )
 from backend.answers.provider import OpenAIGenerator
 from backend.config import Settings
+from backend.retrieval.context import evidence_context
 from backend.retrieval.models import SearchRequest
 
 PROMPT_VERSION = "grounded-baseline-v1"
@@ -40,11 +41,12 @@ def build_context(question: str, hits, max_chars: int) -> tuple[str, list[Source
     payload = {"question": question, "evidence": []}
     for hit in hits:
         source_id = f"S{len(sources) + 1}"
+        context = evidence_context(hit)
         item = {
             "source_id": source_id,
             "title": hit.title,
             "page_number": hit.page_number,
-            "text": hit.text,
+            "text": context.text,
         }
         candidate = {**payload, "evidence": [*payload["evidence"], item]}
         if len(json.dumps(candidate, ensure_ascii=False)) > max_chars:
@@ -68,7 +70,10 @@ def validate_draft(draft: DraftAnswer, sources: list[SourceRecord]) -> None:
         for evidence in claim.evidence:
             if evidence.source_id not in known:
                 raise GenerationFailed("The model cited a source outside the supplied context")
-            if not evidence.quote.strip() or evidence.quote not in known[evidence.source_id].text:
+            if (
+                not evidence.quote.strip()
+                or evidence.quote not in evidence_context(known[evidence.source_id]).text
+            ):
                 raise GenerationFailed(
                     "The model returned an evidence quote that does not match its source"
                 )
@@ -94,6 +99,7 @@ class AnswerService:
                 top_k=request.top_k,
                 mode=request.mode,
                 document_id=request.document_id,
+                expand_parent=request.expand_parent,
             )
         )
         user_payload, sources = build_context(
@@ -143,4 +149,5 @@ class AnswerService:
             if draft.status == "answered"
             else "not_applicable",
             generation_calls=generation_calls,
+            context_policy=search.context_policy,
         )

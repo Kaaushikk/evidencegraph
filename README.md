@@ -2,7 +2,7 @@
 
 An evidence-grounded research assistant with adaptive retrieval and claim verification.
 
-**Current milestone: Day 6 — evidence-based development evaluation.** Ingestion,
+**Current milestone: Day 7 — evidence-gap review and optional parent context.** Ingestion,
 dense/keyword/hybrid retrieval, and baseline answer generation are implemented.
 Live generation requires a configured API key and available API credits. The bounded
 agent workflow and semantic evidence verification are later milestones.
@@ -205,3 +205,21 @@ paid model requests. Live answer verification remains pending API credit.
 
 See [the evaluation guide](docs/day-6-evaluation.md), `evaluations/development.json`,
 and `docs/development-retrieval-results.json` for methodology, limitations, and results.
+
+## Optional parent-passage context
+
+Add `"expand_parent": true` to a `/search` or `/ask` request to include the complete
+original passage around a matching search window. Matching IDs, scores, and rankings
+are preserved; the extra context is returned separately in `context_passage`.
+For answers, supporting quotes are checked against the context actually supplied.
+The existing character budget applies, and the default remains window-only.
+
+```powershell
+.\.venv\Scripts\python -m evaluations.run_context_ablation
+```
+
+With frozen Day 6 rankings and labels, expanded context covers 6/24 known groups for
+dense, 10/24 for keyword, and 9/24 for hybrid search, compared with 4/24, 8/24, and
+8/24 respectively. It also adds context characters. These are incomplete development
+annotations, and live answer quality has not been established. See the
+[Day 7 review](docs/day-7-context-review.md) and `docs/context-ablation-results.json`.

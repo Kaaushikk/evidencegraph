@@ -19,6 +19,7 @@ def main():
     search.add_argument("--top-k", type=int, default=5)
     search.add_argument("--document-id")
     search.add_argument("--mode", choices=["dense", "keyword", "hybrid"], default="dense")
+    search.add_argument("--expand-parent", action="store_true")
     args = parser.parse_args()
     settings = Settings()
     if args.command == "index":
@@ -43,6 +44,7 @@ def main():
                     top_k=args.top_k,
                     document_id=args.document_id,
                     mode=args.mode,
+                    expand_parent=args.expand_parent,
                 )
             )
             print(result.model_dump_json(indent=2))

@@ -10,7 +10,9 @@ from qdrant_client import QdrantClient, models
 from backend.config import Settings
 from backend.ingestion.pipeline import json_text
 from backend.retrieval.bm25 import BM25
+from backend.retrieval.context import with_parent_context
 from backend.retrieval.encoder import SentenceEncoder
+from backend.retrieval.index import load_snapshot
 from backend.retrieval.models import (
     SearchHit,
     SearchRequest,
@@ -29,6 +31,8 @@ class SearchEngine:
         self.settings = settings
         self._encoder = encoder
         self.encoder_lock = Lock()
+        self.context_lock = Lock()
+        self.parents = None
         try:
             self.report = json.loads(
                 (settings.retrieval_dir / "current.json").read_text(encoding="utf-8")
@@ -162,6 +166,20 @@ class SearchEngine:
                 limit = min(limit * 2, self.report["window_count"])
         except Exception as exc:
             raise SearchUnavailable("Qdrant search is unavailable") from exc
+        selected_hits = list(hits.values())[: request.top_k]
+        if request.expand_parent:
+            try:
+                with self.context_lock:
+                    if self.parents is None:
+                        corpus_id, passages = load_snapshot(self.settings.corpus_dir)
+                        if corpus_id != self.report["corpus_id"]:
+                            raise ValueError("Active corpus differs from the indexed corpus")
+                        self.parents = {passage.passage_id: passage for passage in passages}
+                selected_hits = with_parent_context(selected_hits, self.parents)
+            except Exception as exc:
+                raise SearchUnavailable(
+                    "Parent context is unavailable; check the corpus and index"
+                ) from exc
         return SearchResponse(
             query=request.query,
             corpus_id=self.report["corpus_id"],
@@ -170,6 +188,7 @@ class SearchEngine:
             model_revision=self.report["encoder"]["revision"]
             if request.mode != "keyword"
             else None,
-            hits=list(hits.values())[: request.top_k],
+            hits=selected_hits,
             mode=request.mode,
+            context_policy="parent_passage" if request.expand_parent else "matched_window",
         )

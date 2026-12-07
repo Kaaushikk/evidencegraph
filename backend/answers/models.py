@@ -12,6 +12,7 @@ class AskRequest(BaseModel):
     top_k: int = Field(default=6, ge=1, le=10)
     mode: Literal["dense", "keyword", "hybrid"] = "hybrid"
     document_id: str | None = Field(default=None, pattern=r"^[a-z][a-z0-9-]{0,79}$")
+    expand_parent: bool = False
 
 
 class StrictModel(BaseModel):
@@ -59,6 +60,7 @@ class AnswerResponse(BaseModel):
     citation_validation: Literal["references_and_quotes_checked", "not_applicable"]
     retrieval_calls: int = 1
     generation_calls: int
+    context_policy: Literal["matched_window", "parent_passage"] = "matched_window"
 
 
 class GenerationUnavailable(RuntimeError):
