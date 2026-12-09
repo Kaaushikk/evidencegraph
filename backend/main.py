@@ -3,9 +3,12 @@
 import logging
 from contextlib import asynccontextmanager
 from threading import Lock
+from uuid import UUID
 
 from fastapi import FastAPI, HTTPException, Response
 
+from backend.agents.models import ResearchRequest, ResearchState
+from backend.agents.service import PlanningService
 from backend.answers.models import (
     AnswerResponse,
     AskRequest,
@@ -36,11 +39,26 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(
         title="EvidenceGraph",
         version="0.1.0",
-        description="Evidence-grounded research assistant. Day 5: cited baseline answers.",
+        description="Evidence-grounded search, cited answers, and structured research plans.",
         lifespan=lifespan,
     )
     app.state.search_engine = None
     app.state.answer_service = None
+    app.state.planning_service = PlanningService(settings)
+
+    @app.post("/research/plan", response_model=ResearchState, tags=["research"])
+    def plan_research(request: ResearchRequest, response: Response) -> ResearchState:
+        result = app.state.planning_service.plan(request)
+        if result.status == "blocked":
+            response.status_code = result.error_status_code or 502
+        return result
+
+    @app.get("/research/runs/{run_id}", response_model=list[ResearchState], tags=["research"])
+    def research_snapshots(run_id: UUID):
+        snapshots = app.state.planning_service.snapshots(run_id)
+        if snapshots is None:
+            raise HTTPException(404, "Run not found; run history is retained in memory only")
+        return snapshots
 
     def get_search_engine():
         with engine_lock:

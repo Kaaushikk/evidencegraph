@@ -1,0 +1,117 @@
+"""Validated, serializable research state and structured planner output."""
+
+from typing import Annotated, Literal
+from uuid import UUID, uuid4
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from backend.answers.models import AnswerResponse, TokenUsage
+
+
+class StrictModel(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+
+Query = Annotated[str, Field(min_length=1, max_length=1000)]
+
+
+class SubQuestion(StrictModel):
+    id: str = Field(pattern=r"^q[1-3]$")
+    question: Query
+    queries: list[Query] = Field(min_length=1, max_length=2)
+    mode: Literal["dense", "keyword", "hybrid"]
+
+
+class ResearchPlan(StrictModel):
+    subquestions: list[SubQuestion] = Field(min_length=1, max_length=3)
+    coverage_targets: list[Query] = Field(min_length=1, max_length=6)
+    limitations: list[Query] = Field(max_length=5)
+
+    @model_validator(mode="after")
+    def unique_actions(self):
+        ids = [item.id for item in self.subquestions]
+        questions = [" ".join(item.question.casefold().split()) for item in self.subquestions]
+        queries = [
+            " ".join(query.casefold().split())
+            for item in self.subquestions
+            for query in item.queries
+        ]
+        if len(set(ids)) != len(ids) or len(set(questions)) != len(questions):
+            raise ValueError("Subquestions must have unique IDs and questions")
+        if len(set(queries)) != len(queries):
+            raise ValueError("Search queries must not repeat")
+        return self
+
+
+class RunLimits(StrictModel):
+    max_search_calls: int = Field(default=8, ge=1, le=8)
+    max_retrieval_rounds: int = Field(default=3, ge=1, le=3)
+    max_model_calls: int = Field(default=6, ge=1, le=6)
+    max_output_tokens: int = Field(default=12000, ge=128, le=12000)
+    max_wall_seconds: float = Field(default=120, ge=1, le=300)
+
+
+class ResearchRequest(StrictModel):
+    question: Query
+    planner_mode: Literal["model", "single_question"] = "model"
+    limits: RunLimits = Field(default_factory=RunLimits)
+
+
+class RemainingBudget(StrictModel):
+    search_calls: int = Field(ge=0)
+    retrieval_rounds: int = Field(ge=0)
+    model_calls: int = Field(ge=0)
+    output_tokens: int = Field(ge=0)
+    wall_seconds: float = Field(ge=0)
+
+
+class SearchRecord(StrictModel):
+    query: Query
+    mode: Literal["dense", "keyword", "hybrid"]
+    passage_ids: list[str]
+    error: str | None = None
+
+
+class EvidenceAssessment(StrictModel):
+    sufficient: bool
+    gaps: list[Query]
+    contradictions: list[Query]
+
+
+class TraceEvent(StrictModel):
+    node: Literal["initialize", "plan"]
+    outcome: Literal["ready", "planned", "blocked"]
+    detail: str
+
+
+class ResearchState(ResearchRequest):
+    run_id: UUID = Field(default_factory=uuid4)
+    status: Literal["created", "ready", "planned", "blocked"] = "created"
+    research_plan: ResearchPlan | None = None
+    search_history: list[SearchRecord] = Field(default_factory=list)
+    retrieved_passage_ids: list[str] = Field(default_factory=list)
+    evidence_assessment: EvidenceAssessment | None = None
+    retrieval_rounds: int = Field(default=0, ge=0)
+    search_calls: int = Field(default=0, ge=0)
+    model_calls: int = Field(default=0, ge=0)
+    remaining_budget: RemainingBudget
+    usage: TokenUsage = Field(default_factory=TokenUsage)
+    elapsed_seconds: float = Field(default=0, ge=0)
+    tool_errors: list[str] = Field(default_factory=list)
+    error_status_code: int | None = None
+    answer: AnswerResponse | None = None
+    trace: list[TraceEvent] = Field(default_factory=list)
+    model: str | None = None
+    prompt_version: str = "research-planner-v1"
+
+    @model_validator(mode="after")
+    def consistent_status(self):
+        if self.status == "planned" and self.research_plan is None:
+            raise ValueError("A planned run needs a plan")
+        if self.search_calls > self.limits.max_search_calls:
+            raise ValueError("Search-call limit exceeded")
+        if self.retrieval_rounds > self.limits.max_retrieval_rounds:
+            raise ValueError("Retrieval-round limit exceeded")
+        if self.model_calls > self.limits.max_model_calls:
+            raise ValueError("Model-call limit exceeded")
+        return self

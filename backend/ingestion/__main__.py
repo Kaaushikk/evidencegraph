@@ -14,7 +14,7 @@ from backend.ingestion.pipeline import ingest, load_manifest
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build EvidenceGraph's page-traceable corpus")
-    parser.add_argument("--manifest", type=Path, default=Path("corpus/seed.json"))
+    parser.add_argument("--manifest", type=Path, default=Path("corpus/expanded.json"))
     parser.add_argument("--raw-dir", type=Path, default=Path("data/raw"))
     parser.add_argument("--output-dir", type=Path, default=Path("data/processed"))
     parser.add_argument("--download", action="store_true", help="Download missing pinned PDFs")

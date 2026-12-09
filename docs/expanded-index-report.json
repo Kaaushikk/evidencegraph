@@ -1,0 +1,34 @@
+{
+  "bm25": {
+    "average_length": 92.88122503328894,
+    "b": 0.75,
+    "document_count": 3755,
+    "k1": 1.2,
+    "lexicon_sha256": "9ef12e63366d1a7b218ba1411ac6ab3be96447a34ef962712060bb6150af1780",
+    "tokenizer": "nfkc-casefold-alnum-stopwords-v1",
+    "version": "bm25-v1",
+    "vocabulary_size": 18616
+  },
+  "collection": "eg_hybrid_d6c522bc6d3d08312f5209922b2fcc9ad829076b82730d7bbbf5136b5c0039d9",
+  "corpus_id": "10f64ccac63037d47b182f54a174aa378847d1a44b5543380ce692eda5d86b18",
+  "encoder": {
+    "device": "cpu",
+    "dimension": 384,
+    "max_tokens": 256,
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "normalize_embeddings": true,
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "sentence_transformers": "5.7.0",
+    "torch": "2.15.0",
+    "transformers": "5.25.1"
+  },
+  "index_id": "d6c522bc6d3d08312f5209922b2fcc9ad829076b82730d7bbbf5136b5c0039d9",
+  "max_window_tokens": 256,
+  "passage_count": 2309,
+  "split_passage_count": 1328,
+  "window_count": 3755,
+  "windowing": {
+    "overlap_words": 20,
+    "version": "token-windows-v1"
+  }
+}

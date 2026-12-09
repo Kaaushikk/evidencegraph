@@ -2,10 +2,12 @@
 
 An evidence-grounded research assistant with adaptive retrieval and claim verification.
 
-**Current milestone: Day 7 — evidence-gap review and optional parent context.** Ingestion,
-dense/keyword/hybrid retrieval, and baseline answer generation are implemented.
-Live generation requires a configured API key and available API credits. The bounded
-agent workflow and semantic evidence verification are later milestones.
+**Current milestone: Day 9 — typed LangGraph state and structured planning.** The active
+corpus contains 30 papers, 571 pages, 2,309 passages and 3,755 search windows. Ingestion,
+dense/keyword/hybrid retrieval, cited baseline answers, and the planning API are implemented.
+Live answers and model-planner acceptance remain blocked by exhausted API credits.
+Retrieval tools, evidence assessment and bounded re-search are Days 10–14.
+See the [date-wise completion record](docs/progress-through-day-9.md).
 
 ## Local setup (Windows PowerShell)
 
@@ -61,7 +63,7 @@ Tests cover dependency failures, readiness status, real probe behavior through m
 connections, timeout handling, and credential redaction. They do not require Docker.
 An optional GitHub Actions template is in `docs/ci.yaml.example`. To enable it, authorize GitHub CLI with the `workflow` scope, copy the template to `.github/workflows/ci.yaml`, and push.
 
-## Ingest the first 10 papers
+## Ingest the 30-paper corpus
 
 ```powershell
 .\.venv\Scripts\python -m backend.ingestion --download
@@ -69,9 +71,10 @@ An optional GitHub Actions template is in `docs/ci.yaml.example`. To enable it, 
 .\.venv\Scripts\python -m backend.ingestion
 ```
 
-The versioned manifest in `corpus/seed.json` selects ReAct, Reflexion, RAG, DPR,
-Fusion-in-Decoder, Self-RAG, CRAG, IRCoT, Lost in the Middle, and Toolformer. Downloads
-are sequential and cached; the manifest pins paper versions and PDF checksums.
+The default manifest `corpus/expanded.json` pins 30 paper versions and PDF checksums.
+The original ten-paper `corpus/seed.json` is retained for historical reproduction
+with `--manifest corpus/seed.json`. Downloads are sequential and cached. See
+[the expansion report](docs/day-9-corpus-and-planning.md) for scope and quality limits.
 
 `data/processed/current.json` points to an immutable snapshot containing document
 metadata, page text, passages, and an ingestion report. Each passage retains its paper
@@ -122,7 +125,7 @@ Rebuild once after upgrading from Day 3, then restart the API:
 
 `POST /search` accepts `"mode": "dense"`, `"keyword"`, or `"hybrid"`. The default remains
 `dense` for compatibility. Keyword retrieval uses corpus-fitted BM25 sparse vectors;
-hybrid uses Qdrant reciprocal rank fusion. Both vector types share the same 1,183
+hybrid uses Qdrant reciprocal rank fusion. Both vector types share the same 3,755
 source windows. Paper filters and parent-passage deduplication apply to every mode.
 Keyword requests do not load or call the embedding model. Responses label similarity,
 BM25, and fusion scores separately; these scores are not interchangeable confidence values.
@@ -197,14 +200,16 @@ Evaluation checks that returned windows contain those spans, including when the
 same span appears in overlapping parent passages. The labels are assistant-reviewed,
 seeded by filtered hybrid search, and still require independent human review.
 
-The current top-five comparison covers 4/24 annotated groups with dense search and
+The current 30-paper top-five comparison covers 3/24 annotated groups with dense search and
 8/24 with keyword or hybrid search. This measures known-span coverage, not answer
 accuracy or exhaustive relevance recall. Unanswerable cases are reserved for answer
 evaluation and do not enter retrieval-coverage denominators. The runner makes no
 paid model requests. Live answer verification remains pending API credit.
 
-See [the evaluation guide](docs/day-6-evaluation.md), `evaluations/development.json`,
-and `docs/development-retrieval-results.json` for methodology, limitations, and results.
+See [the evaluation guide](docs/day-6-evaluation.md), `evaluations/development-expanded.json`,
+and `docs/expanded-development-results.json`. The original ten-paper dataset and
+reports remain unchanged. The 20 questions still focus on the original papers;
+this expansion checks additional distractors, not coverage of 20 new research topics.
 
 ## Optional parent-passage context
 
@@ -218,8 +223,40 @@ The existing character budget applies, and the default remains window-only.
 .\.venv\Scripts\python -m evaluations.run_context_ablation
 ```
 
-With frozen Day 6 rankings and labels, expanded context covers 6/24 known groups for
-dense, 10/24 for keyword, and 9/24 for hybrid search, compared with 4/24, 8/24, and
+With frozen expanded-corpus rankings, parent context covers 5/24 known groups for
+dense, 10/24 for keyword, and 9/24 for hybrid search, compared with 3/24, 8/24, and
 8/24 respectively. It also adds context characters. These are incomplete development
 annotations, and live answer quality has not been established. See the
-[Day 7 review](docs/day-7-context-review.md) and `docs/context-ablation-results.json`.
+[Day 7 review](docs/day-7-context-review.md) and `docs/expanded-context-ablation.json`.
+The older Day 6/7 reports retain their original ten-paper corpus and index identities.
+
+## Plan research and inspect state
+
+```powershell
+$body = @{ question = "How do ReAct and Reflexion use feedback?" } | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8013/research/plan -ContentType application/json -Body $body
+# Explicit zero-model mode for inspecting graph state without credits:
+$body = @{ question = "How does ReAct work?"; planner_mode = "single_question" } | ConvertTo-Json
+$run = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8013/research/plan -ContentType application/json -Body $body
+Invoke-RestMethod "http://127.0.0.1:8013/research/runs/$($run.run_id)"
+```
+
+The graph currently runs initialization and planning only. Model mode makes at most
+one structured generation call, returns 1–3 subquestions with search strategies, and
+rejects invalid or repeated queries and excess planned searches. Provider failures
+produce an inspectable blocked state with the corresponding HTTP error status.
+`single_question` preserves the question as one hybrid query; it performs no model
+decomposition and is never a silent fallback. Snapshots are held in RAM for the most
+recent 100 runs, per API process; durable persistence is a later milestone.
+
+```powershell
+# Real services, all search modes, parent contexts, no-evidence abstention, graph API:
+.\.venv\Scripts\python -m evaluations.run_acceptance
+# After API credit is available; at most four model calls, stops on first failure:
+.\.venv\Scripts\python -m evaluations.run_acceptance --live --output docs/day-9-live-acceptance.json
+```
+
+Local checks do not establish live generation quality. The live command checks a
+cited comparison, an unanswerable question, a focused plan, and a comparison plan.
+Full responses stay in ignored `data/acceptance/` for human semantic review.
+See [Day 8–9 implementation and limitations](docs/day-9-corpus-and-planning.md).

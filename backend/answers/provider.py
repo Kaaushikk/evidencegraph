@@ -35,6 +35,10 @@ class OpenAIGenerator:
     def generate(
         self, system_prompt: str, user_payload: str
     ) -> tuple[DraftAnswer, TokenUsage, str]:
+        return self.generate_structured(system_prompt, user_payload, DraftAnswer)
+
+    def generate_structured(self, system_prompt: str, user_payload: str, schema):
+        """Shared bounded transport for answers and structured research plans."""
         try:
             response = self.client.responses.parse(
                 model=self.settings.answer_model,
@@ -42,7 +46,7 @@ class OpenAIGenerator:
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": user_payload},
                 ],
-                text_format=DraftAnswer,
+                text_format=schema,
                 max_output_tokens=self.settings.answer_max_output_tokens,
                 store=False,
             )
@@ -67,7 +71,7 @@ class OpenAIGenerator:
             raise GenerationFailed("The model refused or returned an incomplete answer")
         usage = response.usage
         return (
-            DraftAnswer.model_validate(response.output_parsed),
+            schema.model_validate(response.output_parsed),
             TokenUsage(
                 input_tokens=usage.input_tokens if usage else None,
                 output_tokens=usage.output_tokens if usage else None,

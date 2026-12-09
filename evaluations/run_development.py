@@ -15,9 +15,11 @@ from evaluations.development_support import DevelopmentSet, score_case, summariz
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", type=Path, default=Path("evaluations/development.json"))
     parser.add_argument(
-        "--output", type=Path, default=Path("docs/development-retrieval-results.json")
+        "--dataset", type=Path, default=Path("evaluations/development-expanded.json")
+    )
+    parser.add_argument(
+        "--output", type=Path, default=Path("docs/expanded-development-results.json")
     )
     parser.add_argument("--top-k", type=int, choices=range(1, 21), default=5)
     parser.add_argument(

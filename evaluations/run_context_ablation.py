@@ -1,5 +1,6 @@
 """Compare supplied contexts over frozen Day 6 rankings, without model generation."""
 
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -15,10 +16,19 @@ from evaluations.development_support import DevelopmentSet, score_case, summariz
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--dataset", type=Path, default=Path("evaluations/development-expanded.json")
+    )
+    parser.add_argument(
+        "--baseline", type=Path, default=Path("docs/expanded-development-results.json")
+    )
+    parser.add_argument("--output", type=Path, default=Path("docs/expanded-context-ablation.json"))
+    args = parser.parse_args()
     settings = Settings()
-    data = Path("evaluations/development.json").read_bytes()
+    data = args.dataset.read_bytes()
     labels = DevelopmentSet.model_validate_json(data)
-    baseline = json.loads(Path("docs/development-retrieval-results.json").read_text())
+    baseline = json.loads(args.baseline.read_text())
     if hashlib.sha256(data).hexdigest() != baseline["dataset_sha256"]:
         raise ValueError("The development labels differ from the frozen baseline")
     corpus_id, passages = load_snapshot(settings.corpus_dir)
@@ -118,9 +128,8 @@ def main():
             "limitation": "Incomplete assistant-reviewed development labels; not held out",
             "modes": modes,
         }
-        Path("docs/context-ablation-results.json").write_text(
-            json_text(report), encoding="utf-8", newline="\n"
-        )
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json_text(report), encoding="utf-8", newline="\n")
         for mode, run in modes.items():
             print(
                 mode,

@@ -1,0 +1,212 @@
+[
+  {
+    "arxiv_id": "2210.03629v3",
+    "document_id": "react",
+    "sha256": "f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "topic": "agent reasoning and actions"
+  },
+  {
+    "arxiv_id": "2303.11366v4",
+    "document_id": "reflexion",
+    "sha256": "6059b6f89fea9959bd3dab553fbb97756a3dfb1b15e3cbab2fbf3ab6664333bd",
+    "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+    "topic": "feedback and episodic memory"
+  },
+  {
+    "arxiv_id": "2005.11401v4",
+    "document_id": "rag",
+    "sha256": "23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "topic": "retrieval-augmented generation baseline"
+  },
+  {
+    "arxiv_id": "2004.04906v3",
+    "document_id": "dpr",
+    "sha256": "3e67fc1a9977715acf722d85f0b7d124b03715e975f6310a4d6c12094190912f",
+    "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+    "topic": "dense retrieval"
+  },
+  {
+    "arxiv_id": "2007.01282v2",
+    "document_id": "fid",
+    "sha256": "f1ee7e927c3fb31beb2146f8c205692a91b40dadd65d80e025c6686e4d430953",
+    "title": "Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering",
+    "topic": "multi-passage evidence aggregation"
+  },
+  {
+    "arxiv_id": "2310.11511v1",
+    "document_id": "self-rag",
+    "sha256": "d9eaa1398abac0df67a9d0933a5bf8b6d9d83d2e72da2a486073cd842dd52978",
+    "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+    "topic": "adaptive retrieval and reflection"
+  },
+  {
+    "arxiv_id": "2401.15884v3",
+    "document_id": "crag",
+    "sha256": "975aa1fd3c1b603126e93ff99d6504858b61301bf1d34c9df88ebe53a0b026cb",
+    "title": "Corrective Retrieval Augmented Generation",
+    "topic": "retrieval evaluation and correction"
+  },
+  {
+    "arxiv_id": "2212.10509v2",
+    "document_id": "ircot",
+    "sha256": "8bb43c0bd11fafc8bdac7655eef0649b28fd9fbb44fca877b1d31d7b4527759a",
+    "title": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions",
+    "topic": "iterative multi-hop retrieval"
+  },
+  {
+    "arxiv_id": "2307.03172v3",
+    "document_id": "lost-in-the-middle",
+    "sha256": "653b29619eae2ae4b361d7bdcdc06db4bedcb1b0eabe31814036beca8c1af0b1",
+    "title": "Lost in the Middle: How Language Models Use Long Contexts",
+    "topic": "context placement and evaluation"
+  },
+  {
+    "arxiv_id": "2302.04761v1",
+    "document_id": "toolformer",
+    "sha256": "6d7483d94653008e40c2058a1c22441c92e3713dae278b6361e8efc447c99522",
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "topic": "tool selection"
+  },
+  {
+    "arxiv_id": "2201.11903v1",
+    "document_id": "chain-of-thought",
+    "sha256": "3d40493ec4bcba922882db6e29e394eb9a2449721a5eb94f05e47aee7ad46752",
+    "title": "Chain of Thought Prompting Elicits Reasoning in Large Language Models",
+    "topic": "reasoning prompts"
+  },
+  {
+    "arxiv_id": "2305.10601v1",
+    "document_id": "tree-of-thoughts",
+    "sha256": "1f1a8cc4069ce2a5fa462d39405a7eda63b3145a310114662325439ba6859c84",
+    "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+    "topic": "deliberate reasoning search"
+  },
+  {
+    "arxiv_id": "2305.06983v1",
+    "document_id": "flare",
+    "sha256": "3ff6e5502132ca3983f2cdb90018787735044d17bbeffad434083c699fed7c64",
+    "title": "Active Retrieval Augmented Generation",
+    "topic": "active retrieval"
+  },
+  {
+    "arxiv_id": "2403.14403v1",
+    "document_id": "adaptive-rag",
+    "sha256": "b00c3d0f262d386eed4e177c7a3aa0136fba88f76ea521795721c650c2bf7bf0",
+    "title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+    "topic": "adaptive question complexity"
+  },
+  {
+    "arxiv_id": "2401.18059v1",
+    "document_id": "raptor",
+    "sha256": "01319e2e6e6ecfd504ee1bbda41d023f9e060bd3505ab3c161baa1d6d696cf75",
+    "title": "RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval",
+    "topic": "hierarchical retrieval"
+  },
+  {
+    "arxiv_id": "2212.10496v1",
+    "document_id": "hyde",
+    "sha256": "dc0ae3c5584ed146beee122e6a9ad9c48547dde048d53e9be8435d8f1d354531",
+    "title": "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+    "topic": "hypothetical document retrieval"
+  },
+  {
+    "arxiv_id": "2402.03216v1",
+    "document_id": "bge-m3",
+    "sha256": "297e7cf293b34632b8c98e432b02e186ba0d32f072d089547d1a3a3f0ceb72e4",
+    "title": "BGE M3-Embedding: Multi-Lingual, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation",
+    "topic": "dense and sparse embeddings"
+  },
+  {
+    "arxiv_id": "2112.09118v1",
+    "document_id": "contriever",
+    "sha256": "e1449706d3963c62964f5ab2603482cb64a861399f3ed105b1bf1e5481312fd5",
+    "title": "Towards Unsupervised Dense Information Retrieval with Contrastive Learning",
+    "topic": "unsupervised dense retrieval"
+  },
+  {
+    "arxiv_id": "2004.12832v1",
+    "document_id": "colbert",
+    "sha256": "0f97faf9743e12d2f0108fc65a2639bc9447c09f1a185942ecd525f6de317a95",
+    "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+    "topic": "late-interaction retrieval"
+  },
+  {
+    "arxiv_id": "2112.01488v1",
+    "document_id": "colbert-v2",
+    "sha256": "62fcada0c16bea99d8f5849f194497d9b144496685ba017e7b70999d3397ce1c",
+    "title": "ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction",
+    "topic": "efficient late interaction"
+  },
+  {
+    "arxiv_id": "2104.08663v1",
+    "document_id": "beir",
+    "sha256": "3e34e224ea186759abedb52ebe7e047834f401cbfebc75933540dabf7cee81ca",
+    "title": "BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+    "topic": "retrieval benchmarking"
+  },
+  {
+    "arxiv_id": "2309.15217v1",
+    "document_id": "ragas",
+    "sha256": "d43a47b0b7df176b108860dd75877c3ee7bfff5b3e4a04e6c169e79a7bc0c0bd",
+    "title": "RAGAS: Automated Evaluation of Retrieval Augmented Generation",
+    "topic": "RAG evaluation"
+  },
+  {
+    "arxiv_id": "2305.14627v1",
+    "document_id": "alce",
+    "sha256": "2fd0f4f9c83abc1d97cc67e7702d150f813d10760599fa3d2260defbee8684fc",
+    "title": "Enabling Large Language Models to Generate Text with Citations",
+    "topic": "citation-grounded generation evaluation"
+  },
+  {
+    "arxiv_id": "2311.09476v1",
+    "document_id": "ares",
+    "sha256": "a5b113dc09728c365ba0eeccf2b9bca758d9d9477bb1f63ddb7223d4792bded3",
+    "title": "ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems",
+    "topic": "automated RAG evaluation"
+  },
+  {
+    "arxiv_id": "2301.12652v1",
+    "document_id": "replug",
+    "sha256": "8dc8142d4212dbfe2e7c4094eb0b3554ad4db2ef30c9367ef3c9cb132128ceda",
+    "title": "REPLUG: Retrieval-Augmented Black-Box Language Models",
+    "topic": "retrieval augmentation for black-box models"
+  },
+  {
+    "arxiv_id": "2112.09332v1",
+    "document_id": "webgpt",
+    "sha256": "689794310a372b5d40644ed3c46aff9cf6fb4ebb3149eae657521566c5e51d2b",
+    "title": "WebGPT: Browser-assisted question-answering with human feedback",
+    "topic": "web-grounded question answering"
+  },
+  {
+    "arxiv_id": "2112.04426v1",
+    "document_id": "retro",
+    "sha256": "40d1c32b702d62821aec1df3b7169513d3802074e02fa679400392906e90da95",
+    "title": "Improving language models by retrieving from trillions of tokens",
+    "topic": "retrieval-enhanced language modeling"
+  },
+  {
+    "arxiv_id": "2002.08909v1",
+    "document_id": "realm",
+    "sha256": "0ec1a7ab3de5514c6d3baa8af0322816d4ee7cd4c14b9f2c450cbc9da9e6b363",
+    "title": "REALM: Retrieval-Augmented Language Model Pre-Training",
+    "topic": "retrieval-augmented pretraining"
+  },
+  {
+    "arxiv_id": "2208.03299v1",
+    "document_id": "atlas",
+    "sha256": "a041b80c5220616caf30f3feff5e0a98c3c17c2cfbb255447762822456ded311",
+    "title": "Few-shot Learning with Retrieval Augmented Language Model",
+    "topic": "few-shot retrieval-augmented learning"
+  },
+  {
+    "arxiv_id": "2305.14251v1",
+    "document_id": "factscore",
+    "sha256": "ad0a3beb9ab1ab9da1d0b913bca758f42bd9a80b46dd24ffb866dd2a3627eeb3",
+    "title": "FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation",
+    "topic": "fine-grained factuality evaluation"
+  }
+]

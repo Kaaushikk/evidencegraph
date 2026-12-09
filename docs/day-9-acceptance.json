@@ -1,0 +1,252 @@
+{
+  "checked_at": "2026-12-09T12:31:08.266025-08:00",
+  "checks": [
+    {
+      "health": {
+        "services": {
+          "postgres": {
+            "detail": null,
+            "status": "up"
+          },
+          "qdrant": {
+            "detail": null,
+            "status": "up"
+          }
+        },
+        "status": "ready"
+      },
+      "id": "real_services",
+      "passed": true
+    },
+    {
+      "cases": [
+        {
+          "expected_document": "react",
+          "paper_in_top5": true,
+          "parents_attached": true,
+          "query": "How can an agent alternate reasoning with actions to obtain external information during a task?"
+        },
+        {
+          "expected_document": "reflexion",
+          "paper_in_top5": true,
+          "parents_attached": true,
+          "query": "How can an agent improve across attempts by keeping verbal feedback in episodic memory without updating model weights?"
+        },
+        {
+          "expected_document": "rag",
+          "paper_in_top5": true,
+          "parents_attached": true,
+          "query": "How do a parametric language model and a non-parametric document memory work together for knowledge-intensive generation?"
+        },
+        {
+          "expected_document": "dpr",
+          "paper_in_top5": true,
+          "parents_attached": true,
+          "query": "How are question and passage encoders trained with negative examples for open-domain retrieval?"
+        },
+        {
+          "expected_document": "fid",
+          "paper_in_top5": true,
+          "parents_attached": true,
+          "query": "What happens when a generative question-answering system combines more retrieved passages using a decoder?"
+        },
+        {
+          "expected_document": "self-rag",
+          "paper_in_top5": true,
+          "parents_attached": true,
+          "query": "How do reflection tokens indicate whether retrieval is needed and whether generated text is supported?"
+        },
+        {
+          "expected_document": "crag",
+          "paper_in_top5": true,
+          "parents_attached": true,
+          "query": "How can a retrieval evaluator trigger corrective actions when retrieved documents are unreliable?"
+        },
+        {
+          "expected_document": "ircot",
+          "paper_in_top5": true,
+          "parents_attached": true,
+          "query": "Why interleave evidence retrieval with intermediate reasoning steps on multi-hop questions?"
+        },
+        {
+          "expected_document": "lost-in-the-middle",
+          "paper_in_top5": true,
+          "parents_attached": true,
+          "query": "How does the position of relevant information within a long context affect question-answering performance?"
+        },
+        {
+          "expected_document": "toolformer",
+          "paper_in_top5": true,
+          "parents_attached": true,
+          "query": "How can self-supervised training teach a language model when to invoke external APIs?"
+        }
+      ],
+      "id": "dense_paper_smoke",
+      "note": "Development source-paper sanity check; not evidence recall or answer accuracy",
+      "paper_hits_at_5": 10,
+      "passed": true,
+      "total": 10
+    },
+    {
+      "cases": [
+        {
+          "expected_document": "react",
+          "paper_in_top5": true,
+          "parents_attached": true,
+          "query": "How can an agent alternate reasoning with actions to obtain external information during a task?"
+        },
+        {
+          "expected_document": "reflexion",
+          "paper_in_top5": true,
+          "parents_attached": true,
+          "query": "How can an agent improve across attempts by keeping verbal feedback in episodic memory without updating model weights?"
+        },
+        {
+          "expected_document": "rag",
+          "paper_in_top5": true,
+          "parents_attached": true,
+          "query": "How do a parametric language model and a non-parametric document memory work together for knowledge-intensive generation?"
+        },
+        {
+          "expected_document": "dpr",
+          "paper_in_top5": true,
+          "parents_attached": true,
+          "query": "How are question and passage encoders trained with negative examples for open-domain retrieval?"
+        },
+        {
+          "expected_document": "fid",
+          "paper_in_top5": true,
+          "parents_attached": true,
+          "query": "What happens when a generative question-answering system combines more retrieved passages using a decoder?"
+        },
+        {
+          "expected_document": "self-rag",
+          "paper_in_top5": true,
+          "parents_attached": true,
+          "query": "How do reflection tokens indicate whether retrieval is needed and whether generated text is supported?"
+        },
+        {
+          "expected_document": "crag",
+          "paper_in_top5": true,
+          "parents_attached": true,
+          "query": "How can a retrieval evaluator trigger corrective actions when retrieved documents are unreliable?"
+        },
+        {
+          "expected_document": "ircot",
+          "paper_in_top5": true,
+          "parents_attached": true,
+          "query": "Why interleave evidence retrieval with intermediate reasoning steps on multi-hop questions?"
+        },
+        {
+          "expected_document": "lost-in-the-middle",
+          "paper_in_top5": true,
+          "parents_attached": true,
+          "query": "How does the position of relevant information within a long context affect question-answering performance?"
+        },
+        {
+          "expected_document": "toolformer",
+          "paper_in_top5": true,
+          "parents_attached": true,
+          "query": "How can self-supervised training teach a language model when to invoke external APIs?"
+        }
+      ],
+      "id": "keyword_paper_smoke",
+      "note": "Development source-paper sanity check; not evidence recall or answer accuracy",
+      "paper_hits_at_5": 10,
+      "passed": true,
+      "total": 10
+    },
+    {
+      "cases": [
+        {
+          "expected_document": "react",
+          "paper_in_top5": true,
+          "parents_attached": true,
+          "query": "How can an agent alternate reasoning with actions to obtain external information during a task?"
+        },
+        {
+          "expected_document": "reflexion",
+          "paper_in_top5": true,
+          "parents_attached": true,
+          "query": "How can an agent improve across attempts by keeping verbal feedback in episodic memory without updating model weights?"
+        },
+        {
+          "expected_document": "rag",
+          "paper_in_top5": true,
+          "parents_attached": true,
+          "query": "How do a parametric language model and a non-parametric document memory work together for knowledge-intensive generation?"
+        },
+        {
+          "expected_document": "dpr",
+          "paper_in_top5": true,
+          "parents_attached": true,
+          "query": "How are question and passage encoders trained with negative examples for open-domain retrieval?"
+        },
+        {
+          "expected_document": "fid",
+          "paper_in_top5": true,
+          "parents_attached": true,
+          "query": "What happens when a generative question-answering system combines more retrieved passages using a decoder?"
+        },
+        {
+          "expected_document": "self-rag",
+          "paper_in_top5": true,
+          "parents_attached": true,
+          "query": "How do reflection tokens indicate whether retrieval is needed and whether generated text is supported?"
+        },
+        {
+          "expected_document": "crag",
+          "paper_in_top5": true,
+          "parents_attached": true,
+          "query": "How can a retrieval evaluator trigger corrective actions when retrieved documents are unreliable?"
+        },
+        {
+          "expected_document": "ircot",
+          "paper_in_top5": true,
+          "parents_attached": true,
+          "query": "Why interleave evidence retrieval with intermediate reasoning steps on multi-hop questions?"
+        },
+        {
+          "expected_document": "lost-in-the-middle",
+          "paper_in_top5": true,
+          "parents_attached": true,
+          "query": "How does the position of relevant information within a long context affect question-answering performance?"
+        },
+        {
+          "expected_document": "toolformer",
+          "paper_in_top5": true,
+          "parents_attached": true,
+          "query": "How can self-supervised training teach a language model when to invoke external APIs?"
+        }
+      ],
+      "id": "hybrid_paper_smoke",
+      "note": "Development source-paper sanity check; not evidence recall or answer accuracy",
+      "paper_hits_at_5": 10,
+      "passed": true,
+      "total": 10
+    },
+    {
+      "id": "no_evidence_no_model",
+      "passed": true
+    },
+    {
+      "id": "offline_plan_api",
+      "passed": true,
+      "run_id": "461bfeb1-8646-4875-b8ea-03ff6a95c8d9"
+    },
+    {
+      "id": "node_snapshots",
+      "passed": true,
+      "statuses": [
+        "created",
+        "ready",
+        "planned"
+      ]
+    }
+  ],
+  "live_acceptance_passed": false,
+  "live_checks": [],
+  "live_requested": false,
+  "local_checks_passed": true,
+  "model_quality_human_reviewed": false
+}

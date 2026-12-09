@@ -1,0 +1,8 @@
+{
+  "generation_verified": false,
+  "status_code": 429,
+  "detail": "No model API credits are available; check API billing and spending limits",
+  "provider_code": "credit_balance_exhausted",
+  "checked_on": "2026-12-09",
+  "scope": "Cited baseline comparison; planning uses the same blocked provider account"
+}
