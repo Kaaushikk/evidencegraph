@@ -1,0 +1,22 @@
+{
+  "checked_on": "2026-12-09",
+  "model": "ollama/qwen3.5:9b-q4_K_M",
+  "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+  "answer_prompt_version": "grounded-baseline-v2",
+  "planner_prompt_version": "research-planner-v2",
+  "reviewer": "assistant; not independent human review",
+  "four_smoke_checks_passed": true,
+  "semantic_quality_verified": false,
+  "comparison_findings": [
+    {
+      "claim_number": 4,
+      "finding": "Attribution and scope issue: describes the experiment's heuristic as ReAct self-reflection. The Reflexion page-5 context distinguishes heuristic-triggered reflection in Reflexion from baseline runs that skip reflection and reset. It should not be stated as a general ReAct mechanism.",
+      "document_id": "reflexion",
+      "page_number": 5,
+      "source_id": "S1"
+    }
+  ],
+  "retrieval_observation": "Comparison context is dominated by Reflexion: seven sources from Reflexion and one related-work passage from ReAct. Exact quotations alone do not fix missing coverage or attribution.",
+  "next_evaluation": "Independently review evidence labels and evaluate claim support, coverage and abstention with the planned semantic verification work. Preserve this failure example.",
+  "not_claimed": ["held-out answer accuracy", "exhaustive claim review", "independent human review", "fair model comparison"]
+}

@@ -10,6 +10,14 @@ from backend.config import Settings
 logger = logging.getLogger(__name__)
 
 
+def create_generator(settings: Settings):
+    if settings.generation_provider == "ollama":
+        from backend.answers.ollama import OllamaGenerator
+
+        return OllamaGenerator(settings)
+    return OpenAIGenerator(settings)
+
+
 class OpenAIGenerator:
     def __init__(self, settings: Settings, *, client=None):
         self.settings = settings

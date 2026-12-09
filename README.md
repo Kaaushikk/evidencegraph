@@ -5,7 +5,7 @@ An evidence-grounded research assistant with adaptive retrieval and claim verifi
 **Current milestone: Day 9 — typed LangGraph state and structured planning.** The active
 corpus contains 30 papers, 571 pages, 2,309 passages and 3,755 search windows. Ingestion,
 dense/keyword/hybrid retrieval, cited baseline answers, and the planning API are implemented.
-Live answers and model-planner acceptance remain blocked by exhausted API credits.
+Local generation is available through Ollama/Qwen3.5 9B without API credit.
 Retrieval tools, evidence assessment and bounded re-search are Days 10–14.
 See the [date-wise completion record](docs/progress-through-day-9.md).
 
@@ -136,9 +136,12 @@ answer-accuracy benchmark.
 
 ## Ask a question with citations
 
-Add `EG_OPENAI_API_KEY=your_key_here` to the local `.env` file, then restart the API.
-Never put the real key in `.env.example`, source code, or Git. API credits and spending
-limits are managed in the provider's dashboard.
+The local setup uses Ollama with `qwen3.5:9b-q4_K_M`. Install Ollama, pull the model, set
+`EG_GENERATION_PROVIDER=ollama` in `.env`, and restart the API. See the
+[local model setup](docs/local-model-setup.md) for commands and GPU verification.
+An optional OpenAI provider remains available through `EG_GENERATION_PROVIDER=openai`,
+a locally configured `EG_OPENAI_API_KEY`, and available API credit. Keep credentials
+out of Git. Providers never silently fall back to each other.
 
 ```powershell
 $body = @{ question = "How do ReAct and Reflexion differ in their use of feedback?"; mode = "hybrid"; top_k = 8 } | ConvertTo-Json
@@ -154,7 +157,8 @@ do not establish that a claim is entailed by its evidence; that is a later evalu
 With no usable passages, the endpoint abstains without calling the model. The model can
 also abstain when retrieved text cannot answer the question. A missing key returns 503;
 exhausted API credit/quota returns 429; timeout returns 504. Search remains usable without
-generation credits. See [the answer guide](docs/day-5-grounded-answers.md).
+generation credits. Local model/server failures are reported separately. See
+[local setup](docs/local-model-setup.md) and the historical [answer guide](docs/day-5-grounded-answers.md).
 
 Stop local services with `docker compose stop`; named volumes preserve database data.
 If Docker cannot connect, open Docker Desktop and wait for its engine to be ready.
@@ -204,7 +208,7 @@ The current 30-paper top-five comparison covers 3/24 annotated groups with dense
 8/24 with keyword or hybrid search. This measures known-span coverage, not answer
 accuracy or exhaustive relevance recall. Unanswerable cases are reserved for answer
 evaluation and do not enter retrieval-coverage denominators. The runner makes no
-paid model requests. Live answer verification remains pending API credit.
+paid model requests. Local answer verification uses a separate acceptance report.
 
 See [the evaluation guide](docs/day-6-evaluation.md), `evaluations/development-expanded.json`,
 and `docs/expanded-development-results.json`. The original ten-paper dataset and
@@ -226,7 +230,7 @@ The existing character budget applies, and the default remains window-only.
 With frozen expanded-corpus rankings, parent context covers 5/24 known groups for
 dense, 10/24 for keyword, and 9/24 for hybrid search, compared with 3/24, 8/24, and
 8/24 respectively. It also adds context characters. These are incomplete development
-annotations, and live answer quality has not been established. See the
+annotations, and this retrieval experiment does not establish answer quality. See the
 [Day 7 review](docs/day-7-context-review.md) and `docs/expanded-context-ablation.json`.
 The older Day 6/7 reports retain their original ten-paper corpus and index identities.
 
@@ -241,8 +245,8 @@ $run = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8013/research/plan -
 Invoke-RestMethod "http://127.0.0.1:8013/research/runs/$($run.run_id)"
 ```
 
-The graph currently runs initialization and planning only. Model mode makes at most
-one structured generation call, returns 1–3 subquestions with search strategies, and
+The graph currently runs initialization and planning only. Model mode uses the selected
+provider for at most one structured generation call, returns 1–3 subquestions with search strategies, and
 rejects invalid or repeated queries and excess planned searches. Provider failures
 produce an inspectable blocked state with the corresponding HTTP error status.
 `single_question` preserves the question as one hybrid query; it performs no model
@@ -252,11 +256,18 @@ recent 100 runs, per API process; durable persistence is a later milestone.
 ```powershell
 # Real services, all search modes, parent contexts, no-evidence abstention, graph API:
 .\.venv\Scripts\python -m evaluations.run_acceptance
-# After API credit is available; at most four model calls, stops on first failure:
-.\.venv\Scripts\python -m evaluations.run_acceptance --live --output docs/day-9-live-acceptance.json
+# Real model inference (local Ollama or configured OpenAI), at most four calls:
+.\.venv\Scripts\python -m evaluations.run_acceptance --live --output docs/local-model-acceptance.json
 ```
 
 Local checks do not establish live generation quality. The live command checks a
 cited comparison, an unanswerable question, a focused plan, and a comparison plan.
 Full responses stay in ignored `data/acceptance/` for human semantic review.
 See [Day 8–9 implementation and limitations](docs/day-9-corpus-and-planning.md).
+
+The December 9 local run passed all four structural/behavior smoke checks using
+Qwen3.5 9B on the RTX 4080 Laptop GPU. These are development checks, not an answer
+accuracy benchmark or independent semantic review. The assistant's sample review
+still flagged an attribution/generalization issue in the comparison. See
+`docs/local-model-acceptance.json`, `docs/local-runtime-report.json`, and
+[local setup and findings](docs/local-model-setup.md).

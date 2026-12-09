@@ -1,0 +1,27 @@
+{
+  "checked_on": "2026-12-09",
+  "provider": "ollama",
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "answer_prompt_version": "grounded-baseline-v1",
+  "planner_prompt_version": "research-planner-v1",
+  "reviewer": "assistant; not independent human review",
+  "hardware_setup_failures": [
+    "Initial server discovered CPU only; comparison timed out at 120 seconds.",
+    "After GPU rediscovery, first CUDA initialization plus inference exceeded 120 seconds. Preloaded before subsequent checks."
+  ],
+  "warm_checks": {
+    "cited_comparison_schema_and_quotes": "passed",
+    "unanswerable_abstention": "passed",
+    "focused_plan": "failed: three subquestions where one was expected",
+    "comparison_plan": "not run; stopped at focused-plan failure"
+  },
+  "semantic_findings": [
+    "Claim 2 incorrectly used a quotation describing WebGPT to assert a limitation of ReAct.",
+    "Claim 4 incorrectly attributed an observation about ReAct plus Reflexion to ReAct alone.",
+    "Reference IDs and exact-quote validation did not detect those attribution errors."
+  ],
+  "prompt_only_retry": "Versioned prompts alone did not fix non-thinking mode: the focused case still produced three subquestions and attribution errors remained.",
+  "next_change": "Move schema description before task instructions and enable bounded local thinking. Isolated thinking-mode trials produced one focused subquestion and two comparison subquestions. Recheck the full pipeline separately.",
+  "limitation": "Development-driven prompt revision, not a held-out model comparison or proof of semantic correctness."
+}

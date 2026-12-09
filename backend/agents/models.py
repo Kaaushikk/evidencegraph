@@ -102,7 +102,7 @@ class ResearchState(ResearchRequest):
     answer: AnswerResponse | None = None
     trace: list[TraceEvent] = Field(default_factory=list)
     model: str | None = None
-    prompt_version: str = "research-planner-v1"
+    prompt_version: str = "research-planner-v2"
 
     @model_validator(mode="after")
     def consistent_status(self):

@@ -1,0 +1,94 @@
+{
+  "checked_at": "2026-12-09T14:05:36.528241-08:00",
+  "runtime": {
+    "version": "0.40.21"
+  },
+  "installed_models": [
+    {
+      "name": "qwen3.5:9b-q4_K_M",
+      "model": "qwen3.5:9b-q4_K_M",
+      "modified_at": "2026-12-09T14:02:12.1843048-08:00",
+      "size": 6550825550,
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "details": {
+        "parent_model": "model.gguf",
+        "format": "gguf",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 262144,
+        "embedding_length": 4096,
+        "runner": "llamacpp"
+      },
+      "capabilities": [
+        "completion",
+        "vision",
+        "tools",
+        "thinking"
+      ]
+    },
+    {
+      "name": "qwen3:8b",
+      "model": "qwen3:8b",
+      "modified_at": "2026-12-09T13:46:23.8436576-08:00",
+      "size": 5225388164,
+      "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "8.2B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 40960,
+        "embedding_length": 4096,
+        "runner": "ggml"
+      },
+      "capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ]
+    }
+  ],
+  "running_models": [
+    {
+      "name": "qwen3.5:9b-q4_K_M",
+      "model": "qwen3.5:9b-q4_K_M",
+      "size": 6147423600,
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization_level": "Q4_K_M"
+      },
+      "expires_at": "2026-12-09T14:08:45.2589511-08:00",
+      "size_vram": 6147423600,
+      "context_length": 16384,
+      "runner": "llamacpp"
+    }
+  ],
+  "nvidia": "NVIDIA GeForce RTX 4080 Laptop GPU, 617.14, 12282 MiB",
+  "settings": {
+    "provider": "ollama",
+    "context_tokens": 16384,
+    "thinking": false,
+    "temperature": 0,
+    "seed": 42,
+    "max_output_tokens": 4096,
+    "keep_alive": "5m",
+    "cloud_disabled_on_server": true
+  },
+  "initial_issue": "First server discovery was CPU-only and its comparison timed out. Restart after NVIDIA became accessible discovered CUDA and offloaded all 37 layers.",
+  "note": "Runtime/placement evidence, not a throughput or answer-quality benchmark"
+}

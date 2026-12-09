@@ -15,22 +15,37 @@ from backend.main import create_app
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--live", action="store_true", help="Use funded model API; stop on first failure"
+        "--live", action="store_true", help="Use the configured real model; stop on first failure"
     )
     parser.add_argument("--output", type=Path, default=Path("docs/day-9-acceptance.json"))
+    parser.add_argument(
+        "--keep-going",
+        action="store_true",
+        help="Collect all four independent cases even when one fails; no retries",
+    )
     args = parser.parse_args()
+    settings = Settings()
     report = {
         "checked_at": datetime.now().astimezone().isoformat(),
         "live_requested": args.live,
         "model_quality_human_reviewed": False,
         "checks": [],
         "live_checks": [],
+        "generation_provider": settings.generation_provider,
+        "generation_model": settings.ollama_model
+        if settings.generation_provider == "ollama"
+        else settings.answer_model,
+        "output_token_cap": settings.answer_max_output_tokens,
+        "ollama_thinking": settings.ollama_thinking
+        if settings.generation_provider == "ollama"
+        else None,
+        "keep_going": args.keep_going,
     }
 
     def record(name, passed, **details):
         report["checks"].append({"id": name, "passed": bool(passed), **details})
 
-    with TestClient(create_app(Settings())) as client:
+    with TestClient(create_app(settings)) as client:
         health = client.get("/health")
         record("real_services", health.status_code == 200, health=health.json())
         questions = json.loads(Path("evaluations/dense_dev.json").read_text())
@@ -144,6 +159,8 @@ def main():
                     "actual_status": result.get("status"),
                     "model": result.get("model"),
                     "usage": result.get("usage"),
+                    "prompt_version": result.get("prompt_version"),
+                    "request": payload,
                     "passed": False,
                 }
                 item["passed"] = response.status_code == 200 and result.get("status") == expected
@@ -151,9 +168,10 @@ def main():
                     item["subquestion_count"] = len(result["research_plan"]["subquestions"])
                     item["passed"] &= item["subquestion_count"] in counts
                 report["live_checks"].append(item)
+                print(json.dumps(item), flush=True)
                 Path("data/acceptance").mkdir(parents=True, exist_ok=True)
                 Path(f"data/acceptance/{name}.json").write_text(json_text(result), encoding="utf-8")
-                if not item["passed"]:
+                if not item["passed"] and not args.keep_going:
                     report["live_stopped_after"] = name
                     break
 

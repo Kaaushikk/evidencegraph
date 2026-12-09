@@ -53,9 +53,10 @@ They do not survive a restart, support resumption, or coordinate across API work
 
 ## Day 9: structured planner
 
-`POST /research/plan` accepts a question, planner mode and limits. Model mode uses the
-existing official Responses client with the `ResearchPlan` schema, zero automatic retries,
-no tools and `store=false`. The system prompt asks for one subquestion on focused tasks
+`POST /research/plan` accepts a question, planner mode and limits. Model mode selects
+local Ollama or the optional official OpenAI Responses client, with the `ResearchPlan`
+schema, zero automatic retries and no tools. The OpenAI branch uses `store=false`.
+The system prompt asks for one subquestion on focused tasks
 and 2–3 only for distinct evidence needs. Each subquestion has 1–2 queries and a dense,
 keyword or hybrid strategy. The model does not retrieve, answer or verify evidence yet.
 
@@ -79,6 +80,12 @@ HTTP routes, and official SDK schema parsing through mocked HTTP. Those tests ve
 implementation behavior, not live planning quality or resistance to all prompt injection.
 
 ## Remaining acceptance gates
+
+Later December 9 update: local Ollama with Qwen3.5 9B Q4_K_M now passes the four real
+model smoke checks without API credit. The earlier OpenAI credit failure below is a
+historical result, not a blocker for local use. See `local-model-acceptance.json` and
+`local-runtime-report.json`. An assistant sample review still flags an attribution
+issue, so neither semantic accuracy nor independent review is marked complete.
 
 On December 9, the real comparison-generation retry returned HTTP 429 with
 `credit_balance_exhausted`; see `day-9-live-check.json`. The configured key is present.

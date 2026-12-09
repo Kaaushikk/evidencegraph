@@ -17,7 +17,7 @@ from backend.agents.models import (
     TraceEvent,
 )
 from backend.answers.models import GenerationFailed, GenerationUnavailable
-from backend.answers.provider import OpenAIGenerator
+from backend.answers.provider import create_generator
 from backend.config import Settings
 
 SYSTEM_PROMPT = """You plan evidence-grounded research over a local collection of AI papers.
@@ -29,7 +29,18 @@ original intent and scope. Assign unique IDs q1, q2, q3, with 1-2 concrete, dist
 search queries each. Choose dense for conceptual paraphrases, keyword for precise
 names or terms, hybrid for both. Queries search indexed papers, not the internet.
 List evidence coverage targets and limitations. Never fabricate paper contents,
-citations or findings. Stay within the supplied search-call budget. No tools."""
+citations or findings. Stay within the supplied search-call budget. No tools.
+Default to ONE subquestion. Different facets of the same 'how' question are NOT
+independent tasks. Do not expand the scope to types, implementation details, history
+or evaluation unless the user requested them. Split only for an explicit comparison
+between distinct methods or separately requested research goals.
+Example: 'How does method X use feedback?' -> ONE subquestion preserving that goal.
+Example: 'Compare X and Y feedback mechanisms and evaluation evidence' -> TWO
+subquestions: X mechanisms and evaluation; Y mechanisms and evaluation.
+Start with ONE search query per subquestion. A second query is optional only when
+it tests a meaningfully different wording. Never embed a list of queries inside a string.
+This collection includes arXiv preprints. Do not invent access restrictions or
+generic limitations; use an empty limitations list when no specific limit is known."""
 
 
 class PlanningService:
@@ -37,7 +48,7 @@ class PlanningService:
 
     def __init__(self, settings: Settings, *, generator_factory=None):
         self.settings = settings
-        self.generator_factory = generator_factory or OpenAIGenerator
+        self.generator_factory = generator_factory or create_generator
         self._runs = OrderedDict()
         self._lock = Lock()
 

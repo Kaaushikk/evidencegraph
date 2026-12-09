@@ -1,8 +1,10 @@
 """Environment-backed application configuration."""
 
 from pathlib import Path
+from typing import Literal
+from urllib.parse import urlsplit
 
-from pydantic import AliasChoices, Field, SecretStr
+from pydantic import AliasChoices, Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -23,6 +25,27 @@ class Settings(BaseSettings):
         default=None, validation_alias=AliasChoices("EG_OPENAI_API_KEY", "OPENAI_API_KEY")
     )
     answer_model: str = "gpt-5.4-mini-2026-03-17"
+    generation_provider: Literal["openai", "ollama"] = "openai"
+    ollama_url: str = "http://127.0.0.1:11434"
+    ollama_model: str = "qwen3.5:9b-q4_K_M"
+    ollama_thinking: bool = False
+    ollama_context_tokens: int = Field(default=16384, ge=4096, le=32768)
     answer_max_output_tokens: int = Field(default=2000, ge=128, le=4096)
     answer_context_max_chars: int = Field(default=18000, ge=2000, le=30000)
     generation_timeout_seconds: float = Field(default=60, gt=0, le=120)
+
+    @field_validator("ollama_url")
+    @classmethod
+    def local_ollama_only(cls, value: str) -> str:
+        parsed = urlsplit(value)
+        if (
+            parsed.scheme != "http"
+            or parsed.hostname not in {"localhost", "127.0.0.1", "::1"}
+            or parsed.username is not None
+            or parsed.password is not None
+            or parsed.query
+            or parsed.fragment
+            or parsed.path not in {"", "/"}
+        ):
+            raise ValueError("Ollama must use an HTTP loopback address without credentials")
+        return value.rstrip("/")
