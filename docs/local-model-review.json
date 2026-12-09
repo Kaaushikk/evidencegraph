@@ -10,6 +10,27 @@
   "comparison_findings": [
     {
       "claim_number": 4,
+      "review_status": "AI-assisted review recorded; correction documented; generation fix still open",
+      "external_review_consensus": "contradicted",
+      "external_reviews": [
+        {
+          "reviewer": "Claude",
+          "model_version": "not supplied",
+          "verdict": "contradicted",
+          "received_on": "2026-12-09",
+          "provenance": "User-supplied screenshot codex-clipboard-fc17f37e-456a-4441-8ff5-67d48928e89e.png",
+          "summary": "Thresholds and reset behavior are present, but the claim attributes actual reflection to the baseline and generalizes an experimental heuristic as a built-in ReAct feature."
+        },
+        {
+          "reviewer": "Gemini",
+          "model_version": "not supplied",
+          "verdict": "contradicted",
+          "received_on": "2026-12-09",
+          "provenance": "User-supplied screenshot codex-clipboard-f95be575-e6a9-4de9-93d0-8d2d30c33e11.png",
+          "summary": "The heuristic triggers a decision; baseline runs skip reflection and reset, while Reflexion runs reflect, update memory and reset."
+        }
+      ],
+      "corrected_statement": "In the paper's ALFWorld experiments, a hand-written heuristic flags runs after more than three repeated action-response cycles or more than 30 actions. The ReAct baseline skips self-reflection and resets for a new trial; the Reflexion runs reflect on mistakes, update memory, then reset and retry.",
       "finding": "Attribution and scope issue: describes the experiment's heuristic as ReAct self-reflection. The Reflexion page-5 context distinguishes heuristic-triggered reflection in Reflexion from baseline runs that skip reflection and reset. It should not be stated as a general ReAct mechanism.",
       "document_id": "reflexion",
       "page_number": 5,
