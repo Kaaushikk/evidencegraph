@@ -4,10 +4,30 @@
   "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
   "answer_prompt_version": "grounded-baseline-v2",
   "planner_prompt_version": "research-planner-v2",
-  "reviewer": "user (human verification of claim 4); assistant (initial technical review)",
+  "reviewer": "user (human verification of claims 1 and 4); assistant (initial technical review)",
   "four_smoke_checks_passed": true,
   "semantic_quality_verified": false,
   "comparison_findings": [
+    {
+      "claim_number": 1,
+      "review_status": "Human review completed by user: supported",
+      "human_review": {
+        "reviewer": "user",
+        "confirmed_on": "2026-12-09",
+        "verdict": "supported",
+        "method": "User reviewed the supplied claim and paper excerpt with external AI explanations, then explicitly confirmed agreement in chat.",
+        "scope": "Claim 1 against the supplied Reflexion PDF page-2 excerpt; not general scientific validation or review of the full dataset"
+      },
+      "external_review_consensus": "supported",
+      "external_review_evidence": [
+        "User-supplied screenshot codex-clipboard-e321f8e9-f3b1-4d28-b428-a8f5ccc7fb68.png",
+        "User-supplied screenshot codex-clipboard-ea1233e8-7b97-4b66-a362-7bfaf1ca2201.png"
+      ],
+      "finding": "Claim matches the supplied excerpt verbatim and preserves the method, feedback transformation and next-episode timing.",
+      "document_id": "reflexion",
+      "page_number": 2,
+      "source_id": "S3"
+    },
     {
       "claim_number": 4,
       "review_status": "Human review of claim 4 completed by user; correction documented; generation fix still open",
