@@ -4,7 +4,7 @@
   "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
   "answer_prompt_version": "grounded-baseline-v2",
   "planner_prompt_version": "research-planner-v2",
-  "reviewer": "user (human verification of claims 1 and 4); assistant (initial technical review)",
+  "reviewer": "user (human verification of claims 1, 2 and 4); assistant (initial technical review)",
   "four_smoke_checks_passed": true,
   "semantic_quality_verified": false,
   "comparison_findings": [
@@ -27,6 +27,27 @@
       "document_id": "reflexion",
       "page_number": 2,
       "source_id": "S3"
+    },
+    {
+      "claim_number": 2,
+      "review_status": "Human review completed by user: supported with scope/context caveat",
+      "human_review": {
+        "reviewer": "user",
+        "confirmed_on": "2026-12-09",
+        "verdict": "supported",
+        "method": "User reviewed external AI explanations against the supplied claim and excerpt, then explicitly confirmed agreement in chat.",
+        "scope": "Claim 2 against the supplied Reflexion PDF page-5 excerpt, with the first-trial and omitted-context caveats retained"
+      },
+      "external_review_consensus": "supported with minor uncertainty",
+      "external_review_evidence": [
+        "User-supplied screenshot codex-clipboard-bdf90dde-584a-4762-beef-7b8f6c04ad5b.png",
+        "User-supplied screenshot codex-clipboard-f71be1ab-ed1f-4dc0-9d0e-2dd27583fb10.png"
+      ],
+      "finding": "The claim preserves the Self-Reflection model as actor, trajectory and score as inputs, and a verbal feedback summary stored in memory as output.",
+      "caveat": "The supplied excerpt explicitly describes the first trial and contains an omission. Support is recorded for the described process; broader generalization across trials is not independently established by this excerpt alone.",
+      "document_id": "reflexion",
+      "page_number": 5,
+      "source_id": "S8"
     },
     {
       "claim_number": 4,
