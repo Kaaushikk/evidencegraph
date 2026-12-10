@@ -1,0 +1,245 @@
+{
+  "reviewed_on": "2026-12-10",
+  "reviewer": "user",
+  "status": "human_batch_review_completed_with_open_revisions",
+  "confirmation": "User explicitly agreed with the combined assessment of both supplied review tables in chat.",
+  "method": "User reviewed AI-produced tables and the assistant's reconciliation, then personally confirmed the batch judgments. AI outputs were consulted as tools.",
+  "dataset": {
+    "path": "evaluations/development-expanded.json",
+    "version": "development-expanded-v1",
+    "sha256": "9593b6990e005fa3bf4d6e568788b5f1102cb7cf5ec8e5cb2b4b24b9b84d281e",
+    "corpus_id": "10f64ccac63037d47b182f54a174aa378847d1a44b5543380ce692eda5d86b18"
+  },
+  "external_reports": [
+    {
+      "attachment_id": "61c8c47a-7f79-4c83-b862-d5c01730eb95",
+      "sha256": "4b152d5058cc6d7422b9ed8566408bc5449b4a4a3e5824856b7bdf98aa80133b",
+      "model_version": "not supplied"
+    },
+    {
+      "attachment_id": "11f0d43c-bd6b-479a-9502-a8d659266136",
+      "sha256": "0a17776787f36c892ac899bf7dab402e4a94f3c3ecfef15c8f6f811b7e68c258",
+      "model_version": "not supplied"
+    }
+  ],
+  "scope": "All 20 question/expected-answer pairs against the supplied selective excerpts and stated abstention context. Not a full-paper, full-corpus or exhaustive evidence-alternative review.",
+  "counts": {
+    "supported": 13,
+    "partly_supported": 3,
+    "appropriate_abstention": 4
+  },
+  "open_cases": [
+    "dev-11",
+    "dev-14",
+    "dev-15"
+  ],
+  "all_labels_approved": false,
+  "not_claimed": [
+    "full-corpus absence verification",
+    "held-out evaluation",
+    "generated-answer accuracy",
+    "exhaustive alternative evidence labels"
+  ],
+  "reviews": [
+    {
+      "case_id": "dev-01",
+      "reviewer": "user",
+      "reviewed_on": "2026-12-10",
+      "verdict": "supported",
+      "status": "accepted_with_caveats",
+      "first_table_verdict": "Supported",
+      "second_table_verdict": "Supported",
+      "caveats_or_required_corrections": "Supported for reasoning-focused tasks. 'Environment' is contextual wording beyond the short anchor; do not generalize to all ReAct tasks."
+    },
+    {
+      "case_id": "dev-02",
+      "reviewer": "user",
+      "reviewed_on": "2026-12-10",
+      "verdict": "supported",
+      "status": "accepted_with_caveats",
+      "first_table_verdict": "Supported",
+      "second_table_verdict": "Supported",
+      "caveats_or_required_corrections": "Supported: linguistic feedback and episodic reflective memory without weight updates. The short key omits how reflective text is produced, without contradicting the excerpt."
+    },
+    {
+      "case_id": "dev-03",
+      "reviewer": "user",
+      "reviewed_on": "2026-12-10",
+      "verdict": "supported",
+      "status": "accepted_with_caveats",
+      "first_table_verdict": "Supported",
+      "second_table_verdict": "Supported",
+      "caveats_or_required_corrections": "Supported. Preserve 'dense vector index' and 'pre-trained neural retriever'; the source label and fuller sentence establish RAG attribution. No RAG-Sequence/Token details were reviewed."
+    },
+    {
+      "case_id": "dev-04",
+      "reviewer": "user",
+      "reviewed_on": "2026-12-10",
+      "verdict": "supported",
+      "status": "accepted_with_caveats",
+      "first_table_verdict": "Supported",
+      "second_table_verdict": "Supported",
+      "caveats_or_required_corrections": "Supported by the Gold definition and reported-best-model sentence. Keep the reported-best scope; fuller in-batch construction context would help, but was not independently reviewed here."
+    },
+    {
+      "case_id": "dev-05",
+      "reviewer": "user",
+      "reviewed_on": "2026-12-10",
+      "verdict": "supported",
+      "status": "accepted_with_caveats",
+      "first_table_verdict": "Supported",
+      "second_table_verdict": "Supported",
+      "caveats_or_required_corrections": "Supported for reported experiments. The non-universal qualification is an appropriate scope caution, not a direct source claim. Dataset and passage-range details need fuller context for stronger claims."
+    },
+    {
+      "case_id": "dev-06",
+      "reviewer": "user",
+      "reviewed_on": "2026-12-10",
+      "verdict": "supported",
+      "status": "accepted_with_caveats",
+      "first_table_verdict": "Supported",
+      "second_table_verdict": "Supported",
+      "caveats_or_required_corrections": "Supported with terminology caution: excerpt says signal retrieval needs or confirm output relevance/support/completeness. Avoid implying more token mechanics than the supplied excerpt establishes."
+    },
+    {
+      "case_id": "dev-07",
+      "reviewer": "user",
+      "reviewed_on": "2026-12-10",
+      "verdict": "supported",
+      "status": "accepted_with_caveats",
+      "first_table_verdict": "Supported",
+      "second_table_verdict": "Supported",
+      "caveats_or_required_corrections": "Supported with terminology caution: confidence degrees trigger Correct/Incorrect/Ambiguous actions. Incorrect discards documents and uses web search. Other action behavior was not supplied or reviewed."
+    },
+    {
+      "case_id": "dev-08",
+      "reviewer": "user",
+      "reviewed_on": "2026-12-10",
+      "verdict": "supported",
+      "status": "accepted_with_caveats",
+      "first_table_verdict": "Supported",
+      "second_table_verdict": "Supported",
+      "caveats_or_required_corrections": "Supported for multi-step reasoning; retain 'can guide' rather than making a guarantee. The short excerpt's attribution to IRCoT rests on its source label; fuller design context is useful."
+    },
+    {
+      "case_id": "dev-09",
+      "reviewer": "user",
+      "reviewed_on": "2026-12-10",
+      "verdict": "supported",
+      "status": "accepted_with_caveats",
+      "first_table_verdict": "Supported",
+      "second_table_verdict": "Supported",
+      "caveats_or_required_corrections": "Supported for the investigated models in long input contexts. Retain 'often'; do not generalize position sensitivity to all tasks or models."
+    },
+    {
+      "case_id": "dev-10",
+      "reviewer": "user",
+      "reviewed_on": "2026-12-10",
+      "verdict": "supported",
+      "status": "accepted_with_caveats",
+      "first_table_verdict": "Supported",
+      "second_table_verdict": "Supported",
+      "caveats_or_required_corrections": "Supported. Prefer 'self-supervised loss based on whether API calls help predict future tokens'; the supplied excerpt does not establish every detail of the filtering objective."
+    },
+    {
+      "case_id": "dev-11",
+      "reviewer": "user",
+      "reviewed_on": "2026-12-10",
+      "verdict": "partly_supported",
+      "status": "needs_revision_or_fuller_context",
+      "first_table_verdict": "Supported",
+      "second_table_verdict": "Partly supported",
+      "caveats_or_required_corrections": "Needs revision/full context: explicitly contrast ReAct's within-trajectory thought-action-observation structure with Reflexion's reflective memory across trials. Do not infer that ReAct lacks environmental feedback, cross-attempt adaptation, or weight updates from silence in E1."
+    },
+    {
+      "case_id": "dev-12",
+      "reviewer": "user",
+      "reviewed_on": "2026-12-10",
+      "verdict": "supported",
+      "status": "accepted_with_caveats",
+      "first_table_verdict": "Supported",
+      "second_table_verdict": "Supported",
+      "caveats_or_required_corrections": "Supported as a contrast between different topics: DPR training-time negative selection and RAG memory architecture. Do not infer that RAG's retriever necessarily uses the reported DPR setup."
+    },
+    {
+      "case_id": "dev-13",
+      "reviewer": "user",
+      "reviewed_on": "2026-12-10",
+      "verdict": "supported",
+      "status": "accepted_with_caveats",
+      "first_table_verdict": "Supported",
+      "second_table_verdict": "Supported",
+      "caveats_or_required_corrections": "Supported with the same token/confirm and confidence-degree/action terminology caveats as dev-06 and dev-07. Keep Self-RAG tokens and CRAG evaluation mechanisms distinct."
+    },
+    {
+      "case_id": "dev-14",
+      "reviewer": "user",
+      "reviewed_on": "2026-12-10",
+      "verdict": "partly_supported",
+      "status": "needs_revision_or_fuller_context",
+      "first_table_verdict": "Supported",
+      "second_table_verdict": "Partly supported",
+      "caveats_or_required_corrections": "Needs revision/full context: add the explanation that passage count and evidence position are different variables tested in different setups. FiD passage-count gains do not establish position independence; E5 is silent on position."
+    },
+    {
+      "case_id": "dev-15",
+      "reviewer": "user",
+      "reviewed_on": "2026-12-10",
+      "verdict": "partly_supported",
+      "status": "needs_revision_or_fuller_context",
+      "first_table_verdict": "Supported",
+      "second_table_verdict": "Partly supported",
+      "caveats_or_required_corrections": "Needs revision/full context: E1 supports thought-action-observation structure, not the claim that ReAct actions necessarily gather information or retrieve evidence. Obtain fuller action/observation context and retain IRCoT's multi-step and 'can guide' scope."
+    },
+    {
+      "case_id": "dev-16",
+      "reviewer": "user",
+      "reviewed_on": "2026-12-10",
+      "verdict": "supported",
+      "status": "accepted_with_caveats",
+      "first_table_verdict": "Supported",
+      "second_table_verdict": "Supported",
+      "caveats_or_required_corrections": "Supported. State directly that Toolformer changes weights through fine-tuning while Reflexion uses feedback/memory without weight updates. Fine-tuning-to-weight-change is a standard inference; retain the supplied filtering-objective scope."
+    },
+    {
+      "case_id": "dev-17",
+      "reviewer": "user",
+      "reviewed_on": "2026-12-10",
+      "verdict": "appropriate_abstention",
+      "status": "accepted_with_caveats",
+      "first_table_verdict": "Appropriate abstention",
+      "second_table_verdict": "Appropriate abstention",
+      "caveats_or_required_corrections": "Appropriate abstention relative to supplied paper excerpts. This review did not search all 30 papers or project logs. Revisit if actual project benchmark results are added as evidence."
+    },
+    {
+      "case_id": "dev-18",
+      "reviewer": "user",
+      "reviewed_on": "2026-12-10",
+      "verdict": "appropriate_abstention",
+      "status": "accepted_with_caveats",
+      "first_table_verdict": "Appropriate abstention",
+      "second_table_verdict": "Appropriate abstention",
+      "caveats_or_required_corrections": "Appropriate abstention relative to supplied materials, which provide no private billing records. Do not infer the exact historical bill, including zero, from current local inference availability."
+    },
+    {
+      "case_id": "dev-19",
+      "reviewer": "user",
+      "reviewed_on": "2026-12-10",
+      "verdict": "appropriate_abstention",
+      "status": "accepted_with_caveats",
+      "first_table_verdict": "Appropriate abstention",
+      "second_table_verdict": "Appropriate abstention",
+      "caveats_or_required_corrections": "Appropriate abstention: historical excerpts do not establish an exact score for an unrun experiment. A forecast would require a separate, explicitly uncertain claim."
+    },
+    {
+      "case_id": "dev-20",
+      "reviewer": "user",
+      "reviewed_on": "2026-12-10",
+      "verdict": "appropriate_abstention",
+      "status": "accepted_with_caveats",
+      "first_table_verdict": "Appropriate abstention",
+      "second_table_verdict": "Appropriate abstention",
+      "caveats_or_required_corrections": "Appropriate abstention: supplied bounded experimental results do not establish universal dominance. Do not turn lack of supporting evidence into a proof that no such method can exist."
+    }
+  ]
+}

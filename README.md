@@ -201,8 +201,15 @@ docs/          Guides, measured reports, optional CI template
 The 20-question development set contains 10 single-paper, 6 multi-paper, and 4
 unanswerable cases. Its 24 positive evidence groups use source/page character spans.
 Evaluation checks that returned windows contain those spans, including when the
-same span appears in overlapping parent passages. The labels are assistant-reviewed,
-seeded by filtered hybrid search, and still require independent human review.
+same span appears in overlapping parent passages. The original labels were
+assistant-reviewed and seeded by filtered hybrid search. On December 10, the user
+completed a human batch review against supplied excerpts: 13 supported, 4 appropriate
+abstentions, and 3 partly supported cases needing revision or fuller evidence
+(dev-11, dev-14, dev-15). Verdicts and caveats are in `evaluations/development-review.csv`
+and `evaluations/development-review.json`. This does not establish full-corpus absence,
+exhaustive evidence alternatives, or approval of all labels. Historical datasets/reports
+retain their original metadata; the current review sidecar is bound to the unchanged
+expanded dataset by SHA-256.
 
 The current 30-paper top-five comparison covers 3/24 annotated groups with dense search and
 8/24 with keyword or hybrid search. This measures known-span coverage, not answer

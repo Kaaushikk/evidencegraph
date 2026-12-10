@@ -36,3 +36,18 @@ was unavailable. The expanded 30-paper reports have separate filenames and ident
 The four-week target remains December 28. Completion requires the project acceptance
 criteria, not reaching that date. Reminder stopping and the one-day-ahead planning
 notice should continue to follow the agreed project plan and verified completion.
+
+## December 10 human-review follow-up
+
+The user completed review of all six claims in the sample generated comparison:
+five supported with retained caveats, one contradicted (claim 4). The attribution
+error remains a generation issue; documenting its correction does not fix future output.
+
+The user also completed the 20-question expected-answer review against supplied
+excerpts, consulting two external AI review tables and personally confirming the
+combined assessment. Outcomes: 13 supported, 4 appropriate abstentions and 3 partly
+supported cases requiring revision or fuller context (dev-11, dev-14, dev-15).
+See `evaluations/development-review.csv` and `evaluations/development-review.json`.
+The human review pass is complete; approval of every label and full-corpus absence
+verification are not claimed. The original dataset and measured reports remain frozen;
+the sidecar records the current review and identifies its dataset by checksum.
