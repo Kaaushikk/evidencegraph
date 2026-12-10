@@ -4,7 +4,7 @@
   "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
   "answer_prompt_version": "grounded-baseline-v2",
   "planner_prompt_version": "research-planner-v2",
-  "reviewer": "user (human verification of claims 1, 2 and 4); assistant (initial technical review)",
+  "reviewer": "user (human verification of claims 1, 2, 3 and 4); assistant (initial technical review)",
   "four_smoke_checks_passed": true,
   "semantic_quality_verified": false,
   "comparison_findings": [
@@ -48,6 +48,27 @@
       "document_id": "reflexion",
       "page_number": 5,
       "source_id": "S8"
+    },
+    {
+      "claim_number": 3,
+      "review_status": "Human review completed by user: supported",
+      "human_review": {
+        "reviewer": "user",
+        "confirmed_on": "2026-12-09",
+        "verdict": "supported",
+        "method": "User compared external AI explanations with the supplied claim and paper excerpt, then explicitly confirmed agreement in chat.",
+        "scope": "Claim 3 against the supplied Reflexion PDF page-1 excerpt; faithfulness to the described memory mechanism and intended purpose"
+      },
+      "external_review_consensus": "supported",
+      "external_review_evidence": [
+        "User-supplied screenshot codex-clipboard-29f27406-38dc-4a92-9271-3a8a36b406a7.png",
+        "User-supplied screenshot codex-clipboard-46c2fde8-5996-4e6a-b4e2-a81440953d51.png"
+      ],
+      "finding": "Claim preserves Reflexion as the method, reflective text as the stored content, episodic memory as the location, and subsequent trials as the timing.",
+      "caveat": "It omits the preceding reflection-on-feedback step without contradicting the excerpt. The stated purpose of better decision-making is not independent proof of improvement.",
+      "document_id": "reflexion",
+      "page_number": 1,
+      "source_id": "S4"
     },
     {
       "claim_number": 4,
