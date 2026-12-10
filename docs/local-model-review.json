@@ -4,7 +4,8 @@
   "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
   "answer_prompt_version": "grounded-baseline-v2",
   "planner_prompt_version": "research-planner-v2",
-  "reviewer": "user (human verification of claims 1, 2, 3 and 4); assistant (initial technical review)",
+  "reviewer": "user (human verification of claims 1-5); assistant (initial technical review)",
+  "claim_review_progress": {"reviewed": [1, 2, 3, 4, 5], "pending": [6]},
   "four_smoke_checks_passed": true,
   "semantic_quality_verified": false,
   "comparison_findings": [
@@ -101,6 +102,27 @@
       ],
       "corrected_statement": "In the paper's ALFWorld experiments, a hand-written heuristic flags runs after more than three repeated action-response cycles or more than 30 actions. The ReAct baseline skips self-reflection and resets for a new trial; the Reflexion runs reflect on mistakes, update memory, then reset and retry.",
       "finding": "Attribution and scope issue: describes the experiment's heuristic as ReAct self-reflection. The Reflexion page-5 context distinguishes heuristic-triggered reflection in Reflexion from baseline runs that skip reflection and reset. It should not be stated as a general ReAct mechanism.",
+      "document_id": "reflexion",
+      "page_number": 5,
+      "source_id": "S1"
+    },
+    {
+      "claim_number": 5,
+      "review_status": "Human review completed by user: supported with baseline/context caveat",
+      "human_review": {
+        "reviewer": "user",
+        "confirmed_on": "2026-12-09",
+        "verdict": "supported",
+        "method": "User compared the external AI reports with the supplied claim and excerpt, then explicitly confirmed agreement with those reports in chat.",
+        "scope": "Claim 5 against the supplied Reflexion PDF page-5 ALFWorld excerpt; reflection suggested versus skipped, followed by reset and retry"
+      },
+      "external_review_consensus": "supported with minor context uncertainty",
+      "external_review_evidence": [
+        "User-supplied screenshot codex-clipboard-3df10a4e-9907-4c2d-80ef-04308c976ca2.png",
+        "User-supplied screenshot codex-clipboard-a77a1894-7955-424c-b8d1-33dec64a610d.png"
+      ],
+      "finding": "The claim preserves the distinction between a reflection trigger and performing reflection: the described baseline skips reflection, resets the environment and starts a new trial.",
+      "caveat": "The shortened excerpt links ReAct as the action generator to baseline-run behavior, but does not exhaustively specify the baseline components or intervening conditions. Review is limited to this experimental setup.",
       "document_id": "reflexion",
       "page_number": 5,
       "source_id": "S1"
