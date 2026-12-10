@@ -51,3 +51,16 @@ See `evaluations/development-review.csv` and `evaluations/development-review.jso
 The human review pass is complete; approval of every label and full-corpus absence
 verification are not claimed. The original dataset and measured reports remain frozen;
 the sidecar records the current review and identifies its dataset by checksum.
+
+### December 10 proposed corrections
+
+Revised expected answers for dev-11/14/15 are prepared in a separate v2 candidate,
+including a validated new ReAct page-1 information-gathering anchor. They await the
+user's confirmation; the original partial-support verdicts remain unchanged.
+
+A limited citation-attribution guard is implemented at `/ask/verified`. In the frozen
+human-reviewed sample it withholds contradicted claim 4 and also supported claim 5
+whose quote uses an ambiguous baseline alias. It does not establish general semantic
+accuracy. A fresh local generation check timed out after Ollama reverted to CPU-only;
+that failed check is saved rather than marked passed. Full model-independent semantic
+verification and Day 10's typed retrieval tools are not claimed by this correction work.

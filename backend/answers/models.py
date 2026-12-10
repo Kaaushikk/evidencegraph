@@ -44,6 +44,24 @@ class TokenUsage(BaseModel):
     output_tokens: int | None = None
 
 
+class ClaimAssessment(StrictModel):
+    claim_index: int = Field(ge=1, le=6)
+    verdict: Literal["attribution_anchored", "needs_review", "not_assessed"]
+    named_methods: list[str]
+    unanchored_methods: list[str]
+    explanation: str = Field(min_length=1, max_length=400)
+
+
+class ClaimVerificationReport(StrictModel):
+    assessments: list[ClaimAssessment] = Field(min_length=1, max_length=6)
+    method: Literal["citation_attribution_guard"] = "citation_attribution_guard"
+    policy_version: str
+    recognized_methods: list[str]
+    retained_claim_indices: list[int]
+    removed_claim_indices: list[int]
+    original_claims: list[CitedClaim] = Field(max_length=6)
+
+
 class AnswerResponse(BaseModel):
     question: str
     status: Literal["answered", "insufficient_evidence"]
@@ -61,6 +79,9 @@ class AnswerResponse(BaseModel):
     retrieval_calls: int = 1
     generation_calls: int
     context_policy: Literal["matched_window", "parent_passage"] = "matched_window"
+    verification_calls: int = 0
+    verification_usage: TokenUsage = Field(default_factory=TokenUsage)
+    claim_verification: ClaimVerificationReport | None = None
 
 
 class GenerationUnavailable(RuntimeError):

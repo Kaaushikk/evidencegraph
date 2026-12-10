@@ -9,12 +9,15 @@ from backend.answers.models import (
     AskRequest,
     DraftAnswer,
     GenerationFailed,
+    GenerationUnavailable,
     SourceRecord,
     TokenUsage,
 )
 from backend.answers.provider import create_generator
+from backend.answers.verification import verify_and_filter
 from backend.config import Settings
 from backend.retrieval.context import evidence_context
+from backend.retrieval.index import load_snapshot
 from backend.retrieval.models import SearchRequest
 
 PROMPT_VERSION = "grounded-baseline-v2"
@@ -89,17 +92,37 @@ def validate_draft(draft: DraftAnswer, sources: list[SourceRecord]) -> None:
 
 
 class AnswerService:
-    def __init__(self, search_engine, settings: Settings, *, generator=None):
+    def __init__(self, search_engine, settings: Settings, *, generator=None, method_catalog=None):
         self.search_engine = search_engine
         self.settings = settings
         self.generator = generator
         self.generator_lock = Lock()
+        self.method_catalog = set(method_catalog) if method_catalog is not None else None
+        self.catalog_injected = method_catalog is not None
+        self.catalog_corpus_id = None
+
+    def get_method_catalog(self, corpus_id: str):
+        with self.generator_lock:
+            if self.method_catalog is None:
+                try:
+                    snapshot_id, passages = load_snapshot(self.settings.corpus_dir)
+                    if snapshot_id != corpus_id:
+                        raise ValueError("Attribution corpus differs from search corpus")
+                    self.method_catalog = {passage.document_id for passage in passages}
+                    self.catalog_corpus_id = snapshot_id
+                except Exception as exc:
+                    raise GenerationUnavailable(
+                        "Attribution catalogue unavailable; check corpus and index"
+                    ) from exc
+            if not self.catalog_injected and self.catalog_corpus_id != corpus_id:
+                raise GenerationUnavailable("Attribution catalogue differs from the search corpus")
+            return set(self.method_catalog)
 
     def close(self):
         if self.generator is not None:
             self.generator.close()
 
-    def answer(self, request: AskRequest) -> AnswerResponse:
+    def answer(self, request: AskRequest, *, verify_claims: bool = False) -> AnswerResponse:
         search = self.search_engine.search(
             SearchRequest(
                 query=request.question,
@@ -112,6 +135,7 @@ class AnswerService:
         user_payload, sources = build_context(
             request.question, search.hits, self.settings.answer_context_max_chars
         )
+        verification, verification_usage, verification_calls = None, TokenUsage(), 0
         if not sources:
             draft = DraftAnswer(
                 status="insufficient_evidence",
@@ -126,6 +150,14 @@ class AnswerService:
             draft, usage, model = self.generator.generate(SYSTEM_PROMPT, user_payload)
             validate_draft(draft, sources)
             generation_calls = 1
+            if verify_claims and draft.status == "answered":
+                draft, verification, verification_usage = verify_and_filter(
+                    draft,
+                    sources,
+                    method_catalog=self.get_method_catalog(search.corpus_id),
+                )
+                verification_calls = 0  # Deterministic checks make no extra model calls.
+                validate_draft(draft, sources)
         answer = ABSTENTION
         if draft.status == "answered":
             answer = "\n\n".join(
@@ -157,4 +189,7 @@ class AnswerService:
             else "not_applicable",
             generation_calls=generation_calls,
             context_policy=search.context_policy,
+            verification_calls=verification_calls,
+            verification_usage=verification_usage,
+            claim_verification=verification,
         )

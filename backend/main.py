@@ -89,11 +89,27 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.post("/ask", response_model=AnswerResponse, tags=["answers"])
     def ask(request: AskRequest) -> AnswerResponse:
+        return answer_request(request, verify_claims=False)
+
+    @app.post(
+        "/ask/verified",
+        response_model=AnswerResponse,
+        tags=["answers"],
+        summary="Answer with citation-attribution checks",
+        description="Withhold claims with ambiguous named-method attribution. "
+        "This is not a semantic entailment or factual-accuracy guarantee.",
+    )
+    def ask_verified(request: AskRequest) -> AnswerResponse:
+        return answer_request(request, verify_claims=True)
+
+    def answer_request(request: AskRequest, *, verify_claims: bool) -> AnswerResponse:
         try:
             search_engine = get_search_engine()
             with engine_lock:
                 if app.state.answer_service is None:
                     app.state.answer_service = AnswerService(search_engine, settings)
+            if verify_claims:
+                return app.state.answer_service.answer(request, verify_claims=True)
             return app.state.answer_service.answer(request)
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc

@@ -241,5 +241,16 @@
       "second_table_verdict": "Appropriate abstention",
       "caveats_or_required_corrections": "Appropriate abstention: supplied bounded experimental results do not establish universal dominance. Do not turn lack of supporting evidence into a proof that no such method can exist."
     }
-  ]
+  ],
+  "followup": {
+    "status": "revisions_prepared_pending_user_review",
+    "case_ids": [
+      "dev-11",
+      "dev-14",
+      "dev-15"
+    ],
+    "candidate_dataset": "evaluations/development-expanded-v2-candidate.json",
+    "candidate_sha256": "609abf15a2d8dfc23ee012bd89c1e26975dae10737ce663c2602c52750fb4d96",
+    "copy_ready_prompt": "docs/review-followup.md"
+  }
 }

@@ -1,0 +1,84 @@
+{
+  "prepared_on": "2026-12-10",
+  "status": "pending_user_review",
+  "dataset": "evaluations/development-expanded-v2-candidate.json",
+  "cases": [
+    {
+      "id": "dev-11",
+      "question": "How do ReAct's thought-action-observation trajectories differ from Reflexion's use of feedback across attempts?",
+      "revised_expected_answer": [
+        "On reasoning-focused tasks, ReAct interleaves thoughts, actions and observations within a task-solving trajectory.",
+        "Reflexion keeps reflective feedback in episodic memory to influence subsequent trials without updating model weights.",
+        "The contrast is between within-trajectory step structure and feedback carried across trials; these mechanisms are not mutually exclusive, and the excerpt does not establish that ReAct lacks other forms of adaptation."
+      ],
+      "evidence": [
+        {
+          "group_id": "react",
+          "document_id": "react",
+          "page_number": 3,
+          "url": "https://arxiv.org/pdf/2210.03629v3#page=3"
+        },
+        {
+          "group_id": "reflexion",
+          "document_id": "reflexion",
+          "page_number": 1,
+          "url": "https://arxiv.org/pdf/2303.11366v4#page=1"
+        }
+      ]
+    },
+    {
+      "id": "dev-14",
+      "question": "Why does FiD's improvement with more passages not establish that all long-context models use evidence equally well at every position?",
+      "revised_expected_answer": [
+        "FiD reports improvement as the number of retrieved passages increases in its experiments.",
+        "Lost in the Middle reports that the investigated models often perform better with relevant information at the beginning or end than in the middle of long contexts.",
+        "Passage count and evidence position are different variables studied in different experimental setups. A passage-count gain does not establish position independence or a guarantee for every long-context model."
+      ],
+      "evidence": [
+        {
+          "group_id": "fid",
+          "document_id": "fid",
+          "page_number": 2,
+          "url": "https://arxiv.org/pdf/2007.01282v2#page=2"
+        },
+        {
+          "group_id": "lost",
+          "document_id": "lost-in-the-middle",
+          "page_number": 1,
+          "url": "https://arxiv.org/pdf/2307.03172v3#page=1"
+        }
+      ]
+    },
+    {
+      "id": "dev-15",
+      "question": "How do IRCoT and ReAct each connect intermediate reasoning with information gathering?",
+      "revised_expected_answer": [
+        "For multi-step reasoning, retrieval can guide the next reasoning step, which can inform what to retrieve next in IRCoT.",
+        "On reasoning-focused tasks, ReAct interleaves thoughts, actions and observations. Its actions can interface with and gather information from external sources such as knowledge bases or environments.",
+        "IRCoT explicitly connects reasoning with retrieval; ReAct connects reasoning with task-specific actions and observations. Not every ReAct action is a retrieval call."
+      ],
+      "evidence": [
+        {
+          "group_id": "ircot",
+          "document_id": "ircot",
+          "page_number": 3,
+          "url": "https://arxiv.org/pdf/2212.10509v2#page=3"
+        },
+        {
+          "group_id": "react",
+          "document_id": "react",
+          "page_number": 3,
+          "url": "https://arxiv.org/pdf/2210.03629v3#page=3"
+        },
+        {
+          "group_id": "react-interaction",
+          "document_id": "react",
+          "page_number": 1,
+          "url": "https://arxiv.org/pdf/2210.03629v3#page=1"
+        }
+      ]
+    }
+  ],
+  "evidence_text_location": "docs/review-followup.md",
+  "dataset_sha256": "609abf15a2d8dfc23ee012bd89c1e26975dae10737ce663c2602c52750fb4d96"
+}

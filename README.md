@@ -278,3 +278,20 @@ accuracy benchmark or independent semantic review. The assistant's sample review
 still flagged an attribution/generalization issue in the comparison. See
 `docs/local-model-acceptance.json`, `docs/local-runtime-report.json`, and
 [local setup and findings](docs/local-model-setup.md).
+
+## Review follow-up and attribution checks
+
+The three flagged development cases now have a separate
+`evaluations/development-expanded-v2-candidate.json` with clearer comparisons and an
+additional source anchor for ReAct information gathering. The revisions await human
+confirmation; the original reviewed dataset and historical results remain unchanged.
+Use the [three-question follow-up prompt](docs/review-followup.md) for that review.
+
+`POST /ask/verified` accepts the same body as `/ask` and adds a limited, deterministic
+citation-attribution guard. It withholds claims about named methods without own-paper
+or explicit quoted-name anchors and exposes original claims and per-claim decisions
+in `claim_verification`. It makes no additional model calls. `/ask` remains the fixed
+baseline. Despite the route name, this is **not** semantic entailment verification:
+anchored claims can still be wrong, and valid but ambiguously cited claims can be
+withheld. On the reviewed sample it withholds the known bad claim 4 and also supported
+claim 5. See [the implementation, experiments and limits](docs/attribution-fix.md).

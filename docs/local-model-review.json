@@ -5,12 +5,30 @@
   "answer_prompt_version": "grounded-baseline-v2",
   "planner_prompt_version": "research-planner-v2",
   "reviewer": "user (human verification of all six claims); assistant (initial technical review)",
-  "claim_review_progress": {"reviewed": [1, 2, 3, 4, 5, 6], "pending": []},
+  "claim_review_progress": {
+    "reviewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "pending": []
+  },
   "sample_review_summary": {
     "completed_on": "2026-12-10",
     "scope": "One generated six-claim comparison answer, evaluated against the supplied source excerpts",
-    "supported_claims": [1, 2, 3, 5, 6],
-    "contradicted_claims": [4],
+    "supported_claims": [
+      1,
+      2,
+      3,
+      5,
+      6
+    ],
+    "contradicted_claims": [
+      4
+    ],
     "caveats_retained": true,
     "generation_fix_status": "Claim-4 attribution error remains open; documentation of a correction does not fix future generation",
     "limitation": "This is a human review of one development example, not a model accuracy benchmark or completion of the 20-question label review"
@@ -161,5 +179,19 @@
   ],
   "retrieval_observation": "Comparison context is dominated by Reflexion: seven sources from Reflexion and one related-work passage from ReAct. Exact quotations alone do not fix missing coverage or attribution.",
   "next_evaluation": "The user completed the 20-question excerpt-based batch review on December 10; see evaluations/development-review.json. Resolve dev-11, dev-14 and dev-15, and evaluate claim support, coverage and abstention with the planned semantic verification work. Preserve the claim-4 failure example.",
-  "not_claimed": ["held-out answer accuracy", "human review of other generated answers", "full-paper or exhaustive alternative-evidence review of the development set", "fair model comparison"]
+  "not_claimed": [
+    "held-out answer accuracy",
+    "human review of other generated answers",
+    "full-paper or exhaustive alternative-evidence review of the development set",
+    "fair model comparison"
+  ],
+  "attribution_mitigation": {
+    "implemented_on": "2026-12-10",
+    "endpoint": "/ask/verified",
+    "method": "citation-attribution-v1",
+    "known_bad_claim_withheld": true,
+    "human_supported_claim_also_withheld": 5,
+    "semantic_verification_complete": false,
+    "details": "docs/attribution-fix.md"
+  }
 }

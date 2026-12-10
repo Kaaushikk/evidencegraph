@@ -1,0 +1,124 @@
+{
+  "checked_on": "2026-12-10",
+  "purpose": "Development trials on a known human-reviewed failure; not held-out evaluation",
+  "trials": [
+    {
+      "checked_on": "2026-12-10",
+      "method": "local generative judge, non-thinking",
+      "model": "ollama/qwen3.5:9b-q4_K_M",
+      "prompt_version": "claim-attribution-v1",
+      "known_bad_claim_removed": false,
+      "verdicts": [
+        {
+          "claim_index": 1,
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 2,
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 3,
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 4,
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 5,
+          "verdict": "supported"
+        },
+        {
+          "claim_index": 6,
+          "verdict": "supported"
+        }
+      ],
+      "decision": "Rejected for accepting the human-reviewed attribution error"
+    },
+    {
+      "method": "local generative judge with attribution/scope fields and thinking",
+      "variants": [
+        "all six claims in one batch",
+        "fixed two-claim batches"
+      ],
+      "outcome": "Incomplete at the 4096 output-token cap; failed closed",
+      "decision": "Not shipped as the production checker"
+    },
+    {
+      "method": "cross-encoder/nli-deberta-v3-base",
+      "revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7",
+      "label_order": [
+        "contradiction",
+        "entailment",
+        "neutral"
+      ],
+      "claim_source_scores": [
+        {
+          "claim_index": 1,
+          "source_id": "S3",
+          "tokens": 254,
+          "scores": {
+            "contradiction": 5.205578781897202e-05,
+            "entailment": 0.0012832368956878781,
+            "neutral": 0.9986647367477417
+          }
+        },
+        {
+          "claim_index": 2,
+          "source_id": "S8",
+          "tokens": 260,
+          "scores": {
+            "contradiction": 4.032367723993957e-05,
+            "entailment": 0.9931309819221497,
+            "neutral": 0.006828693673014641
+          }
+        },
+        {
+          "claim_index": 3,
+          "source_id": "S4",
+          "tokens": 311,
+          "scores": {
+            "contradiction": 6.969763489905745e-05,
+            "entailment": 0.0027356543578207493,
+            "neutral": 0.9971946477890015
+          }
+        },
+        {
+          "claim_index": 4,
+          "source_id": "S1",
+          "tokens": 296,
+          "scores": {
+            "contradiction": 0.0003849692293442786,
+            "entailment": 0.9440369009971619,
+            "neutral": 0.05557809770107269
+          }
+        },
+        {
+          "claim_index": 5,
+          "source_id": "S1",
+          "tokens": 280,
+          "scores": {
+            "contradiction": 0.0010283832671120763,
+            "entailment": 0.0027477084659039974,
+            "neutral": 0.9962239265441895
+          }
+        },
+        {
+          "claim_index": 6,
+          "source_id": "S2",
+          "tokens": 192,
+          "scores": {
+            "contradiction": 0.00020078221859876066,
+            "entailment": 0.0027828810270875692,
+            "neutral": 0.9970163106918335
+          }
+        }
+      ],
+      "decision": "Rejected: high entailment for contradicted claim 4 and weak entailment for several supported claims in these passage contexts"
+    }
+  ],
+  "selected": "citation-attribution-v1 deterministic guard; no extra model calls",
+  "known_tradeoff": "Known bad claim 4 and human-supported but ambiguously cited claim 5 are withheld",
+  "semantic_verification_complete": false
+}
