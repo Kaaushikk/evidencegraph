@@ -4,8 +4,17 @@
   "model_digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
   "answer_prompt_version": "grounded-baseline-v2",
   "planner_prompt_version": "research-planner-v2",
-  "reviewer": "user (human verification of claims 1-5); assistant (initial technical review)",
-  "claim_review_progress": {"reviewed": [1, 2, 3, 4, 5], "pending": [6]},
+  "reviewer": "user (human verification of all six claims); assistant (initial technical review)",
+  "claim_review_progress": {"reviewed": [1, 2, 3, 4, 5, 6], "pending": []},
+  "sample_review_summary": {
+    "completed_on": "2026-12-10",
+    "scope": "One generated six-claim comparison answer, evaluated against the supplied source excerpts",
+    "supported_claims": [1, 2, 3, 5, 6],
+    "contradicted_claims": [4],
+    "caveats_retained": true,
+    "generation_fix_status": "Claim-4 attribution error remains open; documentation of a correction does not fix future generation",
+    "limitation": "This is a human review of one development example, not a model accuracy benchmark or completion of the 20-question label review"
+  },
   "four_smoke_checks_passed": true,
   "semantic_quality_verified": false,
   "comparison_findings": [
@@ -126,9 +135,31 @@
       "document_id": "reflexion",
       "page_number": 5,
       "source_id": "S1"
+    },
+    {
+      "claim_number": 6,
+      "review_status": "Human review completed by user: core claim supported with wording and scope caveats",
+      "human_review": {
+        "reviewer": "user",
+        "confirmed_on": "2026-12-10",
+        "verdict": "supported",
+        "method": "User reviewed the external AI reports against the supplied claim and excerpt, then explicitly confirmed agreement with those reports in chat.",
+        "scope": "Claim 6 against the supplied Reflexion PDF page-5 ALFWorld results excerpt"
+      },
+      "external_review_consensus": "Core behaviors supported; introductory wording is inferred and numerical/scope caveats are retained",
+      "external_review_evidence": [
+        "User-supplied screenshot codex-clipboard-23fd5f95-bf9d-4ee0-b536-70672e8a3d53.png",
+        "User-supplied screenshot codex-clipboard-65463637-edbc-49ca-9e2a-a2059cd472ac.png"
+      ],
+      "finding": "The excerpt attributes heuristic use and learning over consecutive trials to ReAct + Reflexion, matching the core claim.",
+      "caveat": "The phrase 'combines these approaches' is an inference rather than an explicit statement in the excerpt. Reviewers differ on whether omitting 12 trials merely removes detail or slightly broadens scope; both views are preserved. The excerpt does not establish exclusive heuristic use by the combined method, and the claim omits the comparative performance result.",
+      "suggested_revision": "In the paper's ALFWorld experiments, ReAct + Reflexion uses the simple heuristic to detect hallucinations and inefficient planning and learns to solve additional tasks over 12 consecutive trials.",
+      "document_id": "reflexion",
+      "page_number": 5,
+      "source_id": "S2"
     }
   ],
   "retrieval_observation": "Comparison context is dominated by Reflexion: seven sources from Reflexion and one related-work passage from ReAct. Exact quotations alone do not fix missing coverage or attribution.",
   "next_evaluation": "Independently review evidence labels and evaluate claim support, coverage and abstention with the planned semantic verification work. Preserve this failure example.",
-  "not_claimed": ["held-out answer accuracy", "exhaustive claim review", "human review of the entire development dataset", "fair model comparison"]
+  "not_claimed": ["held-out answer accuracy", "human review of other generated answers", "human review of the entire development dataset", "fair model comparison"]
 }
