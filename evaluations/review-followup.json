@@ -80,5 +80,6 @@
     }
   ],
   "evidence_text_location": "docs/review-followup.md",
-  "dataset_sha256": "609abf15a2d8dfc23ee012bd89c1e26975dae10737ce663c2602c52750fb4d96"
+  "dataset_sha256": "609abf15a2d8dfc23ee012bd89c1e26975dae10737ce663c2602c52750fb4d96",
+  "prompt_sha256": "16fa4dff5cdfc88f82760129da657f698c29d369a80d98021a9aa84018be568a"
 }

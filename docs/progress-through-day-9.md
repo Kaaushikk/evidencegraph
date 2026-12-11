@@ -76,3 +76,12 @@ generation, and the full suite passes 185 tests. See `day-10-retrieval-tools.md`
 The tools are manually callable over a planned run; automatic graph routing, gap
 assessment and re-search are still upcoming. The GPU-dependent generation retry and
 human confirmation of the three revised answer keys remain separate open items.
+
+### December 10 GPU/live-check follow-up
+
+The RTX 4080 became available again. After restarting and preloading Ollama, the model
+reported full GPU placement and the real `/ask/verified` HTTP retry passed. The guard
+withheld claims 4 and 5, retained four claims, and made no extra generation calls.
+The earlier CPU timeout is preserved separately. This clears the GPU-dependent smoke
+check blocker; it does not establish semantic accuracy. Human review of the three
+revised expected answers remains pending.

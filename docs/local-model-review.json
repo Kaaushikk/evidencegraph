@@ -192,6 +192,8 @@
     "known_bad_claim_withheld": true,
     "human_supported_claim_also_withheld": 5,
     "semantic_verification_complete": false,
-    "details": "docs/attribution-fix.md"
+    "details": "docs/attribution-fix.md",
+    "live_check_completed_on": "2026-12-10",
+    "live_check_report": "docs/attribution-integration-results.json"
   }
 }

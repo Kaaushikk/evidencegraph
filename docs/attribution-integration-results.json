@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-10",
+  "checked_at": "2026-12-10T21:33:29.779065-08:00",
   "endpoint": "/ask/verified",
   "request": {
     "question": "How do ReAct and Reflexion differ in their use of feedback?",
@@ -7,31 +7,143 @@
     "mode": "hybrid",
     "expand_parent": true
   },
-  "http_status": 504,
-  "answer_status": null,
-  "model": null,
-  "prompt_version": null,
-  "usage": null,
-  "generation_calls": null,
-  "verification_calls": null,
-  "verification_usage": null,
-  "corpus_id": null,
-  "index_id": null,
-  "retained_claim_count": 0,
-  "claim_verification": null,
-  "structural_checks_passed": false,
-  "semantic_accuracy_verified": false,
-  "limitation": "One development smoke case; the rule checks named-method attribution only, not entailment or all source coverage.",
-  "blocker": {
-    "observed_processor": "100% CPU",
-    "nvidia_diagnostics": "GPU not accessible; power/GPU-mode confirmation requested"
+  "http_status": 200,
+  "answer_status": "answered",
+  "model": "ollama/qwen3.5:9b-q4_K_M",
+  "prompt_version": "grounded-baseline-v2",
+  "usage": {
+    "input_tokens": 2975,
+    "output_tokens": 823
   },
-  "route_smoke": {
-    "health_status": "ready",
-    "new_route_present": true,
-    "no_evidence_http_status": 200,
-    "answer_status": "insufficient_evidence",
-    "generation_calls": 0,
-    "note": "Route/readiness check only; the fresh real generation attempt above remains failed"
-  }
+  "generation_calls": 1,
+  "verification_calls": 0,
+  "verification_usage": {
+    "input_tokens": 0,
+    "output_tokens": 0
+  },
+  "corpus_id": "10f64ccac63037d47b182f54a174aa378847d1a44b5543380ce692eda5d86b18",
+  "index_id": "d6c522bc6d3d08312f5209922b2fcc9ad829076b82730d7bbbf5136b5c0039d9",
+  "retained_claim_count": 4,
+  "claim_verification": {
+    "assessments": [
+      {
+        "claim_index": 1,
+        "verdict": "attribution_anchored",
+        "named_methods": [
+          "reflexion"
+        ],
+        "unanchored_methods": [],
+        "explanation": "Attribution is anchored; factual entailment and scope are not assessed."
+      },
+      {
+        "claim_index": 2,
+        "verdict": "attribution_anchored",
+        "named_methods": [
+          "reflexion"
+        ],
+        "unanchored_methods": [],
+        "explanation": "Attribution is anchored; factual entailment and scope are not assessed."
+      },
+      {
+        "claim_index": 3,
+        "verdict": "attribution_anchored",
+        "named_methods": [
+          "reflexion"
+        ],
+        "unanchored_methods": [],
+        "explanation": "Attribution is anchored; factual entailment and scope are not assessed."
+      },
+      {
+        "claim_index": 4,
+        "verdict": "needs_review",
+        "named_methods": [
+          "react"
+        ],
+        "unanchored_methods": [
+          "react"
+        ],
+        "explanation": "Named method lacks own-paper or explicit-quote attribution: react"
+      },
+      {
+        "claim_index": 5,
+        "verdict": "needs_review",
+        "named_methods": [
+          "react"
+        ],
+        "unanchored_methods": [
+          "react"
+        ],
+        "explanation": "Named method lacks own-paper or explicit-quote attribution: react"
+      },
+      {
+        "claim_index": 6,
+        "verdict": "attribution_anchored",
+        "named_methods": [
+          "react",
+          "reflexion"
+        ],
+        "unanchored_methods": [],
+        "explanation": "Attribution is anchored; factual entailment and scope are not assessed."
+      }
+    ],
+    "method": "citation_attribution_guard",
+    "policy_version": "citation-attribution-v1",
+    "recognized_methods": [
+      "adaptive-rag",
+      "alce",
+      "ares",
+      "atlas",
+      "beir",
+      "bge-m3",
+      "chain-of-thought",
+      "colbert",
+      "colbert-v2",
+      "contriever",
+      "crag",
+      "dpr",
+      "factscore",
+      "fid",
+      "flare",
+      "hyde",
+      "ircot",
+      "lost-in-the-middle",
+      "rag",
+      "ragas",
+      "raptor",
+      "react",
+      "realm",
+      "reflexion",
+      "replug",
+      "retro",
+      "self-rag",
+      "toolformer",
+      "tree-of-thoughts",
+      "webgpt"
+    ],
+    "retained_claim_indices": [
+      1,
+      2,
+      3,
+      6
+    ],
+    "removed_claim_indices": [
+      4,
+      5
+    ]
+  },
+  "structural_checks_passed": true,
+  "semantic_accuracy_verified": false,
+  "gpu_check": {
+    "ollama": {
+      "version": "0.40.21"
+    },
+    "model": "qwen3.5:9b-q4_K_M",
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "size_bytes": 6147423600,
+    "vram_bytes": 6147423600,
+    "context_length": 16384,
+    "fully_on_gpu": true
+  },
+  "previous_failed_attempt": "docs/attribution-integration-cpu-attempt.json",
+  "limitation": "One development smoke case; attribution rules do not prove entailment or semantic accuracy."
 }

@@ -1,0 +1,37 @@
+{
+  "checked_on": "2026-12-10",
+  "endpoint": "/ask/verified",
+  "request": {
+    "question": "How do ReAct and Reflexion differ in their use of feedback?",
+    "top_k": 8,
+    "mode": "hybrid",
+    "expand_parent": true
+  },
+  "http_status": 504,
+  "answer_status": null,
+  "model": null,
+  "prompt_version": null,
+  "usage": null,
+  "generation_calls": null,
+  "verification_calls": null,
+  "verification_usage": null,
+  "corpus_id": null,
+  "index_id": null,
+  "retained_claim_count": 0,
+  "claim_verification": null,
+  "structural_checks_passed": false,
+  "semantic_accuracy_verified": false,
+  "limitation": "One development smoke case; the rule checks named-method attribution only, not entailment or all source coverage.",
+  "blocker": {
+    "observed_processor": "100% CPU",
+    "nvidia_diagnostics": "GPU not accessible; power/GPU-mode confirmation requested"
+  },
+  "route_smoke": {
+    "health_status": "ready",
+    "new_route_present": true,
+    "no_evidence_http_status": 200,
+    "answer_status": "insufficient_evidence",
+    "generation_calls": 0,
+    "note": "Route/readiness check only; the fresh real generation attempt above remains failed"
+  }
+}

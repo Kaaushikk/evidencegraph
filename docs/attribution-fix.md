@@ -53,10 +53,13 @@ explicitly naming ReAct. This conservative loss of coverage is reported openly. 
 1, 2, 3 and 6 remain. See `attribution-regression.json`; full local responses remain
 under ignored `data/local-runtime/`.
 
-The fresh `/ask/verified` generation smoke attempt returned HTTP 504 while Ollama
-reported 100% CPU and NVIDIA diagnostics could not access the GPU. This is recorded
-in `attribution-integration-results.json`; it is not a passed live-generation result.
-The deterministic frozen-case check and automated tests do not depend on GPU state.
+The initial `/ask/verified` generation smoke attempt returned HTTP 504 while Ollama
+reported 100% CPU and NVIDIA diagnostics could not access the GPU. That failed attempt
+is retained in `attribution-integration-cpu-attempt.json`. Later on December 10, GPU
+access was restored and Ollama restarted. The real HTTP retry passed with the model
+fully on GPU, one generation call, zero extra verification model calls, and claims
+4/5 withheld. The latest result is `attribution-integration-results.json`. This clears
+the hardware/live-smoke blocker, not the guard's stated semantic limitations.
 
 This guard does **not** prove entailment, resolve every baseline alias, understand all
 combined-method roles, verify negation, or assess experimental scope. An anchored claim

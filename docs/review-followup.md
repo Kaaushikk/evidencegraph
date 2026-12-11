@@ -22,7 +22,7 @@ Revised expected answer:
 
 Source evidence:
 - react, PDF page 3: https://arxiv.org/pdf/2210.03629v3#page=3
-> we alternate the generation of thoughts and actions so that the task-solving trajectory consists of multiple thought-action-observation steps.
+> For the tasks where reasoning is of primary importance (Figure 1(1)), we alternate the generation of thoughts and actions so that the task-solving trajectory consists of multiple thought-action-observation steps.
 
 - reflexion, PDF page 1: https://arxiv.org/pdf/2303.11366v4#page=1
 > We propose Reflexion, a novel framework to reinforce language agents not by updating weights, but instead through linguistic feedback. Concretely, Reflexion agents verbally reflect on task feedback signals, then maintain their own reflective text in an episodic memory buffer to induce better decision-making in subsequent trials.
@@ -57,7 +57,7 @@ Source evidence:
 > for multi-step reasoning, retrieval can help guide the next reasoning step, which in turn can inform what to retrieve next.
 
 - react, PDF page 3: https://arxiv.org/pdf/2210.03629v3#page=3
-> we alternate the generation of thoughts and actions so that the task-solving trajectory consists of multiple thought-action-observation steps.
+Use the shared ReAct page-3 excerpt shown under dev-11 above.
 
 - react, PDF page 1: https://arxiv.org/pdf/2210.03629v3#page=1
 > actions allow it to interface with and gather additional information from external sources such as knowledge bases or environments.

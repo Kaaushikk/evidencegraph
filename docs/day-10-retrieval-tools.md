@@ -94,5 +94,7 @@ zero generation calls. No raw paper text is committed in the report.
 
 These checks verify tool behavior and provenance, not retrieval quality or answer
 accuracy. The prior three answer-key revisions still await human confirmation. The
-fresh attribution-mode generation check remains blocked by unavailable GPU access.
+earlier attribution-mode GPU blocker was subsequently cleared: the December 10 real
+HTTP retry passed with the model fully on GPU. Semantic limitations remain documented
+in the separate attribution report.
 Next scheduled milestone: Day 11 evidence coverage and gap assessment.
