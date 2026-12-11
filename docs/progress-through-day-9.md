@@ -64,3 +64,15 @@ whose quote uses an ambiguous baseline alias. It does not establish general sema
 accuracy. A fresh local generation check timed out after Ollama reverted to CPU-only;
 that failed check is saved rather than marked passed. Full model-independent semantic
 verification and Day 10's typed retrieval tools are not claimed by this correction work.
+
+### December 10 scheduled milestone: retrieval tools
+
+Day 10's four typed tools are now implemented: semantic, keyword, hybrid search and
+fetch_passage. Inputs, results/errors, source identities and budget counters are logged
+in inspectable run snapshots. All eight real local-service smoke checks passed without
+generation, and the full suite passes 185 tests. See `day-10-retrieval-tools.md` and
+`day-10-tools-results.json`. This supersedes the earlier note that tools were unfinished.
+
+The tools are manually callable over a planned run; automatic graph routing, gap
+assessment and re-search are still upcoming. The GPU-dependent generation retry and
+human confirmation of the three revised answer keys remain separate open items.

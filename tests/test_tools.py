@@ -1,0 +1,337 @@
+import hashlib
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from unittest.mock import MagicMock
+from uuid import uuid4
+
+import pytest
+from fastapi.testclient import TestClient
+from pydantic import TypeAdapter, ValidationError
+from qdrant_client import QdrantClient
+from test_retrieval import FakeEncoder, passage
+
+from backend.agents.models import ResearchRequest, RunLimits
+from backend.agents.service import PlanningService, ResearchRunError
+from backend.config import Settings
+from backend.ingestion.pipeline import json_text, jsonl_text
+from backend.main import create_app
+from backend.retrieval.index import build_index
+from backend.retrieval.models import SearchUnavailable
+from backend.retrieval.service import SearchEngine
+from backend.tools.models import (
+    FetchArguments,
+    FetchPassageCall,
+    HybridSearchCall,
+    KeywordSearchCall,
+    SearchArguments,
+    SemanticSearchCall,
+    ToolCall,
+    ToolRecord,
+)
+from backend.tools.service import RetrievalTools
+
+
+def write_corpus(tmp_path):
+    rows = [
+        passage(),
+        passage("dense", "dense retrieval passage representations for question answering"),
+    ]
+    rows = [
+        row.model_copy(
+            update={"passage_id": "passage-" + hashlib.sha256(row.text.encode()).hexdigest()}
+        )
+        for row in rows
+    ]
+    payloads = {
+        "documents.jsonl": "",
+        "pages.jsonl": "",
+        "passages.jsonl": jsonl_text([row.model_dump() for row in rows]),
+    }
+    pipeline = {"version": "tools-fixture"}
+    corpus_id = hashlib.sha256(
+        (json_text(pipeline) + "".join(payloads.values())).encode()
+    ).hexdigest()
+    root = tmp_path / "corpus"
+    snapshot = root / corpus_id
+    snapshot.mkdir(parents=True)
+    for name, text in payloads.items():
+        (snapshot / name).write_text(text, encoding="utf-8", newline="\n")
+    (snapshot / "report.json").write_text(json_text({"pipeline": pipeline}), encoding="utf-8")
+    (root / "current.json").write_text(json_text({"corpus_id": corpus_id, "snapshot": corpus_id}))
+    return root, rows, snapshot
+
+
+@pytest.fixture
+def local_tools(tmp_path):
+    root, rows, snapshot = write_corpus(tmp_path)
+    client = QdrantClient(":memory:")
+    encoder = FakeEncoder()
+    output = tmp_path / "index"
+    build_index(client, encoder, root, output)
+    settings = Settings(_env_file=None, corpus_dir=root, retrieval_dir=output)
+    engine = SearchEngine(settings, client=client, encoder=encoder)
+    tools = RetrievalTools(lambda: engine, settings)
+    yield tools, engine, rows, snapshot, settings
+    engine.close()
+
+
+@pytest.mark.parametrize(
+    "call_type,mode",
+    [
+        (SemanticSearchCall, "dense"),
+        (KeywordSearchCall, "keyword"),
+        (HybridSearchCall, "hybrid"),
+    ],
+)
+def test_search_tools_select_their_fixed_mode_and_return_source_ids(local_tools, call_type, mode):
+    tools, _, _, _, _ = local_tools
+    name = {"dense": "semantic_search", "keyword": "keyword_search", "hybrid": "hybrid_search"}[
+        mode
+    ]
+    record = tools.execute(call_type(tool=name, arguments=SearchArguments(query="feedback")))
+    assert record.status == "ok" and record.search_result.mode == mode
+    assert record.search_result.hits[0].passage_id.startswith("passage-")
+    assert record.search_result.hits[0].pdf_url.endswith("#page=2")
+    assert record.generation_calls == 0
+    assert ToolRecord.model_validate_json(record.model_dump_json()) == record
+
+
+def test_keyword_tool_never_loads_dense_encoder(local_tools):
+    tools, engine, _, _, _ = local_tools
+    engine._encoder = None
+    result = tools.execute(
+        KeywordSearchCall(tool="keyword_search", arguments=SearchArguments(query="feedback"))
+    )
+    assert result.status == "ok" and engine._encoder is None
+
+
+def test_search_and_fetch_round_trip_keeps_full_parent_and_cache_isolation(local_tools):
+    tools, _, rows, _, _ = local_tools
+    result = tools.execute(
+        HybridSearchCall(tool="hybrid_search", arguments=SearchArguments(query="feedback"))
+    )
+    hit = result.search_result.hits[0]
+    call = FetchPassageCall(
+        tool="fetch_passage", arguments=FetchArguments(passage_id=hit.passage_id)
+    )
+    fetched = tools.execute(call)
+    assert fetched.passage_result.passage == rows[0]
+    assert fetched.passage_result.corpus_id == result.search_result.corpus_id
+    assert fetched.passage_result.index_id == result.search_result.index_id
+    fetched.passage_result.passage.text = "Mutated consumer copy"
+    assert tools.execute(call).passage_result.passage.text == rows[0].text
+
+
+def test_missing_passage_empty_keyword_and_oversized_query_are_distinct(local_tools):
+    tools, _, _, _, _ = local_tools
+    missing = tools.execute(
+        FetchPassageCall(
+            tool="fetch_passage", arguments=FetchArguments(passage_id="passage-" + "0" * 64)
+        )
+    )
+    assert missing.error.code == "not_found" and missing.error.http_status == 404
+    empty = tools.execute(
+        KeywordSearchCall(tool="keyword_search", arguments=SearchArguments(query="zzunknown"))
+    )
+    assert empty.status == "ok" and empty.search_result.hits == []
+    oversized = tools.execute(
+        SemanticSearchCall(tool="semantic_search", arguments=SearchArguments(query="word " * 8))
+    )
+    assert oversized.error.code == "invalid_query" and oversized.error.http_status == 422
+
+
+def test_bad_snapshot_checksum_and_pinned_index_mismatch_fail_closed(local_tools):
+    tools, engine, rows, snapshot, _ = local_tools
+    (snapshot / "passages.jsonl").write_text("tampered", encoding="utf-8")
+    fetch = tools.execute(
+        FetchPassageCall(
+            tool="fetch_passage", arguments=FetchArguments(passage_id=rows[0].passage_id)
+        )
+    )
+    assert fetch.error.code == "corpus_unavailable"
+    call = KeywordSearchCall(tool="keyword_search", arguments=SearchArguments(query="feedback"))
+    engine.search = MagicMock()
+    mismatch = tools.execute(call, index_id="f" * 64)
+    assert mismatch.error.code == "corpus_mismatch"
+    engine.search.assert_not_called()
+
+
+def test_backend_errors_are_sanitized(local_tools):
+    tools, engine, _, _, _ = local_tools
+    engine.search = MagicMock(side_effect=RuntimeError("secret-key postgres://private-password"))
+    record = tools.execute(
+        KeywordSearchCall(tool="keyword_search", arguments=SearchArguments(query="feedback"))
+    )
+    assert record.error.code == "internal_error"
+    assert "secret" not in record.model_dump_json() and "password" not in record.model_dump_json()
+
+
+def test_search_startup_failure_is_logged_in_the_run(local_tools):
+    _, _, _, _, settings = local_tools
+    tools = RetrievalTools(
+        MagicMock(side_effect=SearchUnavailable("private-backend-body")), settings
+    )
+    planner, run = offline_run(settings)
+    call = KeywordSearchCall(tool="keyword_search", arguments=SearchArguments(query="feedback"))
+    record = planner.execute_tool(run.run_id, call, tools)
+    assert record.error.code == "search_unavailable" and record.error.http_status == 503
+    state = planner.snapshots(run.run_id)[-1]
+    assert state.search_calls == state.tool_calls == 1 and len(state.search_history) == 1
+    assert "private" not in state.model_dump_json()
+
+
+def test_index_change_cannot_mix_sources_in_one_run(local_tools):
+    tools, engine, _, _, settings = local_tools
+    planner, run = offline_run(settings)
+    call = KeywordSearchCall(tool="keyword_search", arguments=SearchArguments(query="feedback"))
+    first = planner.execute_tool(run.run_id, call, tools)
+    pinned = first.search_result.index_id
+    engine.report["index_id"] = "f" * 64
+    second = planner.execute_tool(run.run_id, call, tools)
+    assert second.error.code == "corpus_mismatch"
+    assert planner.snapshots(run.run_id)[-1].index_id == pinned
+
+
+def test_elapsed_time_accounting_prevents_followup_calls_after_budget(local_tools):
+    tools, _, _, _, settings = local_tools
+    planner, run = offline_run(settings, max_wall_seconds=1)
+    call = KeywordSearchCall(tool="keyword_search", arguments=SearchArguments(query="feedback"))
+    record = tools.execute(call)
+    record.elapsed_seconds = 2
+    mocked = MagicMock()
+    mocked.execute.return_value = record
+    planner.execute_tool(run.run_id, call, mocked)
+    state = planner.snapshots(run.run_id)[-1]
+    assert state.remaining_budget.wall_seconds == 0
+    with pytest.raises(ResearchRunError) as exc:
+        planner.execute_tool(run.run_id, call, mocked)
+    assert exc.value.status_code == 429 and mocked.execute.call_count == 1
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        {"tool": "shell", "arguments": {"command": "echo bad"}},
+        {"tool": "fetch_passage", "arguments": {"passage_id": "../../.env"}},
+        {"tool": "fetch_passage", "arguments": {"passage_id": "https://example.com/paper"}},
+        {"tool": "hybrid_search", "arguments": {"query": "feedback", "mode": "keyword"}},
+        {"tool": "semantic_search", "arguments": {"query": " "}},
+        {"tool": "keyword_search", "arguments": {"query": "feedback", "top_k": 11}},
+        {"tool": "hybrid_search", "arguments": {"query": "feedback", "document_id": "../bad"}},
+    ],
+)
+def test_arbitrary_actions_paths_and_extra_arguments_are_not_tool_calls(raw):
+    with pytest.raises(ValidationError):
+        TypeAdapter(ToolCall).validate_python(raw)
+
+
+def offline_run(settings, **limits):
+    planner = PlanningService(settings)
+    state = planner.plan(
+        ResearchRequest(
+            question="How does feedback work?",
+            planner_mode="single_question",
+            limits=RunLimits(**limits),
+        )
+    )
+    return planner, state
+
+
+def test_run_state_records_tools_source_ids_counters_and_errors(local_tools):
+    tools, _, rows, _, settings = local_tools
+    planner, run = offline_run(settings)
+    call = KeywordSearchCall(tool="keyword_search", arguments=SearchArguments(query="feedback"))
+    record = planner.execute_tool(run.run_id, call, tools)
+    state = planner.snapshots(run.run_id)[-1]
+    assert state.status == "researching" and state.search_calls == state.tool_calls == 1
+    assert state.remaining_budget.search_calls == 7 and state.remaining_budget.tool_calls == 15
+    assert state.retrieved_passage_ids == [rows[0].passage_id]
+    assert state.trace[-1].call_id == record.call_id
+    assert state.corpus_id == record.search_result.corpus_id
+    record.search_result.hits[0].text = "Changed returned record"
+    assert (
+        planner.snapshots(run.run_id)[-1].tool_history[0].search_result.hits[0].text
+        != "Changed returned record"
+    )
+    missing = FetchPassageCall(
+        tool="fetch_passage", arguments=FetchArguments(passage_id="passage-" + "0" * 64)
+    )
+    failed = planner.execute_tool(run.run_id, missing, tools)
+    state = planner.snapshots(run.run_id)[-1]
+    assert failed.error.code == "not_found" and state.tool_calls == 2 and state.search_calls == 1
+    assert state.tool_errors and state.trace[-1].outcome == "error"
+    assert state.model_calls == 0
+
+
+def test_search_budget_blocks_search_but_allows_fetch_within_total_budget(local_tools):
+    tools, _, rows, _, settings = local_tools
+    planner, run = offline_run(settings, max_search_calls=1, max_tool_calls=3)
+    call = KeywordSearchCall(tool="keyword_search", arguments=SearchArguments(query="feedback"))
+    planner.execute_tool(run.run_id, call, tools)
+    denied = planner.execute_tool(run.run_id, call, tools)
+    assert denied.error.code == "budget_exhausted"
+    fetched = planner.execute_tool(
+        run.run_id,
+        FetchPassageCall(
+            tool="fetch_passage", arguments=FetchArguments(passage_id=rows[0].passage_id)
+        ),
+        tools,
+    )
+    assert fetched.status == "ok"
+    state = planner.snapshots(run.run_id)[-1]
+    assert state.tool_calls == 3 and state.search_calls == 1
+    with pytest.raises(ResearchRunError) as exc:
+        planner.execute_tool(run.run_id, call, tools)
+    assert exc.value.status_code == 429
+    assert len(planner.snapshots(run.run_id)) == 6  # Three graph snapshots plus three tool results.
+
+
+def test_concurrent_calls_cannot_overspend_run_budget(local_tools):
+    tools, _, _, _, settings = local_tools
+    planner, run = offline_run(settings, max_tool_calls=1)
+    call = KeywordSearchCall(tool="keyword_search", arguments=SearchArguments(query="feedback"))
+
+    def execute():
+        try:
+            return planner.execute_tool(run.run_id, call, tools).status
+        except ResearchRunError as exc:
+            return exc.status_code
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = list(pool.map(lambda _: execute(), range(2)))
+    assert Counter(results) == Counter({"ok": 1, 429: 1})
+    assert planner.snapshots(run.run_id)[-1].tool_calls == 1
+
+
+def test_unknown_and_blocked_runs_do_not_execute_tools(local_tools):
+    _, _, _, _, settings = local_tools
+    planner = PlanningService(Settings(_env_file=None, openai_api_key=None))
+    tools = MagicMock()
+    call = KeywordSearchCall(tool="keyword_search", arguments=SearchArguments(query="feedback"))
+    with pytest.raises(ResearchRunError) as exc:
+        planner.execute_tool(uuid4(), call, tools)
+    assert exc.value.status_code == 404
+    blocked = planner.plan(ResearchRequest(question="Feedback?"))
+    with pytest.raises(ResearchRunError) as exc:
+        planner.execute_tool(blocked.run_id, call, tools)
+    assert exc.value.status_code == 409
+    tools.execute.assert_not_called()
+
+
+def test_tool_api_logs_success_failure_and_rejects_invalid_inputs(local_tools, monkeypatch):
+    _, engine, _, _, settings = local_tools
+    monkeypatch.setattr("backend.main.SearchEngine", MagicMock(return_value=engine))
+    with TestClient(create_app(settings)) as client:
+        run = client.post(
+            "/research/plan", json={"question": "Feedback?", "planner_mode": "single_question"}
+        ).json()
+        url = f"/research/runs/{run['run_id']}/tools"
+        call = {"tool": "hybrid_search", "arguments": {"query": "feedback"}}
+        assert client.post(url, json=call).status_code == 200
+        missing = {"tool": "fetch_passage", "arguments": {"passage_id": "passage-" + "0" * 64}}
+        assert client.post(url, json=missing).status_code == 404
+        assert client.post(url, json={"tool": "shell", "arguments": {}}).status_code == 422
+        history = client.get(f"/research/runs/{run['run_id']}").json()
+        assert history[-1]["tool_calls"] == 2
+        assert [item["status"] for item in history[-1]["tool_history"]] == ["ok", "error"]
+        assert client.post(f"/research/runs/{uuid4()}/tools", json=call).status_code == 404

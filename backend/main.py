@@ -8,7 +8,7 @@ from uuid import UUID
 from fastapi import FastAPI, HTTPException, Response
 
 from backend.agents.models import ResearchRequest, ResearchState
-from backend.agents.service import PlanningService
+from backend.agents.service import PlanningService, ResearchRunError
 from backend.answers.models import (
     AnswerResponse,
     AskRequest,
@@ -20,6 +20,8 @@ from backend.config import Settings
 from backend.health import HealthReport, check_services
 from backend.retrieval.models import SearchRequest, SearchResponse, SearchUnavailable
 from backend.retrieval.service import SearchEngine
+from backend.tools.models import ToolCall, ToolRecord
+from backend.tools.service import RetrievalTools
 
 logger = logging.getLogger(__name__)
 
@@ -39,7 +41,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(
         title="EvidenceGraph",
         version="0.1.0",
-        description="Evidence-grounded search, cited answers, and structured research plans.",
+        description="Evidence-grounded search, cited answers, plans and typed retrieval tools.",
         lifespan=lifespan,
     )
     app.state.search_engine = None
@@ -65,6 +67,20 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             if app.state.search_engine is None:
                 app.state.search_engine = SearchEngine(settings)
         return app.state.search_engine
+
+    app.state.retrieval_tools = RetrievalTools(get_search_engine, settings)
+
+    @app.post("/research/runs/{run_id}/tools", response_model=ToolRecord, tags=["research"])
+    def execute_research_tool(run_id: UUID, call: ToolCall, response: Response) -> ToolRecord:
+        try:
+            record = app.state.planning_service.execute_tool(
+                run_id, call, app.state.retrieval_tools
+            )
+        except ResearchRunError as exc:
+            raise HTTPException(exc.status_code, str(exc)) from exc
+        if record.error:
+            response.status_code = record.error.http_status
+        return record
 
     @app.get("/health/live", tags=["health"])
     async def liveness() -> dict[str, str]:

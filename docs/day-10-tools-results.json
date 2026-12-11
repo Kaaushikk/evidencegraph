@@ -1,0 +1,132 @@
+{
+  "checked_at": "2026-12-10T21:25:06.620557-08:00",
+  "checks": [
+    {
+      "id": "local_services",
+      "passed": true
+    },
+    {
+      "id": "semantic_search",
+      "passed": true
+    },
+    {
+      "id": "keyword_search",
+      "passed": true
+    },
+    {
+      "id": "hybrid_search",
+      "passed": true
+    },
+    {
+      "id": "fetch_round_trip",
+      "passed": true
+    },
+    {
+      "id": "missing_passage_logged",
+      "passed": true
+    },
+    {
+      "id": "unknown_tool_rejected",
+      "passed": true
+    },
+    {
+      "id": "run_history_and_counters",
+      "passed": true
+    }
+  ],
+  "fetch": {
+    "call_id": "3831f60f-17ac-4156-9bf7-04801d883bba",
+    "document_id": "reflexion",
+    "page_number": 5,
+    "passage_id": "passage-db0241708fc6418cdc6398f24b96d86dd7dccd4fc9b37980340e256d3c2679c0",
+    "source_url": "https://arxiv.org/abs/2303.11366v4"
+  },
+  "final_run": {
+    "corpus_id": "10f64ccac63037d47b182f54a174aa378847d1a44b5543380ce692eda5d86b18",
+    "index_id": "d6c522bc6d3d08312f5209922b2fcc9ad829076b82730d7bbbf5136b5c0039d9",
+    "model_calls": 0,
+    "remaining_budget": {
+      "model_calls": 6,
+      "output_tokens": 12000,
+      "retrieval_rounds": 3,
+      "search_calls": 5,
+      "tool_calls": 3,
+      "wall_seconds": 266.5780000000086
+    },
+    "run_id": "8f0cddc9-37a0-4661-ac42-b40b46acd408",
+    "search_calls": 3,
+    "status": "researching",
+    "tool_calls": 5,
+    "tool_errors": [
+      "fetch_passage: Passage ID is not in the indexed corpus"
+    ]
+  },
+  "generation_calls": 0,
+  "limitations": [
+    "Process-local RAM history",
+    "Manual tools, no autonomous routing",
+    "No evidence sufficiency or semantic verification measured"
+  ],
+  "passed": true,
+  "purpose": "Real local tool/API/provenance smoke check, not answer accuracy",
+  "search_tools": [
+    {
+      "call_id": "d128ef2e-9477-49ca-938d-8729439b9b6a",
+      "corpus_id": "10f64ccac63037d47b182f54a174aa378847d1a44b5543380ce692eda5d86b18",
+      "elapsed_seconds": 33.17200000002049,
+      "http_status": 200,
+      "index_id": "d6c522bc6d3d08312f5209922b2fcc9ad829076b82730d7bbbf5136b5c0039d9",
+      "mode": "dense",
+      "passage_ids": [
+        "passage-db0241708fc6418cdc6398f24b96d86dd7dccd4fc9b37980340e256d3c2679c0",
+        "passage-efdba9d6348713ecf00d33264919bfb2a86672e3c0fb569bcb5349b9e37e066b",
+        "passage-2e7ee652483ee3d61a31b5d4ac1c0e451e3f989e689c6f7dfc5c3c8ad3364536",
+        "passage-a2241e5ee58926d767ee7f50d5337a83ce283bd341d5ecdb1748649ee2277144",
+        "passage-70718f3ab84d522cc3a89f1c65bd9cbd5f8bf4baa14b44e259f1576220c01519"
+      ],
+      "tool": "semantic_search"
+    },
+    {
+      "call_id": "5b34fd12-5244-445b-b0db-8a997b154b3b",
+      "corpus_id": "10f64ccac63037d47b182f54a174aa378847d1a44b5543380ce692eda5d86b18",
+      "elapsed_seconds": 0.046999999991385266,
+      "http_status": 200,
+      "index_id": "d6c522bc6d3d08312f5209922b2fcc9ad829076b82730d7bbbf5136b5c0039d9",
+      "mode": "keyword",
+      "passage_ids": [
+        "passage-db0241708fc6418cdc6398f24b96d86dd7dccd4fc9b37980340e256d3c2679c0",
+        "passage-2e7ee652483ee3d61a31b5d4ac1c0e451e3f989e689c6f7dfc5c3c8ad3364536",
+        "passage-efdba9d6348713ecf00d33264919bfb2a86672e3c0fb569bcb5349b9e37e066b",
+        "passage-a2241e5ee58926d767ee7f50d5337a83ce283bd341d5ecdb1748649ee2277144",
+        "passage-66e04649d74f83e37ddf69c55f1565bdd86bbd54959560176c990e27f6ac097d"
+      ],
+      "tool": "keyword_search"
+    },
+    {
+      "call_id": "6c51251d-e0a6-4160-a199-82a26e4ba082",
+      "corpus_id": "10f64ccac63037d47b182f54a174aa378847d1a44b5543380ce692eda5d86b18",
+      "elapsed_seconds": 0.046999999991385266,
+      "http_status": 200,
+      "index_id": "d6c522bc6d3d08312f5209922b2fcc9ad829076b82730d7bbbf5136b5c0039d9",
+      "mode": "hybrid",
+      "passage_ids": [
+        "passage-db0241708fc6418cdc6398f24b96d86dd7dccd4fc9b37980340e256d3c2679c0",
+        "passage-2e7ee652483ee3d61a31b5d4ac1c0e451e3f989e689c6f7dfc5c3c8ad3364536",
+        "passage-a2241e5ee58926d767ee7f50d5337a83ce283bd341d5ecdb1748649ee2277144",
+        "passage-efdba9d6348713ecf00d33264919bfb2a86672e3c0fb569bcb5349b9e37e066b",
+        "passage-66e04649d74f83e37ddf69c55f1565bdd86bbd54959560176c990e27f6ac097d"
+      ],
+      "tool": "hybrid_search"
+    }
+  ],
+  "running_backend_http_check": {
+    "passed": true,
+    "run_id": "9a9e3b99-c0b3-4f65-977e-eb38e934c1ca",
+    "keyword_http_status": 200,
+    "fetch_http_status": 200,
+    "tool_calls": 2,
+    "search_calls": 1,
+    "generation_calls": 0,
+    "note": "Real HTTP against restarted backend on port 8013"
+  }
+}

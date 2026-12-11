@@ -130,6 +130,16 @@ def test_missing_key_blocked_without_model_call():
     assert result.model_calls == 0
 
 
+def test_planner_respects_total_tool_budget_as_well_as_search_budget():
+    service, generator, _ = fake_service()
+    result = service.plan(
+        ResearchRequest(question="Compare feedback", limits=RunLimits(max_tool_calls=1))
+    )
+    assert result.status == "blocked" and result.error_status_code == 422
+    assert json.loads(generator.generate_structured.call_args.args[1])["max_search_calls"] == 1
+    assert result.remaining_budget.tool_calls == 1
+
+
 def test_wall_budget_blocks_completed_but_late_plan(monkeypatch):
     clock = iter([0, 0, 2, 2])
     monkeypatch.setattr("backend.agents.service.monotonic", lambda: next(clock))

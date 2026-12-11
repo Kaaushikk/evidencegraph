@@ -6,6 +6,7 @@ from uuid import UUID, uuid4
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from backend.answers.models import AnswerResponse, TokenUsage
+from backend.tools.models import ToolRecord
 
 
 class StrictModel(BaseModel):
@@ -44,6 +45,7 @@ class ResearchPlan(StrictModel):
 
 
 class RunLimits(StrictModel):
+    max_tool_calls: int = Field(default=16, ge=1, le=16)
     max_search_calls: int = Field(default=8, ge=1, le=8)
     max_retrieval_rounds: int = Field(default=3, ge=1, le=3)
     max_model_calls: int = Field(default=6, ge=1, le=6)
@@ -58,6 +60,7 @@ class ResearchRequest(StrictModel):
 
 
 class RemainingBudget(StrictModel):
+    tool_calls: int = Field(default=16, ge=0)
     search_calls: int = Field(ge=0)
     retrieval_rounds: int = Field(ge=0)
     model_calls: int = Field(ge=0)
@@ -79,16 +82,21 @@ class EvidenceAssessment(StrictModel):
 
 
 class TraceEvent(StrictModel):
-    node: Literal["initialize", "plan"]
-    outcome: Literal["ready", "planned", "blocked"]
+    node: Literal["initialize", "plan", "tool"]
+    outcome: Literal["ready", "planned", "blocked", "ok", "error"]
     detail: str
+    call_id: UUID | None = None
 
 
 class ResearchState(ResearchRequest):
     run_id: UUID = Field(default_factory=uuid4)
-    status: Literal["created", "ready", "planned", "blocked"] = "created"
+    status: Literal["created", "ready", "planned", "researching", "blocked"] = "created"
     research_plan: ResearchPlan | None = None
     search_history: list[SearchRecord] = Field(default_factory=list)
+    tool_history: list[ToolRecord] = Field(default_factory=list, max_length=16)
+    tool_calls: int = Field(default=0, ge=0)
+    corpus_id: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    index_id: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
     retrieved_passage_ids: list[str] = Field(default_factory=list)
     evidence_assessment: EvidenceAssessment | None = None
     retrieval_rounds: int = Field(default=0, ge=0)
@@ -106,8 +114,12 @@ class ResearchState(ResearchRequest):
 
     @model_validator(mode="after")
     def consistent_status(self):
-        if self.status == "planned" and self.research_plan is None:
+        if self.status in {"planned", "researching"} and self.research_plan is None:
             raise ValueError("A planned run needs a plan")
+        if self.tool_calls > self.limits.max_tool_calls or self.tool_calls != len(
+            self.tool_history
+        ):
+            raise ValueError("Tool-call count must match bounded tool history")
         if self.search_calls > self.limits.max_search_calls:
             raise ValueError("Search-call limit exceeded")
         if self.retrieval_rounds > self.limits.max_retrieval_rounds:

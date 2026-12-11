@@ -2,11 +2,12 @@
 
 An evidence-grounded research assistant with adaptive retrieval and claim verification.
 
-**Current milestone: Day 9 — typed LangGraph state and structured planning.** The active
+**Current milestone: Day 10 — typed retrieval tools and logged research actions.** The active
 corpus contains 30 papers, 571 pages, 2,309 passages and 3,755 search windows. Ingestion,
 dense/keyword/hybrid retrieval, cited baseline answers, and the planning API are implemented.
 Local generation is available through Ollama/Qwen3.5 9B without API credit.
-Retrieval tools, evidence assessment and bounded re-search are Days 10–14.
+The four retrieval tools are implemented and tested. Evidence assessment and autonomous
+re-search routing remain Days 11–14 work.
 See the [date-wise completion record](docs/progress-through-day-9.md).
 
 ## Local setup (Windows PowerShell)
@@ -295,3 +296,25 @@ baseline. Despite the route name, this is **not** semantic entailment verificati
 anchored claims can still be wrong, and valid but ambiguously cited claims can be
 withheld. On the reviewed sample it withholds the known bad claim 4 and also supported
 claim 5. See [the implementation, experiments and limits](docs/attribution-fix.md).
+
+## Research retrieval tools
+
+An existing planned run can execute `semantic_search`, `keyword_search`, `hybrid_search`
+and `fetch_passage` through `POST /research/runs/{run_id}/tools`. Tool inputs and outputs
+are typed; source IDs, input arguments, results/errors and counters are saved in the
+run's inspectable RAM history. Tools never generate answers or call a hosted LLM.
+
+```powershell
+$body = @{ question = "How do agents use feedback?"; planner_mode = "single_question" } | ConvertTo-Json
+$run = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8013/research/plan -ContentType application/json -Body $body
+$body = @{ tool = "hybrid_search"; arguments = @{ query = "Reflexion feedback memory"; top_k = 5 } } | ConvertTo-Json -Depth 3
+$result = Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8013/research/runs/$($run.run_id)/tools" -ContentType application/json -Body $body
+$body = @{ tool = "fetch_passage"; arguments = @{ passage_id = $result.search_result.hits[0].passage_id } } | ConvertTo-Json -Depth 3
+Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8013/research/runs/$($run.run_id)/tools" -ContentType application/json -Body $body
+Invoke-RestMethod "http://127.0.0.1:8013/research/runs/$($run.run_id)"
+.\.venv\Scripts\python -m evaluations.run_tools
+```
+
+This is manual tool execution over a planned state, not autonomous execution of the
+research plan. See [the Day 10 guide](docs/day-10-retrieval-tools.md) for budgets,
+logging, error semantics and the measured local-service smoke check.
