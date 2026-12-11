@@ -243,14 +243,16 @@
     }
   ],
   "followup": {
-    "status": "revisions_prepared_pending_user_review",
+    "status": "human_approved_with_caveats",
+    "reviewed_on": "2026-12-10",
     "case_ids": [
       "dev-11",
       "dev-14",
       "dev-15"
     ],
-    "candidate_dataset": "evaluations/development-expanded-v2-candidate.json",
-    "candidate_sha256": "609abf15a2d8dfc23ee012bd89c1e26975dae10737ce663c2602c52750fb4d96",
-    "copy_ready_prompt": "docs/review-followup.md"
+    "approved_dataset": "evaluations/development-expanded-v2.json",
+    "approved_sha256": "13f6b9ab6f44817197e81554ef94ab217586f055e7bb40899a42f0cae34e28f5",
+    "review_record": "evaluations/review-followup.json",
+    "historical_scope": "This file records original v1 judgments; those judgments and counts remain unchanged. Revisions are resolved in the separately approved v2."
   }
 }

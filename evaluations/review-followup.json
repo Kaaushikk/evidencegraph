@@ -1,30 +1,35 @@
 {
   "prepared_on": "2026-12-10",
-  "status": "pending_user_review",
-  "dataset": "evaluations/development-expanded-v2-candidate.json",
+  "status": "human_approved_with_caveats",
+  "dataset": "evaluations/development-expanded-v2.json",
   "cases": [
     {
       "id": "dev-11",
       "question": "How do ReAct's thought-action-observation trajectories differ from Reflexion's use of feedback across attempts?",
       "revised_expected_answer": [
         "On reasoning-focused tasks, ReAct interleaves thoughts, actions and observations within a task-solving trajectory.",
-        "Reflexion keeps reflective feedback in episodic memory to influence subsequent trials without updating model weights.",
-        "The contrast is between within-trajectory step structure and feedback carried across trials; these mechanisms are not mutually exclusive, and the excerpt does not establish that ReAct lacks other forms of adaptation."
+        "Reflexion stores its own reflective text, produced by reflecting on task feedback signals, in episodic memory to influence subsequent trials without updating model weights.",
+        "These excerpts describe within-trajectory step structure and feedback carried across trials. They do not say that one mechanism rules out the other or establish that ReAct lacks other forms of adaptation."
       ],
       "evidence": [
         {
           "group_id": "react",
+          "passage_id": "passage-c37378cd3611f0422a6796dfa6d47e45bb3b64d8d3fbb0b322e2ca7eb9bcf1dc",
           "document_id": "react",
           "page_number": 3,
-          "url": "https://arxiv.org/pdf/2210.03629v3#page=3"
+          "char_start": 4828,
+          "char_end": 4970
         },
         {
           "group_id": "reflexion",
+          "passage_id": "passage-efdba9d6348713ecf00d33264919bfb2a86672e3c0fb569bcb5349b9e37e066b",
           "document_id": "reflexion",
           "page_number": 1,
-          "url": "https://arxiv.org/pdf/2303.11366v4#page=1"
+          "char_start": 823,
+          "char_end": 1153
         }
-      ]
+      ],
+      "verdict": "supported_with_caveats"
     },
     {
       "id": "dev-14",
@@ -32,54 +37,81 @@
       "revised_expected_answer": [
         "FiD reports improvement as the number of retrieved passages increases in its experiments.",
         "Lost in the Middle reports that the investigated models often perform better with relevant information at the beginning or end than in the middle of long contexts.",
-        "Passage count and evidence position are different variables studied in different experimental setups. A passage-count gain does not establish position independence or a guarantee for every long-context model."
+        "Passage count and evidence position are different variables. A reported passage-count gain does not establish position independence or a guarantee for every long-context model; these excerpts do not establish how FiD behaves across evidence positions."
       ],
       "evidence": [
         {
           "group_id": "fid",
+          "passage_id": "passage-1e7e159425d0b8609c1fb34e6a59099780a5933d1fba375925372c5f7b46542b",
           "document_id": "fid",
           "page_number": 2,
-          "url": "https://arxiv.org/pdf/2007.01282v2#page=2"
+          "char_start": 432,
+          "char_end": 560
         },
         {
           "group_id": "lost",
+          "passage_id": "passage-0822429d2f0703d47057e9db33b992bd768b170aff3f9c051471bb94822a065c",
           "document_id": "lost-in-the-middle",
           "page_number": 1,
-          "url": "https://arxiv.org/pdf/2307.03172v3#page=1"
+          "char_start": 804,
+          "char_end": 1087
         }
-      ]
+      ],
+      "verdict": "supported_with_caveats"
     },
     {
       "id": "dev-15",
       "question": "How do IRCoT and ReAct each connect intermediate reasoning with information gathering?",
       "revised_expected_answer": [
-        "For multi-step reasoning, retrieval can guide the next reasoning step, which can inform what to retrieve next in IRCoT.",
-        "On reasoning-focused tasks, ReAct interleaves thoughts, actions and observations. Its actions can interface with and gather information from external sources such as knowledge bases or environments.",
-        "IRCoT explicitly connects reasoning with retrieval; ReAct connects reasoning with task-specific actions and observations. Not every ReAct action is a retrieval call."
+        "For multi-step question answering, IRCoT interleaves retrieval with chain-of-thought steps: reasoning guides retrieval, and retrieved results help improve reasoning.",
+        "ReAct interleaves reasoning traces with actions. Its reasoning traces help form, track, and update action plans and handle exceptions, while actions let it interface with and gather additional information from external sources.",
+        "Comparing these descriptions, IRCoT's excerpt describes a reasoning-retrieval loop; ReAct's excerpt describes reasoning interleaved with actions that gather external information. The excerpts do not establish which ReAct actions are retrieval calls."
       ],
       "evidence": [
         {
           "group_id": "ircot",
+          "passage_id": "passage-4d8fef5576ec6f895bc0271a9a44ab7284f6cbcf196dc8a6f33d2ad595721e58",
           "document_id": "ircot",
-          "page_number": 3,
-          "url": "https://arxiv.org/pdf/2212.10509v2#page=3"
+          "page_number": 1,
+          "char_start": 960,
+          "char_end": 1170
         },
         {
           "group_id": "react",
+          "passage_id": "passage-45e118365dbe4b0ec9591faf1b4db6a663b21e9a1b34430daec8623715dbdbd4",
           "document_id": "react",
-          "page_number": 3,
-          "url": "https://arxiv.org/pdf/2210.03629v3#page=3"
+          "page_number": 1,
+          "char_start": 856,
+          "char_end": 955
         },
         {
           "group_id": "react-interaction",
+          "passage_id": "passage-45e118365dbe4b0ec9591faf1b4db6a663b21e9a1b34430daec8623715dbdbd4",
           "document_id": "react",
           "page_number": 1,
-          "url": "https://arxiv.org/pdf/2210.03629v3#page=1"
+          "char_start": 963,
+          "char_end": 1094
         }
-      ]
+      ],
+      "verdict": "supported_with_caveats"
     }
   ],
   "evidence_text_location": "docs/review-followup.md",
-  "dataset_sha256": "609abf15a2d8dfc23ee012bd89c1e26975dae10737ce663c2602c52750fb4d96",
-  "prompt_sha256": "16fa4dff5cdfc88f82760129da657f698c29d369a80d98021a9aa84018be568a"
+  "dataset_sha256": "13f6b9ab6f44817197e81554ef94ab217586f055e7bb40899a42f0cae34e28f5",
+  "original_candidate": {
+    "path": "evaluations/development-expanded-v2-candidate.json",
+    "sha256": "609abf15a2d8dfc23ee012bd89c1e26975dae10737ce663c2602c52750fb4d96"
+  },
+  "reviewed_on": "2026-12-10",
+  "reviewer": "user",
+  "confirmation": "i agree with the reports",
+  "method": "User reviewed Claude and Gemini reports, including the second dev-15 review with stronger excerpts, and explicitly confirmed agreement. AI tools were consulted; user is the human reviewer.",
+  "scope": "User personally reviewed the 20-case batch with Claude and Gemini reports as consulted tools, then approved the three revised answers on 2026-12-10. Scope: supplied excerpts and stated abstention context; not full-paper, full-corpus absence, exhaustive alternatives, held-out evaluation, or generated-answer accuracy. Comparisons are analytical synthesis, not claims explicitly made by the papers. Original v1 labels, candidate and results remain preserved. Positive evidence spans for dev-15 now use direct method descriptions, rather than general rationale.",
+  "report_summary": {
+    "dev-11": "Both supported; clarify reflective text and limits of cross-method inference.",
+    "dev-14": "Both supported; distinguish passage count from position without claiming FiD position behavior.",
+    "dev-15": "Initial reports differed; after direct method excerpts both supported. Final wording includes multi-step QA scope, information gathering and reasoning-guided action planning."
+  },
+  "historical_prompt_sha256": "16fa4dff5cdfc88f82760129da657f698c29d369a80d98021a9aa84018be568a",
+  "prompt_sha256": "b2b482f5cc286fce041b8804ffbcd91b609f5cd31be36d9468ebf803f881da73"
 }

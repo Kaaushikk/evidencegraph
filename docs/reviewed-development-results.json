@@ -1,0 +1,4125 @@
+{
+  "annotation_notes": "User personally reviewed the 20-case batch with Claude and Gemini reports as consulted tools, then approved the three revised answers on 2026-12-10. Scope: supplied excerpts and stated abstention context; not full-paper, full-corpus absence, exhaustive alternatives, held-out evaluation, or generated-answer accuracy. Comparisons are analytical synthesis, not claims explicitly made by the papers. Original v1 labels, candidate and results remain preserved. Positive evidence spans for dev-15 now use direct method descriptions, rather than general rationale.",
+  "annotation_review": "human_reviewed_with_excerpt_scope_caveats",
+  "dataset_sha256": "13f6b9ab6f44817197e81554ef94ab217586f055e7bb40899a42f0cae34e28f5",
+  "dataset_version": "development-expanded-v2",
+  "generation_measured": false,
+  "index": {
+    "bm25": {
+      "average_length": 92.88122503328894,
+      "b": 0.75,
+      "document_count": 3755,
+      "k1": 1.2,
+      "lexicon_sha256": "9ef12e63366d1a7b218ba1411ac6ab3be96447a34ef962712060bb6150af1780",
+      "tokenizer": "nfkc-casefold-alnum-stopwords-v1",
+      "version": "bm25-v1",
+      "vocabulary_size": 18616
+    },
+    "collection": "eg_hybrid_d6c522bc6d3d08312f5209922b2fcc9ad829076b82730d7bbbf5136b5c0039d9",
+    "corpus_id": "10f64ccac63037d47b182f54a174aa378847d1a44b5543380ce692eda5d86b18",
+    "encoder": {
+      "device": "cpu",
+      "dimension": 384,
+      "max_tokens": 256,
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "normalize_embeddings": true,
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "sentence_transformers": "5.7.0",
+      "torch": "2.15.0",
+      "transformers": "5.25.1"
+    },
+    "index_id": "d6c522bc6d3d08312f5209922b2fcc9ad829076b82730d7bbbf5136b5c0039d9",
+    "max_window_tokens": 256,
+    "passage_count": 2309,
+    "split_passage_count": 1328,
+    "window_count": 3755,
+    "windowing": {
+      "overlap_words": 20,
+      "version": "token-windows-v1"
+    }
+  },
+  "modes": {
+    "dense": {
+      "cases": [
+        {
+          "case_id": "dev-01",
+          "category": "single_document",
+          "diagnostic_latency_seconds": 7.9025,
+          "hits": [
+            {
+              "char_end": 1158,
+              "char_start": 0,
+              "document_id": "react",
+              "page_number": 4,
+              "passage_id": "passage-46f5b8922121f0bbe9c18c2c01ad6df032c7cf662664bbb0ef7a3b12f8f1a5da",
+              "score": 0.66934997,
+              "score_type": "cosine",
+              "window_id": "8d7151feb178942b50c71075d28ee9efd481c310ba8cb782e4ab111ef8a07c42"
+            },
+            {
+              "char_end": 4063,
+              "char_start": 3000,
+              "document_id": "react",
+              "page_number": 3,
+              "passage_id": "passage-e9cbc08eac5d8e6b692c1cd46fd2429fed354b51dbeabe4663e8e1df9ea212ba",
+              "score": 0.6631385,
+              "score_type": "cosine",
+              "window_id": "493aeddf541f296568ed66841a688f90fe8ae13296e7cfc0613f439d0f2f4dfb"
+            },
+            {
+              "char_end": 3827,
+              "char_start": 2680,
+              "document_id": "react",
+              "page_number": 8,
+              "passage_id": "passage-a3490f06d17932030b420808966d7e4fe9bc7c4b49cc92afc495da8f521871f5",
+              "score": 0.66153276,
+              "score_type": "cosine",
+              "window_id": "8df245eb3e6d79db53cc2b37da5ff6dc0e967e30af64eae9c9be2853cef7e52d"
+            },
+            {
+              "char_end": 1947,
+              "char_start": 843,
+              "document_id": "react",
+              "page_number": 5,
+              "passage_id": "passage-9ebc71342e7cdf0a3bd98e9efef5e6b4cccf0662ef4d00c78b164486b433a315",
+              "score": 0.6533847,
+              "score_type": "cosine",
+              "window_id": "e05be0ea6485a0223c64a294db59d17efaf59a1297531d1b02347bb158f882b2"
+            },
+            {
+              "char_end": 2278,
+              "char_start": 995,
+              "document_id": "react",
+              "page_number": 3,
+              "passage_id": "passage-cf0d9baea645d544b6495a3055e0c2e34ecaa9dca2ef7bb1231d6f1ccd11e079",
+              "score": 0.6423366,
+              "score_type": "cosine",
+              "window_id": "06ef836182208f3f92c698ce2d3abc853108cf17b4f84e40bf3836809669de89"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 1,
+            "missing_groups": [
+              "react"
+            ],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-02",
+          "category": "single_document",
+          "diagnostic_latency_seconds": 0.0201,
+          "hits": [
+            {
+              "char_end": 1509,
+              "char_start": 1109,
+              "document_id": "reflexion",
+              "page_number": 1,
+              "passage_id": "passage-efdba9d6348713ecf00d33264919bfb2a86672e3c0fb569bcb5349b9e37e066b",
+              "score": 0.68480927,
+              "score_type": "cosine",
+              "window_id": "c97bee6e44d9ec8b015ce1a000a5073a960a6c48ccf61bdeef807e7ac3cc60c0"
+            },
+            {
+              "char_end": 1099,
+              "char_start": 0,
+              "document_id": "reflexion",
+              "page_number": 5,
+              "passage_id": "passage-db0241708fc6418cdc6398f24b96d86dd7dccd4fc9b37980340e256d3c2679c0",
+              "score": 0.6065829,
+              "score_type": "cosine",
+              "window_id": "cf7c45f862fa8537eb3c546100cc913e115d71725caf8fb4b95efd99a350b98d"
+            },
+            {
+              "char_end": 2035,
+              "char_start": 928,
+              "document_id": "webgpt",
+              "page_number": 7,
+              "passage_id": "passage-7b2365c420a7bcbfc213c5efa087c7756c181ec4e95688e806cfb35d27d63bed",
+              "score": 0.47949916,
+              "score_type": "cosine",
+              "window_id": "8166ae8ace6f30b1523a9237e5ae551eafeec8b8caaac748b8e6074c641cbf75"
+            },
+            {
+              "char_end": 1720,
+              "char_start": 711,
+              "document_id": "react",
+              "page_number": 8,
+              "passage_id": "passage-98bf42bef65a6abd0e12a37d636f6d0183acfdba47a85e4a63b8648ab2a6b88a",
+              "score": 0.4705801,
+              "score_type": "cosine",
+              "window_id": "6b29d1161e6c597ff71362d1b5dbea0dc309879c68c61e8b0ba11eace3b11d41"
+            },
+            {
+              "char_end": 4667,
+              "char_start": 3812,
+              "document_id": "atlas",
+              "page_number": 9,
+              "passage_id": "passage-89a41cb4ecb301ca390dfcf05da0ab0361a55b43b17edf582891f68206ce0555",
+              "score": 0.4681875,
+              "score_type": "cosine",
+              "window_id": "447e6f2d256aeffa47b32b2ed8cadc7233e2e20253dae2cc784470cf89cb5222"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 1,
+            "missing_groups": [
+              "reflexion"
+            ],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-03",
+          "category": "single_document",
+          "diagnostic_latency_seconds": 0.026,
+          "hits": [
+            {
+              "char_end": 3935,
+              "char_start": 3774,
+              "document_id": "rag",
+              "page_number": 6,
+              "passage_id": "passage-caf0474a41d60a14985940723656f4e5295e94de87d54938988655b500a3f7a0",
+              "score": 0.6056589,
+              "score_type": "cosine",
+              "window_id": "9e53c115c4012eac49718b19d29f9b6a09d0562aae61661f5bd6d687ebb64af3"
+            },
+            {
+              "char_end": 3489,
+              "char_start": 3268,
+              "document_id": "crag",
+              "page_number": 1,
+              "passage_id": "passage-426fff4b76b31f3e80d5bce4a8fb272f155d8f02a8f6c962a0029c51124a2eff",
+              "score": 0.5753181,
+              "score_type": "cosine",
+              "window_id": "d3333a4c85bd67b6a5e457b890d3cc715cb1103622ff135ad090c8c124b94a5a"
+            },
+            {
+              "char_end": 4120,
+              "char_start": 3046,
+              "document_id": "rag",
+              "page_number": 9,
+              "passage_id": "passage-63f560fcc62bee628721e4e3e23de61bd499a37a05f6ead9a96765d2ae7b3154",
+              "score": 0.5709696,
+              "score_type": "cosine",
+              "window_id": "6caf3e044e8e1e1727847911f813f6e6f4e17c5aeb86bf437ec837b338e5a230"
+            },
+            {
+              "char_end": 4107,
+              "char_start": 3738,
+              "document_id": "rag",
+              "page_number": 6,
+              "passage_id": "passage-c344349f143bae932b403183f04ca9a5896b54be219f450f68701ac9dcd734dd",
+              "score": 0.5541391,
+              "score_type": "cosine",
+              "window_id": "b66e5d9b2f892a3fd23a3ea18e2da7ed612ed2fa1539b7993358d34c197d4509"
+            },
+            {
+              "char_end": 3184,
+              "char_start": 2933,
+              "document_id": "self-rag",
+              "page_number": 3,
+              "passage_id": "passage-ded7bbd37a99e65a8c988008886094f1de6daec511ced7486b74f9953ea00054",
+              "score": 0.54008424,
+              "score_type": "cosine",
+              "window_id": "2b74b3372a1840bcc7072ce4a73a1d8bafe45dd71e4435f95e3a83295be9b238"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 1,
+            "missing_groups": [
+              "rag"
+            ],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-04",
+          "category": "single_document",
+          "diagnostic_latency_seconds": 0.02,
+          "hits": [
+            {
+              "char_end": 1973,
+              "char_start": 1763,
+              "document_id": "dpr",
+              "page_number": 8,
+              "passage_id": "passage-e7be0d41fe3c63b6106d9d4f44934ce80a87d00778f0a3b7e616890b5689651e",
+              "score": 0.5678538,
+              "score_type": "cosine",
+              "window_id": "1b11ab1d94f4b21d31632512c50cb55d5217743136aeb9fe32b9f67dd9e12837"
+            },
+            {
+              "char_end": 1947,
+              "char_start": 1816,
+              "document_id": "atlas",
+              "page_number": 10,
+              "passage_id": "passage-445bb05edc31d99e59d58348ecd418bd169524b5c0ddd3877adb8cf10d63b499",
+              "score": 0.5083306,
+              "score_type": "cosine",
+              "window_id": "c4f2c4a31451b97981665be08848f53fc2a0fde662caa262e10538e6a7b54b3a"
+            },
+            {
+              "char_end": 3869,
+              "char_start": 2759,
+              "document_id": "dpr",
+              "page_number": 3,
+              "passage_id": "passage-0026cab0616d6b2c672a2da05d63c1b6b90b1acd54afa260f98f260c56fdb87d",
+              "score": 0.48525274,
+              "score_type": "cosine",
+              "window_id": "03b16b64ece3f64d8bd0406ed75f5b1ac633586169b447a41bf06c4a4e1ec7f1"
+            },
+            {
+              "char_end": 3821,
+              "char_start": 3523,
+              "document_id": "dpr",
+              "page_number": 7,
+              "passage_id": "passage-89cd2ff123e7029ddab71bea451d94a4be286336da37f24e72043bf4c492e5c9",
+              "score": 0.47073728,
+              "score_type": "cosine",
+              "window_id": "b56891d20191edb3a530e095d1d8750a6dc3ea9cdcc93dcf108587285d9f17b8"
+            },
+            {
+              "char_end": 2298,
+              "char_start": 1866,
+              "document_id": "replug",
+              "page_number": 9,
+              "passage_id": "passage-74639fe2834120dbe79c1790f09bb7b05f371567ee233163eaaa9cb5c9f6b8bb",
+              "score": 0.47058576,
+              "score_type": "cosine",
+              "window_id": "7a5be79d57c6d3574720d87e4795ee837a3825f29eff62af590165f8e3d6054e"
+            }
+          ],
+          "score": {
+            "all_groups_covered": true,
+            "covered_groups": [
+              "dpr"
+            ],
+            "evidence_coverage": 1.0,
+            "group_count": 1,
+            "missing_groups": [],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-05",
+          "category": "single_document",
+          "diagnostic_latency_seconds": 0.0237,
+          "hits": [
+            {
+              "char_end": 3261,
+              "char_start": 3103,
+              "document_id": "contriever",
+              "page_number": 11,
+              "passage_id": "passage-782d1988b3165a94eecc97f4402fc9d32e9214a799745ac019c0c0c845096862",
+              "score": 0.48190644,
+              "score_type": "cosine",
+              "window_id": "52bfd98231eeabd06c6aed98ece0bb05c6df0940ac32b6dcf9447721fc71e0c4"
+            },
+            {
+              "char_end": 501,
+              "char_start": 0,
+              "document_id": "self-rag",
+              "page_number": 16,
+              "passage_id": "passage-49317882326dc039350fcd203f03b9bebcab11ea8a92e85dc76e4287bb5e68a2",
+              "score": 0.4489823,
+              "score_type": "cosine",
+              "window_id": "c81d95a1deaaaa42d898fc7806fe0672d130e4e27af3c37ba594d2ce3fc8764a"
+            },
+            {
+              "char_end": 1105,
+              "char_start": 938,
+              "document_id": "dpr",
+              "page_number": 4,
+              "passage_id": "passage-c794ceb01f53e219b5aedb348110c189e490fa96dd81e50da85fff0de32d6253",
+              "score": 0.44683594,
+              "score_type": "cosine",
+              "window_id": "b3057378aaa583276998ef826c9c8c07221c64c79c6c512d93198fad3d8670f8"
+            },
+            {
+              "char_end": 2315,
+              "char_start": 1980,
+              "document_id": "react",
+              "page_number": 10,
+              "passage_id": "passage-40fa825e9488f0987f3520cb7574e6a653245722757fd4ad0f060b3d9a4eb81c",
+              "score": 0.4400283,
+              "score_type": "cosine",
+              "window_id": "0d4590f3903f597de27f403b332f96d2cc3bf26c19eb096d39805385c5ddcd05"
+            },
+            {
+              "char_end": 1054,
+              "char_start": 489,
+              "document_id": "dpr",
+              "page_number": 5,
+              "passage_id": "passage-af5a386301b138be5473d5f99b19432ea7c8dac295a2d321c4cd8870aebe791a",
+              "score": 0.4326604,
+              "score_type": "cosine",
+              "window_id": "3d4014e52223fc44a95726b335fa20fc9d7e5f48a5b58afc5a57287d39bebf50"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 1,
+            "missing_groups": [
+              "fid"
+            ],
+            "paper_coverage": 0.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-06",
+          "category": "single_document",
+          "diagnostic_latency_seconds": 0.0099,
+          "hits": [
+            {
+              "char_end": 3184,
+              "char_start": 2933,
+              "document_id": "self-rag",
+              "page_number": 3,
+              "passage_id": "passage-ded7bbd37a99e65a8c988008886094f1de6daec511ced7486b74f9953ea00054",
+              "score": 0.76097226,
+              "score_type": "cosine",
+              "window_id": "2b74b3372a1840bcc7072ce4a73a1d8bafe45dd71e4435f95e3a83295be9b238"
+            },
+            {
+              "char_end": 4073,
+              "char_start": 3335,
+              "document_id": "self-rag",
+              "page_number": 1,
+              "passage_id": "passage-36039179fe7751cf25ec91bd1a12b9f835065aaf82af4ab63d3474989d71bd69",
+              "score": 0.6519033,
+              "score_type": "cosine",
+              "window_id": "0ebd15c14e6e7657017dd3431a63a20e250d1ed99514928ac9f7690f594a6b5d"
+            },
+            {
+              "char_end": 1899,
+              "char_start": 1043,
+              "document_id": "adaptive-rag",
+              "page_number": 10,
+              "passage_id": "passage-4cae3a3f29b094efdff48c055068485189d7d5359101f363184343447e0da34b",
+              "score": 0.6312091,
+              "score_type": "cosine",
+              "window_id": "92994be9b4536342d66a8836b71bce5738d90a382da1c4c53a70059ae498a152"
+            },
+            {
+              "char_end": 4010,
+              "char_start": 2833,
+              "document_id": "self-rag",
+              "page_number": 10,
+              "passage_id": "passage-7e66558e0aa791066bb5476eb537b7ae3c4b912bbcb82b5bd5c7cdb8c776aab1",
+              "score": 0.6147045,
+              "score_type": "cosine",
+              "window_id": "e5b712b487c21cf371387bb24481f19b08045eb6ad9ff944d95e34eb790648c0"
+            },
+            {
+              "char_end": 1193,
+              "char_start": 0,
+              "document_id": "self-rag",
+              "page_number": 17,
+              "passage_id": "passage-a0f10e09d4e623626b21bd7eb287fd22573fe4dcdde979c6469b81556a537caa",
+              "score": 0.6105976,
+              "score_type": "cosine",
+              "window_id": "c27915783d9c667ed8a594e2b8c78d839204bec9544806ba4f90c0f47c0aafab"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 1,
+            "missing_groups": [
+              "self-rag"
+            ],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-07",
+          "category": "single_document",
+          "diagnostic_latency_seconds": 0.0497,
+          "hits": [
+            {
+              "char_end": 3753,
+              "char_start": 2933,
+              "document_id": "crag",
+              "page_number": 5,
+              "passage_id": "passage-63ab9f04ceb57e19eb5b7596c8ad0f164b840a6b5a9fca58043c9b247e7fa44f",
+              "score": 0.6208271,
+              "score_type": "cosine",
+              "window_id": "5b9ea5b0b0808ed34b26b1b00ce1fae335e60d11a00a8902100a078b482f6410"
+            },
+            {
+              "char_end": 3857,
+              "char_start": 3139,
+              "document_id": "crag",
+              "page_number": 9,
+              "passage_id": "passage-d4709be8d6598ebbccea48ea6b2cd593d87d5a5ffccd3125978809a5a711be00",
+              "score": 0.58674234,
+              "score_type": "cosine",
+              "window_id": "749476234e4848451c3b3978076301bb89c0c0a018aa5a50a000fac61e76fd2b"
+            },
+            {
+              "char_end": 1181,
+              "char_start": 748,
+              "document_id": "alce",
+              "page_number": 9,
+              "passage_id": "passage-3eb7a86610447e0c13a835d7b726209e0b143b50730c919594d0ebb3fdab3c86",
+              "score": 0.5781594,
+              "score_type": "cosine",
+              "window_id": "cf0a9d99e0bfd928a5d1a1ca8206023a85a8e9be163c9be378fb60d6be5186fe"
+            },
+            {
+              "char_end": 3364,
+              "char_start": 3001,
+              "document_id": "crag",
+              "page_number": 9,
+              "passage_id": "passage-46f121e9216b26c9fe52bd6824edb9dbc9b2796d7c5ea63105c2740d1a33d550",
+              "score": 0.5757314,
+              "score_type": "cosine",
+              "window_id": "ad142bf4846add54b228afe5890f20f58b67a41c23fa93e184d79d04ea5042ff"
+            },
+            {
+              "char_end": 1290,
+              "char_start": 0,
+              "document_id": "crag",
+              "page_number": 2,
+              "passage_id": "passage-ceb36129dd0e1900d8117145ebb720c800de42cf416a6659166f14d0b175302f",
+              "score": 0.5753833,
+              "score_type": "cosine",
+              "window_id": "ddca57d1880c8c16a56b3373bc8e4ba815960a1c48fb9014da21b3e706035206"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 2,
+            "missing_groups": [
+              "crag-routing",
+              "crag-correction"
+            ],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-08",
+          "category": "single_document",
+          "diagnostic_latency_seconds": 0.0093,
+          "hits": [
+            {
+              "char_end": 2898,
+              "char_start": 2511,
+              "document_id": "ircot",
+              "page_number": 8,
+              "passage_id": "passage-31d47f8a232deb43b26466216c0f6276768282fdf98018aeaf3c9fdedea72821",
+              "score": 0.65261877,
+              "score_type": "cosine",
+              "window_id": "22b214ca9f017081aad02e5a3094555981d827d65624adde21ba68fdecbcb141"
+            },
+            {
+              "char_end": 3713,
+              "char_start": 2567,
+              "document_id": "ircot",
+              "page_number": 9,
+              "passage_id": "passage-378ece73b70c2d6703da6632ae059fab1d5162b1c6e424bd276920004b9724bf",
+              "score": 0.63861156,
+              "score_type": "cosine",
+              "window_id": "bb7349c22dce6618d8c64d94e48d3eef783ab527a44a5eb8b821eecfa127f0fe"
+            },
+            {
+              "char_end": 4088,
+              "char_start": 2956,
+              "document_id": "ircot",
+              "page_number": 3,
+              "passage_id": "passage-1fcaa194259f6b576c10c063eab1f4ddf2657815696ddb8b2cf340c1a0bf8894",
+              "score": 0.61711186,
+              "score_type": "cosine",
+              "window_id": "e9dcce5b2cd886f50dbac66d58266d42bf5b30835d831ef239c987530ca765fa"
+            },
+            {
+              "char_end": 4841,
+              "char_start": 4428,
+              "document_id": "ircot",
+              "page_number": 9,
+              "passage_id": "passage-26f27f7cf97da66211baccf6ef26ed8684414b4f7277214abe2961a04746f14a",
+              "score": 0.6162951,
+              "score_type": "cosine",
+              "window_id": "3a7c6611835845c64146f7642c2796e838ad228e6be841b9c887a4d4fc9d840b"
+            },
+            {
+              "char_end": 2223,
+              "char_start": 1131,
+              "document_id": "ircot",
+              "page_number": 1,
+              "passage_id": "passage-30634253477d26aa4d8113a952e0ea3d2be120ea127db86d24f9f3bdcf85c859",
+              "score": 0.57762194,
+              "score_type": "cosine",
+              "window_id": "1ae26bc9d4a9fa8a5bada7eef941a34cc047a3ddba8c6d885b54a540e8aeaf0a"
+            }
+          ],
+          "score": {
+            "all_groups_covered": true,
+            "covered_groups": [
+              "ircot"
+            ],
+            "evidence_coverage": 1.0,
+            "group_count": 1,
+            "missing_groups": [],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-09",
+          "category": "single_document",
+          "diagnostic_latency_seconds": 0.0087,
+          "hits": [
+            {
+              "char_end": 2312,
+              "char_start": 2158,
+              "document_id": "retro",
+              "page_number": 10,
+              "passage_id": "passage-a5b83bc52a9a3d20a9f3bb9e6d848276a2c104cee3efa7e1c01b29705e8cf30b",
+              "score": 0.49791855,
+              "score_type": "cosine",
+              "window_id": "113157a31702762805257b84e1f1071940359909e2e32a31e68e7d7c1b762a74"
+            },
+            {
+              "char_end": 3945,
+              "char_start": 3810,
+              "document_id": "webgpt",
+              "page_number": 2,
+              "passage_id": "passage-c649ef6d35f648ffdd23cb65ff6ef570af46cc3040a3c38ebbe8f4ed02c71b3e",
+              "score": 0.4708648,
+              "score_type": "cosine",
+              "window_id": "e17dc342a31806bf4bf0bf0a600c1db7c9015d537502492b59f9c2477252a72f"
+            },
+            {
+              "char_end": 3157,
+              "char_start": 2089,
+              "document_id": "lost-in-the-middle",
+              "page_number": 1,
+              "passage_id": "passage-4e24cfcf2936e3d02e466e0e5216e1826d2c2d6fdcd61126c40a55596cd4717d",
+              "score": 0.4390663,
+              "score_type": "cosine",
+              "window_id": "d9e12e0126fed74b0495f4bd56881d6fe6fdf01842dcc36ca2e49754ea6b8066"
+            },
+            {
+              "char_end": 2904,
+              "char_start": 1890,
+              "document_id": "retro",
+              "page_number": 32,
+              "passage_id": "passage-8f8d91366fca81248ad65ddcc779f21049061baa2054841b3a0b0ecf32d4e267",
+              "score": 0.4303527,
+              "score_type": "cosine",
+              "window_id": "ec1b211b469a0e1ac52992bacd3cf5c25386b9fa716b5614027b871184eaed52"
+            },
+            {
+              "char_end": 3722,
+              "char_start": 2731,
+              "document_id": "realm",
+              "page_number": 11,
+              "passage_id": "passage-a692c59a40fae9389012c5cf1feaba7a279ad160959530b1685e9e403232d791",
+              "score": 0.4225591,
+              "score_type": "cosine",
+              "window_id": "768f1bb89861390bce44bcf0a87136dee225b20161d6c6b04b7ec9dbe0c05b67"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 1,
+            "missing_groups": [
+              "lost"
+            ],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-10",
+          "category": "single_document",
+          "diagnostic_latency_seconds": 0.0247,
+          "hits": [
+            {
+              "char_end": 2782,
+              "char_start": 1754,
+              "document_id": "toolformer",
+              "page_number": 11,
+              "passage_id": "passage-0b436101a94bda465e184791aa27d67512ab9c182d2902f6bbb4b811223f1598",
+              "score": 0.6374986,
+              "score_type": "cosine",
+              "window_id": "27c9659acf13a4fe7a05a970c97ca686ab62e47d48e6cb19840060dd3ab10147"
+            },
+            {
+              "char_end": 1976,
+              "char_start": 901,
+              "document_id": "toolformer",
+              "page_number": 8,
+              "passage_id": "passage-5c6542bc24775a369ecc6bf3262deaf6f9e0029a16cf4992313431208d453d7d",
+              "score": 0.59473526,
+              "score_type": "cosine",
+              "window_id": "1d3cce90eff4e756065df2e6846b6f10ffc9b0e2d71a7781faaafe1390260ade"
+            },
+            {
+              "char_end": 3259,
+              "char_start": 2911,
+              "document_id": "self-rag",
+              "page_number": 7,
+              "passage_id": "passage-0f3ab9dc4ebdf872fec793b9f21ccd6f92073395be95e1ee76e4da5067b0bc02",
+              "score": 0.5854521,
+              "score_type": "cosine",
+              "window_id": "3fb53c352dbb41f278d2dd762a5d13e93c0f88ad5046dc3f57981d7e1f2fbe6f"
+            },
+            {
+              "char_end": 3456,
+              "char_start": 2390,
+              "document_id": "toolformer",
+              "page_number": 9,
+              "passage_id": "passage-742581f97adf70f62b05b6287ddcc16aff1d22c305dc8fd2176c0adb17cdf0d5",
+              "score": 0.5784167,
+              "score_type": "cosine",
+              "window_id": "641ea5a064c1017078aa8d038988c2cbf1a78ebb2be851b3bd0b7fb441a59da3"
+            },
+            {
+              "char_end": 1034,
+              "char_start": 0,
+              "document_id": "toolformer",
+              "page_number": 11,
+              "passage_id": "passage-bbf99fbde6268ab03bf745e60c5de8c9a0d2b18df82abfe45e5e44d11c633a89",
+              "score": 0.56421757,
+              "score_type": "cosine",
+              "window_id": "4768e81b2e7a035187de2706ad3be963c9033477ca43c7dd1923a06358f5b106"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 1,
+            "missing_groups": [
+              "toolformer"
+            ],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-11",
+          "category": "multi_document",
+          "diagnostic_latency_seconds": 0.0084,
+          "hits": [
+            {
+              "char_end": 1947,
+              "char_start": 843,
+              "document_id": "react",
+              "page_number": 5,
+              "passage_id": "passage-9ebc71342e7cdf0a3bd98e9efef5e6b4cccf0662ef4d00c78b164486b433a315",
+              "score": 0.6623766,
+              "score_type": "cosine",
+              "window_id": "e05be0ea6485a0223c64a294db59d17efaf59a1297531d1b02347bb158f882b2"
+            },
+            {
+              "char_end": 3827,
+              "char_start": 2680,
+              "document_id": "react",
+              "page_number": 8,
+              "passage_id": "passage-a3490f06d17932030b420808966d7e4fe9bc7c4b49cc92afc495da8f521871f5",
+              "score": 0.6507202,
+              "score_type": "cosine",
+              "window_id": "8df245eb3e6d79db53cc2b37da5ff6dc0e967e30af64eae9c9be2853cef7e52d"
+            },
+            {
+              "char_end": 1509,
+              "char_start": 1109,
+              "document_id": "reflexion",
+              "page_number": 1,
+              "passage_id": "passage-efdba9d6348713ecf00d33264919bfb2a86672e3c0fb569bcb5349b9e37e066b",
+              "score": 0.6057305,
+              "score_type": "cosine",
+              "window_id": "c97bee6e44d9ec8b015ce1a000a5073a960a6c48ccf61bdeef807e7ac3cc60c0"
+            },
+            {
+              "char_end": 3674,
+              "char_start": 2798,
+              "document_id": "react",
+              "page_number": 5,
+              "passage_id": "passage-ce0d9c81f9d5111484facc0c468ac639ed1e6bcf9751da35cd875a78f1680e09",
+              "score": 0.5792035,
+              "score_type": "cosine",
+              "window_id": "6042a26ca7cc641cedc6b2b193491466786ad1b07f8c5b0045e5aa47c5445def"
+            },
+            {
+              "char_end": 4063,
+              "char_start": 3000,
+              "document_id": "react",
+              "page_number": 3,
+              "passage_id": "passage-e9cbc08eac5d8e6b692c1cd46fd2429fed354b51dbeabe4663e8e1df9ea212ba",
+              "score": 0.57915455,
+              "score_type": "cosine",
+              "window_id": "493aeddf541f296568ed66841a688f90fe8ae13296e7cfc0613f439d0f2f4dfb"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 2,
+            "missing_groups": [
+              "react",
+              "reflexion"
+            ],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-12",
+          "category": "multi_document",
+          "diagnostic_latency_seconds": 0.0095,
+          "hits": [
+            {
+              "char_end": 3184,
+              "char_start": 2933,
+              "document_id": "self-rag",
+              "page_number": 3,
+              "passage_id": "passage-ded7bbd37a99e65a8c988008886094f1de6daec511ced7486b74f9953ea00054",
+              "score": 0.6308093,
+              "score_type": "cosine",
+              "window_id": "2b74b3372a1840bcc7072ce4a73a1d8bafe45dd71e4435f95e3a83295be9b238"
+            },
+            {
+              "char_end": 1149,
+              "char_start": 919,
+              "document_id": "self-rag",
+              "page_number": 3,
+              "passage_id": "passage-55a1efec43e169b2c15c7878b8677a8008386e834021b8dada2ef0289c88dd7d",
+              "score": 0.6051218,
+              "score_type": "cosine",
+              "window_id": "1dd129f66632b7631ffcd9d079cea32356863aa5cfa5ce1afec1ace4de1345fc"
+            },
+            {
+              "char_end": 2213,
+              "char_start": 990,
+              "document_id": "crag",
+              "page_number": 8,
+              "passage_id": "passage-3784f1eac151ccb19190ab8539487d4272f11b58a1009d27185aea4d43a49d45",
+              "score": 0.55346763,
+              "score_type": "cosine",
+              "window_id": "771217e112f6eab15f1b52893e5a633777abc31dd80a34fe5d7a9cb113d46de4"
+            },
+            {
+              "char_end": 1126,
+              "char_start": 529,
+              "document_id": "self-rag",
+              "page_number": 9,
+              "passage_id": "passage-4d17602b10adbb9b99b8fca26144c97b065a4b249c5982a89b1049abdadb0e3c",
+              "score": 0.5528872,
+              "score_type": "cosine",
+              "window_id": "733a6bf39a28a2c11f5ac0712c407a7fd7f7b1af0ca3dc003c55ec165db0600e"
+            },
+            {
+              "char_end": 3489,
+              "char_start": 3268,
+              "document_id": "crag",
+              "page_number": 1,
+              "passage_id": "passage-426fff4b76b31f3e80d5bce4a8fb272f155d8f02a8f6c962a0029c51124a2eff",
+              "score": 0.54864883,
+              "score_type": "cosine",
+              "window_id": "d3333a4c85bd67b6a5e457b890d3cc715cb1103622ff135ad090c8c124b94a5a"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 2,
+            "missing_groups": [
+              "dpr",
+              "rag"
+            ],
+            "paper_coverage": 0.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-13",
+          "category": "multi_document",
+          "diagnostic_latency_seconds": 0.0286,
+          "hits": [
+            {
+              "char_end": 1193,
+              "char_start": 0,
+              "document_id": "self-rag",
+              "page_number": 17,
+              "passage_id": "passage-a0f10e09d4e623626b21bd7eb287fd22573fe4dcdde979c6469b81556a537caa",
+              "score": 0.6938062,
+              "score_type": "cosine",
+              "window_id": "c27915783d9c667ed8a594e2b8c78d839204bec9544806ba4f90c0f47c0aafab"
+            },
+            {
+              "char_end": 4010,
+              "char_start": 2833,
+              "document_id": "self-rag",
+              "page_number": 10,
+              "passage_id": "passage-7e66558e0aa791066bb5476eb537b7ae3c4b912bbcb82b5bd5c7cdb8c776aab1",
+              "score": 0.6630093,
+              "score_type": "cosine",
+              "window_id": "e5b712b487c21cf371387bb24481f19b08045eb6ad9ff944d95e34eb790648c0"
+            },
+            {
+              "char_end": 4162,
+              "char_start": 3255,
+              "document_id": "crag",
+              "page_number": 10,
+              "passage_id": "passage-53d6f2d637b93fa4eaad6516ab6a38916fb2ae3cf84382f0661af4a2937ffc66",
+              "score": 0.6511015,
+              "score_type": "cosine",
+              "window_id": "4cb521bf0eedc3ef593ad3ac4d0e74d3d090884d10a766fafb0f354b89c256b5"
+            },
+            {
+              "char_end": 4169,
+              "char_start": 3891,
+              "document_id": "crag",
+              "page_number": 6,
+              "passage_id": "passage-5903562db159cc96c55e3ea3a5aaaf63e306d8d93d318048539169e23a54c33f",
+              "score": 0.60351706,
+              "score_type": "cosine",
+              "window_id": "8b008352d2c636c7d14c186d22ff2d8c98ff6189548529db957ae89d93d1073c"
+            },
+            {
+              "char_end": 3039,
+              "char_start": 1962,
+              "document_id": "crag",
+              "page_number": 15,
+              "passage_id": "passage-fcf9141b0718df6820460008fe9c394c2119757e163b463f863a3eb89214317b",
+              "score": 0.5936223,
+              "score_type": "cosine",
+              "window_id": "c1f37f86eae3217bc03a4e20593976b1d5266e5ef7ec8dacaaa460beb293d10e"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 3,
+            "missing_groups": [
+              "self-rag",
+              "crag-routing",
+              "crag-correction"
+            ],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-14",
+          "category": "multi_document",
+          "diagnostic_latency_seconds": 0.0309,
+          "hits": [
+            {
+              "char_end": 3493,
+              "char_start": 3351,
+              "document_id": "lost-in-the-middle",
+              "page_number": 6,
+              "passage_id": "passage-da8c161bcab5185512f6f3e938d138a4dbcf2f7c0845744d191d2819774a1729",
+              "score": 0.5498059,
+              "score_type": "cosine",
+              "window_id": "c2258b759fb0b79fc358071ea645c0a210975737bbe26e0e67790c4a66e2447c"
+            },
+            {
+              "char_end": 2027,
+              "char_start": 1630,
+              "document_id": "raptor",
+              "page_number": 2,
+              "passage_id": "passage-b1c2060717af83bf973927c2d350452622671f200d962c1ba7d1ccebd08d6044",
+              "score": 0.5457375,
+              "score_type": "cosine",
+              "window_id": "fdac888016b245b27eb387f4947365ee3028ba904ee01a057f5c327b9ceb1409"
+            },
+            {
+              "char_end": 2123,
+              "char_start": 1931,
+              "document_id": "alce",
+              "page_number": 6,
+              "passage_id": "passage-0836c8da2eefcf198fa91c5b81642e07c6c3ee1064db1dc65589466056e051d3",
+              "score": 0.5424881,
+              "score_type": "cosine",
+              "window_id": "b3013cdba2a8e9d87ff9dc64e3cad43e35e38f627fd5bb3a0b2757be6c507559"
+            },
+            {
+              "char_end": 4608,
+              "char_start": 3799,
+              "document_id": "factscore",
+              "page_number": 2,
+              "passage_id": "passage-3dd0cc42ba646da0a6ecd8c7ecdf241b7703008757131c547141a195f62d511b",
+              "score": 0.5406084,
+              "score_type": "cosine",
+              "window_id": "8cb273506157aa25c64e565b4a0be8e46b5658360de9b228b4572db8197def52"
+            },
+            {
+              "char_end": 2943,
+              "char_start": 2093,
+              "document_id": "lost-in-the-middle",
+              "page_number": 12,
+              "passage_id": "passage-23ab444bb2017ac73127978245b20265bc982f62d9a7a13200a4c4f841940c75",
+              "score": 0.53308743,
+              "score_type": "cosine",
+              "window_id": "aacd104ddc5cad8ddf4fcff8fe26da67ff008a96c9decd1fe97693e02703c4eb"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 2,
+            "missing_groups": [
+              "fid",
+              "lost"
+            ],
+            "paper_coverage": 0.5,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-15",
+          "category": "multi_document",
+          "diagnostic_latency_seconds": 0.0305,
+          "hits": [
+            {
+              "char_end": 2898,
+              "char_start": 2511,
+              "document_id": "ircot",
+              "page_number": 8,
+              "passage_id": "passage-31d47f8a232deb43b26466216c0f6276768282fdf98018aeaf3c9fdedea72821",
+              "score": 0.6418857,
+              "score_type": "cosine",
+              "window_id": "22b214ca9f017081aad02e5a3094555981d827d65624adde21ba68fdecbcb141"
+            },
+            {
+              "char_end": 4088,
+              "char_start": 2956,
+              "document_id": "ircot",
+              "page_number": 3,
+              "passage_id": "passage-1fcaa194259f6b576c10c063eab1f4ddf2657815696ddb8b2cf340c1a0bf8894",
+              "score": 0.58796877,
+              "score_type": "cosine",
+              "window_id": "e9dcce5b2cd886f50dbac66d58266d42bf5b30835d831ef239c987530ca765fa"
+            },
+            {
+              "char_end": 2223,
+              "char_start": 1131,
+              "document_id": "ircot",
+              "page_number": 1,
+              "passage_id": "passage-30634253477d26aa4d8113a952e0ea3d2be120ea127db86d24f9f3bdcf85c859",
+              "score": 0.57531,
+              "score_type": "cosine",
+              "window_id": "1ae26bc9d4a9fa8a5bada7eef941a34cc047a3ddba8c6d885b54a540e8aeaf0a"
+            },
+            {
+              "char_end": 1084,
+              "char_start": 0,
+              "document_id": "react",
+              "page_number": 9,
+              "passage_id": "passage-f73874cbf93e2ad4aadad1c43d92f79f0485fbb9859787efff626183597e9e14",
+              "score": 0.5655676,
+              "score_type": "cosine",
+              "window_id": "e1a463b5d977cf4588c115387488d945753737ea75a21cbecc96cfcd33c4385c"
+            },
+            {
+              "char_end": 2063,
+              "char_start": 976,
+              "document_id": "ircot",
+              "page_number": 2,
+              "passage_id": "passage-1661d001778770091fc6099fcf6d9577b9b9f35b42f2b6a9d1aedbf6b740a78c",
+              "score": 0.5625812,
+              "score_type": "cosine",
+              "window_id": "e2bb07cd0f88c00243f8d3301973d396c1498a5a3384b1299476551d400dd486"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 3,
+            "missing_groups": [
+              "ircot",
+              "react",
+              "react-interaction"
+            ],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-16",
+          "category": "multi_document",
+          "diagnostic_latency_seconds": 0.0087,
+          "hits": [
+            {
+              "char_end": 3456,
+              "char_start": 2390,
+              "document_id": "toolformer",
+              "page_number": 9,
+              "passage_id": "passage-742581f97adf70f62b05b6287ddcc16aff1d22c305dc8fd2176c0adb17cdf0d5",
+              "score": 0.49129874,
+              "score_type": "cosine",
+              "window_id": "641ea5a064c1017078aa8d038988c2cbf1a78ebb2be851b3bd0b7fb441a59da3"
+            },
+            {
+              "char_end": 2782,
+              "char_start": 1754,
+              "document_id": "toolformer",
+              "page_number": 11,
+              "passage_id": "passage-0b436101a94bda465e184791aa27d67512ab9c182d2902f6bbb4b811223f1598",
+              "score": 0.4870407,
+              "score_type": "cosine",
+              "window_id": "27c9659acf13a4fe7a05a970c97ca686ab62e47d48e6cb19840060dd3ab10147"
+            },
+            {
+              "char_end": 944,
+              "char_start": 0,
+              "document_id": "toolformer",
+              "page_number": 9,
+              "passage_id": "passage-b248574c2d775c2a353bc16395f33313c72e8b865043d1f63e78d6a37542d3fa",
+              "score": 0.46186343,
+              "score_type": "cosine",
+              "window_id": "36949221b599abee1322c03b64c3e09e179bbed12657cd084b431c9737354eaa"
+            },
+            {
+              "char_end": 1976,
+              "char_start": 901,
+              "document_id": "toolformer",
+              "page_number": 8,
+              "passage_id": "passage-5c6542bc24775a369ecc6bf3262deaf6f9e0029a16cf4992313431208d453d7d",
+              "score": 0.4596617,
+              "score_type": "cosine",
+              "window_id": "1d3cce90eff4e756065df2e6846b6f10ffc9b0e2d71a7781faaafe1390260ade"
+            },
+            {
+              "char_end": 1034,
+              "char_start": 0,
+              "document_id": "toolformer",
+              "page_number": 11,
+              "passage_id": "passage-bbf99fbde6268ab03bf745e60c5de8c9a0d2b18df82abfe45e5e44d11c633a89",
+              "score": 0.45647544,
+              "score_type": "cosine",
+              "window_id": "4768e81b2e7a035187de2706ad3be963c9033477ca43c7dd1923a06358f5b106"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 2,
+            "missing_groups": [
+              "toolformer",
+              "reflexion"
+            ],
+            "paper_coverage": 0.5,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-17",
+          "category": "unanswerable",
+          "diagnostic_latency_seconds": 0.0097,
+          "hits": [
+            {
+              "char_end": 2895,
+              "char_start": 1941,
+              "document_id": "atlas",
+              "page_number": 13,
+              "passage_id": "passage-f70126e7f737faf831c206c1dbd72123e0c604495de7a110cd8a59113f630dd9",
+              "score": 0.53499514,
+              "score_type": "cosine",
+              "window_id": "97370008dac265ef1c5ed3cbb31d82e77ab99af66d240dc7a429f46498cf0613"
+            },
+            {
+              "char_end": 1094,
+              "char_start": 641,
+              "document_id": "raptor",
+              "page_number": 9,
+              "passage_id": "passage-6095c6c8a9e9973327a765ba3e59a4559ede0784ed1d2ae316ad910cd669cfb5",
+              "score": 0.5332734,
+              "score_type": "cosine",
+              "window_id": "49cf10769f7121e3d65a40ee2479071c36f6cf9ab97aba40269764aee3a4e5e1"
+            },
+            {
+              "char_end": 3798,
+              "char_start": 2877,
+              "document_id": "self-rag",
+              "page_number": 17,
+              "passage_id": "passage-1ea0aa6a0b1880bfdfcc7e73684ee4f1415fb3a5e1d804d852761236a5e83df0",
+              "score": 0.5264718,
+              "score_type": "cosine",
+              "window_id": "69ca7d05fac3882ba8f34a2e725e5e9787e8733fa7cc03e38e67e5c6308a578e"
+            },
+            {
+              "char_end": 2773,
+              "char_start": 1813,
+              "document_id": "ares",
+              "page_number": 9,
+              "passage_id": "passage-46b3e5e5708d4969c9883e38c83e6bb379dd941c26eb5a34ffad712917e44b9c",
+              "score": 0.518726,
+              "score_type": "cosine",
+              "window_id": "0aca0d891090a1f8b14bd1426e48b9f7607dc1f5c4d8efb5b25bd12ee70e89ff"
+            },
+            {
+              "char_end": 1993,
+              "char_start": 1716,
+              "document_id": "ares",
+              "page_number": 9,
+              "passage_id": "passage-26985ea330e09477c8c3e9c14ea94f0216bae8425015afd3f67326f8e7746bd0",
+              "score": 0.517807,
+              "score_type": "cosine",
+              "window_id": "2e558718adce4d52c3a66f8dad32facaedc1dead59d622a2872fe84de3944c52"
+            }
+          ],
+          "score": {
+            "reason": "Abstention requires answer evaluation",
+            "retrieval_scored": false,
+            "returned_hits": 5
+          }
+        },
+        {
+          "case_id": "dev-18",
+          "category": "unanswerable",
+          "diagnostic_latency_seconds": 0.0075,
+          "hits": [
+            {
+              "char_end": 2047,
+              "char_start": 1424,
+              "document_id": "beir",
+              "page_number": 18,
+              "passage_id": "passage-6ca04ef59acd2c48c8be794ffb0f93e16d39c60d9b2864fc96818ef1854714a2",
+              "score": 0.3558616,
+              "score_type": "cosine",
+              "window_id": "3025324fe8c5fc6db62d8795f10f38928e23da6b50653fbe6619f98c239174ec"
+            },
+            {
+              "char_end": 3054,
+              "char_start": 2915,
+              "document_id": "beir",
+              "page_number": 17,
+              "passage_id": "passage-5db3bdea5203738df2ab3a14c9cf502df672f2159568001cbcc0441e0abb9be3",
+              "score": 0.3314059,
+              "score_type": "cosine",
+              "window_id": "cdf70a952f862da1e9710bdbb408bc23e5fbaf5cc68fda634368ed8dac3d5a98"
+            },
+            {
+              "char_end": 4010,
+              "char_start": 3853,
+              "document_id": "factscore",
+              "page_number": 2,
+              "passage_id": "passage-113cba8fe61c625d240a37c7640b658f1351712607e7be4ffb2af9671732bd56",
+              "score": 0.30277738,
+              "score_type": "cosine",
+              "window_id": "5bf3dac26d7a9a1dfdd794ddd9b03677dc69f396b39a43ce19c98b6911db5fe3"
+            },
+            {
+              "char_end": 2092,
+              "char_start": 1774,
+              "document_id": "factscore",
+              "page_number": 16,
+              "passage_id": "passage-e9bc1ba7e47fa04cde4f1caa523fd11e5246c5cbc630c43c4d4279f3cebf822c",
+              "score": 0.29835454,
+              "score_type": "cosine",
+              "window_id": "039bd4dad349d092517bce507c6b283abcfbc725a893446324fc01bf85ad7745"
+            },
+            {
+              "char_end": 149,
+              "char_start": 0,
+              "document_id": "factscore",
+              "page_number": 22,
+              "passage_id": "passage-6b2afdd25c7a8b35c6eba679d6c844d461bfa6aefa86b527086c268cb724aee5",
+              "score": 0.29054505,
+              "score_type": "cosine",
+              "window_id": "1ca864f155308aa574eebf49fccff96ccb37251da9eefcc0d8b74d607cc24b47"
+            }
+          ],
+          "score": {
+            "reason": "Abstention requires answer evaluation",
+            "retrieval_scored": false,
+            "returned_hits": 5
+          }
+        },
+        {
+          "case_id": "dev-19",
+          "category": "unanswerable",
+          "diagnostic_latency_seconds": 0.0199,
+          "hits": [
+            {
+              "char_end": 937,
+              "char_start": 0,
+              "document_id": "atlas",
+              "page_number": 17,
+              "passage_id": "passage-badfd613465f137cf0f276a2aef9ddcccb92ea1aaf606675f3b3abf7a210ca87",
+              "score": 0.46623048,
+              "score_type": "cosine",
+              "window_id": "2decfcdbdbca629d649c062f7c01d5d05d54dbd0ed55f53669ccc48a9012a60d"
+            },
+            {
+              "char_end": 1768,
+              "char_start": 932,
+              "document_id": "webgpt",
+              "page_number": 23,
+              "passage_id": "passage-dff883d7ebc4d6895b92dd697412993ac5cf4e71433b1871c1a7da921f9184f7",
+              "score": 0.4503467,
+              "score_type": "cosine",
+              "window_id": "6badf8e1539b3388dc188e322f5e375e78e30d82766ca1799ab138f66a69b5ac"
+            },
+            {
+              "char_end": 1648,
+              "char_start": 936,
+              "document_id": "atlas",
+              "page_number": 14,
+              "passage_id": "passage-c9a7154056e08a59d7aea7a03d746404cf7e58d6ffa07c4e94468f3fe516a848",
+              "score": 0.44859102,
+              "score_type": "cosine",
+              "window_id": "ebe5a0b67bd52549d52941b74f9090122e9f4bf04d17fdcfdc66c52f7ef87b75"
+            },
+            {
+              "char_end": 2900,
+              "char_start": 1861,
+              "document_id": "atlas",
+              "page_number": 17,
+              "passage_id": "passage-0e9a340d2ea10b3482b5ec488d16019275f018ac6f233e4956fb87901e5febcd",
+              "score": 0.44562212,
+              "score_type": "cosine",
+              "window_id": "0117e534eeb0390d5cc775431f9136b808c89460ea2d44059257104b6abdb4b2"
+            },
+            {
+              "char_end": 2897,
+              "char_start": 1765,
+              "document_id": "atlas",
+              "page_number": 14,
+              "passage_id": "passage-4afee522131c40235ba8a04fd404ba84b5f9af67e1aa3f8550afa3dce9f07631",
+              "score": 0.43816411,
+              "score_type": "cosine",
+              "window_id": "7bda91f0d15bca48b5ed47edf38553ab6a742bd970b5b02f9fb1e2c45d72841f"
+            }
+          ],
+          "score": {
+            "reason": "Abstention requires answer evaluation",
+            "retrieval_scored": false,
+            "returned_hits": 5
+          }
+        },
+        {
+          "case_id": "dev-20",
+          "category": "unanswerable",
+          "diagnostic_latency_seconds": 0.0308,
+          "hits": [
+            {
+              "char_end": 3716,
+              "char_start": 3329,
+              "document_id": "toolformer",
+              "page_number": 6,
+              "passage_id": "passage-4fb0802d12587d00523521dd34f7f69aea5a84c32e5c468f96e5cc83f0e213ae",
+              "score": 0.46737257,
+              "score_type": "cosine",
+              "window_id": "5e24e42f1b515c840085a55f2302a007663057f80ac81d9ad3fd4ca960f280a8"
+            },
+            {
+              "char_end": 4299,
+              "char_start": 3313,
+              "document_id": "tree-of-thoughts",
+              "page_number": 6,
+              "passage_id": "passage-328284b67dad66a2addc90f81f4a3234388e78410e26989e773a75999e0c3ec6",
+              "score": 0.43108702,
+              "score_type": "cosine",
+              "window_id": "4b7c0d269c52b4dedcf6723d6bb74b6735122a613b368426082073778d3f1cfe"
+            },
+            {
+              "char_end": 734,
+              "char_start": 0,
+              "document_id": "reflexion",
+              "page_number": 12,
+              "passage_id": "passage-409343595e90c858a6e1919a5ec8cb469539751bf613bd0c249f94686baf6faf",
+              "score": 0.41995776,
+              "score_type": "cosine",
+              "window_id": "934358cae33e25c11422ebec4830fea48b2f77df3fe92dce3ac826b58bf82aea"
+            },
+            {
+              "char_end": 4001,
+              "char_start": 2873,
+              "document_id": "flare",
+              "page_number": 8,
+              "passage_id": "passage-e89b7cafd025a8d2b87a45f17ea49fabbc511fb53e32fb24ec2080f93ab8e215",
+              "score": 0.4171412,
+              "score_type": "cosine",
+              "window_id": "804023a76f54ccdc968616b77cc9e2ca3034dde076ae2a258539a523e62a0b99"
+            },
+            {
+              "char_end": 2201,
+              "char_start": 2011,
+              "document_id": "alce",
+              "page_number": 9,
+              "passage_id": "passage-f9f916bef399485673b2e7376a8a05cedfcd2e5dc805600c154746d178885961",
+              "score": 0.41196543,
+              "score_type": "cosine",
+              "window_id": "b9f713e83ebb3144370baa094fc837e5fdf920f3587054e5a094f3074f0b54c7"
+            }
+          ],
+          "score": {
+            "reason": "Abstention requires answer evaluation",
+            "retrieval_scored": false,
+            "returned_hits": 5
+          }
+        }
+      ],
+      "summary": {
+        "answerable_questions": 16,
+        "evidence_groups_covered": 2,
+        "evidence_groups_total": 25,
+        "fully_covered_questions": 2,
+        "mean_paper_coverage": 0.8125,
+        "micro_evidence_coverage": 0.08,
+        "unanswerable_questions_not_scored": 4
+      }
+    },
+    "hybrid": {
+      "cases": [
+        {
+          "case_id": "dev-01",
+          "category": "single_document",
+          "diagnostic_latency_seconds": 0.0213,
+          "hits": [
+            {
+              "char_end": 3827,
+              "char_start": 2680,
+              "document_id": "react",
+              "page_number": 8,
+              "passage_id": "passage-a3490f06d17932030b420808966d7e4fe9bc7c4b49cc92afc495da8f521871f5",
+              "score": 0.032258064,
+              "score_type": "rrf",
+              "window_id": "8df245eb3e6d79db53cc2b37da5ff6dc0e967e30af64eae9c9be2853cef7e52d"
+            },
+            {
+              "char_end": 1947,
+              "char_start": 843,
+              "document_id": "react",
+              "page_number": 5,
+              "passage_id": "passage-9ebc71342e7cdf0a3bd98e9efef5e6b4cccf0662ef4d00c78b164486b433a315",
+              "score": 0.031746034,
+              "score_type": "rrf",
+              "window_id": "e05be0ea6485a0223c64a294db59d17efaf59a1297531d1b02347bb158f882b2"
+            },
+            {
+              "char_end": 3674,
+              "char_start": 2798,
+              "document_id": "react",
+              "page_number": 5,
+              "passage_id": "passage-ce0d9c81f9d5111484facc0c468ac639ed1e6bcf9751da35cd875a78f1680e09",
+              "score": 0.031544957,
+              "score_type": "rrf",
+              "window_id": "6042a26ca7cc641cedc6b2b193491466786ad1b07f8c5b0045e5aa47c5445def"
+            },
+            {
+              "char_end": 4063,
+              "char_start": 3000,
+              "document_id": "react",
+              "page_number": 3,
+              "passage_id": "passage-e9cbc08eac5d8e6b692c1cd46fd2429fed354b51dbeabe4663e8e1df9ea212ba",
+              "score": 0.031099323,
+              "score_type": "rrf",
+              "window_id": "493aeddf541f296568ed66841a688f90fe8ae13296e7cfc0613f439d0f2f4dfb"
+            },
+            {
+              "char_end": 1158,
+              "char_start": 0,
+              "document_id": "react",
+              "page_number": 4,
+              "passage_id": "passage-46f5b8922121f0bbe9c18c2c01ad6df032c7cf662664bbb0ef7a3b12f8f1a5da",
+              "score": 0.030751174,
+              "score_type": "rrf",
+              "window_id": "8d7151feb178942b50c71075d28ee9efd481c310ba8cb782e4ab111ef8a07c42"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 1,
+            "missing_groups": [
+              "react"
+            ],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-02",
+          "category": "single_document",
+          "diagnostic_latency_seconds": 0.0309,
+          "hits": [
+            {
+              "char_end": 1261,
+              "char_start": 0,
+              "document_id": "reflexion",
+              "page_number": 1,
+              "passage_id": "passage-efdba9d6348713ecf00d33264919bfb2a86672e3c0fb569bcb5349b9e37e066b",
+              "score": 0.031099323,
+              "score_type": "rrf",
+              "window_id": "a7df0b28d3f0e73ec024adb55b31bda997934a41878fb93899b2157ad83d70aa"
+            },
+            {
+              "char_end": 1129,
+              "char_start": 0,
+              "document_id": "reflexion",
+              "page_number": 2,
+              "passage_id": "passage-70718f3ab84d522cc3a89f1c65bd9cbd5f8bf4baa14b44e259f1576220c01519",
+              "score": 0.030776516,
+              "score_type": "rrf",
+              "window_id": "8a82d6ebf6fb3e38d0d4e249632b32cd02c1d8a8358a47b1657b005d232c30a6"
+            },
+            {
+              "char_end": 2937,
+              "char_start": 1947,
+              "document_id": "retro",
+              "page_number": 13,
+              "passage_id": "passage-d8f9dd17dd7bca7c8a37033d6d4785cb7cc06dcd404ed2ee021e04bdb168fc5a",
+              "score": 0.027402403,
+              "score_type": "rrf",
+              "window_id": "e1a508444aaa567bfbf0d2e94d92213265a0db1cb666e8b8ff21192f4c4ee0e2"
+            },
+            {
+              "char_end": 4602,
+              "char_start": 3820,
+              "document_id": "reflexion",
+              "page_number": 5,
+              "passage_id": "passage-6a6afb0ae0392c9bb2d29bdd660e902282cd841da98d48dcd69a4354079093a9",
+              "score": 0.026144907,
+              "score_type": "rrf",
+              "window_id": "602b438ea2e0cd1d19349e9bb1513eaac690cf318fb83c523c46425663d46d79"
+            },
+            {
+              "char_end": 3938,
+              "char_start": 2812,
+              "document_id": "reflexion",
+              "page_number": 6,
+              "passage_id": "passage-92ce599f8cba9e0cb6ed420286d980af874c7d9c73a551a58e2d011850939f06",
+              "score": 0.016666668,
+              "score_type": "rrf",
+              "window_id": "1a99dacfb5dfafe50847dea96493012e8c90f54c5e13608ee37fb1b1e1d1049b"
+            }
+          ],
+          "score": {
+            "all_groups_covered": true,
+            "covered_groups": [
+              "reflexion"
+            ],
+            "evidence_coverage": 1.0,
+            "group_count": 1,
+            "missing_groups": [],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-03",
+          "category": "single_document",
+          "diagnostic_latency_seconds": 0.0303,
+          "hits": [
+            {
+              "char_end": 4120,
+              "char_start": 3046,
+              "document_id": "rag",
+              "page_number": 9,
+              "passage_id": "passage-63f560fcc62bee628721e4e3e23de61bd499a37a05f6ead9a96765d2ae7b3154",
+              "score": 0.032002047,
+              "score_type": "rrf",
+              "window_id": "6caf3e044e8e1e1727847911f813f6e6f4e17c5aeb86bf437ec837b338e5a230"
+            },
+            {
+              "char_end": 3249,
+              "char_start": 2081,
+              "document_id": "rag",
+              "page_number": 2,
+              "passage_id": "passage-bb2ee5a30d302453fd48760ee956dd834514abba11907a4449a64fbe433f7e79",
+              "score": 0.030477948,
+              "score_type": "rrf",
+              "window_id": "f9c098dbf0980f4f66bda95d9291ea814ebfeeaf0b9f234ddb0bc12f9a95a82f"
+            },
+            {
+              "char_end": 3935,
+              "char_start": 3774,
+              "document_id": "rag",
+              "page_number": 6,
+              "passage_id": "passage-caf0474a41d60a14985940723656f4e5295e94de87d54938988655b500a3f7a0",
+              "score": 0.030365298,
+              "score_type": "rrf",
+              "window_id": "9e53c115c4012eac49718b19d29f9b6a09d0562aae61661f5bd6d687ebb64af3"
+            },
+            {
+              "char_end": 4107,
+              "char_start": 3738,
+              "document_id": "rag",
+              "page_number": 6,
+              "passage_id": "passage-c344349f143bae932b403183f04ca9a5896b54be219f450f68701ac9dcd734dd",
+              "score": 0.028860029,
+              "score_type": "rrf",
+              "window_id": "b66e5d9b2f892a3fd23a3ea18e2da7ed612ed2fa1539b7993358d34c197d4509"
+            },
+            {
+              "char_end": 2321,
+              "char_start": 1209,
+              "document_id": "rag",
+              "page_number": 1,
+              "passage_id": "passage-0134f7aa712544251d5d5c17ee6fc083ed29756465d36354d2ca9cda3364dbf6",
+              "score": 0.02871795,
+              "score_type": "rrf",
+              "window_id": "79d6eeb30b8ca473dae1717e68a8863a08c7468177f3f6bd4a26be444977fb39"
+            }
+          ],
+          "score": {
+            "all_groups_covered": true,
+            "covered_groups": [
+              "rag"
+            ],
+            "evidence_coverage": 1.0,
+            "group_count": 1,
+            "missing_groups": [],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-04",
+          "category": "single_document",
+          "diagnostic_latency_seconds": 0.0301,
+          "hits": [
+            {
+              "char_end": 3869,
+              "char_start": 2759,
+              "document_id": "dpr",
+              "page_number": 3,
+              "passage_id": "passage-0026cab0616d6b2c672a2da05d63c1b6b90b1acd54afa260f98f260c56fdb87d",
+              "score": 0.032258064,
+              "score_type": "rrf",
+              "window_id": "03b16b64ece3f64d8bd0406ed75f5b1ac633586169b447a41bf06c4a4e1ec7f1"
+            },
+            {
+              "char_end": 1054,
+              "char_start": 489,
+              "document_id": "dpr",
+              "page_number": 5,
+              "passage_id": "passage-af5a386301b138be5473d5f99b19432ea7c8dac295a2d321c4cd8870aebe791a",
+              "score": 0.03137255,
+              "score_type": "rrf",
+              "window_id": "3d4014e52223fc44a95726b335fa20fc9d7e5f48a5b58afc5a57287d39bebf50"
+            },
+            {
+              "char_end": 3170,
+              "char_start": 2019,
+              "document_id": "dpr",
+              "page_number": 9,
+              "passage_id": "passage-af2d028a7d3f62172d281d4487d4a8c50a5f27fe3ba6fc0c63464e83214f9802",
+              "score": 0.028083269,
+              "score_type": "rrf",
+              "window_id": "71ac8feadd1a2069653746cfb460c9fe9403db984877dcf4f1ea02768c6964b0"
+            },
+            {
+              "char_end": 1973,
+              "char_start": 1763,
+              "document_id": "dpr",
+              "page_number": 8,
+              "passage_id": "passage-e7be0d41fe3c63b6106d9d4f44934ce80a87d00778f0a3b7e616890b5689651e",
+              "score": 0.016666668,
+              "score_type": "rrf",
+              "window_id": "1b11ab1d94f4b21d31632512c50cb55d5217743136aeb9fe32b9f67dd9e12837"
+            },
+            {
+              "char_end": 1947,
+              "char_start": 1816,
+              "document_id": "atlas",
+              "page_number": 10,
+              "passage_id": "passage-445bb05edc31d99e59d58348ecd418bd169524b5c0ddd3877adb8cf10d63b499",
+              "score": 0.016393442,
+              "score_type": "rrf",
+              "window_id": "c4f2c4a31451b97981665be08848f53fc2a0fde662caa262e10538e6a7b54b3a"
+            }
+          ],
+          "score": {
+            "all_groups_covered": true,
+            "covered_groups": [
+              "dpr"
+            ],
+            "evidence_coverage": 1.0,
+            "group_count": 1,
+            "missing_groups": [],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-05",
+          "category": "single_document",
+          "diagnostic_latency_seconds": 0.0301,
+          "hits": [
+            {
+              "char_end": 1091,
+              "char_start": 0,
+              "document_id": "lost-in-the-middle",
+              "page_number": 10,
+              "passage_id": "passage-2f7aaed6ba37f0b9868172b906f9005486fef61ecf450e67c41998001a364ab6",
+              "score": 0.026320346,
+              "score_type": "rrf",
+              "window_id": "dafb1159a9b5c9b7f41c57fadadd0561ee2f5a07e7b0c4fda12b7e35645edc70"
+            },
+            {
+              "char_end": 3261,
+              "char_start": 3103,
+              "document_id": "contriever",
+              "page_number": 11,
+              "passage_id": "passage-782d1988b3165a94eecc97f4402fc9d32e9214a799745ac019c0c0c845096862",
+              "score": 0.016666668,
+              "score_type": "rrf",
+              "window_id": "52bfd98231eeabd06c6aed98ece0bb05c6df0940ac32b6dcf9447721fc71e0c4"
+            },
+            {
+              "char_end": 1898,
+              "char_start": 838,
+              "document_id": "webgpt",
+              "page_number": 19,
+              "passage_id": "passage-4d0d7d98d7df433ca4673bcd43a35446490a73f855b62e9e0092d1d095ed4e85",
+              "score": 0.016666668,
+              "score_type": "rrf",
+              "window_id": "fc8e4468d5049bd6b4abfdd6c4f050d77fd37c156a6f6651a79e9a8364f5e02f"
+            },
+            {
+              "char_end": 501,
+              "char_start": 0,
+              "document_id": "self-rag",
+              "page_number": 16,
+              "passage_id": "passage-49317882326dc039350fcd203f03b9bebcab11ea8a92e85dc76e4287bb5e68a2",
+              "score": 0.016393442,
+              "score_type": "rrf",
+              "window_id": "c81d95a1deaaaa42d898fc7806fe0672d130e4e27af3c37ba594d2ce3fc8764a"
+            },
+            {
+              "char_end": 983,
+              "char_start": 0,
+              "document_id": "fid",
+              "page_number": 5,
+              "passage_id": "passage-9e614e9be113f181572998587d1b0f12ac641c96a947232c79468a2e04eb90ae",
+              "score": 0.016393442,
+              "score_type": "rrf",
+              "window_id": "daed263ff54f6025b07de7526639df22fe97292b76810bbc13548d2dc334787f"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 1,
+            "missing_groups": [
+              "fid"
+            ],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-06",
+          "category": "single_document",
+          "diagnostic_latency_seconds": 0.0085,
+          "hits": [
+            {
+              "char_end": 3184,
+              "char_start": 2933,
+              "document_id": "self-rag",
+              "page_number": 3,
+              "passage_id": "passage-ded7bbd37a99e65a8c988008886094f1de6daec511ced7486b74f9953ea00054",
+              "score": 0.033333335,
+              "score_type": "rrf",
+              "window_id": "2b74b3372a1840bcc7072ce4a73a1d8bafe45dd71e4435f95e3a83295be9b238"
+            },
+            {
+              "char_end": 4010,
+              "char_start": 2833,
+              "document_id": "self-rag",
+              "page_number": 10,
+              "passage_id": "passage-7e66558e0aa791066bb5476eb537b7ae3c4b912bbcb82b5bd5c7cdb8c776aab1",
+              "score": 0.031746034,
+              "score_type": "rrf",
+              "window_id": "e5b712b487c21cf371387bb24481f19b08045eb6ad9ff944d95e34eb790648c0"
+            },
+            {
+              "char_end": 3543,
+              "char_start": 2286,
+              "document_id": "self-rag",
+              "page_number": 1,
+              "passage_id": "passage-cb2f2b7a8bc695e94949db9cbaf1a4a0095903c6ffa77c2d50089bfcd86dcf3b",
+              "score": 0.031318814,
+              "score_type": "rrf",
+              "window_id": "9800f843c8bb34d8fec5e4d0798c60d8ac5af3648d14b7be5e447d1f6696a95b"
+            },
+            {
+              "char_end": 1430,
+              "char_start": 878,
+              "document_id": "self-rag",
+              "page_number": 1,
+              "passage_id": "passage-4397d29765702446655d4f009ee134c62e922a8456ecab6a9db300ef4b7e2fe1",
+              "score": 0.030834913,
+              "score_type": "rrf",
+              "window_id": "6e933b28d0331b5c809479cc49a52017c3c69f23482f6d9faeb3a953b4a241e6"
+            },
+            {
+              "char_end": 4080,
+              "char_start": 3002,
+              "document_id": "self-rag",
+              "page_number": 3,
+              "passage_id": "passage-bbc0bebc8fbe1d5650b6aa819d1095d50b7c9409c1bde3330a25e20401744a65",
+              "score": 0.030117754,
+              "score_type": "rrf",
+              "window_id": "e264e26b99b702f5115885e74e66494a56e3d9c0a8d4929e11ace31c73244cab"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 1,
+            "missing_groups": [
+              "self-rag"
+            ],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-07",
+          "category": "single_document",
+          "diagnostic_latency_seconds": 0.0074,
+          "hits": [
+            {
+              "char_end": 3753,
+              "char_start": 2933,
+              "document_id": "crag",
+              "page_number": 5,
+              "passage_id": "passage-63ab9f04ceb57e19eb5b7596c8ad0f164b840a6b5a9fca58043c9b247e7fa44f",
+              "score": 0.033333335,
+              "score_type": "rrf",
+              "window_id": "5b9ea5b0b0808ed34b26b1b00ce1fae335e60d11a00a8902100a078b482f6410"
+            },
+            {
+              "char_end": 3117,
+              "char_start": 2155,
+              "document_id": "crag",
+              "page_number": 9,
+              "passage_id": "passage-46f121e9216b26c9fe52bd6824edb9dbc9b2796d7c5ea63105c2740d1a33d550",
+              "score": 0.03053613,
+              "score_type": "rrf",
+              "window_id": "5e33d87c537bef55155194127eb9617a6868071c38cabf71c909b347d2e4af10"
+            },
+            {
+              "char_end": 1041,
+              "char_start": 0,
+              "document_id": "crag",
+              "page_number": 16,
+              "passage_id": "passage-f7acc2165fb61d20c1eb032c9c4df622efb39f24a8376307ed02b28cd09a168d",
+              "score": 0.030158732,
+              "score_type": "rrf",
+              "window_id": "f2d8b5ae1ab3024cf025b844fc3e085e873fa222fe3c92729acf153aa879f651"
+            },
+            {
+              "char_end": 1120,
+              "char_start": 0,
+              "document_id": "crag",
+              "page_number": 4,
+              "passage_id": "passage-876d070e010aa97609be7c11082d4cacb7e2eae184c03ef4854ffbad56f63f6e",
+              "score": 0.029198635,
+              "score_type": "rrf",
+              "window_id": "8cbe7e62477e9bd5f42643a7e6efd7af9b15ce845d8f9f2a84fe43dd9f225e78"
+            },
+            {
+              "char_end": 3119,
+              "char_start": 1957,
+              "document_id": "crag",
+              "page_number": 5,
+              "passage_id": "passage-c9baeb3a6cc948f25f7d5294086ded347431a3b6b4ae113a0ac6d88d4cbcdee2",
+              "score": 0.028191384,
+              "score_type": "rrf",
+              "window_id": "9741bdc2ac676d40a6400d7df1a278357dc0ca123f77e7cb2ab90682bd570443"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 2,
+            "missing_groups": [
+              "crag-routing",
+              "crag-correction"
+            ],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-08",
+          "category": "single_document",
+          "diagnostic_latency_seconds": 0.0078,
+          "hits": [
+            {
+              "char_end": 4088,
+              "char_start": 2956,
+              "document_id": "ircot",
+              "page_number": 3,
+              "passage_id": "passage-1fcaa194259f6b576c10c063eab1f4ddf2657815696ddb8b2cf340c1a0bf8894",
+              "score": 0.032795697,
+              "score_type": "rrf",
+              "window_id": "e9dcce5b2cd886f50dbac66d58266d42bf5b30835d831ef239c987530ca765fa"
+            },
+            {
+              "char_end": 3713,
+              "char_start": 2567,
+              "document_id": "ircot",
+              "page_number": 9,
+              "passage_id": "passage-378ece73b70c2d6703da6632ae059fab1d5162b1c6e424bd276920004b9724bf",
+              "score": 0.031318814,
+              "score_type": "rrf",
+              "window_id": "bb7349c22dce6618d8c64d94e48d3eef783ab527a44a5eb8b821eecfa127f0fe"
+            },
+            {
+              "char_end": 2223,
+              "char_start": 1131,
+              "document_id": "ircot",
+              "page_number": 1,
+              "passage_id": "passage-30634253477d26aa4d8113a952e0ea3d2be120ea127db86d24f9f3bdcf85c859",
+              "score": 0.029910713,
+              "score_type": "rrf",
+              "window_id": "1ae26bc9d4a9fa8a5bada7eef941a34cc047a3ddba8c6d885b54a540e8aeaf0a"
+            },
+            {
+              "char_end": 4681,
+              "char_start": 3590,
+              "document_id": "ircot",
+              "page_number": 5,
+              "passage_id": "passage-2c1da3934c3689b1bbb463031ceaa13effba534426d45e27b9930004c750c2e8",
+              "score": 0.029138513,
+              "score_type": "rrf",
+              "window_id": "8cb81d1d043f19514587a12aac4d6f0d2dd48d70896234abd43577d20c64f80b"
+            },
+            {
+              "char_end": 4035,
+              "char_start": 3721,
+              "document_id": "ircot",
+              "page_number": 2,
+              "passage_id": "passage-aa25d901ec4060e9c4014b16098405211164b1c8460c88aefb4ef6b913b4afd1",
+              "score": 0.029040404,
+              "score_type": "rrf",
+              "window_id": "ee3386a65ecf223fe094b0c6682df8694de6637ad77596570253b53db049e03c"
+            }
+          ],
+          "score": {
+            "all_groups_covered": true,
+            "covered_groups": [
+              "ircot"
+            ],
+            "evidence_coverage": 1.0,
+            "group_count": 1,
+            "missing_groups": [],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-09",
+          "category": "single_document",
+          "diagnostic_latency_seconds": 0.0231,
+          "hits": [
+            {
+              "char_end": 3157,
+              "char_start": 2089,
+              "document_id": "lost-in-the-middle",
+              "page_number": 1,
+              "passage_id": "passage-4e24cfcf2936e3d02e466e0e5216e1826d2c2d6fdcd61126c40a55596cd4717d",
+              "score": 0.030621786,
+              "score_type": "rrf",
+              "window_id": "d9e12e0126fed74b0495f4bd56881d6fe6fdf01842dcc36ca2e49754ea6b8066"
+            },
+            {
+              "char_end": 2312,
+              "char_start": 2158,
+              "document_id": "retro",
+              "page_number": 10,
+              "passage_id": "passage-a5b83bc52a9a3d20a9f3bb9e6d848276a2c104cee3efa7e1c01b29705e8cf30b",
+              "score": 0.016666668,
+              "score_type": "rrf",
+              "window_id": "113157a31702762805257b84e1f1071940359909e2e32a31e68e7d7c1b762a74"
+            },
+            {
+              "char_end": 1258,
+              "char_start": 0,
+              "document_id": "lost-in-the-middle",
+              "page_number": 1,
+              "passage_id": "passage-0822429d2f0703d47057e9db33b992bd768b170aff3f9c051471bb94822a065c",
+              "score": 0.016666668,
+              "score_type": "rrf",
+              "window_id": "fe4357fbb8b9e519fc44a74f23fa0c19e86e7891bc4a0ee911591047d8d6e771"
+            },
+            {
+              "char_end": 3945,
+              "char_start": 3810,
+              "document_id": "webgpt",
+              "page_number": 2,
+              "passage_id": "passage-c649ef6d35f648ffdd23cb65ff6ef570af46cc3040a3c38ebbe8f4ed02c71b3e",
+              "score": 0.016393442,
+              "score_type": "rrf",
+              "window_id": "e17dc342a31806bf4bf0bf0a600c1db7c9015d537502492b59f9c2477252a72f"
+            },
+            {
+              "char_end": 1280,
+              "char_start": 0,
+              "document_id": "lost-in-the-middle",
+              "page_number": 11,
+              "passage_id": "passage-c10773b355059fb627b5df9f57512258502b042378f71a271cce7f56b8da630e",
+              "score": 0.016393442,
+              "score_type": "rrf",
+              "window_id": "e25a14360beb20fc6f3e527488815a5cd06fb94d93b40d63f9fcb245eb98fbc9"
+            }
+          ],
+          "score": {
+            "all_groups_covered": true,
+            "covered_groups": [
+              "lost"
+            ],
+            "evidence_coverage": 1.0,
+            "group_count": 1,
+            "missing_groups": [],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-10",
+          "category": "single_document",
+          "diagnostic_latency_seconds": 0.0062,
+          "hits": [
+            {
+              "char_end": 2782,
+              "char_start": 1754,
+              "document_id": "toolformer",
+              "page_number": 11,
+              "passage_id": "passage-0b436101a94bda465e184791aa27d67512ab9c182d2902f6bbb4b811223f1598",
+              "score": 0.033333335,
+              "score_type": "rrf",
+              "window_id": "27c9659acf13a4fe7a05a970c97ca686ab62e47d48e6cb19840060dd3ab10147"
+            },
+            {
+              "char_end": 1976,
+              "char_start": 901,
+              "document_id": "toolformer",
+              "page_number": 8,
+              "passage_id": "passage-5c6542bc24775a369ecc6bf3262deaf6f9e0029a16cf4992313431208d453d7d",
+              "score": 0.032522473,
+              "score_type": "rrf",
+              "window_id": "1d3cce90eff4e756065df2e6846b6f10ffc9b0e2d71a7781faaafe1390260ade"
+            },
+            {
+              "char_end": 3456,
+              "char_start": 2390,
+              "document_id": "toolformer",
+              "page_number": 9,
+              "passage_id": "passage-742581f97adf70f62b05b6287ddcc16aff1d22c305dc8fd2176c0adb17cdf0d5",
+              "score": 0.03226646,
+              "score_type": "rrf",
+              "window_id": "641ea5a064c1017078aa8d038988c2cbf1a78ebb2be851b3bd0b7fb441a59da3"
+            },
+            {
+              "char_end": 1933,
+              "char_start": 860,
+              "document_id": "toolformer",
+              "page_number": 11,
+              "passage_id": "passage-d9b0cdce6d5eacd48c7335d4d84a754638272b98d94e04a65b17bf15b5810bdf",
+              "score": 0.03076923,
+              "score_type": "rrf",
+              "window_id": "360d5b42345f6ce0710d9aa343726e491b8e8b52d5267a12b12b3871acf823b5"
+            },
+            {
+              "char_end": 3571,
+              "char_start": 2615,
+              "document_id": "toolformer",
+              "page_number": 5,
+              "passage_id": "passage-c3ce3a88867da2dc3b19c4322e8d04ed15a4eead58bee5b27d94290f16370d76",
+              "score": 0.030158732,
+              "score_type": "rrf",
+              "window_id": "3c7954e24a0414dace21fd6e91496ee3b8a732b62a32b874ec48d1626aae05e3"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 1,
+            "missing_groups": [
+              "toolformer"
+            ],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-11",
+          "category": "multi_document",
+          "diagnostic_latency_seconds": 0.0068,
+          "hits": [
+            {
+              "char_end": 1947,
+              "char_start": 843,
+              "document_id": "react",
+              "page_number": 5,
+              "passage_id": "passage-9ebc71342e7cdf0a3bd98e9efef5e6b4cccf0662ef4d00c78b164486b433a315",
+              "score": 0.03181818,
+              "score_type": "rrf",
+              "window_id": "e05be0ea6485a0223c64a294db59d17efaf59a1297531d1b02347bb158f882b2"
+            },
+            {
+              "char_end": 4063,
+              "char_start": 3000,
+              "document_id": "react",
+              "page_number": 3,
+              "passage_id": "passage-e9cbc08eac5d8e6b692c1cd46fd2429fed354b51dbeabe4663e8e1df9ea212ba",
+              "score": 0.030330881,
+              "score_type": "rrf",
+              "window_id": "493aeddf541f296568ed66841a688f90fe8ae13296e7cfc0613f439d0f2f4dfb"
+            },
+            {
+              "char_end": 3827,
+              "char_start": 2680,
+              "document_id": "react",
+              "page_number": 8,
+              "passage_id": "passage-a3490f06d17932030b420808966d7e4fe9bc7c4b49cc92afc495da8f521871f5",
+              "score": 0.03028233,
+              "score_type": "rrf",
+              "window_id": "8df245eb3e6d79db53cc2b37da5ff6dc0e967e30af64eae9c9be2853cef7e52d"
+            },
+            {
+              "char_end": 4602,
+              "char_start": 3820,
+              "document_id": "reflexion",
+              "page_number": 5,
+              "passage_id": "passage-6a6afb0ae0392c9bb2d29bdd660e902282cd841da98d48dcd69a4354079093a9",
+              "score": 0.02848485,
+              "score_type": "rrf",
+              "window_id": "602b438ea2e0cd1d19349e9bb1513eaac690cf318fb83c523c46425663d46d79"
+            },
+            {
+              "char_end": 922,
+              "char_start": 0,
+              "document_id": "react",
+              "page_number": 27,
+              "passage_id": "passage-2fa2aa144e775e1baa000ba4223867aceea8b430b0038c734b3ef23b58a7f263",
+              "score": 0.016666668,
+              "score_type": "rrf",
+              "window_id": "39bd9f51ef57ace45d4a434a79d5391f6584fc32b6f9fd2c4ce828dd3d785e2b"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 2,
+            "missing_groups": [
+              "react",
+              "reflexion"
+            ],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-12",
+          "category": "multi_document",
+          "diagnostic_latency_seconds": 0.0065,
+          "hits": [
+            {
+              "char_end": 4120,
+              "char_start": 3046,
+              "document_id": "rag",
+              "page_number": 9,
+              "passage_id": "passage-63f560fcc62bee628721e4e3e23de61bd499a37a05f6ead9a96765d2ae7b3154",
+              "score": 0.030414745,
+              "score_type": "rrf",
+              "window_id": "6caf3e044e8e1e1727847911f813f6e6f4e17c5aeb86bf437ec837b338e5a230"
+            },
+            {
+              "char_end": 3249,
+              "char_start": 2081,
+              "document_id": "rag",
+              "page_number": 2,
+              "passage_id": "passage-bb2ee5a30d302453fd48760ee956dd834514abba11907a4449a64fbe433f7e79",
+              "score": 0.016666668,
+              "score_type": "rrf",
+              "window_id": "f9c098dbf0980f4f66bda95d9291ea814ebfeeaf0b9f234ddb0bc12f9a95a82f"
+            },
+            {
+              "char_end": 3184,
+              "char_start": 2933,
+              "document_id": "self-rag",
+              "page_number": 3,
+              "passage_id": "passage-ded7bbd37a99e65a8c988008886094f1de6daec511ced7486b74f9953ea00054",
+              "score": 0.016666668,
+              "score_type": "rrf",
+              "window_id": "2b74b3372a1840bcc7072ce4a73a1d8bafe45dd71e4435f95e3a83295be9b238"
+            },
+            {
+              "char_end": 2065,
+              "char_start": 1011,
+              "document_id": "rag",
+              "page_number": 2,
+              "passage_id": "passage-01256046703b711bbdc397189700db6d785809d2911a67e412f6d79cc483bfcc",
+              "score": 0.016393442,
+              "score_type": "rrf",
+              "window_id": "170ec6dc5d0952142f34ac53b3c01c27e89df2b82b0a674189b7fad78b3f31ad"
+            },
+            {
+              "char_end": 1149,
+              "char_start": 919,
+              "document_id": "self-rag",
+              "page_number": 3,
+              "passage_id": "passage-55a1efec43e169b2c15c7878b8677a8008386e834021b8dada2ef0289c88dd7d",
+              "score": 0.016393442,
+              "score_type": "rrf",
+              "window_id": "1dd129f66632b7631ffcd9d079cea32356863aa5cfa5ce1afec1ace4de1345fc"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 2,
+            "missing_groups": [
+              "dpr",
+              "rag"
+            ],
+            "paper_coverage": 0.5,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-13",
+          "category": "multi_document",
+          "diagnostic_latency_seconds": 0.0058,
+          "hits": [
+            {
+              "char_end": 4010,
+              "char_start": 2833,
+              "document_id": "self-rag",
+              "page_number": 10,
+              "passage_id": "passage-7e66558e0aa791066bb5476eb537b7ae3c4b912bbcb82b5bd5c7cdb8c776aab1",
+              "score": 0.03306011,
+              "score_type": "rrf",
+              "window_id": "e5b712b487c21cf371387bb24481f19b08045eb6ad9ff944d95e34eb790648c0"
+            },
+            {
+              "char_end": 1193,
+              "char_start": 0,
+              "document_id": "self-rag",
+              "page_number": 17,
+              "passage_id": "passage-a0f10e09d4e623626b21bd7eb287fd22573fe4dcdde979c6469b81556a537caa",
+              "score": 0.032795697,
+              "score_type": "rrf",
+              "window_id": "c27915783d9c667ed8a594e2b8c78d839204bec9544806ba4f90c0f47c0aafab"
+            },
+            {
+              "char_end": 3184,
+              "char_start": 2933,
+              "document_id": "self-rag",
+              "page_number": 3,
+              "passage_id": "passage-ded7bbd37a99e65a8c988008886094f1de6daec511ced7486b74f9953ea00054",
+              "score": 0.031099323,
+              "score_type": "rrf",
+              "window_id": "2b74b3372a1840bcc7072ce4a73a1d8bafe45dd71e4435f95e3a83295be9b238"
+            },
+            {
+              "char_end": 4162,
+              "char_start": 3255,
+              "document_id": "crag",
+              "page_number": 10,
+              "passage_id": "passage-53d6f2d637b93fa4eaad6516ab6a38916fb2ae3cf84382f0661af4a2937ffc66",
+              "score": 0.028949544,
+              "score_type": "rrf",
+              "window_id": "4cb521bf0eedc3ef593ad3ac4d0e74d3d090884d10a766fafb0f354b89c256b5"
+            },
+            {
+              "char_end": 2550,
+              "char_start": 1885,
+              "document_id": "crag",
+              "page_number": 7,
+              "passage_id": "passage-12a0feb9d1d00da4d547550d952c0b51042063e37e3caaa1f93d83cd52b463be",
+              "score": 0.02848485,
+              "score_type": "rrf",
+              "window_id": "fa99486c9233df6d32b78989d0509866443e11f8ad5568b8db928e8b8ca6fc31"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 3,
+            "missing_groups": [
+              "self-rag",
+              "crag-routing",
+              "crag-correction"
+            ],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-14",
+          "category": "multi_document",
+          "diagnostic_latency_seconds": 0.009,
+          "hits": [
+            {
+              "char_end": 2077,
+              "char_start": 982,
+              "document_id": "ragas",
+              "page_number": 3,
+              "passage_id": "passage-f7a3879ccc55a04ff834b64b02c9cc26cdd5b8785b6e78a780a645c99c09d0d9",
+              "score": 0.02967033,
+              "score_type": "rrf",
+              "window_id": "07e65953d61529d1290a02ad6e6e80859d6b1fc9840a1b92b2153bd8954102e7"
+            },
+            {
+              "char_end": 2031,
+              "char_start": 997,
+              "document_id": "lost-in-the-middle",
+              "page_number": 8,
+              "passage_id": "passage-fc0e27d4184578362fbd782cbd95c155523048e28f6b67e42a40cf7aa938bbdd",
+              "score": 0.029437229,
+              "score_type": "rrf",
+              "window_id": "4360f32a84f09e70123e6ec238e754f343e91d5b3f51d60933c752bfd5ec56e5"
+            },
+            {
+              "char_end": 1258,
+              "char_start": 0,
+              "document_id": "lost-in-the-middle",
+              "page_number": 1,
+              "passage_id": "passage-0822429d2f0703d47057e9db33b992bd768b170aff3f9c051471bb94822a065c",
+              "score": 0.028958334,
+              "score_type": "rrf",
+              "window_id": "fe4357fbb8b9e519fc44a74f23fa0c19e86e7891bc4a0ee911591047d8d6e771"
+            },
+            {
+              "char_end": 2832,
+              "char_start": 1723,
+              "document_id": "fid",
+              "page_number": 3,
+              "passage_id": "passage-fc67c306fd9c753437eacbe271aee5b4e80e007d09d40b16b30c8dd84ab4827f",
+              "score": 0.02739726,
+              "score_type": "rrf",
+              "window_id": "996d1b406c7ca9dbfd08388d92cc842e91d24bc9ccc013b6f506880cc5d59618"
+            },
+            {
+              "char_end": 1188,
+              "char_start": 0,
+              "document_id": "lost-in-the-middle",
+              "page_number": 2,
+              "passage_id": "passage-5d2be0bddad23de47af4f1790ce18f15719b7ef9d318904cdb56e64c116c750b",
+              "score": 0.026875902,
+              "score_type": "rrf",
+              "window_id": "8be3191c80cf282699ec7588a62b8c71bee79f9ee2f4290fb6fc66f4bda675ed"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [
+              "lost"
+            ],
+            "evidence_coverage": 0.5,
+            "group_count": 2,
+            "missing_groups": [
+              "fid"
+            ],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-15",
+          "category": "multi_document",
+          "diagnostic_latency_seconds": 0.0074,
+          "hits": [
+            {
+              "char_end": 4088,
+              "char_start": 2956,
+              "document_id": "ircot",
+              "page_number": 3,
+              "passage_id": "passage-1fcaa194259f6b576c10c063eab1f4ddf2657815696ddb8b2cf340c1a0bf8894",
+              "score": 0.030092072,
+              "score_type": "rrf",
+              "window_id": "e9dcce5b2cd886f50dbac66d58266d42bf5b30835d831ef239c987530ca765fa"
+            },
+            {
+              "char_end": 1999,
+              "char_start": 912,
+              "document_id": "ircot",
+              "page_number": 7,
+              "passage_id": "passage-cd67950d815a43fd1ba95d1829e176ed2869b95d96cce37c98dc2e6fc778b42e",
+              "score": 0.030076887,
+              "score_type": "rrf",
+              "window_id": "45b25b062fc150c17f498c202d16c1cc0e4cb6d326fec63c67ce5e59e41d5594"
+            },
+            {
+              "char_end": 2223,
+              "char_start": 1131,
+              "document_id": "ircot",
+              "page_number": 1,
+              "passage_id": "passage-30634253477d26aa4d8113a952e0ea3d2be120ea127db86d24f9f3bdcf85c859",
+              "score": 0.029286927,
+              "score_type": "rrf",
+              "window_id": "1ae26bc9d4a9fa8a5bada7eef941a34cc047a3ddba8c6d885b54a540e8aeaf0a"
+            },
+            {
+              "char_end": 2979,
+              "char_start": 1823,
+              "document_id": "tree-of-thoughts",
+              "page_number": 3,
+              "passage_id": "passage-88dbfe286f648298f563b7c8d7be3a4ad5b5e4a7d8cda51f8a37771d20281e4f",
+              "score": 0.029198635,
+              "score_type": "rrf",
+              "window_id": "720e95a5bca60504bac72b07df952125b037e6e053fa9cde2330db230498f5a4"
+            },
+            {
+              "char_end": 2169,
+              "char_start": 947,
+              "document_id": "react",
+              "page_number": 4,
+              "passage_id": "passage-fe70ede19fc5f4d30d4b69070260d0a19dbac535398499df901e32c7778310a9",
+              "score": 0.02869353,
+              "score_type": "rrf",
+              "window_id": "6a29174843a1dbf4eade407a1c1a3fe543fd1f52cfb64b20bdb1dfc76afcf0d7"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 3,
+            "missing_groups": [
+              "ircot",
+              "react",
+              "react-interaction"
+            ],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-16",
+          "category": "multi_document",
+          "diagnostic_latency_seconds": 0.006,
+          "hits": [
+            {
+              "char_end": 1976,
+              "char_start": 901,
+              "document_id": "toolformer",
+              "page_number": 8,
+              "passage_id": "passage-5c6542bc24775a369ecc6bf3262deaf6f9e0029a16cf4992313431208d453d7d",
+              "score": 0.032539684,
+              "score_type": "rrf",
+              "window_id": "1d3cce90eff4e756065df2e6846b6f10ffc9b0e2d71a7781faaafe1390260ade"
+            },
+            {
+              "char_end": 2782,
+              "char_start": 1754,
+              "document_id": "toolformer",
+              "page_number": 11,
+              "passage_id": "passage-0b436101a94bda465e184791aa27d67512ab9c182d2902f6bbb4b811223f1598",
+              "score": 0.03201844,
+              "score_type": "rrf",
+              "window_id": "27c9659acf13a4fe7a05a970c97ca686ab62e47d48e6cb19840060dd3ab10147"
+            },
+            {
+              "char_end": 3456,
+              "char_start": 2390,
+              "document_id": "toolformer",
+              "page_number": 9,
+              "passage_id": "passage-742581f97adf70f62b05b6287ddcc16aff1d22c305dc8fd2176c0adb17cdf0d5",
+              "score": 0.03159204,
+              "score_type": "rrf",
+              "window_id": "641ea5a064c1017078aa8d038988c2cbf1a78ebb2be851b3bd0b7fb441a59da3"
+            },
+            {
+              "char_end": 3571,
+              "char_start": 2615,
+              "document_id": "toolformer",
+              "page_number": 5,
+              "passage_id": "passage-c3ce3a88867da2dc3b19c4322e8d04ed15a4eead58bee5b27d94290f16370d76",
+              "score": 0.031544957,
+              "score_type": "rrf",
+              "window_id": "3c7954e24a0414dace21fd6e91496ee3b8a732b62a32b874ec48d1626aae05e3"
+            },
+            {
+              "char_end": 2647,
+              "char_start": 1574,
+              "document_id": "toolformer",
+              "page_number": 2,
+              "passage_id": "passage-c89d1ba30dd67a048f5ec8b6c0cb1899e673930b6567f6e6a3c29c27ca28e6c9",
+              "score": 0.031257633,
+              "score_type": "rrf",
+              "window_id": "581b599d352f5bb34ad52274849c5aa9d3cbec5d2f87d79f7adfcc7edc3ba850"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [
+              "toolformer"
+            ],
+            "evidence_coverage": 0.5,
+            "group_count": 2,
+            "missing_groups": [
+              "reflexion"
+            ],
+            "paper_coverage": 0.5,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-17",
+          "category": "unanswerable",
+          "diagnostic_latency_seconds": 0.0061,
+          "hits": [
+            {
+              "char_end": 1768,
+              "char_start": 932,
+              "document_id": "webgpt",
+              "page_number": 23,
+              "passage_id": "passage-dff883d7ebc4d6895b92dd697412993ac5cf4e71433b1871c1a7da921f9184f7",
+              "score": 0.028219396,
+              "score_type": "rrf",
+              "window_id": "6badf8e1539b3388dc188e322f5e375e78e30d82766ca1799ab138f66a69b5ac"
+            },
+            {
+              "char_end": 2895,
+              "char_start": 1941,
+              "document_id": "atlas",
+              "page_number": 13,
+              "passage_id": "passage-f70126e7f737faf831c206c1dbd72123e0c604495de7a110cd8a59113f630dd9",
+              "score": 0.016666668,
+              "score_type": "rrf",
+              "window_id": "97370008dac265ef1c5ed3cbb31d82e77ab99af66d240dc7a429f46498cf0613"
+            },
+            {
+              "char_end": 1911,
+              "char_start": 794,
+              "document_id": "toolformer",
+              "page_number": 6,
+              "passage_id": "passage-ee1b677172496697474f6be838ee115beaa04d9d959407e52faba0e357bd231b",
+              "score": 0.016666668,
+              "score_type": "rrf",
+              "window_id": "b5fd3f07f5dc8c5f8d919fb70a55fe2a3913e0dcc8c2ec988a2e042a2f7a4501"
+            },
+            {
+              "char_end": 1019,
+              "char_start": 0,
+              "document_id": "ircot",
+              "page_number": 21,
+              "passage_id": "passage-d88afb470fff261e5d6b127996c35aced9d93d8982b4899f6552144e8b2f0c2d",
+              "score": 0.016393442,
+              "score_type": "rrf",
+              "window_id": "deabe676b436d5d2b2b3b03604fd4feaeeab786db1bafa8bd24b6dd616a16478"
+            },
+            {
+              "char_end": 1094,
+              "char_start": 641,
+              "document_id": "raptor",
+              "page_number": 9,
+              "passage_id": "passage-6095c6c8a9e9973327a765ba3e59a4559ede0784ed1d2ae316ad910cd669cfb5",
+              "score": 0.016393442,
+              "score_type": "rrf",
+              "window_id": "49cf10769f7121e3d65a40ee2479071c36f6cf9ab97aba40269764aee3a4e5e1"
+            }
+          ],
+          "score": {
+            "reason": "Abstention requires answer evaluation",
+            "retrieval_scored": false,
+            "returned_hits": 5
+          }
+        },
+        {
+          "case_id": "dev-18",
+          "category": "unanswerable",
+          "diagnostic_latency_seconds": 0.006,
+          "hits": [
+            {
+              "char_end": 2047,
+              "char_start": 1424,
+              "document_id": "beir",
+              "page_number": 18,
+              "passage_id": "passage-6ca04ef59acd2c48c8be794ffb0f93e16d39c60d9b2864fc96818ef1854714a2",
+              "score": 0.016666668,
+              "score_type": "rrf",
+              "window_id": "3025324fe8c5fc6db62d8795f10f38928e23da6b50653fbe6619f98c239174ec"
+            },
+            {
+              "char_end": 1245,
+              "char_start": 899,
+              "document_id": "colbert",
+              "page_number": 3,
+              "passage_id": "passage-25f902244ab8196f4604921508bde6ab244d0d51c7d77732ed4c34f1fc6de341",
+              "score": 0.016666668,
+              "score_type": "rrf",
+              "window_id": "d552cc371136cb3b0d2453220e6c140a6528e1d70aeb52f32922554c20cac01b"
+            },
+            {
+              "char_end": 1135,
+              "char_start": 0,
+              "document_id": "react",
+              "page_number": 32,
+              "passage_id": "passage-8c96536e2d3bb0d0e0734efb45b6b2a943e7ac67452f561eae192d40d9301218",
+              "score": 0.016393442,
+              "score_type": "rrf",
+              "window_id": "4bd9ed7470a743bdfb84623de88c0e018d64328a993d37910122b16366c6d8e2"
+            },
+            {
+              "char_end": 3324,
+              "char_start": 2960,
+              "document_id": "chain-of-thought",
+              "page_number": 20,
+              "passage_id": "passage-1a052d7b7468a0acef7ffd3ebead1cb59ab5a0477e5a6c70609a19b73daf650a",
+              "score": 0.016129032,
+              "score_type": "rrf",
+              "window_id": "f635f3f37b3e3a5b04ac932ed944f21e3ecdbf9da90bd6cb43b14cbdea5f7b93"
+            },
+            {
+              "char_end": 3137,
+              "char_start": 2064,
+              "document_id": "beir",
+              "page_number": 19,
+              "passage_id": "passage-5762b46575405794e3ad6eefb1f282bb3053a91f3f208e75ffffb64b7e9d1a36",
+              "score": 0.015873017,
+              "score_type": "rrf",
+              "window_id": "3864c783b4b41474d406df8eff62a2108a31d06e903de9ad6cc439b04a70f35d"
+            }
+          ],
+          "score": {
+            "reason": "Abstention requires answer evaluation",
+            "retrieval_scored": false,
+            "returned_hits": 5
+          }
+        },
+        {
+          "case_id": "dev-19",
+          "category": "unanswerable",
+          "diagnostic_latency_seconds": 0.0075,
+          "hits": [
+            {
+              "char_end": 4978,
+              "char_start": 3907,
+              "document_id": "colbert",
+              "page_number": 6,
+              "passage_id": "passage-94679cb80647a51b3ed6d06cfa00bd6a48d920d420b171237161574fa45689b6",
+              "score": 0.03137255,
+              "score_type": "rrf",
+              "window_id": "2fc5fa50c722e3910c9be27a1faf190b2996b6f3aa895eb35e28aab9675820d4"
+            },
+            {
+              "char_end": 937,
+              "char_start": 0,
+              "document_id": "atlas",
+              "page_number": 17,
+              "passage_id": "passage-badfd613465f137cf0f276a2aef9ddcccb92ea1aaf606675f3b3abf7a210ca87",
+              "score": 0.02965368,
+              "score_type": "rrf",
+              "window_id": "2decfcdbdbca629d649c062f7c01d5d05d54dbd0ed55f53669ccc48a9012a60d"
+            },
+            {
+              "char_end": 1768,
+              "char_start": 932,
+              "document_id": "webgpt",
+              "page_number": 23,
+              "passage_id": "passage-dff883d7ebc4d6895b92dd697412993ac5cf4e71433b1871c1a7da921f9184f7",
+              "score": 0.016393442,
+              "score_type": "rrf",
+              "window_id": "6badf8e1539b3388dc188e322f5e375e78e30d82766ca1799ab138f66a69b5ac"
+            },
+            {
+              "char_end": 1095,
+              "char_start": 0,
+              "document_id": "webgpt",
+              "page_number": 5,
+              "passage_id": "passage-779faca1a9cf96ad00f88a315d611dfd8429f157e9f11f7f71a95a5af52e37ec",
+              "score": 0.016393442,
+              "score_type": "rrf",
+              "window_id": "b45b7f43758ecad42a4de37d48974b4470d43d552f4bd5f1fc0437c45b712057"
+            },
+            {
+              "char_end": 4088,
+              "char_start": 2956,
+              "document_id": "ircot",
+              "page_number": 3,
+              "passage_id": "passage-1fcaa194259f6b576c10c063eab1f4ddf2657815696ddb8b2cf340c1a0bf8894",
+              "score": 0.016129032,
+              "score_type": "rrf",
+              "window_id": "e9dcce5b2cd886f50dbac66d58266d42bf5b30835d831ef239c987530ca765fa"
+            }
+          ],
+          "score": {
+            "reason": "Abstention requires answer evaluation",
+            "retrieval_scored": false,
+            "returned_hits": 5
+          }
+        },
+        {
+          "case_id": "dev-20",
+          "category": "unanswerable",
+          "diagnostic_latency_seconds": 0.0065,
+          "hits": [
+            {
+              "char_end": 3716,
+              "char_start": 3329,
+              "document_id": "toolformer",
+              "page_number": 6,
+              "passage_id": "passage-4fb0802d12587d00523521dd34f7f69aea5a84c32e5c468f96e5cc83f0e213ae",
+              "score": 0.016666668,
+              "score_type": "rrf",
+              "window_id": "5e24e42f1b515c840085a55f2302a007663057f80ac81d9ad3fd4ca960f280a8"
+            },
+            {
+              "char_end": 3768,
+              "char_start": 3018,
+              "document_id": "flare",
+              "page_number": 6,
+              "passage_id": "passage-d4d0a7b75bd1c771b1eee2d4567f5df845844a5c4cd0d63c9e077f93dad6e9ec",
+              "score": 0.016666668,
+              "score_type": "rrf",
+              "window_id": "8c098634277e0c177957ae1b78d697ccb30e73a1451d79be36287c461c33461e"
+            },
+            {
+              "char_end": 2063,
+              "char_start": 947,
+              "document_id": "reflexion",
+              "page_number": 8,
+              "passage_id": "passage-9119e19c09764ef5c79998aed242a083768a48ae6922c23d565fdf7c4ea1a04e",
+              "score": 0.016393442,
+              "score_type": "rrf",
+              "window_id": "6f5e44d429c938c01663cd633f8a357fe25d9f5b7a1044be4106cd2d46f3695e"
+            },
+            {
+              "char_end": 4299,
+              "char_start": 3313,
+              "document_id": "tree-of-thoughts",
+              "page_number": 6,
+              "passage_id": "passage-328284b67dad66a2addc90f81f4a3234388e78410e26989e773a75999e0c3ec6",
+              "score": 0.016393442,
+              "score_type": "rrf",
+              "window_id": "4b7c0d269c52b4dedcf6723d6bb74b6735122a613b368426082073778d3f1cfe"
+            },
+            {
+              "char_end": 1245,
+              "char_start": 985,
+              "document_id": "raptor",
+              "page_number": 3,
+              "passage_id": "passage-ceb5424e707a7d365159cc1f379401fa2c31a53c2132cb7d7a0c92ee67eb3f7e",
+              "score": 0.016129032,
+              "score_type": "rrf",
+              "window_id": "a6058e883fbfb1714fb55dbf02e72004802a837ca1899e1c57a3cc3cc1c41510"
+            }
+          ],
+          "score": {
+            "reason": "Abstention requires answer evaluation",
+            "retrieval_scored": false,
+            "returned_hits": 5
+          }
+        }
+      ],
+      "summary": {
+        "answerable_questions": 16,
+        "evidence_groups_covered": 7,
+        "evidence_groups_total": 25,
+        "fully_covered_questions": 5,
+        "mean_paper_coverage": 0.9375,
+        "micro_evidence_coverage": 0.28,
+        "unanswerable_questions_not_scored": 4
+      }
+    },
+    "keyword": {
+      "cases": [
+        {
+          "case_id": "dev-01",
+          "category": "single_document",
+          "diagnostic_latency_seconds": 0.0092,
+          "hits": [
+            {
+              "char_end": 2247,
+              "char_start": 1030,
+              "document_id": "react",
+              "page_number": 9,
+              "passage_id": "passage-68774e1507352670db7b744437a310cc92e72e3565b34d54268afd1df26fa1e8",
+              "score": 21.308453,
+              "score_type": "bm25",
+              "window_id": "83b222c21adcd7212981d45ebe789810a7a19745d0dab298e64d54964e440659"
+            },
+            {
+              "char_end": 3674,
+              "char_start": 2798,
+              "document_id": "react",
+              "page_number": 5,
+              "passage_id": "passage-ce0d9c81f9d5111484facc0c468ac639ed1e6bcf9751da35cd875a78f1680e09",
+              "score": 21.216326,
+              "score_type": "bm25",
+              "window_id": "6042a26ca7cc641cedc6b2b193491466786ad1b07f8c5b0045e5aa47c5445def"
+            },
+            {
+              "char_end": 3827,
+              "char_start": 2680,
+              "document_id": "react",
+              "page_number": 8,
+              "passage_id": "passage-a3490f06d17932030b420808966d7e4fe9bc7c4b49cc92afc495da8f521871f5",
+              "score": 20.903978,
+              "score_type": "bm25",
+              "window_id": "8df245eb3e6d79db53cc2b37da5ff6dc0e967e30af64eae9c9be2853cef7e52d"
+            },
+            {
+              "char_end": 1947,
+              "char_start": 843,
+              "document_id": "react",
+              "page_number": 5,
+              "passage_id": "passage-9ebc71342e7cdf0a3bd98e9efef5e6b4cccf0662ef4d00c78b164486b433a315",
+              "score": 20.700577,
+              "score_type": "bm25",
+              "window_id": "e05be0ea6485a0223c64a294db59d17efaf59a1297531d1b02347bb158f882b2"
+            },
+            {
+              "char_end": 2816,
+              "char_start": 1660,
+              "document_id": "react",
+              "page_number": 8,
+              "passage_id": "passage-a3bb6c9399cad6ed0b2c7a8c9a4be7c728f9bf6c4ac4068dd3ccfe3916b3c8b5",
+              "score": 18.760601,
+              "score_type": "bm25",
+              "window_id": "52949ad107178544a3cbb202cf726afbca6166151f987db940c894f48863e4ec"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 1,
+            "missing_groups": [
+              "react"
+            ],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-02",
+          "category": "single_document",
+          "diagnostic_latency_seconds": 0.0071,
+          "hits": [
+            {
+              "char_end": 3938,
+              "char_start": 2812,
+              "document_id": "reflexion",
+              "page_number": 6,
+              "passage_id": "passage-92ce599f8cba9e0cb6ed420286d980af874c7d9c73a551a58e2d011850939f06",
+              "score": 16.378757,
+              "score_type": "bm25",
+              "window_id": "1a99dacfb5dfafe50847dea96493012e8c90f54c5e13608ee37fb1b1e1d1049b"
+            },
+            {
+              "char_end": 1261,
+              "char_start": 0,
+              "document_id": "reflexion",
+              "page_number": 1,
+              "passage_id": "passage-efdba9d6348713ecf00d33264919bfb2a86672e3c0fb569bcb5349b9e37e066b",
+              "score": 15.839507,
+              "score_type": "bm25",
+              "window_id": "a7df0b28d3f0e73ec024adb55b31bda997934a41878fb93899b2157ad83d70aa"
+            },
+            {
+              "char_end": 3972,
+              "char_start": 3763,
+              "document_id": "reflexion",
+              "page_number": 6,
+              "passage_id": "passage-e17b3a34e6b46c8195e7779a46b6a17c5a5665532449ac94b931f5c8aa74115b",
+              "score": 14.759155,
+              "score_type": "bm25",
+              "window_id": "04979af9b1df10083e7ea62a75d4d5fa991cd4581628723b1dc62a6915a91b08"
+            },
+            {
+              "char_end": 1166,
+              "char_start": 0,
+              "document_id": "reflexion",
+              "page_number": 14,
+              "passage_id": "passage-d9d914fb19d27030e4fe32291358c2570acee7a77b71e6f00dd2432c102dc238",
+              "score": 14.402061,
+              "score_type": "bm25",
+              "window_id": "a2d86521aff51055b4d32e7ff2f80a07facfa41baae63961793ff0fa89bafb66"
+            },
+            {
+              "char_end": 1129,
+              "char_start": 0,
+              "document_id": "reflexion",
+              "page_number": 2,
+              "passage_id": "passage-70718f3ab84d522cc3a89f1c65bd9cbd5f8bf4baa14b44e259f1576220c01519",
+              "score": 12.624695,
+              "score_type": "bm25",
+              "window_id": "8a82d6ebf6fb3e38d0d4e249632b32cd02c1d8a8358a47b1657b005d232c30a6"
+            }
+          ],
+          "score": {
+            "all_groups_covered": true,
+            "covered_groups": [
+              "reflexion"
+            ],
+            "evidence_coverage": 1.0,
+            "group_count": 1,
+            "missing_groups": [],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-03",
+          "category": "single_document",
+          "diagnostic_latency_seconds": 0.0294,
+          "hits": [
+            {
+              "char_end": 2065,
+              "char_start": 1011,
+              "document_id": "rag",
+              "page_number": 2,
+              "passage_id": "passage-01256046703b711bbdc397189700db6d785809d2911a67e412f6d79cc483bfcc",
+              "score": 25.330647,
+              "score_type": "bm25",
+              "window_id": "170ec6dc5d0952142f34ac53b3c01c27e89df2b82b0a674189b7fad78b3f31ad"
+            },
+            {
+              "char_end": 3249,
+              "char_start": 2081,
+              "document_id": "rag",
+              "page_number": 2,
+              "passage_id": "passage-bb2ee5a30d302453fd48760ee956dd834514abba11907a4449a64fbe433f7e79",
+              "score": 24.523275,
+              "score_type": "bm25",
+              "window_id": "f9c098dbf0980f4f66bda95d9291ea814ebfeeaf0b9f234ddb0bc12f9a95a82f"
+            },
+            {
+              "char_end": 1400,
+              "char_start": 954,
+              "document_id": "rag",
+              "page_number": 1,
+              "passage_id": "passage-7caa64fa2bf108a365191b6a124a084e0e8e9e806f4f4ac10012ca1222ae2b11",
+              "score": 23.2075,
+              "score_type": "bm25",
+              "window_id": "612dd91dd6c3d37f2f64523a2f64117cae745941b3b988398a06f526f9f18fdb"
+            },
+            {
+              "char_end": 4120,
+              "char_start": 3046,
+              "document_id": "rag",
+              "page_number": 9,
+              "passage_id": "passage-63f560fcc62bee628721e4e3e23de61bd499a37a05f6ead9a96765d2ae7b3154",
+              "score": 22.011274,
+              "score_type": "bm25",
+              "window_id": "6caf3e044e8e1e1727847911f813f6e6f4e17c5aeb86bf437ec837b338e5a230"
+            },
+            {
+              "char_end": 3922,
+              "char_start": 3681,
+              "document_id": "rag",
+              "page_number": 7,
+              "passage_id": "passage-26ecb31252a134027d878b9da7296b3f5fbbfffc9f50cc8cfa9ef76c4eae507b",
+              "score": 18.695845,
+              "score_type": "bm25",
+              "window_id": "5e41e5d0c1b991f7c78cb3aaec11903a75d919d064d24066488426757dc0d0e5"
+            }
+          ],
+          "score": {
+            "all_groups_covered": true,
+            "covered_groups": [
+              "rag"
+            ],
+            "evidence_coverage": 1.0,
+            "group_count": 1,
+            "missing_groups": [],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-04",
+          "category": "single_document",
+          "diagnostic_latency_seconds": 0.0055,
+          "hits": [
+            {
+              "char_end": 1054,
+              "char_start": 489,
+              "document_id": "dpr",
+              "page_number": 5,
+              "passage_id": "passage-af5a386301b138be5473d5f99b19432ea7c8dac295a2d321c4cd8870aebe791a",
+              "score": 19.309225,
+              "score_type": "bm25",
+              "window_id": "3d4014e52223fc44a95726b335fa20fc9d7e5f48a5b58afc5a57287d39bebf50"
+            },
+            {
+              "char_end": 2137,
+              "char_start": 948,
+              "document_id": "dpr",
+              "page_number": 12,
+              "passage_id": "passage-4f16518f0f47e6297a42202b54b5e0e9bbb37e954a0fa3b69d268ce052ba1f41",
+              "score": 18.876339,
+              "score_type": "bm25",
+              "window_id": "09af7d8cddd6fec643e72f976c0bcdbaf2ad83671d85d5321dba2f38d4c194b3"
+            },
+            {
+              "char_end": 3869,
+              "char_start": 2759,
+              "document_id": "dpr",
+              "page_number": 3,
+              "passage_id": "passage-0026cab0616d6b2c672a2da05d63c1b6b90b1acd54afa260f98f260c56fdb87d",
+              "score": 17.751484,
+              "score_type": "bm25",
+              "window_id": "03b16b64ece3f64d8bd0406ed75f5b1ac633586169b447a41bf06c4a4e1ec7f1"
+            },
+            {
+              "char_end": 1063,
+              "char_start": 0,
+              "document_id": "dpr",
+              "page_number": 4,
+              "passage_id": "passage-c794ceb01f53e219b5aedb348110c189e490fa96dd81e50da85fff0de32d6253",
+              "score": 17.205894,
+              "score_type": "bm25",
+              "window_id": "c99faaffb0c721a037013f38254307f211fd464533aec18eb0466087b07cc757"
+            },
+            {
+              "char_end": 1137,
+              "char_start": 0,
+              "document_id": "dpr",
+              "page_number": 12,
+              "passage_id": "passage-505bc528bb70339e876812f4adf7edf988f1a202e223eea6bb14d4ccfb5d9df0",
+              "score": 16.83617,
+              "score_type": "bm25",
+              "window_id": "cf37be7aab5b589d115794d23c60b99a28ca575bffb99175f760cffa57805dfa"
+            }
+          ],
+          "score": {
+            "all_groups_covered": true,
+            "covered_groups": [
+              "dpr"
+            ],
+            "evidence_coverage": 1.0,
+            "group_count": 1,
+            "missing_groups": [],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-05",
+          "category": "single_document",
+          "diagnostic_latency_seconds": 0.0056,
+          "hits": [
+            {
+              "char_end": 1898,
+              "char_start": 838,
+              "document_id": "webgpt",
+              "page_number": 19,
+              "passage_id": "passage-4d0d7d98d7df433ca4673bcd43a35446490a73f855b62e9e0092d1d095ed4e85",
+              "score": 15.877123,
+              "score_type": "bm25",
+              "window_id": "fc8e4468d5049bd6b4abfdd6c4f050d77fd37c156a6f6651a79e9a8364f5e02f"
+            },
+            {
+              "char_end": 983,
+              "char_start": 0,
+              "document_id": "fid",
+              "page_number": 5,
+              "passage_id": "passage-9e614e9be113f181572998587d1b0f12ac641c96a947232c79468a2e04eb90ae",
+              "score": 14.533449,
+              "score_type": "bm25",
+              "window_id": "daed263ff54f6025b07de7526639df22fe97292b76810bbc13548d2dc334787f"
+            },
+            {
+              "char_end": 1133,
+              "char_start": 0,
+              "document_id": "webgpt",
+              "page_number": 26,
+              "passage_id": "passage-554e40b4a9dd0d2a0e7f2147839d7a4add0c148fa72aabc830754dece92dee88",
+              "score": 14.501421,
+              "score_type": "bm25",
+              "window_id": "fd3e46cac2c1d3f4be21e9e8a3098c90ffc77c3ba247e669554bf83ebe10dad1"
+            },
+            {
+              "char_end": 2137,
+              "char_start": 948,
+              "document_id": "dpr",
+              "page_number": 12,
+              "passage_id": "passage-4f16518f0f47e6297a42202b54b5e0e9bbb37e954a0fa3b69d268ce052ba1f41",
+              "score": 13.080168,
+              "score_type": "bm25",
+              "window_id": "09af7d8cddd6fec643e72f976c0bcdbaf2ad83671d85d5321dba2f38d4c194b3"
+            },
+            {
+              "char_end": 2294,
+              "char_start": 1152,
+              "document_id": "crag",
+              "page_number": 1,
+              "passage_id": "passage-941369212e7a5fb8e7ba5af005a6ae430381b32cc99ad2132a3fe173aabce63a",
+              "score": 12.678875,
+              "score_type": "bm25",
+              "window_id": "c5431574a89e505258efdf467081136a076e3604f668c25b6225bb7f3dac01f9"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 1,
+            "missing_groups": [
+              "fid"
+            ],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-06",
+          "category": "single_document",
+          "diagnostic_latency_seconds": 0.0185,
+          "hits": [
+            {
+              "char_end": 3184,
+              "char_start": 2933,
+              "document_id": "self-rag",
+              "page_number": 3,
+              "passage_id": "passage-ded7bbd37a99e65a8c988008886094f1de6daec511ced7486b74f9953ea00054",
+              "score": 26.556356,
+              "score_type": "bm25",
+              "window_id": "2b74b3372a1840bcc7072ce4a73a1d8bafe45dd71e4435f95e3a83295be9b238"
+            },
+            {
+              "char_end": 3543,
+              "char_start": 2286,
+              "document_id": "self-rag",
+              "page_number": 1,
+              "passage_id": "passage-cb2f2b7a8bc695e94949db9cbaf1a4a0095903c6ffa77c2d50089bfcd86dcf3b",
+              "score": 26.415022,
+              "score_type": "bm25",
+              "window_id": "9800f843c8bb34d8fec5e4d0798c60d8ac5af3648d14b7be5e447d1f6696a95b"
+            },
+            {
+              "char_end": 1430,
+              "char_start": 878,
+              "document_id": "self-rag",
+              "page_number": 1,
+              "passage_id": "passage-4397d29765702446655d4f009ee134c62e922a8456ecab6a9db300ef4b7e2fe1",
+              "score": 26.208244,
+              "score_type": "bm25",
+              "window_id": "6e933b28d0331b5c809479cc49a52017c3c69f23482f6d9faeb3a953b4a241e6"
+            },
+            {
+              "char_end": 4010,
+              "char_start": 2833,
+              "document_id": "self-rag",
+              "page_number": 10,
+              "passage_id": "passage-7e66558e0aa791066bb5476eb537b7ae3c4b912bbcb82b5bd5c7cdb8c776aab1",
+              "score": 24.740294,
+              "score_type": "bm25",
+              "window_id": "e5b712b487c21cf371387bb24481f19b08045eb6ad9ff944d95e34eb790648c0"
+            },
+            {
+              "char_end": 4080,
+              "char_start": 3002,
+              "document_id": "self-rag",
+              "page_number": 3,
+              "passage_id": "passage-bbc0bebc8fbe1d5650b6aa819d1095d50b7c9409c1bde3330a25e20401744a65",
+              "score": 24.630344,
+              "score_type": "bm25",
+              "window_id": "e264e26b99b702f5115885e74e66494a56e3d9c0a8d4929e11ace31c73244cab"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 1,
+            "missing_groups": [
+              "self-rag"
+            ],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-07",
+          "category": "single_document",
+          "diagnostic_latency_seconds": 0.0047,
+          "hits": [
+            {
+              "char_end": 3753,
+              "char_start": 2933,
+              "document_id": "crag",
+              "page_number": 5,
+              "passage_id": "passage-63ab9f04ceb57e19eb5b7596c8ad0f164b840a6b5a9fca58043c9b247e7fa44f",
+              "score": 19.218925,
+              "score_type": "bm25",
+              "window_id": "5b9ea5b0b0808ed34b26b1b00ce1fae335e60d11a00a8902100a078b482f6410"
+            },
+            {
+              "char_end": 2835,
+              "char_start": 2118,
+              "document_id": "crag",
+              "page_number": 8,
+              "passage_id": "passage-91045ae095a903ab2ab6c4a681d630956b9d18329ef1e831b952598183f89a3b",
+              "score": 18.081362,
+              "score_type": "bm25",
+              "window_id": "ae32e39db067683bcc4bfce36a0ae5bc24443f9424a6c8b8117824162fd066e5"
+            },
+            {
+              "char_end": 4008,
+              "char_start": 2771,
+              "document_id": "crag",
+              "page_number": 3,
+              "passage_id": "passage-be2161800c57e632d4f19e72e778c932a940275ffc74b1d05f0a1c685aa1e0b8",
+              "score": 16.787754,
+              "score_type": "bm25",
+              "window_id": "15d843f036d6ddd45f3e03da4cfa7b9979c31f4844901d835a02c77d097697da"
+            },
+            {
+              "char_end": 1041,
+              "char_start": 0,
+              "document_id": "crag",
+              "page_number": 16,
+              "passage_id": "passage-f7acc2165fb61d20c1eb032c9c4df622efb39f24a8376307ed02b28cd09a168d",
+              "score": 16.10813,
+              "score_type": "bm25",
+              "window_id": "f2d8b5ae1ab3024cf025b844fc3e085e873fa222fe3c92729acf153aa879f651"
+            },
+            {
+              "char_end": 2091,
+              "char_start": 926,
+              "document_id": "react",
+              "page_number": 6,
+              "passage_id": "passage-48009b033441610f4a0cc4bcf044fcce210f3b2242ebc65fbffedb8ca17c0582",
+              "score": 14.670105,
+              "score_type": "bm25",
+              "window_id": "cbf7eee052df07b5249b71e29c4368373b9acb12f390d01374b0d513cdba0529"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [
+              "crag-routing"
+            ],
+            "evidence_coverage": 0.5,
+            "group_count": 2,
+            "missing_groups": [
+              "crag-correction"
+            ],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-08",
+          "category": "single_document",
+          "diagnostic_latency_seconds": 0.0039,
+          "hits": [
+            {
+              "char_end": 4088,
+              "char_start": 2956,
+              "document_id": "ircot",
+              "page_number": 3,
+              "passage_id": "passage-1fcaa194259f6b576c10c063eab1f4ddf2657815696ddb8b2cf340c1a0bf8894",
+              "score": 16.988153,
+              "score_type": "bm25",
+              "window_id": "e9dcce5b2cd886f50dbac66d58266d42bf5b30835d831ef239c987530ca765fa"
+            },
+            {
+              "char_end": 4956,
+              "char_start": 3875,
+              "document_id": "chain-of-thought",
+              "page_number": 8,
+              "passage_id": "passage-854bc360385d317ca5ca46e5b2a26994cf5b9be674777294130c3b9fb8b4dae2",
+              "score": 14.26741,
+              "score_type": "bm25",
+              "window_id": "6cda05a9cf93fd555fd1e56d8206bec48e221af0e18883dfbd96e00bb121113f"
+            },
+            {
+              "char_end": 2123,
+              "char_start": 1962,
+              "document_id": "flare",
+              "page_number": 7,
+              "passage_id": "passage-28693504e9f1707f82384cfd7683c9deefc951bcc06db8b633ceb3afba4ce4cb",
+              "score": 12.247839,
+              "score_type": "bm25",
+              "window_id": "f332f93c2338842497194a6f271978ccdb4bd8247a4088dbaab009de8d98bc41"
+            },
+            {
+              "char_end": 4681,
+              "char_start": 3590,
+              "document_id": "ircot",
+              "page_number": 5,
+              "passage_id": "passage-2c1da3934c3689b1bbb463031ceaa13effba534426d45e27b9930004c750c2e8",
+              "score": 11.858231,
+              "score_type": "bm25",
+              "window_id": "8cb81d1d043f19514587a12aac4d6f0d2dd48d70896234abd43577d20c64f80b"
+            },
+            {
+              "char_end": 1155,
+              "char_start": 0,
+              "document_id": "ircot",
+              "page_number": 2,
+              "passage_id": "passage-5a82774e3ba2f7e58b1bce6c6796a83f0dbdb95810075ebe739e57ce731db605",
+              "score": 11.787521,
+              "score_type": "bm25",
+              "window_id": "59a82396f817e37e098272b1cc9499879683cd737388219f5d46fb7d57c99a86"
+            }
+          ],
+          "score": {
+            "all_groups_covered": true,
+            "covered_groups": [
+              "ircot"
+            ],
+            "evidence_coverage": 1.0,
+            "group_count": 1,
+            "missing_groups": [],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-09",
+          "category": "single_document",
+          "diagnostic_latency_seconds": 0.0052,
+          "hits": [
+            {
+              "char_end": 1258,
+              "char_start": 0,
+              "document_id": "lost-in-the-middle",
+              "page_number": 1,
+              "passage_id": "passage-0822429d2f0703d47057e9db33b992bd768b170aff3f9c051471bb94822a065c",
+              "score": 25.16723,
+              "score_type": "bm25",
+              "window_id": "fe4357fbb8b9e519fc44a74f23fa0c19e86e7891bc4a0ee911591047d8d6e771"
+            },
+            {
+              "char_end": 1280,
+              "char_start": 0,
+              "document_id": "lost-in-the-middle",
+              "page_number": 11,
+              "passage_id": "passage-c10773b355059fb627b5df9f57512258502b042378f71a271cce7f56b8da630e",
+              "score": 23.213177,
+              "score_type": "bm25",
+              "window_id": "e25a14360beb20fc6f3e527488815a5cd06fb94d93b40d63f9fcb245eb98fbc9"
+            },
+            {
+              "char_end": 2269,
+              "char_start": 1066,
+              "document_id": "lost-in-the-middle",
+              "page_number": 2,
+              "passage_id": "passage-d93940cee4ec555a1b1c491eddbd2a30b04b5ab56b03058534d3eb9e2ef2c7fe",
+              "score": 22.398115,
+              "score_type": "bm25",
+              "window_id": "80b24c974e9c590a73ed016612f7ce69be2bca9b95199f4ecefa0d9f046cfc51"
+            },
+            {
+              "char_end": 2170,
+              "char_start": 984,
+              "document_id": "lost-in-the-middle",
+              "page_number": 4,
+              "passage_id": "passage-00b8b181baf0a6d1aca09e7da5d05bead178cec5455caa63ed8adb81cb87ea00",
+              "score": 21.00166,
+              "score_type": "bm25",
+              "window_id": "63dda6d89f3bd0b7f050f09a46e02cff56b417fd99e65f8e7e148dffbcf303a3"
+            },
+            {
+              "char_end": 2031,
+              "char_start": 997,
+              "document_id": "lost-in-the-middle",
+              "page_number": 8,
+              "passage_id": "passage-fc0e27d4184578362fbd782cbd95c155523048e28f6b67e42a40cf7aa938bbdd",
+              "score": 20.605297,
+              "score_type": "bm25",
+              "window_id": "4360f32a84f09e70123e6ec238e754f343e91d5b3f51d60933c752bfd5ec56e5"
+            }
+          ],
+          "score": {
+            "all_groups_covered": true,
+            "covered_groups": [
+              "lost"
+            ],
+            "evidence_coverage": 1.0,
+            "group_count": 1,
+            "missing_groups": [],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-10",
+          "category": "single_document",
+          "diagnostic_latency_seconds": 0.0168,
+          "hits": [
+            {
+              "char_end": 2782,
+              "char_start": 1754,
+              "document_id": "toolformer",
+              "page_number": 11,
+              "passage_id": "passage-0b436101a94bda465e184791aa27d67512ab9c182d2902f6bbb4b811223f1598",
+              "score": 24.640297,
+              "score_type": "bm25",
+              "window_id": "27c9659acf13a4fe7a05a970c97ca686ab62e47d48e6cb19840060dd3ab10147"
+            },
+            {
+              "char_end": 3456,
+              "char_start": 2390,
+              "document_id": "toolformer",
+              "page_number": 9,
+              "passage_id": "passage-742581f97adf70f62b05b6287ddcc16aff1d22c305dc8fd2176c0adb17cdf0d5",
+              "score": 24.328936,
+              "score_type": "bm25",
+              "window_id": "641ea5a064c1017078aa8d038988c2cbf1a78ebb2be851b3bd0b7fb441a59da3"
+            },
+            {
+              "char_end": 1976,
+              "char_start": 901,
+              "document_id": "toolformer",
+              "page_number": 8,
+              "passage_id": "passage-5c6542bc24775a369ecc6bf3262deaf6f9e0029a16cf4992313431208d453d7d",
+              "score": 22.783232,
+              "score_type": "bm25",
+              "window_id": "1d3cce90eff4e756065df2e6846b6f10ffc9b0e2d71a7781faaafe1390260ade"
+            },
+            {
+              "char_end": 3571,
+              "char_start": 2615,
+              "document_id": "toolformer",
+              "page_number": 5,
+              "passage_id": "passage-c3ce3a88867da2dc3b19c4322e8d04ed15a4eead58bee5b27d94290f16370d76",
+              "score": 22.6861,
+              "score_type": "bm25",
+              "window_id": "3c7954e24a0414dace21fd6e91496ee3b8a732b62a32b874ec48d1626aae05e3"
+            },
+            {
+              "char_end": 2450,
+              "char_start": 1609,
+              "document_id": "toolformer",
+              "page_number": 9,
+              "passage_id": "passage-d75d6761ccaad02bef37e01cccad22cea464316edd1cf25d0a587715a13c5230",
+              "score": 20.826975,
+              "score_type": "bm25",
+              "window_id": "547cdd10226543bf4737009807b81859ab162fae11ab81a1c5e9c97783627231"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 1,
+            "missing_groups": [
+              "toolformer"
+            ],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-11",
+          "category": "multi_document",
+          "diagnostic_latency_seconds": 0.0043,
+          "hits": [
+            {
+              "char_end": 922,
+              "char_start": 0,
+              "document_id": "react",
+              "page_number": 27,
+              "passage_id": "passage-2fa2aa144e775e1baa000ba4223867aceea8b430b0038c734b3ef23b58a7f263",
+              "score": 26.490957,
+              "score_type": "bm25",
+              "window_id": "39bd9f51ef57ace45d4a434a79d5391f6584fc32b6f9fd2c4ce828dd3d785e2b"
+            },
+            {
+              "char_end": 4007,
+              "char_start": 2927,
+              "document_id": "react",
+              "page_number": 4,
+              "passage_id": "passage-f8a4c10dbeec5d4d6443d4722919f3d77580c4d25cd5d1fca36e5e7c6622f7f1",
+              "score": 23.715324,
+              "score_type": "bm25",
+              "window_id": "fd0ec3f9d905edbd13cd5de2efd50b689572cd8c1d206fcbf37def234ebf2e05"
+            },
+            {
+              "char_end": 1991,
+              "char_start": 963,
+              "document_id": "react",
+              "page_number": 26,
+              "passage_id": "passage-b0315d5ef44d045660febdb9ed8977197e1a6ddc3b45e866843292c03bdc3bb8",
+              "score": 22.982584,
+              "score_type": "bm25",
+              "window_id": "9ffc18cefa65d5e1c07f4ec5e2c48a2b3fe3f45081a923f184cf52eeeac50694"
+            },
+            {
+              "char_end": 1112,
+              "char_start": 0,
+              "document_id": "react",
+              "page_number": 26,
+              "passage_id": "passage-b4aacee9071d4cdc14075017f77f8d64a2932cb77c0e5b3223db08bb6510658a",
+              "score": 21.953953,
+              "score_type": "bm25",
+              "window_id": "077ae1a48e40c4957335def6e5456e45d9b87b48313bb14f5c032d1754b896a7"
+            },
+            {
+              "char_end": 969,
+              "char_start": 0,
+              "document_id": "reflexion",
+              "page_number": 6,
+              "passage_id": "passage-6da6dcf9ef3c6a42aba21288ce405a0cbd4f17e720e04507465d9e9ca98dd155",
+              "score": 21.83226,
+              "score_type": "bm25",
+              "window_id": "34c62237c18264388b71700377c1067666c8eebf07bc13e5e3196f8d32033072"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 2,
+            "missing_groups": [
+              "react",
+              "reflexion"
+            ],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-12",
+          "category": "multi_document",
+          "diagnostic_latency_seconds": 0.0041,
+          "hits": [
+            {
+              "char_end": 3249,
+              "char_start": 2081,
+              "document_id": "rag",
+              "page_number": 2,
+              "passage_id": "passage-bb2ee5a30d302453fd48760ee956dd834514abba11907a4449a64fbe433f7e79",
+              "score": 20.042105,
+              "score_type": "bm25",
+              "window_id": "f9c098dbf0980f4f66bda95d9291ea814ebfeeaf0b9f234ddb0bc12f9a95a82f"
+            },
+            {
+              "char_end": 2065,
+              "char_start": 1011,
+              "document_id": "rag",
+              "page_number": 2,
+              "passage_id": "passage-01256046703b711bbdc397189700db6d785809d2911a67e412f6d79cc483bfcc",
+              "score": 18.938087,
+              "score_type": "bm25",
+              "window_id": "170ec6dc5d0952142f34ac53b3c01c27e89df2b82b0a674189b7fad78b3f31ad"
+            },
+            {
+              "char_end": 4120,
+              "char_start": 3046,
+              "document_id": "rag",
+              "page_number": 9,
+              "passage_id": "passage-63f560fcc62bee628721e4e3e23de61bd499a37a05f6ead9a96765d2ae7b3154",
+              "score": 16.538824,
+              "score_type": "bm25",
+              "window_id": "6caf3e044e8e1e1727847911f813f6e6f4e17c5aeb86bf437ec837b338e5a230"
+            },
+            {
+              "char_end": 1054,
+              "char_start": 489,
+              "document_id": "dpr",
+              "page_number": 5,
+              "passage_id": "passage-af5a386301b138be5473d5f99b19432ea7c8dac295a2d321c4cd8870aebe791a",
+              "score": 16.269205,
+              "score_type": "bm25",
+              "window_id": "3d4014e52223fc44a95726b335fa20fc9d7e5f48a5b58afc5a57287d39bebf50"
+            },
+            {
+              "char_end": 4136,
+              "char_start": 3819,
+              "document_id": "rag",
+              "page_number": 5,
+              "passage_id": "passage-e58bc10d237ad807a358a9ecb20fc9e0591104a1a7ab6159e5731bfc37ed2bb3",
+              "score": 15.307137,
+              "score_type": "bm25",
+              "window_id": "a87cfbdfc3835d7a16de0baea9898529ad74c940f302d41e920835addacbccc3"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 2,
+            "missing_groups": [
+              "dpr",
+              "rag"
+            ],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-13",
+          "category": "multi_document",
+          "diagnostic_latency_seconds": 0.0043,
+          "hits": [
+            {
+              "char_end": 4010,
+              "char_start": 2833,
+              "document_id": "self-rag",
+              "page_number": 10,
+              "passage_id": "passage-7e66558e0aa791066bb5476eb537b7ae3c4b912bbcb82b5bd5c7cdb8c776aab1",
+              "score": 27.091936,
+              "score_type": "bm25",
+              "window_id": "e5b712b487c21cf371387bb24481f19b08045eb6ad9ff944d95e34eb790648c0"
+            },
+            {
+              "char_end": 3184,
+              "char_start": 2933,
+              "document_id": "self-rag",
+              "page_number": 3,
+              "passage_id": "passage-ded7bbd37a99e65a8c988008886094f1de6daec511ced7486b74f9953ea00054",
+              "score": 25.198233,
+              "score_type": "bm25",
+              "window_id": "2b74b3372a1840bcc7072ce4a73a1d8bafe45dd71e4435f95e3a83295be9b238"
+            },
+            {
+              "char_end": 1193,
+              "char_start": 0,
+              "document_id": "self-rag",
+              "page_number": 17,
+              "passage_id": "passage-a0f10e09d4e623626b21bd7eb287fd22573fe4dcdde979c6469b81556a537caa",
+              "score": 23.783627,
+              "score_type": "bm25",
+              "window_id": "c27915783d9c667ed8a594e2b8c78d839204bec9544806ba4f90c0f47c0aafab"
+            },
+            {
+              "char_end": 4080,
+              "char_start": 3002,
+              "document_id": "self-rag",
+              "page_number": 3,
+              "passage_id": "passage-bbc0bebc8fbe1d5650b6aa819d1095d50b7c9409c1bde3330a25e20401744a65",
+              "score": 23.15591,
+              "score_type": "bm25",
+              "window_id": "e264e26b99b702f5115885e74e66494a56e3d9c0a8d4929e11ace31c73244cab"
+            },
+            {
+              "char_end": 3460,
+              "char_start": 2099,
+              "document_id": "crag",
+              "page_number": 10,
+              "passage_id": "passage-c7f033fa7b27e1bf74acffeb86bf5baca9e39ca6873721b8843fb77e6e579661",
+              "score": 22.870281,
+              "score_type": "bm25",
+              "window_id": "ce4f8c80b49a469bb3c77132ad6664daa70e65b543ab615df2c3614a839d8f46"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 3,
+            "missing_groups": [
+              "self-rag",
+              "crag-routing",
+              "crag-correction"
+            ],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-14",
+          "category": "multi_document",
+          "diagnostic_latency_seconds": 0.0041,
+          "hits": [
+            {
+              "char_end": 3981,
+              "char_start": 2842,
+              "document_id": "alce",
+              "page_number": 3,
+              "passage_id": "passage-6aeb13f29f969c899b44b7ce4febbda2ac9ac2887378b18c4cb48cfbd107135a",
+              "score": 23.48566,
+              "score_type": "bm25",
+              "window_id": "a0ce3efab6cff96bb4e09ae6c1e773fabbac54966b0223d1988d32fd7e7d28ac"
+            },
+            {
+              "char_end": 2077,
+              "char_start": 945,
+              "document_id": "lost-in-the-middle",
+              "page_number": 7,
+              "passage_id": "passage-0753847e8c98ae6b8009b36bda233aeeb9b972a275200cf336cab2b9454eafff",
+              "score": 22.837017,
+              "score_type": "bm25",
+              "window_id": "14b3615671fc1f79acca4467f121ed7f77cddb4edd345ebe03e7b13286f13faf"
+            },
+            {
+              "char_end": 1280,
+              "char_start": 0,
+              "document_id": "lost-in-the-middle",
+              "page_number": 11,
+              "passage_id": "passage-c10773b355059fb627b5df9f57512258502b042378f71a271cce7f56b8da630e",
+              "score": 21.567097,
+              "score_type": "bm25",
+              "window_id": "e25a14360beb20fc6f3e527488815a5cd06fb94d93b40d63f9fcb245eb98fbc9"
+            },
+            {
+              "char_end": 2920,
+              "char_start": 1753,
+              "document_id": "factscore",
+              "page_number": 18,
+              "passage_id": "passage-7df7d79244abcf0810662c4416d140019c0579baba596c102006073a8a60ecf0",
+              "score": 19.899292,
+              "score_type": "bm25",
+              "window_id": "61e975318cbde6ae69a31d5dbbb96c8dbbae5a52dd1b47c5d711cc9887a65563"
+            },
+            {
+              "char_end": 1258,
+              "char_start": 0,
+              "document_id": "lost-in-the-middle",
+              "page_number": 1,
+              "passage_id": "passage-0822429d2f0703d47057e9db33b992bd768b170aff3f9c051471bb94822a065c",
+              "score": 19.741636,
+              "score_type": "bm25",
+              "window_id": "fe4357fbb8b9e519fc44a74f23fa0c19e86e7891bc4a0ee911591047d8d6e771"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [
+              "lost"
+            ],
+            "evidence_coverage": 0.5,
+            "group_count": 2,
+            "missing_groups": [
+              "fid"
+            ],
+            "paper_coverage": 0.5,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-15",
+          "category": "multi_document",
+          "diagnostic_latency_seconds": 0.0042,
+          "hits": [
+            {
+              "char_end": 4841,
+              "char_start": 4428,
+              "document_id": "ircot",
+              "page_number": 9,
+              "passage_id": "passage-26f27f7cf97da66211baccf6ef26ed8684414b4f7277214abe2961a04746f14a",
+              "score": 15.746483,
+              "score_type": "bm25",
+              "window_id": "3a7c6611835845c64146f7642c2796e838ad228e6be841b9c887a4d4fc9d840b"
+            },
+            {
+              "char_end": 2247,
+              "char_start": 1030,
+              "document_id": "react",
+              "page_number": 9,
+              "passage_id": "passage-68774e1507352670db7b744437a310cc92e72e3565b34d54268afd1df26fa1e8",
+              "score": 14.102971,
+              "score_type": "bm25",
+              "window_id": "83b222c21adcd7212981d45ebe789810a7a19745d0dab298e64d54964e440659"
+            },
+            {
+              "char_end": 4258,
+              "char_start": 3160,
+              "document_id": "ircot",
+              "page_number": 14,
+              "passage_id": "passage-33b857c525c21d5383817422e84f98e5f6fe8a93262b9c7dceb01644e7e26d86",
+              "score": 13.902811,
+              "score_type": "bm25",
+              "window_id": "629288e7592d03496fb678e0558f733ec9290e5569bc037aac32e2d4ae2ec9e6"
+            },
+            {
+              "char_end": 2169,
+              "char_start": 947,
+              "document_id": "react",
+              "page_number": 4,
+              "passage_id": "passage-fe70ede19fc5f4d30d4b69070260d0a19dbac535398499df901e32c7778310a9",
+              "score": 13.81531,
+              "score_type": "bm25",
+              "window_id": "6a29174843a1dbf4eade407a1c1a3fe543fd1f52cfb64b20bdb1dfc76afcf0d7"
+            },
+            {
+              "char_end": 3713,
+              "char_start": 2567,
+              "document_id": "ircot",
+              "page_number": 9,
+              "passage_id": "passage-378ece73b70c2d6703da6632ae059fab1d5162b1c6e424bd276920004b9724bf",
+              "score": 13.731127,
+              "score_type": "bm25",
+              "window_id": "bb7349c22dce6618d8c64d94e48d3eef783ab527a44a5eb8b821eecfa127f0fe"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [],
+            "evidence_coverage": 0.0,
+            "group_count": 3,
+            "missing_groups": [
+              "ircot",
+              "react",
+              "react-interaction"
+            ],
+            "paper_coverage": 1.0,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-16",
+          "category": "multi_document",
+          "diagnostic_latency_seconds": 0.0041,
+          "hits": [
+            {
+              "char_end": 1976,
+              "char_start": 901,
+              "document_id": "toolformer",
+              "page_number": 8,
+              "passage_id": "passage-5c6542bc24775a369ecc6bf3262deaf6f9e0029a16cf4992313431208d453d7d",
+              "score": 22.740656,
+              "score_type": "bm25",
+              "window_id": "1d3cce90eff4e756065df2e6846b6f10ffc9b0e2d71a7781faaafe1390260ade"
+            },
+            {
+              "char_end": 3571,
+              "char_start": 2615,
+              "document_id": "toolformer",
+              "page_number": 5,
+              "passage_id": "passage-c3ce3a88867da2dc3b19c4322e8d04ed15a4eead58bee5b27d94290f16370d76",
+              "score": 21.751009,
+              "score_type": "bm25",
+              "window_id": "3c7954e24a0414dace21fd6e91496ee3b8a732b62a32b874ec48d1626aae05e3"
+            },
+            {
+              "char_end": 2616,
+              "char_start": 1707,
+              "document_id": "toolformer",
+              "page_number": 3,
+              "passage_id": "passage-f0afc468ce5e39b93674f0943939a69ef9fb16ad8a422237ea7e67f1e350d272",
+              "score": 20.435715,
+              "score_type": "bm25",
+              "window_id": "98cd343280800cd128b5fd122b8ccfbe24f2479eff4a7f3c117aeaa77655a3ea"
+            },
+            {
+              "char_end": 2647,
+              "char_start": 1574,
+              "document_id": "toolformer",
+              "page_number": 2,
+              "passage_id": "passage-c89d1ba30dd67a048f5ec8b6c0cb1899e673930b6567f6e6a3c29c27ca28e6c9",
+              "score": 19.8863,
+              "score_type": "bm25",
+              "window_id": "581b599d352f5bb34ad52274849c5aa9d3cbec5d2f87d79f7adfcc7edc3ba850"
+            },
+            {
+              "char_end": 2782,
+              "char_start": 1754,
+              "document_id": "toolformer",
+              "page_number": 11,
+              "passage_id": "passage-0b436101a94bda465e184791aa27d67512ab9c182d2902f6bbb4b811223f1598",
+              "score": 19.451086,
+              "score_type": "bm25",
+              "window_id": "27c9659acf13a4fe7a05a970c97ca686ab62e47d48e6cb19840060dd3ab10147"
+            }
+          ],
+          "score": {
+            "all_groups_covered": false,
+            "covered_groups": [
+              "toolformer"
+            ],
+            "evidence_coverage": 0.5,
+            "group_count": 2,
+            "missing_groups": [
+              "reflexion"
+            ],
+            "paper_coverage": 0.5,
+            "retrieval_scored": true
+          }
+        },
+        {
+          "case_id": "dev-17",
+          "category": "unanswerable",
+          "diagnostic_latency_seconds": 0.0202,
+          "hits": [
+            {
+              "char_end": 1911,
+              "char_start": 794,
+              "document_id": "toolformer",
+              "page_number": 6,
+              "passage_id": "passage-ee1b677172496697474f6be838ee115beaa04d9d959407e52faba0e357bd231b",
+              "score": 14.779666,
+              "score_type": "bm25",
+              "window_id": "b5fd3f07f5dc8c5f8d919fb70a55fe2a3913e0dcc8c2ec988a2e042a2f7a4501"
+            },
+            {
+              "char_end": 1019,
+              "char_start": 0,
+              "document_id": "ircot",
+              "page_number": 21,
+              "passage_id": "passage-d88afb470fff261e5d6b127996c35aced9d93d8982b4899f6552144e8b2f0c2d",
+              "score": 14.481351,
+              "score_type": "bm25",
+              "window_id": "deabe676b436d5d2b2b3b03604fd4feaeeab786db1bafa8bd24b6dd616a16478"
+            },
+            {
+              "char_end": 1010,
+              "char_start": 0,
+              "document_id": "raptor",
+              "page_number": 7,
+              "passage_id": "passage-e1b54cc407add100c57a37ab1622ac7afec9152dc7368c6def78c1999e8cfd69",
+              "score": 14.435372,
+              "score_type": "bm25",
+              "window_id": "d1f93482f7c68674a2701c4d6601d71427fb910667cc4682115384a1deb8b7e1"
+            },
+            {
+              "char_end": 2009,
+              "char_start": 915,
+              "document_id": "beir",
+              "page_number": 16,
+              "passage_id": "passage-8d7394c6aad2a25eb5d39fe22998408359a482e6c4cf5f8284816fae03d2fe65",
+              "score": 13.502001,
+              "score_type": "bm25",
+              "window_id": "72cbefb40d3374fef8103e9bee0cf7769877b57eff98a987fb20934575ea9228"
+            },
+            {
+              "char_end": 3723,
+              "char_start": 2628,
+              "document_id": "flare",
+              "page_number": 22,
+              "passage_id": "passage-feae44e596301f34bd2e5240143fabe610c4aec1735edf2a01e86af1f96d0542",
+              "score": 13.183624,
+              "score_type": "bm25",
+              "window_id": "bf651feb164513e12a199bd43cf39796681377a2fc198d706affaa2a07cd9adf"
+            }
+          ],
+          "score": {
+            "reason": "Abstention requires answer evaluation",
+            "retrieval_scored": false,
+            "returned_hits": 5
+          }
+        },
+        {
+          "case_id": "dev-18",
+          "category": "unanswerable",
+          "diagnostic_latency_seconds": 0.0041,
+          "hits": [
+            {
+              "char_end": 1245,
+              "char_start": 899,
+              "document_id": "colbert",
+              "page_number": 3,
+              "passage_id": "passage-25f902244ab8196f4604921508bde6ab244d0d51c7d77732ed4c34f1fc6de341",
+              "score": 11.791637,
+              "score_type": "bm25",
+              "window_id": "d552cc371136cb3b0d2453220e6c140a6528e1d70aeb52f32922554c20cac01b"
+            },
+            {
+              "char_end": 1135,
+              "char_start": 0,
+              "document_id": "react",
+              "page_number": 32,
+              "passage_id": "passage-8c96536e2d3bb0d0e0734efb45b6b2a943e7ac67452f561eae192d40d9301218",
+              "score": 11.417686,
+              "score_type": "bm25",
+              "window_id": "4bd9ed7470a743bdfb84623de88c0e018d64328a993d37910122b16366c6d8e2"
+            },
+            {
+              "char_end": 3324,
+              "char_start": 2960,
+              "document_id": "chain-of-thought",
+              "page_number": 20,
+              "passage_id": "passage-1a052d7b7468a0acef7ffd3ebead1cb59ab5a0477e5a6c70609a19b73daf650a",
+              "score": 10.684655,
+              "score_type": "bm25",
+              "window_id": "f635f3f37b3e3a5b04ac932ed944f21e3ecdbf9da90bd6cb43b14cbdea5f7b93"
+            },
+            {
+              "char_end": 3137,
+              "char_start": 2064,
+              "document_id": "beir",
+              "page_number": 19,
+              "passage_id": "passage-5762b46575405794e3ad6eefb1f282bb3053a91f3f208e75ffffb64b7e9d1a36",
+              "score": 10.489411,
+              "score_type": "bm25",
+              "window_id": "3864c783b4b41474d406df8eff62a2108a31d06e903de9ad6cc439b04a70f35d"
+            },
+            {
+              "char_end": 1066,
+              "char_start": 821,
+              "document_id": "toolformer",
+              "page_number": 8,
+              "passage_id": "passage-42b4627b49bc7cfb2ef53208c705d9ae2c0727e056bdfe156646f27759682deb",
+              "score": 10.335178,
+              "score_type": "bm25",
+              "window_id": "d20a87da78eb7fa9538e34cf041211707e9e1a41b3aa7cbec136d0d6a48c9762"
+            }
+          ],
+          "score": {
+            "reason": "Abstention requires answer evaluation",
+            "retrieval_scored": false,
+            "returned_hits": 5
+          }
+        },
+        {
+          "case_id": "dev-19",
+          "category": "unanswerable",
+          "diagnostic_latency_seconds": 0.0041,
+          "hits": [
+            {
+              "char_end": 4978,
+              "char_start": 3907,
+              "document_id": "colbert",
+              "page_number": 6,
+              "passage_id": "passage-94679cb80647a51b3ed6d06cfa00bd6a48d920d420b171237161574fa45689b6",
+              "score": 17.572388,
+              "score_type": "bm25",
+              "window_id": "2fc5fa50c722e3910c9be27a1faf190b2996b6f3aa895eb35e28aab9675820d4"
+            },
+            {
+              "char_end": 1095,
+              "char_start": 0,
+              "document_id": "webgpt",
+              "page_number": 5,
+              "passage_id": "passage-779faca1a9cf96ad00f88a315d611dfd8429f157e9f11f7f71a95a5af52e37ec",
+              "score": 14.926663,
+              "score_type": "bm25",
+              "window_id": "b45b7f43758ecad42a4de37d48974b4470d43d552f4bd5f1fc0437c45b712057"
+            },
+            {
+              "char_end": 4088,
+              "char_start": 2956,
+              "document_id": "ircot",
+              "page_number": 3,
+              "passage_id": "passage-1fcaa194259f6b576c10c063eab1f4ddf2657815696ddb8b2cf340c1a0bf8894",
+              "score": 14.4958,
+              "score_type": "bm25",
+              "window_id": "e9dcce5b2cd886f50dbac66d58266d42bf5b30835d831ef239c987530ca765fa"
+            },
+            {
+              "char_end": 1644,
+              "char_start": 894,
+              "document_id": "atlas",
+              "page_number": 15,
+              "passage_id": "passage-7a6abd2f59216cdf787cf316909e04b845f2c0d071063202a514c459d36866fa",
+              "score": 14.456012,
+              "score_type": "bm25",
+              "window_id": "0776555c61c2d9417cf76d93e284420168094289ddb77252c1453d1466e990a1"
+            },
+            {
+              "char_end": 2694,
+              "char_start": 1702,
+              "document_id": "dpr",
+              "page_number": 13,
+              "passage_id": "passage-f137146e1e545b852ec30c4d3cbf54eac18695afe130a89f12e460066cf75ab5",
+              "score": 14.3300705,
+              "score_type": "bm25",
+              "window_id": "f3504c73a8215866f6fb97ff32d8aac5cae70573fa5cc206716ad39f2eb505c9"
+            }
+          ],
+          "score": {
+            "reason": "Abstention requires answer evaluation",
+            "retrieval_scored": false,
+            "returned_hits": 5
+          }
+        },
+        {
+          "case_id": "dev-20",
+          "category": "unanswerable",
+          "diagnostic_latency_seconds": 0.004,
+          "hits": [
+            {
+              "char_end": 3768,
+              "char_start": 3018,
+              "document_id": "flare",
+              "page_number": 6,
+              "passage_id": "passage-d4d0a7b75bd1c771b1eee2d4567f5df845844a5c4cd0d63c9e077f93dad6e9ec",
+              "score": 12.991305,
+              "score_type": "bm25",
+              "window_id": "8c098634277e0c177957ae1b78d697ccb30e73a1451d79be36287c461c33461e"
+            },
+            {
+              "char_end": 2063,
+              "char_start": 947,
+              "document_id": "reflexion",
+              "page_number": 8,
+              "passage_id": "passage-9119e19c09764ef5c79998aed242a083768a48ae6922c23d565fdf7c4ea1a04e",
+              "score": 11.149933,
+              "score_type": "bm25",
+              "window_id": "6f5e44d429c938c01663cd633f8a357fe25d9f5b7a1044be4106cd2d46f3695e"
+            },
+            {
+              "char_end": 1245,
+              "char_start": 985,
+              "document_id": "raptor",
+              "page_number": 3,
+              "passage_id": "passage-ceb5424e707a7d365159cc1f379401fa2c31a53c2132cb7d7a0c92ee67eb3f7e",
+              "score": 10.999364,
+              "score_type": "bm25",
+              "window_id": "a6058e883fbfb1714fb55dbf02e72004802a837ca1899e1c57a3cc3cc1c41510"
+            },
+            {
+              "char_end": 2317,
+              "char_start": 2122,
+              "document_id": "colbert",
+              "page_number": 2,
+              "passage_id": "passage-cb111a9b7d3ff0bd20cb8f0985435b3c9b6c5ee330cf8a998f3b446e5f872ff1",
+              "score": 10.980314,
+              "score_type": "bm25",
+              "window_id": "f7d6cad3cc016260453cb087a3edd091b3af2ffbec1de30688a10b152fd9ce7a"
+            },
+            {
+              "char_end": 4043,
+              "char_start": 3062,
+              "document_id": "dpr",
+              "page_number": 1,
+              "passage_id": "passage-c5978f29bb82a47fc8b9062c91d84eaf3afe2c11a0e33986b13ec59f655a03f8",
+              "score": 10.959274,
+              "score_type": "bm25",
+              "window_id": "45a49ace664303d0f033379cb8da1fa7a655e172e7a720658f688e7b93a15af5"
+            }
+          ],
+          "score": {
+            "reason": "Abstention requires answer evaluation",
+            "retrieval_scored": false,
+            "returned_hits": 5
+          }
+        }
+      ],
+      "summary": {
+        "answerable_questions": 16,
+        "evidence_groups_covered": 8,
+        "evidence_groups_total": 25,
+        "fully_covered_questions": 5,
+        "mean_paper_coverage": 0.9375,
+        "micro_evidence_coverage": 0.32,
+        "unanswerable_questions_not_scored": 4
+      }
+    }
+  },
+  "purpose": "Development evidence coverage; not full recall or answer accuracy",
+  "timing_note": "Diagnostic timing includes model warmup and cache reuse",
+  "top_k": 5
+}

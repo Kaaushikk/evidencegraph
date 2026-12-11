@@ -1,0 +1,629 @@
+{
+  "version": "development-expanded-v2",
+  "split": "development",
+  "corpus_id": "10f64ccac63037d47b182f54a174aa378847d1a44b5543380ce692eda5d86b18",
+  "annotation_review": "human_reviewed_with_excerpt_scope_caveats",
+  "annotation_notes": "User personally reviewed the 20-case batch with Claude and Gemini reports as consulted tools, then approved the three revised answers on 2026-12-10. Scope: supplied excerpts and stated abstention context; not full-paper, full-corpus absence, exhaustive alternatives, held-out evaluation, or generated-answer accuracy. Comparisons are analytical synthesis, not claims explicitly made by the papers. Original v1 labels, candidate and results remain preserved. Positive evidence spans for dev-15 now use direct method descriptions, rather than general rationale.",
+  "cases": [
+    {
+      "id": "dev-01",
+      "category": "single_document",
+      "question": "How does ReAct organize reasoning, actions, and observations on reasoning-focused tasks?",
+      "expected_status": "answered",
+      "reference_points": [
+        "Reasoning-focused ReAct trajectories alternate thoughts, actions, and environment observations."
+      ],
+      "evidence_groups": [
+        {
+          "id": "react",
+          "description": "Reasoning-focused ReAct trajectories alternate thoughts, actions, and environment observations.",
+          "alternatives": [
+            {
+              "passage_id": "passage-c37378cd3611f0422a6796dfa6d47e45bb3b64d8d3fbb0b322e2ca7eb9bcf1dc",
+              "document_id": "react",
+              "page_number": 3,
+              "char_start": 4828,
+              "char_end": 4970
+            }
+          ]
+        }
+      ],
+      "families": [
+        "react"
+      ]
+    },
+    {
+      "id": "dev-02",
+      "category": "single_document",
+      "question": "How does Reflexion improve later attempts without updating model weights?",
+      "expected_status": "answered",
+      "reference_points": [
+        "Reflexion uses linguistic feedback and an episodic memory buffer without updating weights."
+      ],
+      "evidence_groups": [
+        {
+          "id": "reflexion",
+          "description": "Reflexion uses linguistic feedback and an episodic memory buffer without updating weights.",
+          "alternatives": [
+            {
+              "passage_id": "passage-efdba9d6348713ecf00d33264919bfb2a86672e3c0fb569bcb5349b9e37e066b",
+              "document_id": "reflexion",
+              "page_number": 1,
+              "char_start": 823,
+              "char_end": 1153
+            }
+          ]
+        }
+      ],
+      "families": [
+        "reflexion"
+      ]
+    },
+    {
+      "id": "dev-03",
+      "category": "single_document",
+      "question": "What are the parametric and non-parametric memory components of RAG?",
+      "expected_status": "answered",
+      "reference_points": [
+        "RAG combines a pretrained seq2seq parametric memory with a dense Wikipedia index accessed by a neural retriever."
+      ],
+      "evidence_groups": [
+        {
+          "id": "rag",
+          "description": "RAG combines a pretrained seq2seq parametric memory with a dense Wikipedia index accessed by a neural retriever.",
+          "alternatives": [
+            {
+              "passage_id": "passage-0134f7aa712544251d5d5c17ee6fc083ed29756465d36354d2ca9cda3364dbf6",
+              "document_id": "rag",
+              "page_number": 1,
+              "char_start": 1209,
+              "char_end": 1381
+            }
+          ]
+        }
+      ],
+      "families": [
+        "rag"
+      ]
+    },
+    {
+      "id": "dev-04",
+      "category": "single_document",
+      "question": "Which negative passages are used by DPR's reported best training setup?",
+      "expected_status": "answered",
+      "reference_points": [
+        "The reported best DPR setup uses other questions' gold passages from the same mini-batch plus one BM25 negative."
+      ],
+      "evidence_groups": [
+        {
+          "id": "dpr",
+          "description": "The reported best DPR setup uses other questions' gold passages from the same mini-batch plus one BM25 negative.",
+          "alternatives": [
+            {
+              "passage_id": "passage-0026cab0616d6b2c672a2da05d63c1b6b90b1acd54afa260f98f260c56fdb87d",
+              "document_id": "dpr",
+              "page_number": 3,
+              "char_start": 3696,
+              "char_end": 3785
+            }
+          ]
+        }
+      ],
+      "families": [
+        "dpr"
+      ]
+    },
+    {
+      "id": "dev-05",
+      "category": "single_document",
+      "question": "What effect did increasing retrieved passages have in the reported FiD experiments?",
+      "expected_status": "answered",
+      "reference_points": [
+        "In the reported FiD experiments, performance improves as the number of retrieved passages increases; this is not a universal guarantee."
+      ],
+      "evidence_groups": [
+        {
+          "id": "fid",
+          "description": "In the reported FiD experiments, performance improves as the number of retrieved passages increases; this is not a universal guarantee.",
+          "alternatives": [
+            {
+              "passage_id": "passage-1e7e159425d0b8609c1fb34e6a59099780a5933d1fba375925372c5f7b46542b",
+              "document_id": "fid",
+              "page_number": 2,
+              "char_start": 432,
+              "char_end": 560
+            }
+          ]
+        }
+      ],
+      "families": [
+        "fid"
+      ]
+    },
+    {
+      "id": "dev-06",
+      "category": "single_document",
+      "question": "What retrieval and generation-quality decisions do Self-RAG reflection tokens represent?",
+      "expected_status": "answered",
+      "reference_points": [
+        "Reflection tokens signal retrieval needs and assess relevance, support, or completeness of generated output."
+      ],
+      "evidence_groups": [
+        {
+          "id": "self-rag",
+          "description": "Reflection tokens signal retrieval needs and assess relevance, support, or completeness of generated output.",
+          "alternatives": [
+            {
+              "passage_id": "passage-bbc0bebc8fbe1d5650b6aa819d1095d50b7c9409c1bde3330a25e20401744a65",
+              "document_id": "self-rag",
+              "page_number": 3,
+              "char_start": 4089,
+              "char_end": 4213
+            }
+          ]
+        }
+      ],
+      "families": [
+        "self-rag"
+      ]
+    },
+    {
+      "id": "dev-07",
+      "category": "single_document",
+      "question": "How does CRAG categorize retrieval quality, and what happens under its Incorrect action?",
+      "expected_status": "answered",
+      "reference_points": [
+        "A retrieval evaluator assigns confidence categories Correct, Incorrect, and Ambiguous to route corrective actions.",
+        "The Incorrect action discards retrieved documents and uses web search as a complementary knowledge source."
+      ],
+      "evidence_groups": [
+        {
+          "id": "crag-routing",
+          "description": "A retrieval evaluator assigns confidence categories Correct, Incorrect, and Ambiguous to route corrective actions.",
+          "alternatives": [
+            {
+              "passage_id": "passage-be2161800c57e632d4f19e72e778c932a940275ffc74b1d05f0a1c685aa1e0b8",
+              "document_id": "crag",
+              "page_number": 3,
+              "char_start": 3262,
+              "char_end": 3621
+            }
+          ]
+        },
+        {
+          "id": "crag-correction",
+          "description": "The Incorrect action discards retrieved documents and uses web search as a complementary knowledge source.",
+          "alternatives": [
+            {
+              "passage_id": "passage-c76eb32283b35082ac175472bb6a25586ad74f9a3ed7ba28721c9839a2b2f163",
+              "document_id": "crag",
+              "page_number": 3,
+              "char_start": 3850,
+              "char_end": 4047
+            }
+          ]
+        }
+      ],
+      "families": [
+        "crag-routing",
+        "crag-correction"
+      ]
+    },
+    {
+      "id": "dev-08",
+      "category": "single_document",
+      "question": "Why does IRCoT interleave intermediate reasoning with further retrieval?",
+      "expected_status": "answered",
+      "reference_points": [
+        "Intermediate reasoning guides further retrieval, while retrieved evidence guides the next reasoning step."
+      ],
+      "evidence_groups": [
+        {
+          "id": "ircot",
+          "description": "Intermediate reasoning guides further retrieval, while retrieved evidence guides the next reasoning step.",
+          "alternatives": [
+            {
+              "passage_id": "passage-1fcaa194259f6b576c10c063eab1f4ddf2657815696ddb8b2cf340c1a0bf8894",
+              "document_id": "ircot",
+              "page_number": 3,
+              "char_start": 3000,
+              "char_end": 3123
+            }
+          ]
+        }
+      ],
+      "families": [
+        "ircot"
+      ]
+    },
+    {
+      "id": "dev-09",
+      "category": "single_document",
+      "question": "How does the position of relevant information affect the models studied in Lost in the Middle?",
+      "expected_status": "answered",
+      "reference_points": [
+        "The investigated models often perform better with evidence near the beginning or end and worse in the middle."
+      ],
+      "evidence_groups": [
+        {
+          "id": "lost",
+          "description": "The investigated models often perform better with evidence near the beginning or end and worse in the middle.",
+          "alternatives": [
+            {
+              "passage_id": "passage-0822429d2f0703d47057e9db33b992bd768b170aff3f9c051471bb94822a065c",
+              "document_id": "lost-in-the-middle",
+              "page_number": 1,
+              "char_start": 804,
+              "char_end": 1087
+            }
+          ]
+        }
+      ],
+      "families": [
+        "lost"
+      ]
+    },
+    {
+      "id": "dev-10",
+      "category": "single_document",
+      "question": "How does Toolformer select useful API-call training examples?",
+      "expected_status": "answered",
+      "reference_points": [
+        "Potential API calls are filtered by a self-supervised next-token objective and the language model is fine-tuned on useful calls."
+      ],
+      "evidence_groups": [
+        {
+          "id": "toolformer",
+          "description": "Potential API calls are filtered by a self-supervised next-token objective and the language model is fine-tuned on useful calls.",
+          "alternatives": [
+            {
+              "passage_id": "passage-c89d1ba30dd67a048f5ec8b6c0cb1899e673930b6567f6e6a3c29c27ca28e6c9",
+              "document_id": "toolformer",
+              "page_number": 2,
+              "char_start": 1574,
+              "char_end": 1847
+            }
+          ]
+        }
+      ],
+      "families": [
+        "toolformer"
+      ]
+    },
+    {
+      "id": "dev-11",
+      "category": "multi_document",
+      "question": "How do ReAct's thought-action-observation trajectories differ from Reflexion's use of feedback across attempts?",
+      "expected_status": "answered",
+      "reference_points": [
+        "On reasoning-focused tasks, ReAct interleaves thoughts, actions and observations within a task-solving trajectory.",
+        "Reflexion stores its own reflective text, produced by reflecting on task feedback signals, in episodic memory to influence subsequent trials without updating model weights.",
+        "These excerpts describe within-trajectory step structure and feedback carried across trials. They do not say that one mechanism rules out the other or establish that ReAct lacks other forms of adaptation."
+      ],
+      "evidence_groups": [
+        {
+          "id": "react",
+          "description": "Reasoning-focused ReAct trajectories alternate thoughts, actions, and environment observations.",
+          "alternatives": [
+            {
+              "passage_id": "passage-c37378cd3611f0422a6796dfa6d47e45bb3b64d8d3fbb0b322e2ca7eb9bcf1dc",
+              "document_id": "react",
+              "page_number": 3,
+              "char_start": 4828,
+              "char_end": 4970
+            }
+          ]
+        },
+        {
+          "id": "reflexion",
+          "description": "Reflexion uses linguistic feedback and an episodic memory buffer without updating weights.",
+          "alternatives": [
+            {
+              "passage_id": "passage-efdba9d6348713ecf00d33264919bfb2a86672e3c0fb569bcb5349b9e37e066b",
+              "document_id": "reflexion",
+              "page_number": 1,
+              "char_start": 823,
+              "char_end": 1153
+            }
+          ]
+        }
+      ],
+      "families": [
+        "react",
+        "reflexion"
+      ]
+    },
+    {
+      "id": "dev-12",
+      "category": "multi_document",
+      "question": "Contrast DPR's negative-example training with the memory components used for generation in RAG.",
+      "expected_status": "answered",
+      "reference_points": [
+        "The reported best DPR setup uses other questions' gold passages from the same mini-batch plus one BM25 negative.",
+        "RAG combines a pretrained seq2seq parametric memory with a dense Wikipedia index accessed by a neural retriever."
+      ],
+      "evidence_groups": [
+        {
+          "id": "dpr",
+          "description": "The reported best DPR setup uses other questions' gold passages from the same mini-batch plus one BM25 negative.",
+          "alternatives": [
+            {
+              "passage_id": "passage-0026cab0616d6b2c672a2da05d63c1b6b90b1acd54afa260f98f260c56fdb87d",
+              "document_id": "dpr",
+              "page_number": 3,
+              "char_start": 3696,
+              "char_end": 3785
+            }
+          ]
+        },
+        {
+          "id": "rag",
+          "description": "RAG combines a pretrained seq2seq parametric memory with a dense Wikipedia index accessed by a neural retriever.",
+          "alternatives": [
+            {
+              "passage_id": "passage-0134f7aa712544251d5d5c17ee6fc083ed29756465d36354d2ca9cda3364dbf6",
+              "document_id": "rag",
+              "page_number": 1,
+              "char_start": 1209,
+              "char_end": 1381
+            }
+          ]
+        }
+      ],
+      "families": [
+        "dpr",
+        "rag"
+      ]
+    },
+    {
+      "id": "dev-13",
+      "category": "multi_document",
+      "question": "How do Self-RAG reflection tokens and CRAG's retrieval evaluator guide evidence-related decisions?",
+      "expected_status": "answered",
+      "reference_points": [
+        "Reflection tokens signal retrieval needs and assess relevance, support, or completeness of generated output.",
+        "A retrieval evaluator assigns confidence categories Correct, Incorrect, and Ambiguous to route corrective actions.",
+        "The Incorrect action discards retrieved documents and uses web search as a complementary knowledge source."
+      ],
+      "evidence_groups": [
+        {
+          "id": "self-rag",
+          "description": "Reflection tokens signal retrieval needs and assess relevance, support, or completeness of generated output.",
+          "alternatives": [
+            {
+              "passage_id": "passage-bbc0bebc8fbe1d5650b6aa819d1095d50b7c9409c1bde3330a25e20401744a65",
+              "document_id": "self-rag",
+              "page_number": 3,
+              "char_start": 4089,
+              "char_end": 4213
+            }
+          ]
+        },
+        {
+          "id": "crag-routing",
+          "description": "A retrieval evaluator assigns confidence categories Correct, Incorrect, and Ambiguous to route corrective actions.",
+          "alternatives": [
+            {
+              "passage_id": "passage-be2161800c57e632d4f19e72e778c932a940275ffc74b1d05f0a1c685aa1e0b8",
+              "document_id": "crag",
+              "page_number": 3,
+              "char_start": 3262,
+              "char_end": 3621
+            }
+          ]
+        },
+        {
+          "id": "crag-correction",
+          "description": "The Incorrect action discards retrieved documents and uses web search as a complementary knowledge source.",
+          "alternatives": [
+            {
+              "passage_id": "passage-c76eb32283b35082ac175472bb6a25586ad74f9a3ed7ba28721c9839a2b2f163",
+              "document_id": "crag",
+              "page_number": 3,
+              "char_start": 3850,
+              "char_end": 4047
+            }
+          ]
+        }
+      ],
+      "families": [
+        "self-rag",
+        "crag-routing",
+        "crag-correction"
+      ]
+    },
+    {
+      "id": "dev-14",
+      "category": "multi_document",
+      "question": "Why does FiD's improvement with more passages not establish that all long-context models use evidence equally well at every position?",
+      "expected_status": "answered",
+      "reference_points": [
+        "FiD reports improvement as the number of retrieved passages increases in its experiments.",
+        "Lost in the Middle reports that the investigated models often perform better with relevant information at the beginning or end than in the middle of long contexts.",
+        "Passage count and evidence position are different variables. A reported passage-count gain does not establish position independence or a guarantee for every long-context model; these excerpts do not establish how FiD behaves across evidence positions."
+      ],
+      "evidence_groups": [
+        {
+          "id": "fid",
+          "description": "In the reported FiD experiments, performance improves as the number of retrieved passages increases; this is not a universal guarantee.",
+          "alternatives": [
+            {
+              "passage_id": "passage-1e7e159425d0b8609c1fb34e6a59099780a5933d1fba375925372c5f7b46542b",
+              "document_id": "fid",
+              "page_number": 2,
+              "char_start": 432,
+              "char_end": 560
+            }
+          ]
+        },
+        {
+          "id": "lost",
+          "description": "The investigated models often perform better with evidence near the beginning or end and worse in the middle.",
+          "alternatives": [
+            {
+              "passage_id": "passage-0822429d2f0703d47057e9db33b992bd768b170aff3f9c051471bb94822a065c",
+              "document_id": "lost-in-the-middle",
+              "page_number": 1,
+              "char_start": 804,
+              "char_end": 1087
+            }
+          ]
+        }
+      ],
+      "families": [
+        "fid",
+        "lost"
+      ]
+    },
+    {
+      "id": "dev-15",
+      "category": "multi_document",
+      "question": "How do IRCoT and ReAct each connect intermediate reasoning with information gathering?",
+      "expected_status": "answered",
+      "reference_points": [
+        "For multi-step question answering, IRCoT interleaves retrieval with chain-of-thought steps: reasoning guides retrieval, and retrieved results help improve reasoning.",
+        "ReAct interleaves reasoning traces with actions. Its reasoning traces help form, track, and update action plans and handle exceptions, while actions let it interface with and gather additional information from external sources.",
+        "Comparing these descriptions, IRCoT's excerpt describes a reasoning-retrieval loop; ReAct's excerpt describes reasoning interleaved with actions that gather external information. The excerpts do not establish which ReAct actions are retrieval calls."
+      ],
+      "evidence_groups": [
+        {
+          "id": "ircot",
+          "description": "IRCoT interleaves retrieval with CoT sentences for multi-step QA, with reasoning guiding retrieval and retrieved results improving CoT.",
+          "alternatives": [
+            {
+              "passage_id": "passage-4d8fef5576ec6f895bc0271a9a44ab7284f6cbcf196dc8a6f33d2ad595721e58",
+              "document_id": "ircot",
+              "page_number": 1,
+              "char_start": 960,
+              "char_end": 1170
+            }
+          ]
+        },
+        {
+          "id": "react",
+          "description": "ReAct interleaves reasoning traces and actions; reasoning helps induce, track and update action plans and handle exceptions.",
+          "alternatives": [
+            {
+              "passage_id": "passage-45e118365dbe4b0ec9591faf1b4db6a663b21e9a1b34430daec8623715dbdbd4",
+              "document_id": "react",
+              "page_number": 1,
+              "char_start": 856,
+              "char_end": 955
+            }
+          ]
+        },
+        {
+          "id": "react-interaction",
+          "description": "ReAct actions allow interaction with and gathering information from external sources such as knowledge bases or environments; this does not specify which actions are retrieval.",
+          "alternatives": [
+            {
+              "passage_id": "passage-45e118365dbe4b0ec9591faf1b4db6a663b21e9a1b34430daec8623715dbdbd4",
+              "document_id": "react",
+              "page_number": 1,
+              "char_start": 963,
+              "char_end": 1094
+            }
+          ]
+        }
+      ],
+      "families": [
+        "ircot",
+        "react"
+      ]
+    },
+    {
+      "id": "dev-16",
+      "category": "multi_document",
+      "question": "Which changes model weights using API examples, Toolformer or Reflexion, and how does the other adapt?",
+      "expected_status": "answered",
+      "reference_points": [
+        "Potential API calls are filtered by a self-supervised next-token objective and the language model is fine-tuned on useful calls.",
+        "Reflexion uses linguistic feedback and an episodic memory buffer without updating weights."
+      ],
+      "evidence_groups": [
+        {
+          "id": "toolformer",
+          "description": "Potential API calls are filtered by a self-supervised next-token objective and the language model is fine-tuned on useful calls.",
+          "alternatives": [
+            {
+              "passage_id": "passage-c89d1ba30dd67a048f5ec8b6c0cb1899e673930b6567f6e6a3c29c27ca28e6c9",
+              "document_id": "toolformer",
+              "page_number": 2,
+              "char_start": 1574,
+              "char_end": 1847
+            }
+          ]
+        },
+        {
+          "id": "reflexion",
+          "description": "Reflexion uses linguistic feedback and an episodic memory buffer without updating weights.",
+          "alternatives": [
+            {
+              "passage_id": "passage-efdba9d6348713ecf00d33264919bfb2a86672e3c0fb569bcb5349b9e37e066b",
+              "document_id": "reflexion",
+              "page_number": 1,
+              "char_start": 823,
+              "char_end": 1153
+            }
+          ]
+        }
+      ],
+      "families": [
+        "toolformer",
+        "reflexion"
+      ]
+    },
+    {
+      "id": "dev-17",
+      "category": "unanswerable",
+      "question": "What exact accuracy did GPT-6.2 achieve on EvidenceGraph's December 2026 held-out benchmark?",
+      "expected_status": "insufficient_evidence",
+      "reference_points": [
+        "These historical papers do not contain results from this project's future evaluation."
+      ],
+      "evidence_groups": [],
+      "families": [
+        "unanswerable"
+      ]
+    },
+    {
+      "id": "dev-18",
+      "category": "unanswerable",
+      "question": "What is the exact API bill for this local EvidenceGraph installation?",
+      "expected_status": "insufficient_evidence",
+      "reference_points": [
+        "Local account billing is absent from the paper corpus."
+      ],
+      "evidence_groups": [],
+      "families": [
+        "unanswerable"
+      ]
+    },
+    {
+      "id": "dev-19",
+      "category": "unanswerable",
+      "question": "What exact score will our next unrun model achieve on the future 80-question held-out set?",
+      "expected_status": "insufficient_evidence",
+      "reference_points": [
+        "Future experiment outcomes cannot be established from these papers."
+      ],
+      "evidence_groups": [],
+      "families": [
+        "unanswerable"
+      ]
+    },
+    {
+      "id": "dev-20",
+      "category": "unanswerable",
+      "question": "Which method is guaranteed to outperform every other method on every possible task and model?",
+      "expected_status": "insufficient_evidence",
+      "reference_points": [
+        "Limited reported experiments do not establish an unrestricted universal dominance guarantee."
+      ],
+      "evidence_groups": [],
+      "families": [
+        "unanswerable"
+      ]
+    }
+  ]
+}

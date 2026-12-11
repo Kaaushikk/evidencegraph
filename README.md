@@ -282,11 +282,15 @@ still flagged an attribution/generalization issue in the comparison. See
 
 ## Review follow-up and attribution checks
 
-The three flagged development cases now have a separate
-`evaluations/development-expanded-v2-candidate.json` with clearer comparisons and an
-additional source anchor for ReAct information gathering. The revisions await human
-confirmation; the original reviewed dataset and historical results remain unchanged.
-Use the [three-question follow-up prompt](docs/review-followup.md) for that review.
+The user approved the three revised development answers on December 10 after
+reviewing both reports and the stronger dev-15 source excerpts. The active reviewed
+set is `evaluations/development-expanded-v2.json`; the retrieval evaluator defaults
+to it and writes `docs/reviewed-development-results.json`. Approval and caveats are
+recorded in `evaluations/review-followup.json`. Original labels, candidate and historical
+results remain preserved. This is excerpt-based human review, not full-paper or
+held-out answer-accuracy verification. The context-ablation command retains its
+historical v1 defaults; pass matching v2 dataset, baseline and a new output path to
+run a new ablation.
 
 `POST /ask/verified` accepts the same body as `/ask` and adds a limited, deterministic
 citation-attribution guard. It withholds claims about named methods without own-paper

@@ -1,6 +1,9 @@
 # Follow-up review: three revised answer keys
 
-These are proposed corrections, not already approved human labels. The original 20-question review remains unchanged.
+Historical review prompt: the user approved the follow-up reports on December 10, 2026.
+The final answers incorporate their wording caveats and stronger dev-15 evidence.
+See `evaluations/development-expanded-v2.json` and `evaluations/review-followup.json`
+for the approved version. The prompt below is preserved as review history.
 
 Copy the prompt below into Claude or Gemini. No paper upload is needed for this excerpt-based pass. Read its table, check the evidence, and return your own agreement or uncertainty by question ID.
 

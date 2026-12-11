@@ -85,3 +85,8 @@ withheld claims 4 and 5, retained four claims, and made no extra generation call
 The earlier CPU timeout is preserved separately. This clears the GPU-dependent smoke
 check blocker; it does not establish semantic accuracy. Human review of the three
 revised expected answers remains pending.
+
+
+## December 10: human review follow-up completed
+
+The user approved the dev-11, dev-14 and dev-15 follow-up reports. The approved development-expanded-v2 set incorporates the wording caveats and direct IRCoT/ReAct method excerpts. Review provenance and scope are recorded in evaluations/review-followup.json; v1 and candidate results remain historical. Together with the successful GPU-backed live check, this closes the two presence-dependent items from this session. Broader agent implementation, semantic verification and project completion remain pending.
