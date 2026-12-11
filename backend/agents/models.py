@@ -75,10 +75,31 @@ class SearchRecord(StrictModel):
     error: str | None = None
 
 
+class EvidenceCandidate(StrictModel):
+    passage_id: str
+    document_id: str
+    page_number: int
+    char_start: int
+    char_end: int
+
+
+class SubquestionCoverage(StrictModel):
+    subquestion_id: str
+    status: Literal["not_searched", "search_failed", "no_hits", "weak_match", "candidate_found"]
+    search_call_ids: list[UUID]
+    candidates: list[EvidenceCandidate]
+
+
 class EvidenceAssessment(StrictModel):
+    """Retrieval coverage signal. Sufficiency is provisional, not claim support."""
+
     sufficient: bool
     gaps: list[Query]
     contradictions: list[Query]
+    policy: Literal["lexical-coverage-v1"] = "lexical-coverage-v1"
+    coverage: list[SubquestionCoverage] = Field(default_factory=list)
+    semantic_support_checked: Literal[False] = False
+    contradictions_checked: Literal[False] = False
 
 
 class TraceEvent(StrictModel):

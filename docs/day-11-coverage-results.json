@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-11",
+  "passed": true,
+  "cases": [
+    {
+      "query": "Reflexion episodic memory",
+      "hits": 5,
+      "corpus_id": "10f64ccac63037d47b182f54a174aa378847d1a44b5543380ce692eda5d86b18",
+      "index_id": "d6c522bc6d3d08312f5209922b2fcc9ad829076b82730d7bbbf5136b5c0039d9",
+      "assessment": {
+        "sufficient": true,
+        "gaps": [],
+        "contradictions": [],
+        "policy": "lexical-coverage-v1",
+        "coverage": [
+          {
+            "subquestion_id": "q1",
+            "status": "candidate_found",
+            "search_call_ids": [
+              "d0f5b68c-7078-4385-8887-274618dc8307"
+            ],
+            "candidates": [
+              {
+                "passage_id": "passage-84f9cc810b798ed3f851e5033dc9f465403daffdb836877da9d6f124e8389cfa",
+                "document_id": "reflexion",
+                "page_number": 7,
+                "char_start": 0,
+                "char_end": 859
+              },
+              {
+                "passage_id": "passage-bdd9dbd09ff81d8c3ba86996bd80784a06721236184c473084f1044054b15fd3",
+                "document_id": "reflexion",
+                "page_number": 7,
+                "char_start": 864,
+                "char_end": 2057
+              },
+              {
+                "passage_id": "passage-efdba9d6348713ecf00d33264919bfb2a86672e3c0fb569bcb5349b9e37e066b",
+                "document_id": "reflexion",
+                "page_number": 1,
+                "char_start": 0,
+                "char_end": 1261
+              },
+              {
+                "passage_id": "passage-cdf3f3cbbc15c7e1a61fddd87a07ee8a112ef8aa481ce1f266b39e225b3dba42",
+                "document_id": "reflexion",
+                "page_number": 2,
+                "char_start": 1966,
+                "char_end": 3143
+              },
+              {
+                "passage_id": "passage-66e04649d74f83e37ddf69c55f1565bdd86bbd54959560176c990e27f6ac097d",
+                "document_id": "reflexion",
+                "page_number": 2,
+                "char_start": 939,
+                "char_end": 2151
+              }
+            ]
+          }
+        ],
+        "semantic_support_checked": false,
+        "contradictions_checked": false
+      },
+      "model_calls": 0
+    },
+    {
+      "query": "Reflexion episodic memory zzyzunpublished",
+      "hits": 5,
+      "corpus_id": "10f64ccac63037d47b182f54a174aa378847d1a44b5543380ce692eda5d86b18",
+      "index_id": "d6c522bc6d3d08312f5209922b2fcc9ad829076b82730d7bbbf5136b5c0039d9",
+      "assessment": {
+        "sufficient": false,
+        "gaps": [
+          "Reflexion episodic memory zzyzunpublished"
+        ],
+        "contradictions": [],
+        "policy": "lexical-coverage-v1",
+        "coverage": [
+          {
+            "subquestion_id": "q1",
+            "status": "weak_match",
+            "search_call_ids": [
+              "9ab4dfe3-fe87-4005-8194-3794b7fb3668"
+            ],
+            "candidates": []
+          }
+        ],
+        "semantic_support_checked": false,
+        "contradictions_checked": false
+      },
+      "model_calls": 0
+    },
+    {
+      "query": "zzyzunpublished",
+      "hits": 0,
+      "corpus_id": "10f64ccac63037d47b182f54a174aa378847d1a44b5543380ce692eda5d86b18",
+      "index_id": "d6c522bc6d3d08312f5209922b2fcc9ad829076b82730d7bbbf5136b5c0039d9",
+      "assessment": {
+        "sufficient": false,
+        "gaps": [
+          "zzyzunpublished"
+        ],
+        "contradictions": [],
+        "policy": "lexical-coverage-v1",
+        "coverage": [
+          {
+            "subquestion_id": "q1",
+            "status": "no_hits",
+            "search_call_ids": [
+              "1372c875-d30e-4259-ac10-c1461ac53f89"
+            ],
+            "candidates": []
+          }
+        ],
+        "semantic_support_checked": false,
+        "contradictions_checked": false
+      },
+      "model_calls": 0
+    }
+  ]
+}

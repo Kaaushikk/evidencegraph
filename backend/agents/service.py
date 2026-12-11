@@ -9,6 +9,7 @@ from uuid import UUID
 from langgraph.graph import END, START, StateGraph
 from pydantic import ValidationError
 
+from backend.agents.assessment import assess_evidence
 from backend.agents.models import (
     RemainingBudget,
     ResearchPlan,
@@ -91,6 +92,9 @@ class PlanningService:
             values["status"] = "researching"
             values["tool_calls"] += 1
             values["tool_history"] = [*state.tool_history, record]
+            values["evidence_assessment"] = assess_evidence(
+                state.research_plan, values["tool_history"]
+            )
             passage_ids = []
             if record.status == "ok":
                 result = record.search_result or record.passage_result
@@ -227,7 +231,11 @@ class PlanningService:
                 elapsed = monotonic() - start
                 if elapsed > limits.max_wall_seconds:
                     raise GenerationFailed("Planning wall-time budget exhausted", 504)
-                output.update(status="planned", research_plan=plan)
+                output.update(
+                    status="planned",
+                    research_plan=plan,
+                    evidence_assessment=assess_evidence(plan, []),
+                )
                 event = TraceEvent(node="plan", outcome="planned", detail="Search plan validated")
             except (GenerationFailed, GenerationUnavailable, ValidationError) as exc:
                 message = (

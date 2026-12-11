@@ -10,7 +10,8 @@ from pydantic import TypeAdapter, ValidationError
 from qdrant_client import QdrantClient
 from test_retrieval import FakeEncoder, passage
 
-from backend.agents.models import ResearchRequest, RunLimits
+from backend.agents.assessment import assess_evidence
+from backend.agents.models import ResearchPlan, ResearchRequest, RunLimits
 from backend.agents.service import PlanningService, ResearchRunError
 from backend.config import Settings
 from backend.ingestion.pipeline import json_text, jsonl_text
@@ -263,6 +264,53 @@ def test_run_state_records_tools_source_ids_counters_and_errors(local_tools):
     assert state.model_calls == 0
 
 
+@pytest.mark.parametrize(
+    "question, tool, expected",
+    [
+        ("Feedback memory", "keyword_search", "candidate_found"),
+        ("What feedback came from zzyz?", "keyword_search", "weak_match"),
+        ("What is zzyz?", "keyword_search", "no_hits"),
+        (" ".join(["feedback"] * 12), "semantic_search", "search_failed"),
+    ],
+)
+def test_evidence_assessment_distinguishes_coverage_from_retrieval(
+    local_tools, question, tool, expected
+):
+    tools, _, rows, _, settings = local_tools
+    app = create_app(settings)
+    app.state.retrieval_tools = tools
+    with TestClient(app) as client:
+        state = client.post(
+            "/research/plan", json={"question": question, "planner_mode": "single_question"}
+        ).json()
+        assert state["evidence_assessment"]["coverage"][0]["status"] == "not_searched"
+        endpoint = f"/research/runs/{state['run_id']}"
+        unrelated = client.post(
+            f"{endpoint}/tools",
+            json={"tool": "keyword_search", "arguments": {"query": "memory"}},
+        )
+        unrelated.raise_for_status()
+        state = client.get(endpoint).json()[-1]
+        assert state["evidence_assessment"]["coverage"][0]["status"] == "not_searched"
+        result = client.post(
+            f"{endpoint}/tools", json={"tool": tool, "arguments": {"query": question}}
+        ).json()
+        state = client.get(endpoint).json()[-1]
+    assessment = state["evidence_assessment"]
+    coverage = assessment["coverage"][0]
+    assert coverage["status"] == expected
+    assert coverage["search_call_ids"] == [result["call_id"]]
+    covered = expected == "candidate_found"
+    assert assessment["sufficient"] is covered
+    assert assessment["gaps"] == ([] if covered else [question])
+    assert [row["passage_id"] for row in coverage["candidates"]] == (
+        [rows[0].passage_id] if covered else []
+    )
+    assert assessment["semantic_support_checked"] is False
+    assert assessment["contradictions_checked"] is False
+    assert state["model_calls"] == 0
+
+
 def test_search_budget_blocks_search_but_allows_fetch_within_total_budget(local_tools):
     tools, _, rows, _, settings = local_tools
     planner, run = offline_run(settings, max_search_calls=1, max_tool_calls=3)
@@ -284,6 +332,25 @@ def test_search_budget_blocks_search_but_allows_fetch_within_total_budget(local_
         planner.execute_tool(run.run_id, call, tools)
     assert exc.value.status_code == 429
     assert len(planner.snapshots(run.run_id)) == 6  # Three graph snapshots plus three tool results.
+
+
+def test_assessment_keeps_one_covered_subquestion_from_masking_another_gap(local_tools):
+    tools, _, _, _, _ = local_tools
+    plan = ResearchPlan(
+        subquestions=[
+            {"id": "q1", "question": "Feedback memory", "queries": ["feedback"], "mode": "keyword"},
+            {"id": "q2", "question": "Dense retrieval", "queries": ["dense"], "mode": "keyword"},
+        ],
+        coverage_targets=["Find evidence about both methods"],
+        limitations=[],
+    )
+    record = tools.execute(
+        KeywordSearchCall(tool="keyword_search", arguments=SearchArguments(query="feedback"))
+    )
+    assessment = assess_evidence(plan, [record])
+    assert [row.status for row in assessment.coverage] == ["candidate_found", "not_searched"]
+    assert assessment.gaps == ["Dense retrieval"]
+    assert assessment.sufficient is False
 
 
 def test_concurrent_calls_cannot_overspend_run_budget(local_tools):
