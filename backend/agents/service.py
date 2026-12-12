@@ -2,7 +2,7 @@
 
 import json
 from collections import OrderedDict
-from threading import Lock
+from threading import RLock
 from time import monotonic
 from uuid import UUID
 
@@ -18,6 +18,7 @@ from backend.agents.models import (
     SearchRecord,
     TraceEvent,
 )
+from backend.agents.routing import next_searches, stop_reason
 from backend.answers.models import GenerationFailed, GenerationUnavailable
 from backend.answers.provider import create_generator
 from backend.config import Settings
@@ -60,14 +61,16 @@ class PlanningService:
         self.settings = settings
         self.generator_factory = generator_factory or create_generator
         self._runs = OrderedDict()
-        self._lock = Lock()
+        self._lock = RLock()
 
     def snapshots(self, run_id: UUID) -> list[ResearchState] | None:
         with self._lock:
             values = self._runs.get(str(run_id))
             return [state.model_copy(deep=True) for state in values] if values else None
 
-    def execute_tool(self, run_id: UUID, call: ToolCall, tools: RetrievalTools) -> ToolRecord:
+    def execute_tool(
+        self, run_id: UUID, call: ToolCall, tools: RetrievalTools, *, subquestion_id=None
+    ) -> ToolRecord:
         # Serialize calls while validating budgets and appending each state atomically.
         # This prototype is process-local; durable/concurrent orchestration is later work.
         with self._lock:
@@ -88,8 +91,10 @@ class PlanningService:
                 )
             else:
                 record = tools.execute(call, corpus_id=state.corpus_id, index_id=state.index_id)
+            record = record.model_copy(update={"subquestion_id": subquestion_id})
             values = state.model_dump()
             values["status"] = "researching"
+            values["retrieval_stop_reason"] = None
             values["tool_calls"] += 1
             values["tool_history"] = [*state.tool_history, record]
             values["evidence_assessment"] = assess_evidence(
@@ -143,6 +148,89 @@ class PlanningService:
             ]
             history.append(ResearchState.model_validate(values))
             return record.model_copy(deep=True)
+
+    def retrieve(self, run_id: UUID, tools: RetrievalTools) -> ResearchState:
+        # Hold the existing run-store lock across routing and tool updates so
+        # concurrent requests cannot repeat a round or spend the same budget.
+        with self._lock:
+            history = self._runs.get(str(run_id))
+            if not history:
+                raise ResearchRunError("Run not found; create a new plan after a restart", 404)
+            initial = history[-1]
+            if initial.status not in {"planned", "researching"}:
+                raise ResearchRunError("Run is not ready for routed retrieval", 409)
+            if initial.retrieval_stop_reason is not None:
+                return initial.model_copy(deep=True)
+
+            start = monotonic()
+            deadline = start + initial.remaining_budget.wall_seconds
+
+            def reason(state: ResearchState):
+                if monotonic() >= deadline:
+                    return "time_limit"
+                return stop_reason(state)
+
+            def route(state: ResearchState):
+                return "stop" if reason(state) else "round"
+
+            def run_round(state: ResearchState):
+                searches = next_searches(state)
+                # Routing and node execution can straddle the deadline.
+                if reason(state):
+                    return state.model_dump()
+                remaining = state.remaining_budget.model_copy(
+                    update={"retrieval_rounds": state.remaining_budget.retrieval_rounds - 1}
+                )
+                event = TraceEvent(
+                    node="retrieve",
+                    outcome="retry" if state.retrieval_rounds else "ready",
+                    detail=f"Round {state.retrieval_rounds + 1}: search uncovered subquestions",
+                )
+                history.append(
+                    state.model_copy(
+                        update={
+                            "retrieval_rounds": state.retrieval_rounds + 1,
+                            "remaining_budget": remaining,
+                            "trace": [*state.trace, event],
+                        }
+                    )
+                )
+                for subquestion_id, call in searches:
+                    budget = history[-1].remaining_budget
+                    if min(budget.search_calls, budget.tool_calls, budget.wall_seconds) <= 0:
+                        break
+                    if monotonic() >= deadline:
+                        break
+                    self.execute_tool(run_id, call, tools, subquestion_id=subquestion_id)
+                return history[-1].model_dump()
+
+            def stop(state: ResearchState):
+                stop_code = reason(state)
+                spent = max(state.elapsed_seconds - initial.elapsed_seconds, monotonic() - start)
+                remaining = state.remaining_budget.model_copy(
+                    update={"wall_seconds": max(0, initial.remaining_budget.wall_seconds - spent)}
+                )
+                event = TraceEvent(node="retrieve", outcome="stopped", detail=stop_code)
+                final = state.model_copy(
+                    update={
+                        "retrieval_stop_reason": stop_code,
+                        "remaining_budget": remaining,
+                        "elapsed_seconds": initial.elapsed_seconds + spent,
+                        "trace": [*state.trace, event],
+                    }
+                )
+                history.append(final)
+                return final.model_dump()
+
+            graph = StateGraph(ResearchState)
+            graph.add_node("round", run_round)
+            graph.add_node("stop", stop)
+            destinations = {"round": "round", "stop": "stop"}
+            graph.add_conditional_edges(START, route, destinations)
+            graph.add_conditional_edges("round", route, destinations)
+            graph.add_edge("stop", END)
+            graph.compile().invoke(initial.model_dump())
+            return history[-1].model_copy(deep=True)
 
     def plan(self, request: ResearchRequest) -> ResearchState:
         limits = request.limits

@@ -32,7 +32,11 @@ def assess_evidence(plan: ResearchPlan, tool_history: list[ToolRecord]) -> Evide
             row
             for row in tool_history
             if row.call.tool != "fetch_passage"
-            and normalize_query(row.call.arguments.query) in queries
+            and (
+                row.subquestion_id == subquestion.id
+                if row.subquestion_id is not None
+                else normalize_query(row.call.arguments.query) in queries
+            )
         ]
         results = [row.search_result for row in searches if row.search_result is not None]
         hits = [hit for result in results for hit in result.hits]

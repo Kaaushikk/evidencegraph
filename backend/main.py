@@ -70,6 +70,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app.state.retrieval_tools = RetrievalTools(get_search_engine, settings)
 
+    @app.post("/research/runs/{run_id}/retrieve", response_model=ResearchState, tags=["research"])
+    def retrieve_research_evidence(run_id: UUID) -> ResearchState:
+        try:
+            return app.state.planning_service.retrieve(run_id, app.state.retrieval_tools)
+        except ResearchRunError as exc:
+            raise HTTPException(exc.status_code, str(exc)) from exc
+
     @app.post("/research/runs/{run_id}/tools", response_model=ToolRecord, tags=["research"])
     def execute_research_tool(run_id: UUID, call: ToolCall, response: Response) -> ToolRecord:
         try:

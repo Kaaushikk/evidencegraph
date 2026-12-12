@@ -353,6 +353,90 @@ def test_assessment_keeps_one_covered_subquestion_from_masking_another_gap(local
     assert assessment.sufficient is False
 
 
+def test_routed_retrieval_retries_a_gap_and_is_idempotent(local_tools):
+    tools, engine, _, _, settings = local_tools
+    original = engine.search
+    engine.search = MagicMock(
+        side_effect=lambda request: (
+            original(request.model_copy(update={"query": "zzyz", "mode": "keyword"}))
+            if request.query == "How does feedback memory?"
+            else original(request)
+        )
+    )
+    app = create_app(settings)
+    app.state.retrieval_tools = tools
+    with TestClient(app) as client:
+        response = client.post(
+            "/research/plan",
+            json={"question": "How does feedback memory?", "planner_mode": "single_question"},
+        )
+        response.raise_for_status()
+        endpoint = f"/research/runs/{response.json()['run_id']}"
+        response = client.post(f"{endpoint}/retrieve")
+        response.raise_for_status()
+        state = response.json()
+        assert client.post(f"{endpoint}/retrieve").json() == state
+        history = client.get(endpoint).json()
+    assert state["retrieval_stop_reason"] == "coverage_reached"
+    assert state["retrieval_rounds"] == 2
+    assert state["remaining_budget"]["retrieval_rounds"] == 1
+    assert state["search_calls"] == state["tool_calls"] == engine.search.call_count == 2
+    assert [record["query"] for record in state["search_history"]] == [
+        "How does feedback memory?",
+        "feedback memory",
+    ]
+    assert all(record["subquestion_id"] == "q1" for record in state["tool_history"])
+    assert "no_hits" in [
+        snapshot["evidence_assessment"]["coverage"][0]["status"]
+        for snapshot in history
+        if snapshot["evidence_assessment"]
+    ]
+    assert any(event["outcome"] == "retry" for event in state["trace"])
+    assert state["trace"][-1]["detail"] == "coverage_reached"
+    assert state["model_calls"] == 0
+
+
+@pytest.mark.parametrize(
+    "limits, expected",
+    [
+        ({}, "no_new_queries"),
+        ({"max_retrieval_rounds": 1}, "round_limit"),
+        ({"max_search_calls": 1}, "search_limit"),
+        ({"max_tool_calls": 1}, "tool_limit"),
+    ],
+)
+def test_routed_stop_limits_keep_gaps_and_skip_repeated_queries(local_tools, limits, expected):
+    tools, _, _, _, settings = local_tools
+    planner = PlanningService(settings)
+    state = planner.plan(
+        ResearchRequest(
+            question="How does zzyz work?",
+            planner_mode="single_question",
+            limits=RunLimits(**limits),
+        )
+    )
+    result = planner.retrieve(state.run_id, tools)
+    assert result.retrieval_stop_reason == expected
+    assert result.evidence_assessment.gaps == [state.question]
+    assert result.retrieval_rounds == result.search_calls == (2 if not limits else 1)
+    assert result.trace[-1].outcome == "stopped"
+
+
+def test_routed_retrieval_does_not_start_another_search_after_time_budget(local_tools):
+    tools, _, _, _, settings = local_tools
+    planner, run = offline_run(settings, max_wall_seconds=1)
+    record = tools.execute(
+        KeywordSearchCall(tool="keyword_search", arguments=SearchArguments(query=run.question))
+    )
+    record.elapsed_seconds = 2
+    mocked = MagicMock()
+    mocked.execute.return_value = record
+    state = planner.retrieve(run.run_id, mocked)
+    assert state.retrieval_stop_reason == "time_limit"
+    assert state.remaining_budget.wall_seconds == 0
+    assert mocked.execute.call_count == 1
+
+
 def test_concurrent_calls_cannot_overspend_run_budget(local_tools):
     tools, _, _, _, settings = local_tools
     planner, run = offline_run(settings, max_tool_calls=1)

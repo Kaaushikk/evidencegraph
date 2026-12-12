@@ -76,6 +76,7 @@ class ToolRecord(StrictModel):
     passage_result: FetchedPassage | None = None
     error: ToolError | None = None
     generation_calls: Literal[0] = 0
+    subquestion_id: str | None = Field(default=None, pattern=r"^q[1-3]$")
 
     @model_validator(mode="after")
     def consistent_result(self):

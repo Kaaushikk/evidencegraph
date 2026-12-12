@@ -1,0 +1,219 @@
+{
+  "date": "2026-12-12",
+  "passed": true,
+  "cases": [
+    {
+      "question": "Reflexion episodic memory",
+      "corpus_id": "10f64ccac63037d47b182f54a174aa378847d1a44b5543380ce692eda5d86b18",
+      "index_id": "d6c522bc6d3d08312f5209922b2fcc9ad829076b82730d7bbbf5136b5c0039d9",
+      "retrieval_rounds": 1,
+      "search_calls": 1,
+      "search_history": [
+        {
+          "query": "Reflexion episodic memory",
+          "mode": "hybrid",
+          "passage_ids": [
+            "passage-84f9cc810b798ed3f851e5033dc9f465403daffdb836877da9d6f124e8389cfa",
+            "passage-db0241708fc6418cdc6398f24b96d86dd7dccd4fc9b37980340e256d3c2679c0",
+            "passage-2e7ee652483ee3d61a31b5d4ac1c0e451e3f989e689c6f7dfc5c3c8ad3364536",
+            "passage-66e04649d74f83e37ddf69c55f1565bdd86bbd54959560176c990e27f6ac097d",
+            "passage-64bce344e24faf085c5af52aed34c9b72ac89bdf5fd04471e7f37085ac21e28e"
+          ],
+          "error": null
+        }
+      ],
+      "retrieval_stop_reason": "coverage_reached",
+      "evidence_assessment": {
+        "sufficient": true,
+        "gaps": [],
+        "contradictions": [],
+        "policy": "lexical-coverage-v1",
+        "coverage": [
+          {
+            "subquestion_id": "q1",
+            "status": "candidate_found",
+            "search_call_ids": [
+              "21fb07e6-c8ac-44d7-b647-dd0c245a35c7"
+            ],
+            "candidates": [
+              {
+                "passage_id": "passage-84f9cc810b798ed3f851e5033dc9f465403daffdb836877da9d6f124e8389cfa",
+                "document_id": "reflexion",
+                "page_number": 7,
+                "char_start": 0,
+                "char_end": 859
+              },
+              {
+                "passage_id": "passage-66e04649d74f83e37ddf69c55f1565bdd86bbd54959560176c990e27f6ac097d",
+                "document_id": "reflexion",
+                "page_number": 2,
+                "char_start": 939,
+                "char_end": 2151
+              }
+            ]
+          }
+        ],
+        "semantic_support_checked": false,
+        "contradictions_checked": false
+      },
+      "trace": [
+        {
+          "node": "initialize",
+          "outcome": "ready",
+          "detail": "State validated",
+          "call_id": null
+        },
+        {
+          "node": "plan",
+          "outcome": "planned",
+          "detail": "Search plan validated",
+          "call_id": null
+        },
+        {
+          "node": "retrieve",
+          "outcome": "ready",
+          "detail": "Round 1: search uncovered subquestions",
+          "call_id": null
+        },
+        {
+          "node": "tool",
+          "outcome": "ok",
+          "detail": "hybrid_search: 5 passages",
+          "call_id": "21fb07e6-c8ac-44d7-b647-dd0c245a35c7"
+        },
+        {
+          "node": "retrieve",
+          "outcome": "stopped",
+          "detail": "coverage_reached",
+          "call_id": null
+        }
+      ],
+      "model_calls": 0
+    },
+    {
+      "question": "How does Reflexion episodic memory zzyzunpublished work?",
+      "corpus_id": "10f64ccac63037d47b182f54a174aa378847d1a44b5543380ce692eda5d86b18",
+      "index_id": "d6c522bc6d3d08312f5209922b2fcc9ad829076b82730d7bbbf5136b5c0039d9",
+      "retrieval_rounds": 3,
+      "search_calls": 3,
+      "search_history": [
+        {
+          "query": "How does Reflexion episodic memory zzyzunpublished work?",
+          "mode": "hybrid",
+          "passage_ids": [
+            "passage-db0241708fc6418cdc6398f24b96d86dd7dccd4fc9b37980340e256d3c2679c0",
+            "passage-84f9cc810b798ed3f851e5033dc9f465403daffdb836877da9d6f124e8389cfa",
+            "passage-2e7ee652483ee3d61a31b5d4ac1c0e451e3f989e689c6f7dfc5c3c8ad3364536",
+            "passage-63f560fcc62bee628721e4e3e23de61bd499a37a05f6ead9a96765d2ae7b3154",
+            "passage-bdd9dbd09ff81d8c3ba86996bd80784a06721236184c473084f1044054b15fd3"
+          ],
+          "error": null
+        },
+        {
+          "query": "reflexion episodic memory zzyzunpublished work",
+          "mode": "keyword",
+          "passage_ids": [
+            "passage-84f9cc810b798ed3f851e5033dc9f465403daffdb836877da9d6f124e8389cfa",
+            "passage-bdd9dbd09ff81d8c3ba86996bd80784a06721236184c473084f1044054b15fd3",
+            "passage-efdba9d6348713ecf00d33264919bfb2a86672e3c0fb569bcb5349b9e37e066b",
+            "passage-db0241708fc6418cdc6398f24b96d86dd7dccd4fc9b37980340e256d3c2679c0",
+            "passage-cdf3f3cbbc15c7e1a61fddd87a07ee8a112ef8aa481ce1f266b39e225b3dba42"
+          ],
+          "error": null
+        },
+        {
+          "query": "reflexion episodic memory zzyzunpublished",
+          "mode": "keyword",
+          "passage_ids": [
+            "passage-84f9cc810b798ed3f851e5033dc9f465403daffdb836877da9d6f124e8389cfa",
+            "passage-bdd9dbd09ff81d8c3ba86996bd80784a06721236184c473084f1044054b15fd3",
+            "passage-efdba9d6348713ecf00d33264919bfb2a86672e3c0fb569bcb5349b9e37e066b",
+            "passage-cdf3f3cbbc15c7e1a61fddd87a07ee8a112ef8aa481ce1f266b39e225b3dba42",
+            "passage-66e04649d74f83e37ddf69c55f1565bdd86bbd54959560176c990e27f6ac097d"
+          ],
+          "error": null
+        }
+      ],
+      "retrieval_stop_reason": "round_limit",
+      "evidence_assessment": {
+        "sufficient": false,
+        "gaps": [
+          "How does Reflexion episodic memory zzyzunpublished work?"
+        ],
+        "contradictions": [],
+        "policy": "lexical-coverage-v1",
+        "coverage": [
+          {
+            "subquestion_id": "q1",
+            "status": "weak_match",
+            "search_call_ids": [
+              "7148c6d1-3ea6-4d3b-b2ce-b9c49e33db20",
+              "577ff610-5f23-42f2-83b9-6d9611ea9d53",
+              "0554d700-8131-417a-a8eb-830f4841b1b7"
+            ],
+            "candidates": []
+          }
+        ],
+        "semantic_support_checked": false,
+        "contradictions_checked": false
+      },
+      "trace": [
+        {
+          "node": "initialize",
+          "outcome": "ready",
+          "detail": "State validated",
+          "call_id": null
+        },
+        {
+          "node": "plan",
+          "outcome": "planned",
+          "detail": "Search plan validated",
+          "call_id": null
+        },
+        {
+          "node": "retrieve",
+          "outcome": "ready",
+          "detail": "Round 1: search uncovered subquestions",
+          "call_id": null
+        },
+        {
+          "node": "tool",
+          "outcome": "ok",
+          "detail": "hybrid_search: 5 passages",
+          "call_id": "7148c6d1-3ea6-4d3b-b2ce-b9c49e33db20"
+        },
+        {
+          "node": "retrieve",
+          "outcome": "retry",
+          "detail": "Round 2: search uncovered subquestions",
+          "call_id": null
+        },
+        {
+          "node": "tool",
+          "outcome": "ok",
+          "detail": "keyword_search: 5 passages",
+          "call_id": "577ff610-5f23-42f2-83b9-6d9611ea9d53"
+        },
+        {
+          "node": "retrieve",
+          "outcome": "retry",
+          "detail": "Round 3: search uncovered subquestions",
+          "call_id": null
+        },
+        {
+          "node": "tool",
+          "outcome": "ok",
+          "detail": "keyword_search: 5 passages",
+          "call_id": "0554d700-8131-417a-a8eb-830f4841b1b7"
+        },
+        {
+          "node": "retrieve",
+          "outcome": "stopped",
+          "detail": "round_limit",
+          "call_id": null
+        }
+      ],
+      "model_calls": 0
+    }
+  ]
+}

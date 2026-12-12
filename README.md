@@ -2,12 +2,12 @@
 
 An evidence-grounded research assistant with adaptive retrieval and claim verification.
 
-**Current milestone: Day 11 — evidence coverage and gap assessment.** The active
+**Current milestone: Day 12 — bounded follow-up retrieval.** The active
 corpus contains 30 papers, 571 pages, 2,309 passages and 3,755 search windows. Ingestion,
 dense/keyword/hybrid retrieval, cited baseline answers, and the planning API are implemented.
 Local generation is available through Ollama/Qwen3.5 9B without API credit.
-The four retrieval tools and provisional per-subquestion coverage are implemented.
-Autonomous re-search routing is the next milestone.
+The research API can run the retrieval tools automatically, retry gaps with new
+queries, and record its stopping decision. See the [Day 12 guide](docs/day-12-retrieval-routing.md).
 See the [date-wise completion record](docs/progress-through-day-9.md).
 See the [Day 11 guide](docs/day-11-evidence-coverage.md) for assessment behavior.
 

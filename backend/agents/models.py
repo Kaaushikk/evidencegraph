@@ -103,10 +103,15 @@ class EvidenceAssessment(StrictModel):
 
 
 class TraceEvent(StrictModel):
-    node: Literal["initialize", "plan", "tool"]
-    outcome: Literal["ready", "planned", "blocked", "ok", "error"]
+    node: Literal["initialize", "plan", "tool", "retrieve"]
+    outcome: Literal["ready", "planned", "blocked", "ok", "error", "retry", "stopped"]
     detail: str
     call_id: UUID | None = None
+
+
+RetrievalStop = Literal[
+    "coverage_reached", "round_limit", "search_limit", "tool_limit", "time_limit", "no_new_queries"
+]
 
 
 class ResearchState(ResearchRequest):
@@ -121,6 +126,7 @@ class ResearchState(ResearchRequest):
     retrieved_passage_ids: list[str] = Field(default_factory=list)
     evidence_assessment: EvidenceAssessment | None = None
     retrieval_rounds: int = Field(default=0, ge=0)
+    retrieval_stop_reason: RetrievalStop | None = None
     search_calls: int = Field(default=0, ge=0)
     model_calls: int = Field(default=0, ge=0)
     remaining_budget: RemainingBudget
