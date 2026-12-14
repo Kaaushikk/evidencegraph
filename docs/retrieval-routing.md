@@ -1,4 +1,4 @@
-# Day 12 (December 12, 2026)
+# Bounded retrieval routing
 
 Create a run with `POST /research/plan`, then send
 `POST /research/runs/{run_id}/retrieve` with no request body. The LangGraph loop
@@ -18,11 +18,11 @@ available within the run budget and update the assessment.
 The round, search and tool caps are enforced before dispatch. The time budget
 prevents new work after the deadline. An individual synchronous search already
 in progress can overrun the deadline. Retry planning uses deterministic query
-rewrites and makes zero additional generation calls. Day 11's exact-term coverage
-rule still applies, and a retrieval stop returns gaps and candidates for later
+rewrites and makes zero additional generation calls. The [exact-term coverage rule](evidence-coverage.md)
+still applies, and a retrieval stop returns gaps and candidates for later
 answer generation.
 
-The [real-index report](day-12-routing-results.json) records a covered question
+The [real-index report](retrieval-routing-results.json) records a covered question
 that stopped after one round and a deliberately missing-evidence question that
 retried before stopping with an open gap. The test suite also exercises
 retry-to-coverage, request replay, deduplication and the configured caps.

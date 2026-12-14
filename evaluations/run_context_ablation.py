@@ -1,4 +1,4 @@
-"""Compare supplied contexts over frozen Day 6 rankings, without model generation."""
+"""Compare supplied contexts over frozen baseline rankings, without model generation."""
 
 import argparse
 import hashlib

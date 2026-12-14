@@ -1,1 +1,1 @@
-"""Bounded research workflow; planning nodes are implemented through Day 9."""
+"""Research planning, evidence assessment, and bounded retrieval."""

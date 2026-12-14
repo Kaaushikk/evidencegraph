@@ -1,4 +1,4 @@
-"""Real Day 10 tools and run-history smoke check; no generation or model API key."""
+"""Real retrieval tools and run-history smoke check; no generation or model API key."""
 
 import argparse
 import json
@@ -15,7 +15,7 @@ from backend.main import create_app
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=Path("docs/day-10-tools-results.json"))
+    parser.add_argument("--output", type=Path, default=Path("docs/retrieval-tools-results.json"))
     args = parser.parse_args()
     checks, tools = [], []
     with TestClient(create_app(Settings())) as client:

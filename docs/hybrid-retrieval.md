@@ -1,4 +1,4 @@
-# Day 4: keyword retrieval and hybrid ranking
+# Keyword retrieval and hybrid ranking
 
 ## Run
 
@@ -9,7 +9,7 @@
 .\.venv\Scripts\python -m evaluations.run_hybrid
 ```
 
-Run Qdrant first (`docker compose up -d`). Upgrading from Day 3 requires one index
+Run Qdrant first (`docker compose up -d`). Upgrading a dense-only index requires one index
 rebuild and an API restart. The old dense collection remains available on disk; the
 new index uses named `dense` and `bm25` vectors in a separate versioned collection.
 Existing dense embeddings are reused from the local vector cache.
@@ -20,7 +20,7 @@ The API request is:
 {"query":"How do agents use feedback?","mode":"hybrid","top_k":5,"document_id":"reflexion"}
 ```
 
-The paper filter is optional. The default mode is `dense`, preserving Day 3 callers.
+The paper filter is optional. The default mode is `dense`, preserving compatibility with dense search callers.
 The response reports its mode, model revision when applicable, source/page metadata,
 matching text and offsets, and a `score_type` for each hit:
 
@@ -85,7 +85,7 @@ load the cached model only when first needed. No LLM API calls are introduced.
 
 ## Evaluation and limits
 
-`evaluations.run_hybrid` uses the unchanged ten development questions from Day 3
+`evaluations.run_hybrid` uses the original ten dense-retrieval development questions
 against the same corpus and reports all three modes in `docs/hybrid-dev-results.json`.
 It records expected-paper presence among five unique parent passages, reciprocal rank
 of the first expected paper, result IDs/page numbers, and diagnostic timings.

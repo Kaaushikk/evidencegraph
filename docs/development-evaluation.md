@@ -1,4 +1,4 @@
-# Day 6: evidence-based development evaluation
+# Evidence-based development evaluation
 
 ## Scope
 
@@ -68,7 +68,7 @@ Unanswerable cases are returned in the report but excluded from retrieval-covera
 denominators. A search engine returning hits does not tell us whether answer generation
 will abstain. That requires a live model evaluation, which remains separately tracked.
 
-## Day 5 continuation
+## Baseline API credit check
 
 The resumed live comparison again returned `credit_balance_exhausted`. No successful
 live generation was claimed. This does not block retrieval evaluation. The existing

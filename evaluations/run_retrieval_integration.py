@@ -1,4 +1,4 @@
-"""Day 13 routing integration checks on the real index with fixed research plans."""
+"""Routing integration checks on the real index with fixed research plans."""
 
 import argparse
 from pathlib import Path
@@ -99,7 +99,9 @@ def run_case(client, app, settings, case_id, question, subquestions, expected_qu
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=Path("docs/day-13-integration-results.json"))
+    parser.add_argument(
+        "--output", type=Path, default=Path("docs/retrieval-integration-results.json")
+    )
     args = parser.parse_args()
     settings = Settings()
     app = create_app(settings)

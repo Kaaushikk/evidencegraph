@@ -1,4 +1,4 @@
-# Day 5: cited baseline RAG answers
+# Cited baseline RAG answers
 
 ## Configure and run
 

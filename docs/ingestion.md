@@ -1,4 +1,4 @@
-# Day 2: the initial research corpus
+# Research paper ingestion
 
 ## Run
 
@@ -68,7 +68,7 @@ and `[char_start, char_end)` offsets into its normalized page text.
 - A short final chunk is retained; blank pages remain in the page export but make no chunks.
 - Pages with unmapped control characters are flagged and quarantined: their extracted
   text remains available for diagnosis, but they produce no retrieval passages.
-- Word count is not tokenizer count. Embedding-token truncation must be checked in Day 3.
+- Word count is not tokenizer count. Check truncation with the embedding model's tokenizer.
 - IDs incorporate document metadata, PDF bytes, page, offsets, text, settings, and the
   pipeline version. Changing those inputs deliberately changes IDs.
 - Corpus IDs also include the parser version. Ordering is deterministic.

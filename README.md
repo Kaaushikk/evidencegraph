@@ -22,7 +22,7 @@ docker compose up -d
 ```
 
 Copy `.env.example` only on first setup; preserve an existing `.env`.
-The sample credentials are for local development. No LLM API key is needed for Day 1.
+The sample credentials are for local development. The health and retrieval endpoints work without an LLM API key.
 Services bind to localhost. PostgreSQL uses host port 5434 and Qdrant uses 6335 to
 reduce collisions with other projects. If changing these ports, update `compose.yaml`
 and `.env` together. Changing a password on an initialized PostgreSQL volume also
@@ -72,7 +72,7 @@ An optional GitHub Actions template is in `docs/ci.yaml.example`. To enable it, 
 The default manifest `corpus/expanded.json` pins 30 paper versions and PDF checksums.
 The original ten-paper `corpus/seed.json` is retained for historical reproduction
 with `--manifest corpus/seed.json`. Downloads are sequential and cached. See
-[the expansion report](docs/day-9-corpus-and-planning.md) for scope and quality limits.
+[the expansion report](docs/corpus-and-planning.md) for scope and quality limits.
 
 `data/processed/current.json` points to an immutable snapshot containing document
 metadata, page text, passages, and an ingestion report. Each passage retains its paper
@@ -80,7 +80,7 @@ version, source URL, physical PDF page number, character offsets, and file check
 Repeating ingestion with the same inputs produces the same IDs and snapshot.
 PDFs and extracted text stay local under ignored `data/`; metadata is committed.
 
-See [the ingestion guide](docs/day-2-ingestion.md) for data contracts, inspection commands,
+See [the ingestion guide](docs/ingestion.md) for data contracts, inspection commands,
 and extraction limitations. No LLM key, GPU, or running database is required for this step.
 
 ## Build and query semantic search
@@ -107,12 +107,12 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8013/search -ContentType ap
 .\.venv\Scripts\python -m evaluations.run_dense
 ```
 
-See [the dense retrieval guide](docs/day-3-dense-retrieval.md) for filtering, caching,
+See [the dense retrieval guide](docs/dense-retrieval.md) for filtering, caching,
 index versioning, evaluation limitations, and troubleshooting.
 
 ## Keyword and hybrid search
 
-Rebuild once after upgrading from Day 3, then restart the API:
+When upgrading a dense-only index, rebuild it once, then restart the API:
 
 ```powershell
 .\.venv\Scripts\python -m backend.retrieval index
@@ -128,7 +128,7 @@ source windows. Paper filters and parent-passage deduplication apply to every mo
 Keyword requests do not load or call the embedding model. Responses label similarity,
 BM25, and fusion scores separately; these scores are not interchangeable confidence values.
 
-See [the hybrid guide](docs/day-4-hybrid-retrieval.md) and the measured comparison in
+See [the hybrid guide](docs/hybrid-retrieval.md) and the measured comparison in
 `docs/hybrid-dev-results.json`. This is a development source-paper check, not an
 answer-accuracy benchmark.
 
@@ -156,21 +156,17 @@ With no usable passages, the endpoint abstains without calling the model. The mo
 also abstain when retrieved text cannot answer the question. A missing key returns 503;
 exhausted API credit/quota returns 429; timeout returns 504. Search remains usable without
 generation credits. Local model/server failures are reported separately. See
-[local setup](docs/local-model-setup.md) and the historical [answer guide](docs/day-5-grounded-answers.md).
+[local setup](docs/local-model-setup.md) and the historical [answer guide](docs/grounded-answers.md).
 
 Stop local services with `docker compose stop`; named volumes preserve database data.
 If Docker cannot connect, open Docker Desktop and wait for its engine to be ready.
 
 ## Roadmap
 
-1. Week 1: document ingestion, hybrid retrieval, cited baseline RAG.
-2. Week 2: bounded research workflow, evidence assessment, adaptive searches.
-3. Week 3: claim verification and reviewed baseline-versus-agentic evaluation.
-4. Week 4: React interface, reliability, reproducible results, demo.
-
-The experiment measures answer correctness, citation support, abstention, latency,
-tokens, and cost with the same corpus and model. No performance improvements are
-claimed before evaluation.
+Planned work includes claim verification, a React interface, and an evaluation
+that compares baseline and adaptive retrieval using the same corpus and model.
+The comparison will measure answer correctness, citation support, abstention,
+latency, tokens, and cost.
 
 ## Layout
 
@@ -215,7 +211,7 @@ accuracy or exhaustive relevance recall. Unanswerable cases are reserved for ans
 evaluation and do not enter retrieval-coverage denominators. The runner makes no
 paid model requests. Local answer verification uses a separate acceptance report.
 
-See [the evaluation guide](docs/day-6-evaluation.md), `evaluations/development-expanded.json`,
+See [the evaluation guide](docs/development-evaluation.md), `evaluations/development-expanded.json`,
 and `docs/expanded-development-results.json`. The original ten-paper dataset and
 reports remain unchanged. The 20 questions still focus on the original papers;
 this expansion checks additional distractors, not coverage of 20 new research topics.
@@ -236,8 +232,8 @@ With frozen expanded-corpus rankings, parent context covers 5/24 known groups fo
 dense, 10/24 for keyword, and 9/24 for hybrid search, compared with 3/24, 8/24, and
 8/24 respectively. It also adds context characters. These are incomplete development
 annotations, and this retrieval experiment does not establish answer quality. See the
-[Day 7 review](docs/day-7-context-review.md) and `docs/expanded-context-ablation.json`.
-The older Day 6/7 reports retain their original ten-paper corpus and index identities.
+[Parent context review](docs/parent-context-review.md) and `docs/expanded-context-ablation.json`.
+The original baseline and context reports retain their original ten-paper corpus and index identities.
 
 ## Plan research and inspect state
 
@@ -268,7 +264,7 @@ recent 100 runs, per API process; durable persistence is a later milestone.
 Local checks do not establish live generation quality. The live command checks a
 cited comparison, an unanswerable question, a focused plan, and a comparison plan.
 Full responses stay in ignored `data/acceptance/` for human semantic review.
-See [Day 8–9 implementation and limitations](docs/day-9-corpus-and-planning.md).
+See [Planner implementation and limitations](docs/corpus-and-planning.md).
 
 The December 9 local run passed all four structural/behavior smoke checks using
 Qwen3.5 9B on the RTX 4080 Laptop GPU. These are development checks, not an answer
@@ -317,5 +313,5 @@ Invoke-RestMethod "http://127.0.0.1:8013/research/runs/$($run.run_id)"
 ```
 
 This is manual tool execution over a planned state, not autonomous execution of the
-research plan. See [the Day 10 guide](docs/day-10-retrieval-tools.md) for budgets,
+research plan. See [the retrieval tools guide](docs/retrieval-tools.md) for budgets,
 logging, error semantics and the measured local-service smoke check.

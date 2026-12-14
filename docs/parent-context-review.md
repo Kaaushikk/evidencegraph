@@ -1,4 +1,4 @@
-# Day 7: review evidence gaps and test parent-passage context
+# Evidence gaps and parent passage context
 
 ## Finding
 
@@ -6,7 +6,7 @@ Some retrieved windows select a useful original passage but omit its annotated
 supporting sentence. This is a context-delivery issue rather than evidence that the
 paper is absent from the corpus. Many other misses remain ambiguous: an unlabeled
 alternative could be valid, or ranking could have selected the wrong part of a paper.
-The Day 6 labels are unchanged and still need independent human review.
+This experiment uses the original development labels.
 
 ## Optional baseline improvement
 
@@ -52,7 +52,7 @@ Similarity scores describe matching windows, not the extra parent text.
 
 ## Frozen-ranking development comparison
 
-The runner reuses Day 6's stored top-five hits instead of running new searches.
+The runner reuses the baseline's stored top-five hits instead of running new searches.
 It checks the dataset hash, corpus/index identity, and indexed window metadata.
 Both policies go through the same 18,000-character answer-context budget. It then
 scores only the context actually selected by the context builder.

@@ -17,7 +17,9 @@ def main():
     parser.add_argument(
         "--live", action="store_true", help="Use the configured real model; stop on first failure"
     )
-    parser.add_argument("--output", type=Path, default=Path("docs/day-9-acceptance.json"))
+    parser.add_argument(
+        "--output", type=Path, default=Path("docs/baseline-and-planner-checks.json")
+    )
     parser.add_argument(
         "--keep-going",
         action="store_true",

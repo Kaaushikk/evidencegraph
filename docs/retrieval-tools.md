@@ -1,4 +1,4 @@
-# Day 10 — December 10, 2026: typed retrieval tools
+# Typed retrieval tools
 
 ## Implemented and verified
 
@@ -86,15 +86,10 @@ The planner also limits proposed searches by the smaller of the search and total
 .\.venv\Scripts\python -m evaluations.run_tools
 ```
 
-The real-service smoke report is `docs/day-10-tools-results.json`. All eight checks
+The real-service smoke report is `docs/retrieval-tools-results.json`. All eight checks
 passed using the active 30-paper corpus: readiness, three search modes, exact fetch
 round-trip provenance/text, logged missing passage, rejected unknown tool, and run
 history/counters. The sample run ends with five recorded calls, three searches, and
 zero generation calls. No raw paper text is committed in the report.
 
-These checks verify tool behavior and provenance, not retrieval quality or answer
-accuracy. The prior three answer-key revisions still await human confirmation. The
-earlier attribution-mode GPU blocker was subsequently cleared: the December 10 real
-HTTP retry passed with the model fully on GPU. Semantic limitations remain documented
-in the separate attribution report.
-Next scheduled milestone: Day 11 evidence coverage and gap assessment.
+These checks exercise tool behavior and provenance. See [evidence coverage](evidence-coverage.md) for how the workflow assesses retrieved passages.

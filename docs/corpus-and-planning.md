@@ -1,4 +1,4 @@
-# Catch-up through December 9, 2026
+# Expanded corpus and research planning
 
 ## Expanded corpus
 
@@ -41,7 +41,7 @@ Historical reports are retained unchanged. To reproduce a historical evaluation,
 the original corpus and index together and pass its original dataset/baseline/output paths
 explicitly. Do not compare reports without checking corpus, index and dataset identities.
 
-## Day 8: typed graph state
+## Typed graph state
 
 `backend/agents/models.py` defines request, plan, searches, evidence assessment,
 limits, remaining budget, errors, answer/citations and metrics. Pydantic rejects unknown
@@ -51,7 +51,7 @@ through `GET /research/runs/{run_id}`. Snapshots are copied to prevent consumer 
 The last 100 completed or blocked planning runs are held in RAM per service instance.
 They do not survive a restart, support resumption, or coordinate across API workers.
 
-## Day 9: structured planner
+## Structured planner
 
 `POST /research/plan` accepts a question, planner mode and limits. Model mode selects
 local Ollama or the optional official OpenAI Responses client, with the `ResearchPlan`
@@ -88,14 +88,14 @@ historical result, not a blocker for local use. See `local-model-acceptance.json
 issue, so neither semantic accuracy nor independent review is marked complete.
 
 On December 9, the real comparison-generation retry returned HTTP 429 with
-`credit_balance_exhausted`; see `day-9-live-check.json`. The configured key is present.
+`credit_balance_exhausted`; see `planner-api-credit-check.json`. The configured key is present.
 Model-planner live behavior is also unverified because it uses that same account.
 Do not count either acceptance gate as passed based on mocks or offline mode.
 
 When API credit is available, run:
 
 ```powershell
-.\.venv\Scripts\python -m evaluations.run_acceptance --live --output docs/day-9-live-acceptance.json
+.\.venv\Scripts\python -m evaluations.run_acceptance --live --output docs/live-acceptance.json
 ```
 
 This makes at most four model calls and stops at the first failing gate. Review the
@@ -108,6 +108,4 @@ open the corresponding pinned PDF, check reference support and answerability, an
 missing alternatives or corrections. Record reviewer/date/verdict before changing the
 annotation-review status. Preparing this packet does not complete independent review.
 
-The next scheduled development task is Day 10, December 10: typed search/fetch tools
-and logged tool results. Autonomous re-search and semantic claim verification remain
-future planned work.
+See [retrieval tools](retrieval-tools.md) and [bounded retrieval](retrieval-routing.md) for the search workflow.

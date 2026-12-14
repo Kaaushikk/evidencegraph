@@ -1,4 +1,4 @@
-# Day 11 — December 11, 2026
+# Evidence coverage and gaps
 
 The plan response initializes evidence coverage for each subquestion.
 `GET /research/runs/{run_id}` exposes the updated assessment in each snapshot
@@ -23,11 +23,10 @@ when another subquestion has candidates.
 
 Exact terms may miss paraphrases or accept a passage that merely mentions the
 right words. The output exposes `semantic_support_checked: false` and
-`contradictions_checked: false`. Coverage takes no model calls. The API still
-uses manually initiated retrieval. Day 12 will turn gaps into bounded follow-up
-searches.
+`contradictions_checked: false`. Coverage takes no model calls. [Bounded retrieval](retrieval-routing.md)
+uses these gaps to choose follow-up searches.
 
-The [real-index report](day-11-coverage-results.json) records three successful
+The [real-index report](evidence-coverage-results.json) records three successful
 API checks on the active corpus: a candidate match, retrieved passages with a
 missing term, and an empty result. The automated tests also cover failed and
 unrelated searches and a partially covered multi-question plan.

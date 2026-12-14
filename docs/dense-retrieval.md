@@ -1,4 +1,4 @@
-# Day 3: local embeddings and semantic search
+# Local embeddings and semantic search
 
 ## Build
 
@@ -21,7 +21,7 @@ that cannot fit raises an error rather than being silently cut off.
 
 Search windows preserve the parent passage ID and source/page metadata. Their text
 and character offsets refer to an exact substring of the normalized PDF page.
-The original Day 2 corpus snapshot is unchanged. The six quarantined pages remain
+The original ten-paper corpus snapshot is unchanged. The six quarantined pages remain
 excluded; embedding cannot repair a PDF's text extraction.
 
 ## Search
