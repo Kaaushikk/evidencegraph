@@ -1,26 +1,11 @@
 # EvidenceGraph
 
-An evidence-grounded research assistant with adaptive retrieval and claim verification.
+EvidenceGraph is a research assistant for AI papers. It searches a collection of
+30 papers and lets you trace results back to the source page and passage.
 
-**Current milestone: Day 13 — retrieval integration checks.** The active
-corpus contains 30 papers, 571 pages, 2,309 passages and 3,755 search windows. Ingestion,
-dense/keyword/hybrid retrieval, cited baseline answers, and the planning API are implemented.
-Local generation is available through Ollama/Qwen3.5 9B without API credit.
-The research API can run the retrieval tools automatically, retry gaps with new
-queries, and record its stopping decision. See the [Day 12 guide](docs/day-12-retrieval-routing.md).
-The [Day 13 results](docs/day-13-integration-results.json) show the API trace for
-multi-paper coverage, recovery after a failed search, and an unresolved evidence gap.
-See the [date-wise completion record](docs/progress-through-day-9.md).
-See the [Day 11 guide](docs/day-11-evidence-coverage.md) for assessment behavior.
-
-Run the Day 13 checks with the local index running:
-
-```powershell
-.\.venv\Scripts\python -m evaluations.run_retrieval_integration
-```
-
-The checks use fixed plans and the real retrieval API, with one simulated search
-outage. They require no generation model. Coverage is provisional under the Day 11 rule.
+The research workflow breaks complex questions into smaller ones, runs
+follow-up searches when evidence is missing, and records why it stopped.
+A separate baseline answers questions with citations using a single search.
 
 ## Local setup (Windows PowerShell)
 
