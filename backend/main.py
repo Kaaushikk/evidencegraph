@@ -125,12 +125,25 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def ask_verified(request: AskRequest) -> AnswerResponse:
         return answer_request(request, verify_claims=True)
 
-    def answer_request(request: AskRequest, *, verify_claims: bool) -> AnswerResponse:
+    @app.post(
+        "/ask/evidence-checked",
+        response_model=AnswerResponse,
+        tags=["answers"],
+        summary="Answer with an experimental claim-to-evidence assessment",
+    )
+    def ask_evidence_checked(request: AskRequest) -> AnswerResponse:
+        return answer_request(request, verify_claims=True, verify_support=True)
+
+    def answer_request(
+        request: AskRequest, *, verify_claims: bool, verify_support: bool = False
+    ) -> AnswerResponse:
         try:
             search_engine = get_search_engine()
             with engine_lock:
                 if app.state.answer_service is None:
                     app.state.answer_service = AnswerService(search_engine, settings)
+            if verify_support:
+                return app.state.answer_service.answer(request, verify_support=True)
             if verify_claims:
                 return app.state.answer_service.answer(request, verify_claims=True)
             return app.state.answer_service.answer(request)

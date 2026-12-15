@@ -62,6 +62,29 @@ class ClaimVerificationReport(StrictModel):
     original_claims: list[CitedClaim] = Field(max_length=6)
 
 
+class SupportDecision(StrictModel):
+    claim_index: int = Field(ge=1, le=6)
+    verdict: Literal["supported", "contradicted", "insufficient_evidence"]
+    explanation: str = Field(min_length=1, max_length=400)
+
+
+class SupportAssessment(StrictModel):
+    claim_index: int = Field(ge=1, le=6)
+    source_ids: list[str]
+    verdict: Literal[
+        "supported", "contradicted", "insufficient_evidence", "attribution_flagged", "unassessed"
+    ]
+    explanation: str = Field(min_length=1, max_length=400)
+
+
+class EvidenceSupportReport(StrictModel):
+    policy_version: str
+    status: Literal["completed", "attribution_blocked", "unavailable", "invalid_result"]
+    model: str | None
+    assessments: list[SupportAssessment] = Field(min_length=1, max_length=6)
+    retained_claim_indices: list[int]
+
+
 class AnswerResponse(BaseModel):
     question: str
     status: Literal["answered", "insufficient_evidence"]
@@ -82,6 +105,7 @@ class AnswerResponse(BaseModel):
     verification_calls: int = 0
     verification_usage: TokenUsage = Field(default_factory=TokenUsage)
     claim_verification: ClaimVerificationReport | None = None
+    evidence_support: EvidenceSupportReport | None = None
 
 
 class GenerationUnavailable(RuntimeError):

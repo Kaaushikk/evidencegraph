@@ -163,8 +163,8 @@ If Docker cannot connect, open Docker Desktop and wait for its engine to be read
 
 ## Roadmap
 
-Planned work includes claim verification, a React interface, and an evaluation
-that compares baseline and adaptive retrieval using the same corpus and model.
+Planned work includes evaluation of the claim checker, a React interface, and a
+comparison of baseline and adaptive retrieval using the same corpus and model.
 The comparison will measure answer correctness, citation support, abstention,
 latency, tokens, and cost.
 
@@ -293,6 +293,11 @@ baseline. Despite the route name, this is **not** semantic entailment verificati
 anchored claims can still be wrong, and valid but ambiguously cited claims can be
 withheld. On the reviewed sample it withholds the known bad claim 4 and also supported
 claim 5. See [the implementation, experiments and limits](docs/attribution-fix.md).
+
+`POST /ask/evidence-checked` adds an experimental model assessment of every claim
+that passes the attribution guard. It keeps only claims judged supported and reports
+the original claim indices, cited source IDs and verdicts in `evidence_support`.
+See [claim support checks](docs/claim-support.md) for usage and limitations.
 
 ## Research retrieval tools
 

@@ -14,6 +14,7 @@ from backend.answers.models import (
     TokenUsage,
 )
 from backend.answers.provider import create_generator
+from backend.answers.support import check_support
 from backend.answers.verification import verify_and_filter
 from backend.config import Settings
 from backend.retrieval.context import evidence_context
@@ -122,7 +123,9 @@ class AnswerService:
         if self.generator is not None:
             self.generator.close()
 
-    def answer(self, request: AskRequest, *, verify_claims: bool = False) -> AnswerResponse:
+    def answer(
+        self, request: AskRequest, *, verify_claims: bool = False, verify_support: bool = False
+    ) -> AnswerResponse:
         search = self.search_engine.search(
             SearchRequest(
                 query=request.question,
@@ -136,6 +139,7 @@ class AnswerService:
             request.question, search.hits, self.settings.answer_context_max_chars
         )
         verification, verification_usage, verification_calls = None, TokenUsage(), 0
+        support = None
         if not sources:
             draft = DraftAnswer(
                 status="insufficient_evidence",
@@ -150,13 +154,16 @@ class AnswerService:
             draft, usage, model = self.generator.generate(SYSTEM_PROMPT, user_payload)
             validate_draft(draft, sources)
             generation_calls = 1
-            if verify_claims and draft.status == "answered":
+            if (verify_claims or verify_support) and draft.status == "answered":
                 draft, verification, verification_usage = verify_and_filter(
                     draft,
                     sources,
                     method_catalog=self.get_method_catalog(search.corpus_id),
                 )
-                verification_calls = 0  # Deterministic checks make no extra model calls.
+                if verify_support:
+                    draft, support, verification_usage, verification_calls = check_support(
+                        draft, sources, verification, self.generator
+                    )
                 validate_draft(draft, sources)
         answer = ABSTENTION
         if draft.status == "answered":
@@ -192,4 +199,5 @@ class AnswerService:
             verification_calls=verification_calls,
             verification_usage=verification_usage,
             claim_verification=verification,
+            evidence_support=support,
         )

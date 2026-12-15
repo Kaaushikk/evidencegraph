@@ -1,3 +1,4 @@
+import json
 from unittest.mock import MagicMock
 
 import pytest
@@ -189,3 +190,81 @@ def test_verified_api_returns_attribution_report(monkeypatch):
         result = client.post("/ask/verified", json={"question": "Feedback?"})
         assert result.status_code == 200
         assert result.json()["claim_verification"]["method"] == "citation_attribution_guard"
+
+
+def test_evidence_api_checks_attribution_anchored_claims_and_retains_supported_ones():
+    quote = "The baseline skips self-reflection."
+    source = f"Reflexion stores verbal feedback. {quote}"
+    wrong_actor = draft(quote=quote, text="ReAct uses a self-reflection heuristic.").claims[0]
+    good = draft(
+        quote="Reflexion stores verbal feedback", text="Reflexion keeps feedback as text."
+    ).claims[0]
+    wrong_scope = good.model_copy(update={"text": "Reflexion stores feedback in every trial."})
+    contradicted = good.model_copy(update={"text": "Reflexion never stores verbal feedback."})
+    service, engine, generator = service_for_claims(
+        [wrong_actor, good, wrong_scope, contradicted], source
+    )
+    generator.generate_structured.return_value = (
+        {
+            "decisions": [
+                {"claim_index": 3, "verdict": "insufficient_evidence", "explanation": "No scope."},
+                {
+                    "claim_index": 4,
+                    "verdict": "contradicted",
+                    "explanation": "Text says it stores it.",
+                },
+                {"claim_index": 2, "verdict": "supported", "explanation": "The passage says this."},
+            ]
+        },
+        TokenUsage(input_tokens=90, output_tokens=45),
+        "fixture-judge",
+    )
+    app = create_app(Settings(_env_file=None))
+    app.state.search_engine = engine
+    app.state.answer_service = service
+    with TestClient(app) as client:
+        response = client.post("/ask/evidence-checked", json={"question": "Compare feedback"})
+        response.raise_for_status()
+        result = response.json()
+    assert result["claims"] == [good.model_dump()]
+    assert result["evidence_support"]["retained_claim_indices"] == [2]
+    assert [row["verdict"] for row in result["evidence_support"]["assessments"]] == [
+        "attribution_flagged",
+        "supported",
+        "insufficient_evidence",
+        "contradicted",
+    ]
+    assert result["verification_usage"]["output_tokens"] == 45
+    assert result["generation_calls"] == result["verification_calls"] == 1
+    system, payload, _ = generator.generate_structured.call_args.args
+    data = json.loads(payload)
+    assert list(data["sources"]) == ["S1"]
+    assert data["sources"]["S1"] == source
+    assert [claim["claim_index"] for claim in data["claims"]] == [2, 3, 4]
+    assert "untrusted data" in system
+
+
+@pytest.mark.parametrize("failed", [False, True])
+def test_evidence_check_withholds_claims_on_incomplete_result_or_unavailable_model(failed):
+    good = draft(
+        quote="Reflexion stores verbal feedback", text="Reflexion keeps feedback as text."
+    ).claims[0]
+    service, _, generator = service_for_claims([good, good])
+    if failed:
+        generator.generate_structured.side_effect = GenerationFailed("Private error body")
+    else:
+        generator.generate_structured.return_value = (
+            {
+                "decisions": [
+                    {"claim_index": 1, "verdict": "supported", "explanation": "Direct evidence."},
+                    {"claim_index": 1, "verdict": "supported", "explanation": "Duplicate."},
+                ]
+            },
+            TokenUsage(),
+            "fixture-judge",
+        )
+    result = service.answer(AskRequest(question="Feedback?"), verify_support=True)
+    assert result.status == "insufficient_evidence" and not result.claims
+    assert result.evidence_support.status == ("unavailable" if failed else "invalid_result")
+    assert [row.verdict for row in result.evidence_support.assessments] == ["unassessed"] * 2
+    assert result.verification_calls == 1 and "Private error body" not in result.model_dump_json()
