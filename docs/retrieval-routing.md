@@ -26,3 +26,9 @@ The [real-index report](retrieval-routing-results.json) records a covered questi
 that stopped after one round and a deliberately missing-evidence question that
 retried before stopping with an open gap. The test suite also exercises
 retry-to-coverage, request replay, deduplication and the configured caps.
+
+An API regression test indexes a passage with a synthetic search instruction and
+confirms that the passage is returned as data. The follow-up query still comes
+from the original question, the plan and limits stay intact, and the trace records
+the remaining evidence gap and stop reason. This check covers retrieval routing.
+Answer generation uses a separate path.
