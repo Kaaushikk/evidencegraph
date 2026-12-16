@@ -33,9 +33,11 @@ To replay the checks without generating another draft, save a successful
 The replay needs the matching corpus snapshot and the configured model for
 eligible claims. The exported audit contains verdicts and source IDs.
 
-The [local replay audit](claim-support-cpu-replay.json) records the outcome for
-the original reviewed ReAct/Reflexion answer. The attribution guard flagged the
-known error (claim 4) and the supported baseline-alias claim (claim 5). Ollama
-was running on CPU and returned no usable assessment within the replay attempt.
-The route's filtering logic kept the other four claims out of the answer in
-that case. Live verdict quality remains open.
+The [GPU replay audit](claim-support-gpu-replay.json) records a completed check of
+the original reviewed ReAct/Reflexion answer. Ollama ran Qwen3.5 9B entirely on an
+RTX 4080 Laptop GPU. The attribution guard withheld the known error (claim 4)
+and the supported baseline-alias claim (claim 5). The model judged claims 1, 2,
+3, and 6 supported in one request. Claim 6 retains the wording and scope caveats
+from the human review. The [CPU replay](claim-support-cpu-replay.json) produced no
+usable verdict for those four claims and abstained. This comparison uses one
+known answer. Held-out evaluation is needed to measure verdict accuracy.
