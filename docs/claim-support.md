@@ -41,3 +41,25 @@ and the supported baseline-alias claim (claim 5). The model judged claims 1, 2,
 from the human review. The [CPU replay](claim-support-cpu-replay.json) produced no
 usable verdict for those four claims and abstained. This comparison uses one
 known answer. Held-out evaluation is needed to measure verdict accuracy.
+
+The [claim evaluation cases](../evaluations/claim-support-cases.json) use four
+papers outside the reviewed retrieval development questions. Each paper has
+one supported claim, one contradiction, and one claim with a detail missing
+from the cited passage. The labels were authored from the pinned excerpts
+before the model ran. The runner checks the passage IDs and exact quote offsets,
+then reports verdict agreement and which claims the checker kept. The cases
+use fixed passages and claims, so they isolate the checker from retrieval and
+answer generation. They have no independent human review.
+
+```powershell
+.\.venv\Scripts\python -m evaluations.run_claim_support_cases --validate-only
+.\.venv\Scripts\python -m evaluations.run_claim_support_cases
+```
+
+In the [recorded run](claim-support-evaluation.json), Qwen3.5 9B completed both
+batches on an RTX 4080 Laptop GPU with a 1,400-output-token cap per request.
+It matched 11 of 12 reference verdicts, kept all four supported claims, and
+withheld seven of eight unsupported claims. The unsupported claim it kept adds
+shared BERT weights to a ColBERT passage that establishes separate encoding but
+leaves weight sharing unspecified. This is a citation support error even if the
+claim could be established from another passage.

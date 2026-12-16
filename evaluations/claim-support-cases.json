@@ -1,0 +1,149 @@
+{
+  "cases": [
+    {
+      "claim": "ColBERT encodes queries and documents separately before comparing them.",
+      "document_id": "colbert",
+      "expected": "supported",
+      "id": "colbert-1",
+      "page_number": 1,
+      "passage_id": "passage-291fea904533bf8f7ec8e252ab334de5b9be8bcd50d68a0ad27281adf82454b5",
+      "question": "When does ColBERT combine query and document information?",
+      "quote_end": 917,
+      "quote_start": 858,
+      "rationale": "Separate encoding precedes interaction."
+    },
+    {
+      "claim": "ColBERT's late interaction architecture requires jointly encoding every query and document pair.",
+      "document_id": "colbert",
+      "expected": "contradicted",
+      "id": "colbert-2",
+      "page_number": 1,
+      "passage_id": "passage-291fea904533bf8f7ec8e252ab334de5b9be8bcd50d68a0ad27281adf82454b5",
+      "question": "When does ColBERT combine query and document information?",
+      "quote_end": 917,
+      "quote_start": 858,
+      "rationale": "The source explicitly says separate encoding."
+    },
+    {
+      "claim": "ColBERT encodes queries and documents separately using a single shared BERT parameter set.",
+      "document_id": "colbert",
+      "expected": "insufficient_evidence",
+      "id": "colbert-3",
+      "page_number": 1,
+      "passage_id": "passage-291fea904533bf8f7ec8e252ab334de5b9be8bcd50d68a0ad27281adf82454b5",
+      "question": "When does ColBERT combine query and document information?",
+      "quote_end": 917,
+      "quote_start": 858,
+      "rationale": "Separate BERT encoding is stated, but weight sharing is unspecified."
+    },
+    {
+      "claim": "HyDE embeds a generated document and uses the resulting vector to find similar real documents.",
+      "document_id": "hyde",
+      "expected": "supported",
+      "id": "hyde-1",
+      "page_number": 1,
+      "passage_id": "passage-c0386a66f9abc6129d5bed90ef18e4302e04d2048f9e317da300a49476ace346",
+      "question": "What role does the generated document play in HyDE?",
+      "quote_end": 906,
+      "quote_start": 821,
+      "rationale": "The abstract gives both stages in order."
+    },
+    {
+      "claim": "HyDE guarantees that its generated document contains no false details.",
+      "document_id": "hyde",
+      "expected": "contradicted",
+      "id": "hyde-2",
+      "page_number": 1,
+      "passage_id": "passage-c0386a66f9abc6129d5bed90ef18e4302e04d2048f9e317da300a49476ace346",
+      "question": "What role does the generated document play in HyDE?",
+      "quote_end": 906,
+      "quote_start": 821,
+      "rationale": "The abstract expressly allows false details."
+    },
+    {
+      "claim": "HyDE generates the hypothetical document with a temperature of exactly 0.7.",
+      "document_id": "hyde",
+      "expected": "insufficient_evidence",
+      "id": "hyde-3",
+      "page_number": 1,
+      "passage_id": "passage-c0386a66f9abc6129d5bed90ef18e4302e04d2048f9e317da300a49476ace346",
+      "question": "What role does the generated document play in HyDE?",
+      "quote_end": 906,
+      "quote_start": 821,
+      "rationale": "The abstract gives no sampling temperature."
+    },
+    {
+      "claim": "The RAPTOR abstract reports a 20 percentage point absolute accuracy gain on QuALITY with GPT-4.",
+      "document_id": "raptor",
+      "expected": "supported",
+      "id": "raptor-1",
+      "page_number": 1,
+      "passage_id": "passage-5fa68023e7805bd428bf892d5331a6542566c8781e8b55c8ffa75cd23cd93ce2",
+      "question": "What experiment does the RAPTOR abstract report on QuALITY?",
+      "quote_end": 1192,
+      "quote_start": 1142,
+      "rationale": "The reported result names the model, benchmark and absolute gain."
+    },
+    {
+      "claim": "The RAPTOR abstract describes its QuALITY gain with GPT-4 as 20 percent relative accuracy.",
+      "document_id": "raptor",
+      "expected": "contradicted",
+      "id": "raptor-2",
+      "page_number": 1,
+      "passage_id": "passage-5fa68023e7805bd428bf892d5331a6542566c8781e8b55c8ffa75cd23cd93ce2",
+      "question": "What experiment does the RAPTOR abstract report on QuALITY?",
+      "quote_end": 1192,
+      "quote_start": 1142,
+      "rationale": "The reported gain is explicitly absolute."
+    },
+    {
+      "claim": "RAPTOR and GPT-4 achieved the reported QuALITY gain with a 4,096-token retrieval budget.",
+      "document_id": "raptor",
+      "expected": "insufficient_evidence",
+      "id": "raptor-3",
+      "page_number": 1,
+      "passage_id": "passage-5fa68023e7805bd428bf892d5331a6542566c8781e8b55c8ffa75cd23cd93ce2",
+      "question": "What experiment does the RAPTOR abstract report on QuALITY?",
+      "quote_end": 1192,
+      "quote_start": 1142,
+      "rationale": "The result gives no retrieval token budget."
+    },
+    {
+      "claim": "REPLUG places retrieved documents before the input to a frozen language model.",
+      "document_id": "replug",
+      "expected": "supported",
+      "id": "replug-1",
+      "page_number": 1,
+      "passage_id": "passage-cdea1cf4ea52ac9f6c4b6e28261a021c0fce75f69bb3d118514a23d31d513188",
+      "question": "How does REPLUG add retrieved material to a language model?",
+      "quote_end": 574,
+      "quote_start": 490,
+      "rationale": "The abstract identifies the placement and frozen model."
+    },
+    {
+      "claim": "REPLUG updates the black-box language model's weights when incorporating retrieved documents.",
+      "document_id": "replug",
+      "expected": "contradicted",
+      "id": "replug-2",
+      "page_number": 1,
+      "passage_id": "passage-cdea1cf4ea52ac9f6c4b6e28261a021c0fce75f69bb3d118514a23d31d513188",
+      "question": "How does REPLUG add retrieved material to a language model?",
+      "quote_end": 574,
+      "quote_start": 490,
+      "rationale": "The language model is frozen."
+    },
+    {
+      "claim": "REPLUG always places exactly eight retrieved documents before the input.",
+      "document_id": "replug",
+      "expected": "insufficient_evidence",
+      "id": "replug-3",
+      "page_number": 1,
+      "passage_id": "passage-cdea1cf4ea52ac9f6c4b6e28261a021c0fce75f69bb3d118514a23d31d513188",
+      "question": "How does REPLUG add retrieved material to a language model?",
+      "quote_end": 574,
+      "quote_start": 490,
+      "rationale": "The cited context does not specify a fixed document count."
+    }
+  ],
+  "corpus_id": "10f64ccac63037d47b182f54a174aa378847d1a44b5543380ce692eda5d86b18"
+}

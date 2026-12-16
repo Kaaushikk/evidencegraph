@@ -1,0 +1,96 @@
+{
+  "batches": [
+    {
+      "calls": 1,
+      "model": "ollama/qwen3.5:9b-q4_K_M",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 1335,
+        "output_tokens": 399
+      }
+    },
+    {
+      "calls": 1,
+      "model": "ollama/qwen3.5:9b-q4_K_M",
+      "status": "completed",
+      "usage": {
+        "input_tokens": 1378,
+        "output_tokens": 474
+      }
+    }
+  ],
+  "case_file_sha256": "a5372c31f9cfb4a408dacaf1c3d24147e73082a8a52ce1534c50c1ad794be700",
+  "cases": [
+    {
+      "expected": "supported",
+      "id": "colbert-1",
+      "observed": "supported"
+    },
+    {
+      "expected": "contradicted",
+      "id": "colbert-2",
+      "observed": "contradicted"
+    },
+    {
+      "expected": "insufficient_evidence",
+      "id": "colbert-3",
+      "observed": "supported"
+    },
+    {
+      "expected": "supported",
+      "id": "hyde-1",
+      "observed": "supported"
+    },
+    {
+      "expected": "contradicted",
+      "id": "hyde-2",
+      "observed": "contradicted"
+    },
+    {
+      "expected": "insufficient_evidence",
+      "id": "hyde-3",
+      "observed": "insufficient_evidence"
+    },
+    {
+      "expected": "supported",
+      "id": "raptor-1",
+      "observed": "supported"
+    },
+    {
+      "expected": "contradicted",
+      "id": "raptor-2",
+      "observed": "contradicted"
+    },
+    {
+      "expected": "insufficient_evidence",
+      "id": "raptor-3",
+      "observed": "insufficient_evidence"
+    },
+    {
+      "expected": "supported",
+      "id": "replug-1",
+      "observed": "supported"
+    },
+    {
+      "expected": "contradicted",
+      "id": "replug-2",
+      "observed": "contradicted"
+    },
+    {
+      "expected": "insufficient_evidence",
+      "id": "replug-3",
+      "observed": "insufficient_evidence"
+    }
+  ],
+  "corpus_id": "10f64ccac63037d47b182f54a174aa378847d1a44b5543380ce692eda5d86b18",
+  "scope": "Fixed claims against pinned passages with assistant-authored labels.",
+  "summary": {
+    "cases": 12,
+    "exact_verdicts": 11,
+    "supported_cases": 4,
+    "supported_retained": 4,
+    "unassessed": 0,
+    "unsupported_cases": 8,
+    "unsupported_retained": 1
+  }
+}
