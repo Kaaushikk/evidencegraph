@@ -18,7 +18,10 @@ and verification.
 The [live acceptance report](research-acceptance-results.json) records a
 multi-paper Reflexion/IRCoT run with follow-up searches and checked citations
 from both papers. The automated tests also cover an explicit evidence gap
-without invoking the model and the HTTP deadline during an in-flight search.
+without invoking the model, the HTTP deadline during an in-flight search,
+and a retrieved passage containing instructions. That last test uses a mock
+model to check that source instructions stay in the evidence payload and
+that the answer schema rejects a citation ID outside the supplied excerpts.
 
 ```powershell
 .\.venv\Scripts\python -m evaluations.run_research_acceptance
