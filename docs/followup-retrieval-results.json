@@ -1,0 +1,794 @@
+{
+  "cases": [
+    {
+      "case_id": "eval-033",
+      "first_round": {
+        "all_groups_covered": false,
+        "covered_groups": [],
+        "evidence_coverage": 0.0,
+        "group_count": 2,
+        "missing_groups": [
+          "ar-route",
+          "flare-trigger"
+        ],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      },
+      "first_round_calls": 2,
+      "queries": [
+        {
+          "mode": "hybrid",
+          "query": "What triggers retrieval in Adaptive-RAG?"
+        },
+        {
+          "mode": "hybrid",
+          "query": "What triggers retrieval in FLARE?"
+        },
+        {
+          "mode": "keyword",
+          "query": "triggers retrieval adaptive rag"
+        },
+        {
+          "mode": "keyword",
+          "query": "triggers retrieval flare"
+        }
+      ],
+      "rounds": 2,
+      "single_search": {
+        "all_groups_covered": false,
+        "covered_groups": [],
+        "evidence_coverage": 0.0,
+        "group_count": 2,
+        "missing_groups": [
+          "ar-route",
+          "flare-trigger"
+        ],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      },
+      "stop_reason": "no_new_queries",
+      "total_search_calls": 4,
+      "with_followups": {
+        "all_groups_covered": false,
+        "covered_groups": [
+          "flare-trigger"
+        ],
+        "evidence_coverage": 0.5,
+        "group_count": 2,
+        "missing_groups": [
+          "ar-route"
+        ],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      }
+    },
+    {
+      "case_id": "eval-034",
+      "first_round": {
+        "all_groups_covered": false,
+        "covered_groups": [],
+        "evidence_coverage": 0.0,
+        "group_count": 2,
+        "missing_groups": [
+          "alce-metric",
+          "fact-unit"
+        ],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      },
+      "first_round_calls": 2,
+      "queries": [
+        {
+          "mode": "hybrid",
+          "query": "What does ALCE measure about answers?"
+        },
+        {
+          "mode": "hybrid",
+          "query": "What does FActScore measure about answers?"
+        },
+        {
+          "mode": "keyword",
+          "query": "alce measure about answers"
+        },
+        {
+          "mode": "keyword",
+          "query": "factscore measure about answers"
+        }
+      ],
+      "rounds": 2,
+      "single_search": {
+        "all_groups_covered": false,
+        "covered_groups": [],
+        "evidence_coverage": 0.0,
+        "group_count": 2,
+        "missing_groups": [
+          "alce-metric",
+          "fact-unit"
+        ],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      },
+      "stop_reason": "no_new_queries",
+      "total_search_calls": 4,
+      "with_followups": {
+        "all_groups_covered": false,
+        "covered_groups": [],
+        "evidence_coverage": 0.0,
+        "group_count": 2,
+        "missing_groups": [
+          "alce-metric",
+          "fact-unit"
+        ],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      }
+    },
+    {
+      "case_id": "eval-035",
+      "first_round": {
+        "all_groups_covered": true,
+        "covered_groups": [
+          "ares-ppi",
+          "ragas-refs"
+        ],
+        "evidence_coverage": 1.0,
+        "group_count": 2,
+        "missing_groups": [],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      },
+      "first_round_calls": 2,
+      "queries": [
+        {
+          "mode": "hybrid",
+          "query": "How does ARES use human annotations?"
+        },
+        {
+          "mode": "hybrid",
+          "query": "How does RAGAS use human annotations?"
+        },
+        {
+          "mode": "keyword",
+          "query": "ragas use human annotations"
+        }
+      ],
+      "rounds": 2,
+      "single_search": {
+        "all_groups_covered": true,
+        "covered_groups": [
+          "ares-ppi",
+          "ragas-refs"
+        ],
+        "evidence_coverage": 1.0,
+        "group_count": 2,
+        "missing_groups": [],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      },
+      "stop_reason": "no_new_queries",
+      "total_search_calls": 3,
+      "with_followups": {
+        "all_groups_covered": true,
+        "covered_groups": [
+          "ares-ppi",
+          "ragas-refs"
+        ],
+        "evidence_coverage": 1.0,
+        "group_count": 2,
+        "missing_groups": [],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      }
+    },
+    {
+      "case_id": "eval-036",
+      "first_round": {
+        "all_groups_covered": false,
+        "covered_groups": [],
+        "evidence_coverage": 0.0,
+        "group_count": 2,
+        "missing_groups": [
+          "atlas-result",
+          "realm-signal"
+        ],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      },
+      "first_round_calls": 2,
+      "queries": [
+        {
+          "mode": "hybrid",
+          "query": "How many examples did Atlas use on Natural Questions?"
+        },
+        {
+          "mode": "hybrid",
+          "query": "What training signal is used by the REALM retriever?"
+        },
+        {
+          "mode": "keyword",
+          "query": "many examples atlas use natural questions"
+        },
+        {
+          "mode": "keyword",
+          "query": "training signal used realm retriever"
+        },
+        {
+          "mode": "keyword",
+          "query": "many examples atlas use"
+        }
+      ],
+      "rounds": 3,
+      "single_search": {
+        "all_groups_covered": false,
+        "covered_groups": [],
+        "evidence_coverage": 0.0,
+        "group_count": 2,
+        "missing_groups": [
+          "atlas-result",
+          "realm-signal"
+        ],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      },
+      "stop_reason": "round_limit",
+      "total_search_calls": 5,
+      "with_followups": {
+        "all_groups_covered": true,
+        "covered_groups": [
+          "atlas-result",
+          "realm-signal"
+        ],
+        "evidence_coverage": 1.0,
+        "group_count": 2,
+        "missing_groups": [],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      }
+    },
+    {
+      "case_id": "eval-037",
+      "first_round": {
+        "all_groups_covered": false,
+        "covered_groups": [],
+        "evidence_coverage": 0.0,
+        "group_count": 2,
+        "missing_groups": [
+          "beir-scope",
+          "contr-beir"
+        ],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      },
+      "first_round_calls": 2,
+      "queries": [
+        {
+          "mode": "hybrid",
+          "query": "How broad is the BEIR evaluation?"
+        },
+        {
+          "mode": "hybrid",
+          "query": "On how many BEIR datasets did Contriever beat BM25?"
+        },
+        {
+          "mode": "keyword",
+          "query": "many beir datasets contriever beat bm25"
+        },
+        {
+          "mode": "keyword",
+          "query": "many beir datasets contriever"
+        }
+      ],
+      "rounds": 3,
+      "single_search": {
+        "all_groups_covered": false,
+        "covered_groups": [],
+        "evidence_coverage": 0.0,
+        "group_count": 2,
+        "missing_groups": [
+          "beir-scope",
+          "contr-beir"
+        ],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      },
+      "stop_reason": "round_limit",
+      "total_search_calls": 4,
+      "with_followups": {
+        "all_groups_covered": false,
+        "covered_groups": [
+          "contr-beir"
+        ],
+        "evidence_coverage": 0.5,
+        "group_count": 2,
+        "missing_groups": [
+          "beir-scope"
+        ],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      }
+    },
+    {
+      "case_id": "eval-038",
+      "first_round": {
+        "all_groups_covered": true,
+        "covered_groups": [
+          "bge-modes",
+          "col-vectors"
+        ],
+        "evidence_coverage": 1.0,
+        "group_count": 2,
+        "missing_groups": [],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      },
+      "first_round_calls": 2,
+      "queries": [
+        {
+          "mode": "hybrid",
+          "query": "What retrieval representations does BGE M3 support?"
+        },
+        {
+          "mode": "hybrid",
+          "query": "What are ColBERTv2 late interaction vectors?"
+        },
+        {
+          "mode": "keyword",
+          "query": "retrieval representations bge m3 support"
+        },
+        {
+          "mode": "keyword",
+          "query": "retrieval representations bge m3"
+        }
+      ],
+      "rounds": 3,
+      "single_search": {
+        "all_groups_covered": true,
+        "covered_groups": [
+          "bge-modes",
+          "col-vectors"
+        ],
+        "evidence_coverage": 1.0,
+        "group_count": 2,
+        "missing_groups": [],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      },
+      "stop_reason": "round_limit",
+      "total_search_calls": 4,
+      "with_followups": {
+        "all_groups_covered": true,
+        "covered_groups": [
+          "bge-modes",
+          "col-vectors"
+        ],
+        "evidence_coverage": 1.0,
+        "group_count": 2,
+        "missing_groups": [],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      }
+    },
+    {
+      "case_id": "eval-039",
+      "first_round": {
+        "all_groups_covered": false,
+        "covered_groups": [
+          "tot-search"
+        ],
+        "evidence_coverage": 0.5,
+        "group_count": 2,
+        "missing_groups": [
+          "cot-unit"
+        ],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      },
+      "first_round_calls": 2,
+      "queries": [
+        {
+          "mode": "hybrid",
+          "query": "How does chain-of-thought represent intermediate reasoning?"
+        },
+        {
+          "mode": "hybrid",
+          "query": "What search behaviors does Tree of Thoughts add?"
+        },
+        {
+          "mode": "keyword",
+          "query": "chain thought represent intermediate reasoning"
+        },
+        {
+          "mode": "keyword",
+          "query": "search behaviors tree thoughts add"
+        },
+        {
+          "mode": "keyword",
+          "query": "chain thought represent intermediate"
+        },
+        {
+          "mode": "keyword",
+          "query": "search behaviors tree thoughts"
+        }
+      ],
+      "rounds": 3,
+      "single_search": {
+        "all_groups_covered": false,
+        "covered_groups": [
+          "tot-search"
+        ],
+        "evidence_coverage": 0.5,
+        "group_count": 2,
+        "missing_groups": [
+          "cot-unit"
+        ],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      },
+      "stop_reason": "round_limit",
+      "total_search_calls": 6,
+      "with_followups": {
+        "all_groups_covered": false,
+        "covered_groups": [
+          "tot-search"
+        ],
+        "evidence_coverage": 0.5,
+        "group_count": 2,
+        "missing_groups": [
+          "cot-unit"
+        ],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      }
+    },
+    {
+      "case_id": "eval-040",
+      "first_round": {
+        "all_groups_covered": false,
+        "covered_groups": [],
+        "evidence_coverage": 0.0,
+        "group_count": 2,
+        "missing_groups": [
+          "retro-match",
+          "flare-trigger"
+        ],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      },
+      "first_round_calls": 2,
+      "queries": [
+        {
+          "mode": "hybrid",
+          "query": "What supplies the retrieval signal in RETRO?"
+        },
+        {
+          "mode": "hybrid",
+          "query": "How does FLARE form its search query?"
+        },
+        {
+          "mode": "keyword",
+          "query": "supplies retrieval signal retro"
+        },
+        {
+          "mode": "keyword",
+          "query": "flare form search query"
+        }
+      ],
+      "rounds": 2,
+      "single_search": {
+        "all_groups_covered": false,
+        "covered_groups": [],
+        "evidence_coverage": 0.0,
+        "group_count": 2,
+        "missing_groups": [
+          "retro-match",
+          "flare-trigger"
+        ],
+        "paper_coverage": 0.5,
+        "retrieval_scored": true
+      },
+      "stop_reason": "no_new_queries",
+      "total_search_calls": 4,
+      "with_followups": {
+        "all_groups_covered": false,
+        "covered_groups": [
+          "flare-trigger"
+        ],
+        "evidence_coverage": 0.5,
+        "group_count": 2,
+        "missing_groups": [
+          "retro-match"
+        ],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      }
+    },
+    {
+      "case_id": "eval-041",
+      "first_round": {
+        "all_groups_covered": false,
+        "covered_groups": [],
+        "evidence_coverage": 0.0,
+        "group_count": 2,
+        "missing_groups": [
+          "web-ref",
+          "alce-metric"
+        ],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      },
+      "first_round_calls": 2,
+      "queries": [
+        {
+          "mode": "hybrid",
+          "query": "Why does WebGPT collect references?"
+        },
+        {
+          "mode": "hybrid",
+          "query": "Which ALCE evaluation dimension measures references?"
+        },
+        {
+          "mode": "keyword",
+          "query": "webgpt collect references"
+        },
+        {
+          "mode": "keyword",
+          "query": "alce evaluation dimension measures references"
+        },
+        {
+          "mode": "keyword",
+          "query": "alce evaluation dimension measures"
+        }
+      ],
+      "rounds": 3,
+      "single_search": {
+        "all_groups_covered": false,
+        "covered_groups": [],
+        "evidence_coverage": 0.0,
+        "group_count": 2,
+        "missing_groups": [
+          "web-ref",
+          "alce-metric"
+        ],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      },
+      "stop_reason": "round_limit",
+      "total_search_calls": 5,
+      "with_followups": {
+        "all_groups_covered": false,
+        "covered_groups": [
+          "web-ref"
+        ],
+        "evidence_coverage": 0.5,
+        "group_count": 2,
+        "missing_groups": [
+          "alce-metric"
+        ],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      }
+    },
+    {
+      "case_id": "eval-042",
+      "first_round": {
+        "all_groups_covered": false,
+        "covered_groups": [
+          "contr-train"
+        ],
+        "evidence_coverage": 0.5,
+        "group_count": 2,
+        "missing_groups": [
+          "realm-signal"
+        ],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      },
+      "first_round_calls": 2,
+      "queries": [
+        {
+          "mode": "hybrid",
+          "query": "What does the REALM retriever learn from?"
+        },
+        {
+          "mode": "hybrid",
+          "query": "How does Contriever train its unsupervised retriever?"
+        },
+        {
+          "mode": "keyword",
+          "query": "contriever train unsupervised retriever"
+        }
+      ],
+      "rounds": 2,
+      "single_search": {
+        "all_groups_covered": false,
+        "covered_groups": [],
+        "evidence_coverage": 0.0,
+        "group_count": 2,
+        "missing_groups": [
+          "realm-signal",
+          "contr-train"
+        ],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      },
+      "stop_reason": "coverage_reached",
+      "total_search_calls": 3,
+      "with_followups": {
+        "all_groups_covered": false,
+        "covered_groups": [
+          "contr-train"
+        ],
+        "evidence_coverage": 0.5,
+        "group_count": 2,
+        "missing_groups": [
+          "realm-signal"
+        ],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      }
+    },
+    {
+      "case_id": "eval-043",
+      "first_round": {
+        "all_groups_covered": false,
+        "covered_groups": [],
+        "evidence_coverage": 0.0,
+        "group_count": 2,
+        "missing_groups": [
+          "col-design",
+          "atlas-index"
+        ],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      },
+      "first_round_calls": 2,
+      "queries": [
+        {
+          "mode": "hybrid",
+          "query": "Which issue does ColBERTv2 compression address?"
+        },
+        {
+          "mode": "hybrid",
+          "query": "What capability does Atlas report for its index?"
+        },
+        {
+          "mode": "keyword",
+          "query": "issue colbertv2 compression address"
+        },
+        {
+          "mode": "keyword",
+          "query": "capability atlas report index"
+        }
+      ],
+      "rounds": 2,
+      "single_search": {
+        "all_groups_covered": false,
+        "covered_groups": [],
+        "evidence_coverage": 0.0,
+        "group_count": 2,
+        "missing_groups": [
+          "col-design",
+          "atlas-index"
+        ],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      },
+      "stop_reason": "no_new_queries",
+      "total_search_calls": 4,
+      "with_followups": {
+        "all_groups_covered": false,
+        "covered_groups": [
+          "col-design"
+        ],
+        "evidence_coverage": 0.5,
+        "group_count": 2,
+        "missing_groups": [
+          "atlas-index"
+        ],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      }
+    },
+    {
+      "case_id": "eval-044",
+      "first_round": {
+        "all_groups_covered": false,
+        "covered_groups": [],
+        "evidence_coverage": 0.0,
+        "group_count": 2,
+        "missing_groups": [
+          "ares-judge",
+          "fact-auto"
+        ],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      },
+      "first_round_calls": 2,
+      "queries": [
+        {
+          "mode": "hybrid",
+          "query": "How does ARES train its evaluators?"
+        },
+        {
+          "mode": "hybrid",
+          "query": "What does FActScore use for automated scoring?"
+        },
+        {
+          "mode": "keyword",
+          "query": "ares train evaluators"
+        },
+        {
+          "mode": "keyword",
+          "query": "factscore use automated scoring"
+        }
+      ],
+      "rounds": 2,
+      "single_search": {
+        "all_groups_covered": false,
+        "covered_groups": [],
+        "evidence_coverage": 0.0,
+        "group_count": 2,
+        "missing_groups": [
+          "ares-judge",
+          "fact-auto"
+        ],
+        "paper_coverage": 0.5,
+        "retrieval_scored": true
+      },
+      "stop_reason": "no_new_queries",
+      "total_search_calls": 4,
+      "with_followups": {
+        "all_groups_covered": false,
+        "covered_groups": [
+          "fact-auto"
+        ],
+        "evidence_coverage": 0.5,
+        "group_count": 2,
+        "missing_groups": [
+          "ares-judge"
+        ],
+        "paper_coverage": 1.0,
+        "retrieval_scored": true
+      }
+    }
+  ],
+  "corpus_id": "10f64ccac63037d47b182f54a174aa378847d1a44b5543380ce692eda5d86b18",
+  "dataset_sha256": "e50f38200af90495ffad7ca30d84d741d317ecc772ccc34eac8ad91ad329e709",
+  "dataset_version": "benchmark-held-out-v1",
+  "index_id": "d6c522bc6d3d08312f5209922b2fcc9ad829076b82730d7bbbf5136b5c0039d9",
+  "scope": "Multi-paper retrieval using fixed question decompositions and no generation.",
+  "search_calls": {
+    "first_round": 24,
+    "single_search": 12,
+    "with_followups": 50
+  },
+  "summary": {
+    "first_round": {
+      "answerable_questions": 12,
+      "evidence_groups_covered": 6,
+      "evidence_groups_total": 24,
+      "fully_covered_questions": 2,
+      "mean_paper_coverage": 1.0,
+      "micro_evidence_coverage": 0.25,
+      "unanswerable_questions_not_scored": 0
+    },
+    "single_search": {
+      "answerable_questions": 12,
+      "evidence_groups_covered": 5,
+      "evidence_groups_total": 24,
+      "fully_covered_questions": 2,
+      "mean_paper_coverage": 0.9166666666666666,
+      "micro_evidence_coverage": 0.20833333333333334,
+      "unanswerable_questions_not_scored": 0
+    },
+    "with_followups": {
+      "answerable_questions": 12,
+      "evidence_groups_covered": 14,
+      "evidence_groups_total": 24,
+      "fully_covered_questions": 3,
+      "mean_paper_coverage": 1.0,
+      "micro_evidence_coverage": 0.5833333333333334,
+      "unanswerable_questions_not_scored": 0
+    }
+  }
+}

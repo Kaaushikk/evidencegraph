@@ -52,3 +52,26 @@ Keyword search had the strongest evidence coverage overall. Hybrid covered both
 sources on two multi-paper questions at ten hits, the highest count in that
 subset. The low multi-paper coverage gives the adaptive search workflow a
 specific problem to test in the end-to-end comparison.
+
+For the multi-paper subset, the [follow-up results](followup-retrieval-results.json)
+compare one hybrid search for the whole question, one round with two fixed
+subquestions, and the full routed run starting with those same subquestions.
+Each first-round subquestion gets five hybrid hits. Follow-up rounds can use
+shorter keyword queries. The comparison scores the union of returned windows
+and uses fixed decompositions derived from the questions. It measures retrieval
+only and makes no model calls.
+
+| Workflow | Evidence groups found | Questions fully covered | Search calls |
+|---|---:|---:|---:|
+| One hybrid search | 5 / 24 | 2 / 12 | 12 |
+| First round using subquestions | 6 / 24 | 2 / 12 | 24 |
+| Same first round plus follow-ups | 14 / 24 | 3 / 12 | 50 |
+
+Follow-ups added evidence on seven questions and fully covered one more question.
+They used 26 extra searches and collected a larger pool of passages. Nine questions
+still missed at least one required evidence group. The result measures this routing
+strategy and its extra search budget together.
+
+```powershell
+.\.venv\Scripts\python -m evaluations.run_followup_comparison
+```
