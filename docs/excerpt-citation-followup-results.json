@@ -1,0 +1,407 @@
+{
+  "cases": [
+    {
+      "case_id": "eval-033",
+      "first_round": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 0,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "passage_selection": null,
+        "scoped_search_calls": 0,
+        "status": "answered",
+        "supported_points": 2,
+        "validation_error": null
+      },
+      "reference_points": 2,
+      "with_followups": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 1,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "passage_selection": "completed",
+        "scoped_search_calls": 4,
+        "status": "answered",
+        "supported_points": 2,
+        "validation_error": null
+      }
+    },
+    {
+      "case_id": "eval-034",
+      "first_round": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 0,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "passage_selection": null,
+        "scoped_search_calls": 0,
+        "status": "answered",
+        "supported_points": 2,
+        "validation_error": null
+      },
+      "reference_points": 2,
+      "with_followups": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 0,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "passage_selection": "completed",
+        "scoped_search_calls": 4,
+        "status": "answered",
+        "supported_points": 2,
+        "validation_error": null
+      }
+    },
+    {
+      "case_id": "eval-035",
+      "first_round": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 2,
+        "context_fully_covered": true,
+        "has_unsupported_claim": false,
+        "passage_selection": null,
+        "scoped_search_calls": 0,
+        "status": "answered",
+        "supported_points": 2,
+        "validation_error": null
+      },
+      "reference_points": 2,
+      "with_followups": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 2,
+        "context_fully_covered": true,
+        "has_unsupported_claim": false,
+        "passage_selection": "completed",
+        "scoped_search_calls": 4,
+        "status": "answered",
+        "supported_points": 2,
+        "validation_error": null
+      }
+    },
+    {
+      "case_id": "eval-036",
+      "first_round": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 0,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "passage_selection": null,
+        "scoped_search_calls": 0,
+        "status": "answered",
+        "supported_points": 2,
+        "validation_error": null
+      },
+      "reference_points": 2,
+      "with_followups": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 2,
+        "context_fully_covered": true,
+        "has_unsupported_claim": false,
+        "passage_selection": "completed",
+        "scoped_search_calls": 4,
+        "status": "answered",
+        "supported_points": 2,
+        "validation_error": null
+      }
+    },
+    {
+      "case_id": "eval-037",
+      "first_round": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 0,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "passage_selection": null,
+        "scoped_search_calls": 0,
+        "status": "answered",
+        "supported_points": 2,
+        "validation_error": null
+      },
+      "reference_points": 2,
+      "with_followups": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 1,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "passage_selection": "completed",
+        "scoped_search_calls": 2,
+        "status": "answered",
+        "supported_points": 2,
+        "validation_error": null
+      }
+    },
+    {
+      "case_id": "eval-038",
+      "first_round": {
+        "complete_with_all_claims_supported": false,
+        "context_evidence_groups": 2,
+        "context_fully_covered": true,
+        "has_unsupported_claim": true,
+        "passage_selection": null,
+        "scoped_search_calls": 0,
+        "status": "answered",
+        "supported_points": 1,
+        "validation_error": null
+      },
+      "reference_points": 2,
+      "with_followups": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 2,
+        "context_fully_covered": true,
+        "has_unsupported_claim": false,
+        "passage_selection": "completed",
+        "scoped_search_calls": 4,
+        "status": "answered",
+        "supported_points": 2,
+        "validation_error": null
+      }
+    },
+    {
+      "case_id": "eval-039",
+      "first_round": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 1,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "passage_selection": null,
+        "scoped_search_calls": 0,
+        "status": "answered",
+        "supported_points": 2,
+        "validation_error": null
+      },
+      "reference_points": 2,
+      "with_followups": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 1,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "passage_selection": "completed",
+        "scoped_search_calls": 4,
+        "status": "answered",
+        "supported_points": 2,
+        "validation_error": null
+      }
+    },
+    {
+      "case_id": "eval-040",
+      "first_round": {
+        "complete_with_all_claims_supported": false,
+        "context_evidence_groups": 0,
+        "context_fully_covered": false,
+        "has_unsupported_claim": true,
+        "passage_selection": null,
+        "scoped_search_calls": 0,
+        "status": "answered",
+        "supported_points": 1,
+        "validation_error": null
+      },
+      "reference_points": 2,
+      "with_followups": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 1,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "passage_selection": "completed",
+        "scoped_search_calls": 4,
+        "status": "answered",
+        "supported_points": 2,
+        "validation_error": null
+      }
+    },
+    {
+      "case_id": "eval-041",
+      "first_round": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 0,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "passage_selection": null,
+        "scoped_search_calls": 0,
+        "status": "answered",
+        "supported_points": 2,
+        "validation_error": null
+      },
+      "reference_points": 2,
+      "with_followups": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 1,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "passage_selection": "completed",
+        "scoped_search_calls": 4,
+        "status": "answered",
+        "supported_points": 2,
+        "validation_error": null
+      }
+    },
+    {
+      "case_id": "eval-042",
+      "first_round": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 1,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "passage_selection": null,
+        "scoped_search_calls": 0,
+        "status": "answered",
+        "supported_points": 2,
+        "validation_error": null
+      },
+      "reference_points": 2,
+      "with_followups": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 1,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "passage_selection": "completed",
+        "scoped_search_calls": 4,
+        "status": "answered",
+        "supported_points": 2,
+        "validation_error": null
+      }
+    },
+    {
+      "case_id": "eval-043",
+      "first_round": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 0,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "passage_selection": null,
+        "scoped_search_calls": 0,
+        "status": "answered",
+        "supported_points": 2,
+        "validation_error": null
+      },
+      "reference_points": 2,
+      "with_followups": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 0,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "passage_selection": "completed",
+        "scoped_search_calls": 4,
+        "status": "answered",
+        "supported_points": 2,
+        "validation_error": null
+      }
+    },
+    {
+      "case_id": "eval-044",
+      "first_round": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 0,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "passage_selection": null,
+        "scoped_search_calls": 0,
+        "status": "answered",
+        "supported_points": 2,
+        "validation_error": null
+      },
+      "reference_points": 2,
+      "with_followups": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 1,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "passage_selection": "completed",
+        "scoped_search_calls": 4,
+        "status": "answered",
+        "supported_points": 2,
+        "validation_error": null
+      }
+    }
+  ],
+  "comparison_by_supported_reference_points": {
+    "equal": 10,
+    "first_round_better": 0,
+    "followups_better": 2
+  },
+  "identity": {
+    "citation_policy": "constrained-excerpt-ids-v2",
+    "configured_model": "qwen3.5:9b-q4_K_M",
+    "context_budget_chars": 18000,
+    "dataset_sha256": "e50f38200af90495ffad7ca30d84d741d317ecc772ccc34eac8ad91ad329e709",
+    "followup_context_policy": "paper-scoped-reranked-v1",
+    "generation_provider": "ollama",
+    "index_id": "d6c522bc6d3d08312f5209922b2fcc9ad829076b82730d7bbbf5136b5c0039d9",
+    "judge_version": "paired-reference-v2",
+    "legacy_probe_ids": [
+      "eval-034",
+      "eval-038",
+      "eval-039",
+      "eval-040",
+      "eval-041",
+      "eval-044"
+    ],
+    "max_output_tokens": 2048,
+    "prompt_version": "grounded-baseline-v2"
+  },
+  "legacy_citation_probes": {
+    "eval-034": {
+      "citation_failures": {
+        "quote_text_not_found": 5
+      },
+      "status": "rejected"
+    },
+    "eval-038": {
+      "citation_failures": {
+        "quote_text_not_found": 1
+      },
+      "status": "rejected"
+    },
+    "eval-039": {
+      "citation_failures": {
+        "quote_text_not_found": 1,
+        "whitespace_or_unicode_difference": 1
+      },
+      "status": "rejected"
+    },
+    "eval-040": {
+      "citation_failures": {
+        "whitespace_or_unicode_difference": 1
+      },
+      "status": "rejected"
+    },
+    "eval-041": {
+      "citation_failures": {
+        "quote_text_not_found": 1
+      },
+      "status": "rejected"
+    },
+    "eval-044": {
+      "citation_failures": {
+        "quote_text_not_found": 1
+      },
+      "status": "rejected"
+    }
+  },
+  "question_count": 12,
+  "reference_point_count": 24,
+  "scoring": "Qwen judged supported reference points and claims without arm labels.",
+  "summary": {
+    "first_round": {
+      "abstentions": 0,
+      "answers_returned": 12,
+      "answers_with_unsupported_claims": 2,
+      "complete_with_all_claims_supported": 10,
+      "context_evidence_groups": 6,
+      "contexts_fully_covered": 2,
+      "invalid_citations": 0,
+      "scoped_search_calls": 0,
+      "supported_points": 22
+    },
+    "with_followups": {
+      "abstentions": 0,
+      "answers_returned": 12,
+      "answers_with_unsupported_claims": 0,
+      "complete_with_all_claims_supported": 12,
+      "context_evidence_groups": 13,
+      "contexts_fully_covered": 3,
+      "invalid_citations": 0,
+      "scoped_search_calls": 46,
+      "supported_points": 24
+    }
+  }
+}

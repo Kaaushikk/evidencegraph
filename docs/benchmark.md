@@ -178,3 +178,37 @@ reference points on four questions in the paired run. The first round won two,
 and six tied. First-round answer quality varied between runs despite identical
 evidence-group coverage. These previously inspected cases provide a regression
 comparison. A new set and repeated runs are needed to estimate the gain.
+
+The exact-excerpt experiment changes answer generation in both arms. The
+model selects an excerpt ID from a schema restricted to the IDs in that prompt.
+The server copies the original source text into the citation and runs the
+existing validation. The citation format preserves the text exactly,
+including PDF ligatures and spacing. Whether that excerpt supports the claim
+is scored separately.
+
+```powershell
+.\.venv\Scripts\python -m evaluations.run_followup_answers --rerank-followups --excerpt-citations --diagnose-previous docs/reranked-followup-answer-results.json --output work/followup-answer-excerpt-audit.json --summary docs/excerpt-citation-followup-results.json
+```
+
+The diagnostic replays the previous six rejected questions with the original
+quotation prompt and the newly assembled sources. Selected excerpt answers
+use the same source pool and the same character budget. These are fresh
+generations, so the diagnostic can reproduce the kind of failure without
+recovering the discarded drafts from an earlier run.
+
+The [citation rerun](excerpt-citation-followup-results.json) reproduced
+rejection on all six legacy replays. Nine quotation strings did not occur in
+their cited passages even after whitespace and Unicode normalization. Two
+more matched only after normalization. The constrained excerpt picker
+eliminated validation rejections in the paired rerun.
+
+| Measure | Prior paper-scoped follow-ups | Excerpt IDs, first round | Excerpt IDs, paper-scoped follow-ups |
+|---|---:|---:|---:|
+| Drafts rejected by validation | 6 / 12 | 0 / 12 | 0 / 12 |
+| Supported answer points | 12 / 24 | 22 / 24 | 24 / 24 |
+| Complete answers with all claims judged supported | 6 / 12 | 10 / 12 | 12 / 12 |
+
+The new draft prompt and output format both changed to support excerpt
+selection. Qwen3.5 9B generated and judged the answers in this repeated
+development comparison. The validation counts are mechanical. The answer
+scores are model judgments on these 12 questions.

@@ -3,7 +3,8 @@
 import argparse
 import hashlib
 import json
-from collections import defaultdict
+import unicodedata
+from collections import Counter, defaultdict
 from pathlib import Path
 from time import sleep
 
@@ -16,6 +17,13 @@ from backend.agents.context import (
     paper_scoped_context,
 )
 from backend.agents.passage_selection import PASSAGE_SELECTION_POLICY, rerank_paper_context
+from backend.answers.excerpt_citations import (
+    EXCERPT_POLICY,
+    excerpt_context,
+    excerpt_schema,
+    materialize_draft,
+)
+from backend.answers.excerpt_citations import SYSTEM_PROMPT as EXCERPT_PROMPT
 from backend.answers.models import GenerationFailed, StrictModel
 from backend.answers.provider import create_generator
 from backend.answers.service import PROMPT_VERSION, SYSTEM_PROMPT, build_context, validate_draft
@@ -75,7 +83,46 @@ def answer_context(case, state, settings, *, balanced=False, scoped=None, rerank
     return payload, sources, calls, selection
 
 
-def generate_answer(case, state, settings, generator, *, balanced=False, scoped=None, rerank=False):
+def normalized_quote(text):
+    return " ".join(unicodedata.normalize("NFKC", text).split())
+
+
+def diagnose_legacy_citations(draft, sources):
+    source_texts = {source.source_id: evidence_context(source).text for source in sources}
+    failures = Counter()
+    for claim in draft.claims:
+        for ref in claim.evidence:
+            original = source_texts.get(ref.source_id)
+            if original is None:
+                failures["unknown_source"] += 1
+            elif not ref.quote.strip():
+                failures["empty_quote"] += 1
+            elif ref.quote not in original:
+                if any(ref.quote in text for text in source_texts.values()):
+                    failures["quote_from_different_source"] += 1
+                elif normalized_quote(ref.quote) in normalized_quote(original):
+                    failures["whitespace_or_unicode_difference"] += 1
+                else:
+                    failures["quote_text_not_found"] += 1
+    try:
+        validate_draft(draft, sources)
+    except GenerationFailed:
+        return {"status": "rejected", "citation_failures": dict(failures)}
+    return {"status": draft.status, "citation_failures": dict(failures)}
+
+
+def generate_answer(
+    case,
+    state,
+    settings,
+    generator,
+    *,
+    balanced=False,
+    scoped=None,
+    rerank=False,
+    select_excerpts=False,
+    probe_legacy=False,
+):
     payload, sources, calls, selection = answer_context(
         case,
         state,
@@ -84,6 +131,14 @@ def generate_answer(case, state, settings, generator, *, balanced=False, scoped=
         scoped=scoped,
         reranker=generator if rerank else None,
     )
+    legacy = None
+    if probe_legacy and sources:
+        legacy_draft, _, _ = generator.generate(SYSTEM_PROMPT, payload)
+        legacy = diagnose_legacy_citations(legacy_draft, sources)
+    if select_excerpts:
+        payload, sources, excerpts = excerpt_context(
+            case.question, sources, settings.answer_context_max_chars
+        )
     if not sources:
         return {
             "status": "insufficient_evidence",
@@ -92,16 +147,26 @@ def generate_answer(case, state, settings, generator, *, balanced=False, scoped=
             "context_coverage": score_case(case, []),
             "scoped_search_calls": calls,
             "passage_selection": selection,
+            "legacy_probe": legacy,
             "usage": None,
         }
-    draft, usage, model = generator.generate(SYSTEM_PROMPT, payload)
-    claim_data = [claim.model_dump() for claim in draft.claims]
+    if select_excerpts:
+        selected, usage, model = generator.generate_structured(
+            EXCERPT_PROMPT, payload, excerpt_schema(excerpts)
+        )
+    else:
+        draft, usage, model = generator.generate(SYSTEM_PROMPT, payload)
+    validation_error = None
     try:
+        if select_excerpts:
+            draft = materialize_draft(selected, excerpts)
         validate_draft(draft, sources)
-    except GenerationFailed:
+    except GenerationFailed as exc:
         status, claim_data = "invalid_citations", []
+        validation_error = str(exc)
     else:
         status = draft.status
+        claim_data = [claim.model_dump() for claim in draft.claims]
     cited = {item["source_id"] for claim in claim_data for item in claim["evidence"]}
     return {
         "status": status,
@@ -114,6 +179,8 @@ def generate_answer(case, state, settings, generator, *, balanced=False, scoped=
         "context_coverage": score_case(case, [evidence_context(source) for source in sources]),
         "scoped_search_calls": calls,
         "passage_selection": selection,
+        "legacy_probe": legacy,
+        "validation_error": validation_error,
         "usage": usage.model_dump(),
         "model": model,
     }
@@ -167,6 +234,7 @@ def summarize_audit(audit):
                 "context_fully_covered": answer["context_coverage"]["all_groups_covered"],
                 "scoped_search_calls": answer.get("scoped_search_calls", 0),
                 "passage_selection": answer.get("passage_selection"),
+                "validation_error": answer.get("validation_error"),
                 "supported_points": covered,
                 "has_unsupported_claim": unsupported,
                 "complete_with_all_claims_supported": (
@@ -196,6 +264,11 @@ def summarize_audit(audit):
                 value["complete_with_all_claims_supported"] for value in values
             ),
         }
+    probes = {
+        case_id: case["variants"]["with_followups"]["legacy_probe"]
+        for case_id, case in audit["cases"].items()
+        if case["variants"]["with_followups"].get("legacy_probe") is not None
+    }
     return {
         "identity": audit["identity"],
         "question_count": len(rows),
@@ -203,6 +276,7 @@ def summarize_audit(audit):
         "scoring": "Qwen judged supported reference points and claims without arm labels.",
         "summary": summary,
         "comparison_by_supported_reference_points": comparison,
+        "legacy_citation_probes": probes,
         "cases": rows,
     }
 
@@ -223,6 +297,10 @@ def main():
     )
     parser.add_argument(
         "--context-only", action="store_true", help="Compare packed contexts without generation"
+    )
+    parser.add_argument("--excerpt-citations", action="store_true")
+    parser.add_argument(
+        "--diagnose-previous", type=Path, help="Replay rejected follow-up cases with the old prompt"
     )
     args = parser.parse_args()
     data = Path("evaluations/benchmark-held-out.json").read_bytes()
@@ -292,6 +370,21 @@ def main():
             identity["followup_context_policy"] = PAPER_SCOPE_POLICY
         if args.rerank_followups:
             identity["followup_context_policy"] = PASSAGE_SELECTION_POLICY
+        if args.excerpt_citations:
+            identity["citation_policy"] = EXCERPT_POLICY
+        probe_ids = set()
+        if args.diagnose_previous:
+            previous = json.loads(args.diagnose_previous.read_text(encoding="utf-8"))
+            if any(
+                previous["identity"][key] != identity[key] for key in ("index_id", "dataset_sha256")
+            ):
+                parser.error("Diagnostic reference used a different dataset or index")
+            probe_ids = {
+                row["case_id"]
+                for row in previous["cases"]
+                if row["with_followups"]["status"] == "invalid_citations"
+            }
+            identity["legacy_probe_ids"] = sorted(probe_ids)
         audit = {"identity": identity, "cases": {}}
         if args.output.exists():
             audit = json.loads(args.output.read_text(encoding="utf-8"))
@@ -335,6 +428,8 @@ def main():
                                 and arm == "with_followups"
                                 else None,
                                 rerank=args.rerank_followups and arm == "with_followups",
+                                select_excerpts=args.excerpt_citations,
+                                probe_legacy=case.id in probe_ids and arm == "with_followups",
                             )
                             save()
                 order = tuple(variants) if i % 2 == 0 else tuple(reversed(variants))

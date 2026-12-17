@@ -6,8 +6,15 @@ import httpx
 import openai
 import pytest
 from fastapi.testclient import TestClient
+from pydantic import ValidationError
 from test_retrieval import passage
 
+from backend.answers.excerpt_citations import (
+    ExcerptDraft,
+    excerpt_context,
+    excerpt_schema,
+    materialize_draft,
+)
 from backend.answers.models import (
     AskRequest,
     CitedClaim,
@@ -18,7 +25,7 @@ from backend.answers.models import (
     TokenUsage,
 )
 from backend.answers.provider import OpenAIGenerator
-from backend.answers.service import SYSTEM_PROMPT, AnswerService, build_context
+from backend.answers.service import SYSTEM_PROMPT, AnswerService, build_context, validate_draft
 from backend.config import Settings
 from backend.main import create_app
 from backend.retrieval.models import SearchHit, SearchResponse
@@ -72,6 +79,36 @@ def test_baseline_retrieves_and_generates_once_with_inspectable_citations():
     assert result.citation_validation == "references_and_quotes_checked"
     assert result.retrieval_calls == result.generation_calls == 1
     assert result.usage.input_tokens == 100
+
+
+@pytest.mark.parametrize("excerpt_number", [2, 99])
+def test_excerpt_selection_resolves_exact_source_text_and_rejects_unknown_ids(excerpt_number):
+    text = "Separate encoding is used. The paper reports  ﬁne-grained matching."
+    _, sources = build_context("How does it match?", evidence_response(text).hits, 2000)
+    payload, supplied, lookup = excerpt_context("How does it match?", sources, 2000)
+    assert len(payload) <= 2000
+    assert json.loads(payload)["evidence"][0]["excerpts"]["S1E2"] == text.split(". ", 1)[1]
+    schema = excerpt_schema(lookup)
+    assert "S1E2" in str(schema.model_json_schema())
+    selected = ExcerptDraft(
+        status="answered",
+        claims=[
+            {
+                "text": "The paper reports fine-grained matching.",
+                "evidence": [f"S1E{excerpt_number}"],
+            }
+        ],
+        limitations=[],
+    )
+    if excerpt_number == 99:
+        with pytest.raises(ValidationError):
+            schema.model_validate(selected.model_dump())
+        with pytest.raises(GenerationFailed, match="outside the supplied context"):
+            materialize_draft(selected, lookup)
+    else:
+        resolved = materialize_draft(selected, lookup)
+        validate_draft(resolved, supplied)
+        assert resolved.claims[0].evidence[0].quote == text.split(". ", 1)[1]
 
 
 @pytest.mark.parametrize(
