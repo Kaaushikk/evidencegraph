@@ -1,0 +1,87 @@
+{
+  "by_top_k": {
+    "10": {
+      "dense": {
+        "answerable_questions": 44,
+        "evidence_groups_covered": 15,
+        "evidence_groups_total": 56,
+        "first_evidence_mrr": 0.12171717171717171,
+        "fully_covered_questions": 11,
+        "mean_paper_coverage": 0.9090909090909091,
+        "micro_evidence_coverage": 0.26785714285714285,
+        "multi_paper_fully_covered": 0,
+        "multi_paper_questions": 12,
+        "unanswerable_questions_not_scored": 8
+      },
+      "hybrid": {
+        "answerable_questions": 44,
+        "evidence_groups_covered": 21,
+        "evidence_groups_total": 56,
+        "first_evidence_mrr": 0.20463564213564214,
+        "fully_covered_questions": 18,
+        "mean_paper_coverage": 0.9545454545454546,
+        "micro_evidence_coverage": 0.375,
+        "multi_paper_fully_covered": 2,
+        "multi_paper_questions": 12,
+        "unanswerable_questions_not_scored": 8
+      },
+      "keyword": {
+        "answerable_questions": 44,
+        "evidence_groups_covered": 29,
+        "evidence_groups_total": 56,
+        "first_evidence_mrr": 0.33828463203463205,
+        "fully_covered_questions": 23,
+        "mean_paper_coverage": 0.9431818181818182,
+        "micro_evidence_coverage": 0.5178571428571429,
+        "multi_paper_fully_covered": 1,
+        "multi_paper_questions": 12,
+        "unanswerable_questions_not_scored": 8
+      }
+    },
+    "5": {
+      "dense": {
+        "answerable_questions": 44,
+        "evidence_groups_covered": 10,
+        "evidence_groups_total": 56,
+        "first_evidence_mrr": 0.10681818181818181,
+        "fully_covered_questions": 7,
+        "mean_paper_coverage": 0.8636363636363636,
+        "micro_evidence_coverage": 0.17857142857142858,
+        "multi_paper_fully_covered": 0,
+        "multi_paper_questions": 12,
+        "unanswerable_questions_not_scored": 8
+      },
+      "hybrid": {
+        "answerable_questions": 44,
+        "evidence_groups_covered": 15,
+        "evidence_groups_total": 56,
+        "first_evidence_mrr": 0.19507575757575757,
+        "fully_covered_questions": 13,
+        "mean_paper_coverage": 0.875,
+        "micro_evidence_coverage": 0.26785714285714285,
+        "multi_paper_fully_covered": 0,
+        "multi_paper_questions": 12,
+        "unanswerable_questions_not_scored": 8
+      },
+      "keyword": {
+        "answerable_questions": 44,
+        "evidence_groups_covered": 25,
+        "evidence_groups_total": 56,
+        "first_evidence_mrr": 0.32651515151515154,
+        "fully_covered_questions": 21,
+        "mean_paper_coverage": 0.9318181818181818,
+        "micro_evidence_coverage": 0.44642857142857145,
+        "multi_paper_fully_covered": 1,
+        "multi_paper_questions": 12,
+        "unanswerable_questions_not_scored": 8
+      }
+    }
+  },
+  "corpus_id": "10f64ccac63037d47b182f54a174aa378847d1a44b5543380ce692eda5d86b18",
+  "dataset_sha256": "e50f38200af90495ffad7ca30d84d741d317ecc772ccc34eac8ad91ad329e709",
+  "dataset_version": "benchmark-held-out-v1",
+  "generation_measured": false,
+  "index_id": "d6c522bc6d3d08312f5209922b2fcc9ad829076b82730d7bbbf5136b5c0039d9",
+  "mrr_definition": "Mean reciprocal rank of first hit covering at least one annotated span, across answerable questions.",
+  "scope": "Held-out retrieval against representative evidence anchors; fixed question set."
+}

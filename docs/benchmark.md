@@ -27,3 +27,28 @@ encoder:
 
 For the retrieval comparison, use the pinned index and the same questions for
 each retrieval mode. Keep the held-out results out of tuning decisions.
+
+With Qdrant running, run the comparison separately at each cutoff:
+
+```powershell
+foreach ($k in 5, 10) {
+    .\.venv\Scripts\python -m evaluations.run_development --dataset evaluations/benchmark-held-out.json --top-k $k --output "work/held-out-retrieval-top-$k.json"
+}
+```
+
+The [measured results](benchmark-retrieval-results.json) score 44 answerable
+questions against 56 annotated evidence groups. A question counts as fully
+covered when its results cover every annotated group. Mean reciprocal rank
+uses the first hit that covers any annotated group, with zero for a miss.
+The eight expected abstentions are reserved for answer evaluation.
+
+| Mode | Evidence groups at 5 | Evidence groups at 10 | Fully covered at 10 | Multi-paper fully covered at 10 |
+|---|---:|---:|---:|---:|
+| Dense | 10 / 56 | 15 / 56 | 11 / 44 | 0 / 12 |
+| Keyword | 25 / 56 | 29 / 56 | 23 / 44 | 1 / 12 |
+| Hybrid | 15 / 56 | 21 / 56 | 18 / 44 | 2 / 12 |
+
+Keyword search had the strongest evidence coverage overall. Hybrid covered both
+sources on two multi-paper questions at ten hits, the highest count in that
+subset. The low multi-paper coverage gives the adaptive search workflow a
+specific problem to test in the end-to-end comparison.
