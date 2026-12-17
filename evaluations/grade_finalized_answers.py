@@ -34,6 +34,29 @@ class PairGrade(StrictModel):
     B: Grade = Field(description="Grade of anonymous answer B")
 
 
+def summarize(grades):
+    results = {}
+    for arm in ARMS:
+        results[arm] = {
+            "supported_reference_points": sum(
+                len(row[arm]["supported_points"]) for row in grades.values()
+            ),
+            "complete_answers_without_unsupported_claims": sum(
+                len(row[arm]["supported_points"]) == row["reference_point_count"]
+                and not row[arm]["unsupported_claim"]
+                for row in grades.values()
+            ),
+            "answers_with_unsupported_claims": sum(
+                row[arm]["unsupported_claim"] for row in grades.values()
+            ),
+        }
+    return {
+        "questions_graded": len(grades),
+        "reference_points_per_arm": sum(row["reference_point_count"] for row in grades.values()),
+        "arms": results,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--audit", type=Path, default=Path("work/finalized-v9-answer-audit.json"))
@@ -100,11 +123,15 @@ def main():
                     raise GenerationFailed(f"Invalid reference point IDs for {case.id}")
                 row[arm] = grade
             grades[case.id] = {"reference_point_count": len(points), **row}
-            output.write_text(json_text({"metadata": metadata, "cases": grades}), encoding="utf-8")
+            output.write_text(
+                json_text({"metadata": metadata, "summary": summarize(grades), "cases": grades}),
+                encoding="utf-8",
+            )
             output.replace(args.output)
             print(f"Graded {case.id}", flush=True)
     finally:
         generator.close()
+    print(json_text(summarize(grades)), end="")
 
 
 if __name__ == "__main__":

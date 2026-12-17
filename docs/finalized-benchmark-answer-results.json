@@ -1,0 +1,263 @@
+{
+  "all_grades": {
+    "arms": {
+      "adaptive": {
+        "answers_with_unsupported_claims": 11,
+        "complete_answers_without_unsupported_claims": 42,
+        "supported_reference_points": 91
+      },
+      "one_search": {
+        "answers_with_unsupported_claims": 20,
+        "complete_answers_without_unsupported_claims": 29,
+        "supported_reference_points": 66
+      }
+    },
+    "questions_graded": 74,
+    "reference_points_per_arm": 139
+  },
+  "all_pairs": {
+    "arms": {
+      "adaptive": {
+        "abstentions_on_answerable": 5,
+        "answerable_questions": 74,
+        "answered_with_checked_citations": 69,
+        "answers_returned": 69,
+        "correct_abstentions": 6,
+        "errors": 0,
+        "expected_abstentions": 6,
+        "full_source_coverage": 24,
+        "median_seconds": 14.154499999999999
+      },
+      "one_search": {
+        "abstentions_on_answerable": 9,
+        "answerable_questions": 74,
+        "answered_with_checked_citations": 65,
+        "answers_returned": 65,
+        "correct_abstentions": 6,
+        "errors": 0,
+        "expected_abstentions": 6,
+        "full_source_coverage": 13,
+        "median_seconds": 8.967500000000001
+      }
+    },
+    "expected_pairs": 80,
+    "paired_questions": 80
+  },
+  "benchmark": {
+    "answer_tokens": 4096,
+    "arms": {
+      "adaptive": {
+        "limits": {
+          "max_wall_seconds": 180
+        },
+        "planner_mode": "model"
+      },
+      "one_search": {
+        "limits": {
+          "max_retrieval_rounds": 1,
+          "max_search_calls": 1,
+          "max_wall_seconds": 180
+        },
+        "planner_mode": "single_question"
+      }
+    },
+    "context_chars": 18000,
+    "context_tokens": 16384,
+    "corpus_id": "10f64ccac63037d47b182f54a174aa378847d1a44b5543380ce692eda5d86b18",
+    "dataset": "benchmark-held-out-v9",
+    "dataset_sha256": "58a1b2e2cbd1080c585ddc63daa53089817d8dcc45d2704f1d4f550bab0ec53a",
+    "model": "qwen3.5:9b-q4_K_M",
+    "thinking": false
+  },
+  "by_category": {
+    "conflicting_evidence": {
+      "answers": {
+        "arms": {
+          "adaptive": {
+            "abstentions_on_answerable": 1,
+            "answerable_questions": 20,
+            "answered_with_checked_citations": 19,
+            "answers_returned": 19,
+            "correct_abstentions": 0,
+            "errors": 0,
+            "expected_abstentions": 0,
+            "full_source_coverage": 2,
+            "median_seconds": 17.003999999999998
+          },
+          "one_search": {
+            "abstentions_on_answerable": 4,
+            "answerable_questions": 20,
+            "answered_with_checked_citations": 16,
+            "answers_returned": 16,
+            "correct_abstentions": 0,
+            "errors": 0,
+            "expected_abstentions": 0,
+            "full_source_coverage": 3,
+            "median_seconds": 10.742
+          }
+        },
+        "expected_pairs": 20,
+        "paired_questions": 20
+      },
+      "grades": {
+        "arms": {
+          "adaptive": {
+            "answers_with_unsupported_claims": 2,
+            "complete_answers_without_unsupported_claims": 11,
+            "supported_reference_points": 41
+          },
+          "one_search": {
+            "answers_with_unsupported_claims": 4,
+            "complete_answers_without_unsupported_claims": 6,
+            "supported_reference_points": 27
+          }
+        },
+        "questions_graded": 20,
+        "reference_points_per_arm": 60
+      }
+    },
+    "multi_document": {
+      "answers": {
+        "arms": {
+          "adaptive": {
+            "abstentions_on_answerable": 3,
+            "answerable_questions": 24,
+            "answered_with_checked_citations": 21,
+            "answers_returned": 21,
+            "correct_abstentions": 0,
+            "errors": 0,
+            "expected_abstentions": 0,
+            "full_source_coverage": 3,
+            "median_seconds": 16.424999999999997
+          },
+          "one_search": {
+            "abstentions_on_answerable": 3,
+            "answerable_questions": 24,
+            "answered_with_checked_citations": 21,
+            "answers_returned": 21,
+            "correct_abstentions": 0,
+            "errors": 0,
+            "expected_abstentions": 0,
+            "full_source_coverage": 0,
+            "median_seconds": 9.7275
+          }
+        },
+        "expected_pairs": 24,
+        "paired_questions": 24
+      },
+      "grades": {
+        "arms": {
+          "adaptive": {
+            "answers_with_unsupported_claims": 3,
+            "complete_answers_without_unsupported_claims": 9,
+            "supported_reference_points": 28
+          },
+          "one_search": {
+            "answers_with_unsupported_claims": 9,
+            "complete_answers_without_unsupported_claims": 2,
+            "supported_reference_points": 18
+          }
+        },
+        "questions_graded": 24,
+        "reference_points_per_arm": 49
+      }
+    },
+    "single_document": {
+      "answers": {
+        "arms": {
+          "adaptive": {
+            "abstentions_on_answerable": 1,
+            "answerable_questions": 30,
+            "answered_with_checked_citations": 29,
+            "answers_returned": 29,
+            "correct_abstentions": 0,
+            "errors": 0,
+            "expected_abstentions": 0,
+            "full_source_coverage": 19,
+            "median_seconds": 13.3035
+          },
+          "one_search": {
+            "abstentions_on_answerable": 2,
+            "answerable_questions": 30,
+            "answered_with_checked_citations": 28,
+            "answers_returned": 28,
+            "correct_abstentions": 0,
+            "errors": 0,
+            "expected_abstentions": 0,
+            "full_source_coverage": 10,
+            "median_seconds": 7.9575
+          }
+        },
+        "expected_pairs": 30,
+        "paired_questions": 30
+      },
+      "grades": {
+        "arms": {
+          "adaptive": {
+            "answers_with_unsupported_claims": 6,
+            "complete_answers_without_unsupported_claims": 22,
+            "supported_reference_points": 22
+          },
+          "one_search": {
+            "answers_with_unsupported_claims": 7,
+            "complete_answers_without_unsupported_claims": 21,
+            "supported_reference_points": 21
+          }
+        },
+        "questions_graded": 30,
+        "reference_points_per_arm": 30
+      }
+    },
+    "unanswerable": {
+      "answers": {
+        "arms": {
+          "adaptive": {
+            "abstentions_on_answerable": 0,
+            "answerable_questions": 0,
+            "answered_with_checked_citations": 0,
+            "answers_returned": 0,
+            "correct_abstentions": 6,
+            "errors": 0,
+            "expected_abstentions": 6,
+            "full_source_coverage": 0,
+            "median_seconds": 7.6685
+          },
+          "one_search": {
+            "abstentions_on_answerable": 0,
+            "answerable_questions": 0,
+            "answered_with_checked_citations": 0,
+            "answers_returned": 0,
+            "correct_abstentions": 6,
+            "errors": 0,
+            "expected_abstentions": 6,
+            "full_source_coverage": 0,
+            "median_seconds": 3.3605
+          }
+        },
+        "expected_pairs": 6,
+        "paired_questions": 6
+      },
+      "grades": {
+        "arms": {
+          "adaptive": {
+            "answers_with_unsupported_claims": 0,
+            "complete_answers_without_unsupported_claims": 0,
+            "supported_reference_points": 0
+          },
+          "one_search": {
+            "answers_with_unsupported_claims": 0,
+            "complete_answers_without_unsupported_claims": 0,
+            "supported_reference_points": 0
+          }
+        },
+        "questions_graded": 0,
+        "reference_points_per_arm": 0
+      }
+    }
+  },
+  "grader": {
+    "audit_sha256": "a9d5e125eca9c332be6b5b02c1aa0dbb0caeb6b30422f54f8eceb8a6add5dcf8",
+    "model": "qwen3.5:9b-q4_K_M",
+    "same_model_judge": true
+  }
+}

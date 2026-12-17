@@ -84,6 +84,28 @@ evidence. It sees anonymous answers in alternating order. The same local
 model generates and grades the answers, so these completeness scores are
 provisional. The summary's abstention and exact citation checks are mechanical.
 
+### Finalized answer results
+
+The [paired answer results](finalized-benchmark-answer-results.json) cover all
+80 comparison questions with Qwen3.5 9B on an RTX 4080 Laptop GPU. Both arms
+completed all requests. The model-graded rows use 74 answerable questions
+and 139 reference points per arm.
+
+| Measure | One search | Adaptive |
+|---|---:|---:|
+| Answers with validated citation references and quotes | 65 / 74 | 69 / 74 |
+| Questions with all pinned evidence available in the answer sources | 13 / 74 | 24 / 74 |
+| Expected abstentions returned | 6 / 6 | 6 / 6 |
+| Supported reference points, model-graded | 66 / 139 | 91 / 139 |
+| Complete answers without unsupported claims, model-graded | 29 / 74 | 42 / 74 |
+| Median end-to-end latency over 80 requests | 9.0 s | 14.2 s |
+
+On multi-paper questions, the judge marked 9 of 24 adaptive answers complete
+and supported, compared with 2 of 24 for one search. On conflicting-evidence
+questions, the counts were 11 of 20 and 6 of 20. The comparison measures the
+combined effect of model planning and extra searches. It uses one run per arm
+and includes previously evaluated questions.
+
 ## Earlier experiments
 
 For these comparisons, use the pinned index and the same questions for each
