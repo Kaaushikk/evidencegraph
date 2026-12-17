@@ -28,7 +28,8 @@ The [JSONL export](../evaluations/benchmark.jsonl) adds pinned PDF identifiers
 and hashes, plus a field for prior evaluation exposure. It marks the 12
 multi-paper questions used repeatedly for answer development as diagnostics.
 Twenty other retained questions have already been measured for retrieval.
-The 48 questions marked `not_yet_evaluated` have no recorded evaluation runs.
+The 48 questions marked `not_yet_evaluated` had no recorded evaluation runs
+before the finalized retrieval comparison.
 
 ```powershell
 .\.venv\Scripts\python -m evaluations.export_benchmark
@@ -41,8 +42,45 @@ encoder:
 .\.venv\Scripts\python -m evaluations.run_development --dataset evaluations/benchmark-held-out-v9.json --validate-only
 ```
 
-For the retrieval comparison, use the pinned index and the same questions for
-each retrieval mode. Keep the held-out results out of tuning decisions.
+## Finalized retrieval comparison
+
+The [finalized retrieval results](finalized-benchmark-retrieval-results.json)
+score all 80 comparison questions on the pinned index. Exact evidence coverage
+requires a returned window to contain the full annotated span. The six expected
+abstentions are excluded from these retrieval metrics.
+
+| Mode | Evidence groups at 5 | Evidence groups at 10 | Fully covered at 10 | Fully covered among 48 previously unmeasured questions at 10 |
+|---|---:|---:|---:|---:|
+| Dense | 10 / 118 | 19 / 118 | 9 / 74 | 5 / 48 |
+| Keyword | 38 / 118 | 53 / 118 | 27 / 74 | 18 / 48 |
+| Hybrid | 25 / 118 | 34 / 118 | 20 / 74 | 13 / 48 |
+
+Keyword search covered the most pinned evidence overall. At ten hits, hybrid
+fully covered 2 of 24 multi-paper questions, compared with 1 for keyword and 0
+for dense. The retrieval results measure evidence coverage and leave answer
+quality and abstention to the separate answer benchmark.
+
+```powershell
+foreach ($k in 5, 10) {
+    .\.venv\Scripts\python -m evaluations.run_development --dataset evaluations/benchmark-held-out-v9.json --top-k $k --output "work/finalized-v9-retrieval-top-$k.json"
+}
+```
+
+Run the paired answer evaluation using the local Ollama model and the same
+index. The one-search arm uses the full question and one retrieval round.
+The adaptive arm uses model planning and can issue follow-up searches. Both
+use the same answer endpoint and citation checks. The local audit records
+latency, returned answers, citations, and support checks for each arm and
+resumes from completed arms.
+
+```powershell
+.\.venv\Scripts\python -m evaluations.run_finalized_answers
+```
+
+## Earlier experiments
+
+For these comparisons, use the pinned index and the same questions for each
+retrieval mode. Keep the held-out results out of tuning decisions.
 
 With Qdrant running, run the comparison separately at each cutoff:
 

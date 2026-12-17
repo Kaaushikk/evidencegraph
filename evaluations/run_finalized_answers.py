@@ -1,0 +1,143 @@
+"""Measure one-search and adaptive answer workflows on the finalized benchmark."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+from statistics import median
+from time import perf_counter
+
+from fastapi.testclient import TestClient
+
+from backend.agents.workflow import ResearchResult
+from backend.answers.service import validate_draft
+from backend.config import Settings
+from backend.ingestion.pipeline import json_text
+from backend.main import create_app
+from evaluations.development_support import DevelopmentSet, score_case
+
+ARMS = {
+    "one_search": {
+        "planner_mode": "single_question",
+        "limits": {"max_search_calls": 1, "max_retrieval_rounds": 1, "max_wall_seconds": 180},
+    },
+    "adaptive": {"planner_mode": "model", "limits": {"max_wall_seconds": 180}},
+}
+
+
+def run_case(client, case, arm):
+    start = perf_counter()
+    response = client.post("/research/answer", json={"question": case.question, **ARMS[arm]})
+    row = {"http_status": response.status_code, "seconds": round(perf_counter() - start, 3)}
+    if not response.is_success:
+        return {**row, "error": response.json()}
+    result = ResearchResult.model_validate(response.json())
+    validate_draft(result.answer, result.sources)
+    return {
+        **row,
+        "answer": result.answer.model_dump(),
+        "sources": [source.model_dump() for source in result.sources],
+        "model_calls": result.state.model_calls,
+        "search_calls": result.state.search_calls,
+        "stop_reason": result.state.retrieval_stop_reason,
+        "citation_check": "passed",
+        "evidence_coverage": score_case(case, result.sources),
+        "support_report": result.evidence_support.model_dump() if result.evidence_support else None,
+    }
+
+
+def summarize(rows, expected_pair_count):
+    paired = [row for row in rows.values() if ARMS.keys() <= row.keys()]
+    results = {}
+    for arm in ARMS:
+        attempts = [row[arm] for row in paired]
+        statuses = [attempt.get("answer", {}).get("status") for attempt in attempts]
+        answerable = [
+            attempt
+            for row, attempt in zip(paired, attempts, strict=True)
+            if row["expected"] == "answered"
+        ]
+        results[arm] = {
+            "answers_returned": statuses.count("answered"),
+            "errors": statuses.count(None),
+            "expected_abstentions": sum(row["expected"] != "answered" for row in paired),
+            "correct_abstentions": sum(
+                row["expected"] == status == "insufficient_evidence"
+                for row, status in zip(paired, statuses, strict=True)
+            ),
+            "abstentions_on_answerable": sum(
+                attempt.get("answer", {}).get("status") == "insufficient_evidence"
+                for attempt in answerable
+            ),
+            "answerable_questions": len(answerable),
+            "full_source_coverage": sum(
+                attempt.get("evidence_coverage", {}).get("all_groups_covered", False)
+                for attempt in answerable
+            ),
+            "answered_with_checked_citations": sum(
+                status == "answered" and attempt.get("citation_check") == "passed"
+                for status, attempt in zip(statuses, attempts, strict=True)
+            ),
+            "median_seconds": median(attempt["seconds"] for attempt in attempts)
+            if attempts
+            else None,
+        }
+    return {"paired_questions": len(paired), "expected_pairs": expected_pair_count, "arms": results}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--dataset", type=Path, default=Path("evaluations/benchmark-held-out-v9.json")
+    )
+    parser.add_argument("--output", type=Path, default=Path("work/finalized-v9-answer-audit.json"))
+    parser.add_argument(
+        "--summary-only", action="store_true", help="Read the saved audit without running the model"
+    )
+    args = parser.parse_args()
+    data = args.dataset.read_text(encoding="utf-8")
+    dataset = DevelopmentSet.model_validate_json(data)
+    settings = Settings(generation_provider="ollama", generation_timeout_seconds=120)
+    metadata = {
+        "dataset": dataset.version,
+        "dataset_sha256": hashlib.sha256(data.encode()).hexdigest(),
+        "corpus_id": dataset.corpus_id,
+        "model": settings.ollama_model,
+        "context_tokens": settings.ollama_context_tokens,
+        "answer_tokens": settings.answer_max_output_tokens,
+        "context_chars": settings.answer_context_max_chars,
+        "thinking": settings.ollama_thinking,
+        "arms": ARMS,
+    }
+    rows = {}
+    if args.output.exists():
+        saved = json.loads(args.output.read_text(encoding="utf-8"))
+        if saved["metadata"] != metadata:
+            parser.error("Output already contains results for a different configuration")
+        rows = saved["cases"]
+    if args.summary_only:
+        if not rows:
+            parser.error("No answer audit found")
+        print(json_text(summarize(rows, len(dataset.cases))), end="")
+        return
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    temp = args.output.with_suffix(".tmp")
+    with TestClient(create_app(settings)) as client:
+        for i, case in enumerate(dataset.cases):
+            row = rows.setdefault(
+                case.id, {"category": case.category, "expected": case.expected_status}
+            )
+            order = list(ARMS) if i % 2 == 0 else list(reversed(ARMS))
+            for arm in order:
+                if arm in row:
+                    continue
+                row[arm] = run_case(client, case, arm)
+                temp.write_text(json_text({"metadata": metadata, "cases": rows}), encoding="utf-8")
+                temp.replace(args.output)
+                answer = row[arm].get("answer", {})
+                status = answer.get("status", row[arm]["http_status"])
+                print(f"{case.id} {arm} {status} {row[arm]['seconds']}s", flush=True)
+
+
+if __name__ == "__main__":
+    main()

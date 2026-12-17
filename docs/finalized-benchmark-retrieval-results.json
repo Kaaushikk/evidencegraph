@@ -1,0 +1,428 @@
+{
+  "benchmark": "benchmark-held-out-v9",
+  "dataset_sha256": "58a1b2e2cbd1080c585ddc63daa53089817d8dcc45d2704f1d4f550bab0ec53a",
+  "index": {
+    "bm25": {
+      "average_length": 92.88122503328894,
+      "b": 0.75,
+      "document_count": 3755,
+      "k1": 1.2,
+      "lexicon_sha256": "9ef12e63366d1a7b218ba1411ac6ab3be96447a34ef962712060bb6150af1780",
+      "tokenizer": "nfkc-casefold-alnum-stopwords-v1",
+      "version": "bm25-v1",
+      "vocabulary_size": 18616
+    },
+    "collection": "eg_hybrid_d6c522bc6d3d08312f5209922b2fcc9ad829076b82730d7bbbf5136b5c0039d9",
+    "corpus_id": "10f64ccac63037d47b182f54a174aa378847d1a44b5543380ce692eda5d86b18",
+    "encoder": {
+      "device": "cpu",
+      "dimension": 384,
+      "max_tokens": 256,
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "normalize_embeddings": true,
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "sentence_transformers": "5.7.0",
+      "torch": "2.15.0",
+      "transformers": "5.25.1"
+    },
+    "index_id": "d6c522bc6d3d08312f5209922b2fcc9ad829076b82730d7bbbf5136b5c0039d9",
+    "max_window_tokens": 256,
+    "passage_count": 2309,
+    "split_passage_count": 1328,
+    "window_count": 3755,
+    "windowing": {
+      "overlap_words": 20,
+      "version": "token-windows-v1"
+    }
+  },
+  "runs": {
+    "5": {
+      "dense": {
+        "category": {
+          "conflicting_evidence": {
+            "answerable": 20,
+            "cases": 20,
+            "fully_covered": 0,
+            "groups_covered": 1,
+            "groups_total": 40
+          },
+          "multi_document": {
+            "answerable": 24,
+            "cases": 24,
+            "fully_covered": 0,
+            "groups_covered": 5,
+            "groups_total": 48
+          },
+          "single_document": {
+            "answerable": 30,
+            "cases": 30,
+            "fully_covered": 4,
+            "groups_covered": 4,
+            "groups_total": 30
+          },
+          "unanswerable": {
+            "answerable": 0,
+            "cases": 6,
+            "fully_covered": 0,
+            "groups_covered": 0,
+            "groups_total": 0
+          }
+        },
+        "evaluation_exposure": {
+          "iterated_answer_diagnostic": {
+            "answerable": 12,
+            "cases": 12,
+            "fully_covered": 0,
+            "groups_covered": 3,
+            "groups_total": 24
+          },
+          "measured_retrieval": {
+            "answerable": 14,
+            "cases": 20,
+            "fully_covered": 1,
+            "groups_covered": 1,
+            "groups_total": 14
+          },
+          "not_yet_evaluated": {
+            "answerable": 48,
+            "cases": 48,
+            "fully_covered": 3,
+            "groups_covered": 6,
+            "groups_total": 80
+          }
+        },
+        "overall": {
+          "answerable_questions": 74,
+          "evidence_groups_covered": 10,
+          "evidence_groups_total": 118,
+          "fully_covered_questions": 4,
+          "mean_paper_coverage": 0.7635135135135135,
+          "micro_evidence_coverage": 0.0847457627118644,
+          "unanswerable_questions_not_scored": 6
+        }
+      },
+      "hybrid": {
+        "category": {
+          "conflicting_evidence": {
+            "answerable": 20,
+            "cases": 20,
+            "fully_covered": 3,
+            "groups_covered": 11,
+            "groups_total": 40
+          },
+          "multi_document": {
+            "answerable": 24,
+            "cases": 24,
+            "fully_covered": 0,
+            "groups_covered": 4,
+            "groups_total": 48
+          },
+          "single_document": {
+            "answerable": 30,
+            "cases": 30,
+            "fully_covered": 10,
+            "groups_covered": 10,
+            "groups_total": 30
+          },
+          "unanswerable": {
+            "answerable": 0,
+            "cases": 6,
+            "fully_covered": 0,
+            "groups_covered": 0,
+            "groups_total": 0
+          }
+        },
+        "evaluation_exposure": {
+          "iterated_answer_diagnostic": {
+            "answerable": 12,
+            "cases": 12,
+            "fully_covered": 0,
+            "groups_covered": 2,
+            "groups_total": 24
+          },
+          "measured_retrieval": {
+            "answerable": 14,
+            "cases": 20,
+            "fully_covered": 3,
+            "groups_covered": 3,
+            "groups_total": 14
+          },
+          "not_yet_evaluated": {
+            "answerable": 48,
+            "cases": 48,
+            "fully_covered": 10,
+            "groups_covered": 20,
+            "groups_total": 80
+          }
+        },
+        "overall": {
+          "answerable_questions": 74,
+          "evidence_groups_covered": 25,
+          "evidence_groups_total": 118,
+          "fully_covered_questions": 13,
+          "mean_paper_coverage": 0.8040540540540541,
+          "micro_evidence_coverage": 0.211864406779661,
+          "unanswerable_questions_not_scored": 6
+        }
+      },
+      "keyword": {
+        "category": {
+          "conflicting_evidence": {
+            "answerable": 20,
+            "cases": 20,
+            "fully_covered": 2,
+            "groups_covered": 11,
+            "groups_total": 40
+          },
+          "multi_document": {
+            "answerable": 24,
+            "cases": 24,
+            "fully_covered": 1,
+            "groups_covered": 8,
+            "groups_total": 48
+          },
+          "single_document": {
+            "answerable": 30,
+            "cases": 30,
+            "fully_covered": 19,
+            "groups_covered": 19,
+            "groups_total": 30
+          },
+          "unanswerable": {
+            "answerable": 0,
+            "cases": 6,
+            "fully_covered": 0,
+            "groups_covered": 0,
+            "groups_total": 0
+          }
+        },
+        "evaluation_exposure": {
+          "iterated_answer_diagnostic": {
+            "answerable": 12,
+            "cases": 12,
+            "fully_covered": 1,
+            "groups_covered": 5,
+            "groups_total": 24
+          },
+          "measured_retrieval": {
+            "answerable": 14,
+            "cases": 20,
+            "fully_covered": 8,
+            "groups_covered": 8,
+            "groups_total": 14
+          },
+          "not_yet_evaluated": {
+            "answerable": 48,
+            "cases": 48,
+            "fully_covered": 13,
+            "groups_covered": 25,
+            "groups_total": 80
+          }
+        },
+        "overall": {
+          "answerable_questions": 74,
+          "evidence_groups_covered": 38,
+          "evidence_groups_total": 118,
+          "fully_covered_questions": 22,
+          "mean_paper_coverage": 0.8716216216216216,
+          "micro_evidence_coverage": 0.3220338983050847,
+          "unanswerable_questions_not_scored": 6
+        }
+      }
+    },
+    "10": {
+      "dense": {
+        "category": {
+          "conflicting_evidence": {
+            "answerable": 20,
+            "cases": 20,
+            "fully_covered": 1,
+            "groups_covered": 5,
+            "groups_total": 40
+          },
+          "multi_document": {
+            "answerable": 24,
+            "cases": 24,
+            "fully_covered": 0,
+            "groups_covered": 6,
+            "groups_total": 48
+          },
+          "single_document": {
+            "answerable": 30,
+            "cases": 30,
+            "fully_covered": 8,
+            "groups_covered": 8,
+            "groups_total": 30
+          },
+          "unanswerable": {
+            "answerable": 0,
+            "cases": 6,
+            "fully_covered": 0,
+            "groups_covered": 0,
+            "groups_total": 0
+          }
+        },
+        "evaluation_exposure": {
+          "iterated_answer_diagnostic": {
+            "answerable": 12,
+            "cases": 12,
+            "fully_covered": 0,
+            "groups_covered": 4,
+            "groups_total": 24
+          },
+          "measured_retrieval": {
+            "answerable": 14,
+            "cases": 20,
+            "fully_covered": 4,
+            "groups_covered": 4,
+            "groups_total": 14
+          },
+          "not_yet_evaluated": {
+            "answerable": 48,
+            "cases": 48,
+            "fully_covered": 5,
+            "groups_covered": 11,
+            "groups_total": 80
+          }
+        },
+        "overall": {
+          "answerable_questions": 74,
+          "evidence_groups_covered": 19,
+          "evidence_groups_total": 118,
+          "fully_covered_questions": 9,
+          "mean_paper_coverage": 0.8581081081081081,
+          "micro_evidence_coverage": 0.16101694915254236,
+          "unanswerable_questions_not_scored": 6
+        }
+      },
+      "hybrid": {
+        "category": {
+          "conflicting_evidence": {
+            "answerable": 20,
+            "cases": 20,
+            "fully_covered": 4,
+            "groups_covered": 13,
+            "groups_total": 40
+          },
+          "multi_document": {
+            "answerable": 24,
+            "cases": 24,
+            "fully_covered": 2,
+            "groups_covered": 7,
+            "groups_total": 48
+          },
+          "single_document": {
+            "answerable": 30,
+            "cases": 30,
+            "fully_covered": 14,
+            "groups_covered": 14,
+            "groups_total": 30
+          },
+          "unanswerable": {
+            "answerable": 0,
+            "cases": 6,
+            "fully_covered": 0,
+            "groups_covered": 0,
+            "groups_total": 0
+          }
+        },
+        "evaluation_exposure": {
+          "iterated_answer_diagnostic": {
+            "answerable": 12,
+            "cases": 12,
+            "fully_covered": 2,
+            "groups_covered": 5,
+            "groups_total": 24
+          },
+          "measured_retrieval": {
+            "answerable": 14,
+            "cases": 20,
+            "fully_covered": 5,
+            "groups_covered": 5,
+            "groups_total": 14
+          },
+          "not_yet_evaluated": {
+            "answerable": 48,
+            "cases": 48,
+            "fully_covered": 13,
+            "groups_covered": 24,
+            "groups_total": 80
+          }
+        },
+        "overall": {
+          "answerable_questions": 74,
+          "evidence_groups_covered": 34,
+          "evidence_groups_total": 118,
+          "fully_covered_questions": 20,
+          "mean_paper_coverage": 0.918918918918919,
+          "micro_evidence_coverage": 0.288135593220339,
+          "unanswerable_questions_not_scored": 6
+        }
+      },
+      "keyword": {
+        "category": {
+          "conflicting_evidence": {
+            "answerable": 20,
+            "cases": 20,
+            "fully_covered": 5,
+            "groups_covered": 17,
+            "groups_total": 40
+          },
+          "multi_document": {
+            "answerable": 24,
+            "cases": 24,
+            "fully_covered": 1,
+            "groups_covered": 15,
+            "groups_total": 48
+          },
+          "single_document": {
+            "answerable": 30,
+            "cases": 30,
+            "fully_covered": 21,
+            "groups_covered": 21,
+            "groups_total": 30
+          },
+          "unanswerable": {
+            "answerable": 0,
+            "cases": 6,
+            "fully_covered": 0,
+            "groups_covered": 0,
+            "groups_total": 0
+          }
+        },
+        "evaluation_exposure": {
+          "iterated_answer_diagnostic": {
+            "answerable": 12,
+            "cases": 12,
+            "fully_covered": 1,
+            "groups_covered": 7,
+            "groups_total": 24
+          },
+          "measured_retrieval": {
+            "answerable": 14,
+            "cases": 20,
+            "fully_covered": 8,
+            "groups_covered": 8,
+            "groups_total": 14
+          },
+          "not_yet_evaluated": {
+            "answerable": 48,
+            "cases": 48,
+            "fully_covered": 18,
+            "groups_covered": 38,
+            "groups_total": 80
+          }
+        },
+        "overall": {
+          "answerable_questions": 74,
+          "evidence_groups_covered": 53,
+          "evidence_groups_total": 118,
+          "fully_covered_questions": 27,
+          "mean_paper_coverage": 0.9054054054054054,
+          "micro_evidence_coverage": 0.4491525423728814,
+          "unanswerable_questions_not_scored": 6
+        }
+      }
+    }
+  }
+}
