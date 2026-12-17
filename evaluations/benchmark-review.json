@@ -1,7 +1,67 @@
 {
-  "accepted_count": 20,
+  "accepted_count": 35,
   "case_count": 80,
   "cases": {
+    "eval-019": {
+      "note": "Supported against the pinned evidence.",
+      "verdict": "supported"
+    },
+    "eval-020": {
+      "note": "Supported against the pinned evidence.",
+      "verdict": "supported"
+    },
+    "eval-021": {
+      "note": "Supported against the pinned evidence.",
+      "verdict": "supported"
+    },
+    "eval-022": {
+      "note": "Supported against the pinned evidence.",
+      "verdict": "supported"
+    },
+    "eval-023": {
+      "note": "Supported against the pinned evidence.",
+      "verdict": "supported"
+    },
+    "eval-024": {
+      "note": "Supported against the pinned evidence.",
+      "verdict": "supported"
+    },
+    "eval-025": {
+      "note": "Supported against the pinned evidence.",
+      "verdict": "supported"
+    },
+    "eval-026": {
+      "note": "Supported against the pinned evidence.",
+      "verdict": "supported"
+    },
+    "eval-027": {
+      "note": "Supported against the pinned evidence.",
+      "verdict": "supported"
+    },
+    "eval-028": {
+      "note": "Supported against the pinned evidence.",
+      "verdict": "supported"
+    },
+    "eval-029": {
+      "note": "Supported against the pinned evidence.",
+      "verdict": "supported"
+    },
+    "eval-030": {
+      "note": "Supported against the pinned evidence.",
+      "verdict": "supported"
+    },
+    "eval-031": {
+      "note": "Supported against the pinned evidence.",
+      "verdict": "supported"
+    },
+    "eval-032": {
+      "note": "Supported against the pinned evidence.",
+      "verdict": "supported"
+    },
+    "eval-033": {
+      "note": "Name Adaptive-RAG and FLARE explicitly to make the attribution clear.",
+      "verdict": "approved_with_revision"
+    },
     "eval-081": {
       "note": "Clarify Contriever's unsupervised Recall@100 result and use the page-six evidence.",
       "verdict": "approved_with_revision"
@@ -83,12 +143,12 @@
       "verdict": "supported"
     }
   },
-  "dataset": "evaluations/benchmark-held-out-v5.json",
-  "dataset_sha256": "89f393ebf4e30f30b26cebf6bb3284b9f8bbc3f3dc97d649d2d40a6028d7fe74",
+  "dataset": "evaluations/benchmark-held-out-v6.json",
+  "dataset_sha256": "decb7f794d7ffa8ffd0cc9b1533867ec6e9d2afd95240df3a0c210c6acb62565",
   "method": "The reviewer confirmed agreement with the reconciled verdicts after receiving two model reports and the pinned source excerpts.",
-  "pending_count": 60,
+  "pending_count": 45,
   "prior_dataset": "evaluations\\benchmark-held-out-v3.json",
   "prior_sha256": "83b5820b792d8b1652c855714ea16b19c69473258f39ef4eca69d09bace3fe98",
   "reviewer": "user",
-  "scope": "Excerpt-grounded label review of all 20 conflicting-evidence cases."
+  "scope": "Excerpt-grounded label review of all 20 conflicting-evidence cases and the 15 Batch 1 questions."
 }
