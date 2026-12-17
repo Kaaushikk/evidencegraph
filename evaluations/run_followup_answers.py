@@ -9,12 +9,19 @@ from time import sleep
 
 from pydantic import Field
 
-from backend.agents.context import CONTEXT_POLICY, balanced_context
+from backend.agents.context import (
+    CONTEXT_POLICY,
+    PAPER_SCOPE_POLICY,
+    balanced_context,
+    paper_scoped_context,
+)
+from backend.agents.passage_selection import PASSAGE_SELECTION_POLICY, rerank_paper_context
 from backend.answers.models import GenerationFailed, StrictModel
 from backend.answers.provider import create_generator
 from backend.answers.service import PROMPT_VERSION, SYSTEM_PROMPT, build_context, validate_draft
 from backend.config import Settings
 from backend.ingestion.pipeline import json_text
+from backend.retrieval.context import evidence_context
 from backend.retrieval.index import load_snapshot
 from backend.retrieval.service import SearchEngine
 from backend.tools.service import RetrievalTools
@@ -53,19 +60,38 @@ def ranked_context(records):
     return sorted(hits.values(), key=lambda hit: (-scores[hit.window_id], hit.window_id))[:10]
 
 
-def answer_context(case, state, settings, *, balanced=False):
-    hits = balanced_context(state) if balanced else ranked_context(state.tool_history)
-    return build_context(case.question, hits, settings.answer_context_max_chars)
+def answer_context(case, state, settings, *, balanced=False, scoped=None, reranker=None):
+    calls = 0
+    selection = None
+    if scoped is not None:
+        hits, calls = paper_scoped_context(state, *scoped, limit=20 if reranker else 10)
+        if reranker is not None:
+            hits, selection = rerank_paper_context(state, hits, scoped[1], reranker)
+    elif balanced:
+        hits = balanced_context(state)
+    else:
+        hits = ranked_context(state.tool_history)
+    payload, sources = build_context(case.question, hits, settings.answer_context_max_chars)
+    return payload, sources, calls, selection
 
 
-def generate_answer(case, state, settings, generator, *, balanced=False):
-    payload, sources = answer_context(case, state, settings, balanced=balanced)
+def generate_answer(case, state, settings, generator, *, balanced=False, scoped=None, rerank=False):
+    payload, sources, calls, selection = answer_context(
+        case,
+        state,
+        settings,
+        balanced=balanced,
+        scoped=scoped,
+        reranker=generator if rerank else None,
+    )
     if not sources:
         return {
             "status": "insufficient_evidence",
             "claims": [],
             "sources": {},
             "context_coverage": score_case(case, []),
+            "scoped_search_calls": calls,
+            "passage_selection": selection,
             "usage": None,
         }
     draft, usage, model = generator.generate(SYSTEM_PROMPT, payload)
@@ -81,9 +107,13 @@ def generate_answer(case, state, settings, generator, *, balanced=False):
         "status": status,
         "claims": claim_data,
         "sources": {
-            source.source_id: source.text for source in sources if source.source_id in cited
+            source.source_id: evidence_context(source).text
+            for source in sources
+            if source.source_id in cited
         },
-        "context_coverage": score_case(case, sources),
+        "context_coverage": score_case(case, [evidence_context(source) for source in sources]),
+        "scoped_search_calls": calls,
+        "passage_selection": selection,
         "usage": usage.model_dump(),
         "model": model,
     }
@@ -135,6 +165,8 @@ def summarize_audit(audit):
                 "status": answer["status"],
                 "context_evidence_groups": len(answer["context_coverage"]["covered_groups"]),
                 "context_fully_covered": answer["context_coverage"]["all_groups_covered"],
+                "scoped_search_calls": answer.get("scoped_search_calls", 0),
+                "passage_selection": answer.get("passage_selection"),
                 "supported_points": covered,
                 "has_unsupported_claim": unsupported,
                 "complete_with_all_claims_supported": (
@@ -152,6 +184,7 @@ def summarize_audit(audit):
         summary[arm] = {
             "context_evidence_groups": sum(value["context_evidence_groups"] for value in values),
             "contexts_fully_covered": sum(value["context_fully_covered"] for value in values),
+            "scoped_search_calls": sum(value["scoped_search_calls"] for value in values),
             "answers_returned": sum(value["status"] == "answered" for value in values),
             "abstentions": sum(value["status"] == "insufficient_evidence" for value in values),
             "invalid_citations": sum(value["status"] == "invalid_citations" for value in values),
@@ -178,8 +211,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path("work/followup-answer-audit.json"))
     parser.add_argument("--summary", type=Path, help="Export scores without answer or source text")
-    parser.add_argument(
+    selectors = parser.add_mutually_exclusive_group()
+    selectors.add_argument(
         "--balance-followups", action="store_true", help="Reserve context slots per subquestion"
+    )
+    selectors.add_argument(
+        "--scope-followups", action="store_true", help="Search within named papers and pack parents"
+    )
+    selectors.add_argument(
+        "--rerank-followups", action="store_true", help="Select direct evidence within named papers"
     )
     parser.add_argument(
         "--context-only", action="store_true", help="Compare packed contexts without generation"
@@ -200,19 +240,36 @@ def main():
         if engine.report["corpus_id"] != corpus_id:
             parser.error("Search index does not match the benchmark corpus")
         tools = RetrievalTools(lambda: engine, settings)
+        scoped = (engine.search, {p.document_id for p in passages})
         if args.context_only:
-            scores = {"first_round": [], "with_followups": [], "balanced_followups": []}
+            scores = {
+                "first_round": [],
+                "with_followups": [],
+                "balanced_followups": [],
+                "scoped_followups": [],
+            }
             for case in cases:
                 first, routed = retrieve_arms(case, settings, tools)
                 for arm, state in (
                     ("first_round", first),
                     ("with_followups", routed),
                     ("balanced_followups", routed),
+                    ("scoped_followups", routed),
                 ):
-                    _, sources = answer_context(
-                        case, state, settings, balanced=arm == "balanced_followups"
+                    _, sources, _, _ = answer_context(
+                        case,
+                        state,
+                        settings,
+                        balanced=arm == "balanced_followups",
+                        scoped=scoped if arm == "scoped_followups" else None,
                     )
-                    scores[arm].append({"score": score_case(case, sources)})
+                    scores[arm].append(
+                        {
+                            "score": score_case(
+                                case, [evidence_context(source) for source in sources]
+                            )
+                        }
+                    )
             print(json.dumps({arm: summarize(rows) for arm, rows in scores.items()}))
             return
         identity = {
@@ -231,6 +288,10 @@ def main():
         }
         if args.balance_followups:
             identity["followup_context_policy"] = CONTEXT_POLICY
+        if args.scope_followups:
+            identity["followup_context_policy"] = PAPER_SCOPE_POLICY
+        if args.rerank_followups:
+            identity["followup_context_policy"] = PASSAGE_SELECTION_POLICY
         audit = {"identity": identity, "cases": {}}
         if args.output.exists():
             audit = json.loads(args.output.read_text(encoding="utf-8"))
@@ -269,6 +330,11 @@ def main():
                                 settings,
                                 generator,
                                 balanced=args.balance_followups and arm == "with_followups",
+                                scoped=scoped
+                                if (args.scope_followups or args.rerank_followups)
+                                and arm == "with_followups"
+                                else None,
+                                rerank=args.rerank_followups and arm == "with_followups",
                             )
                             save()
                 order = tuple(variants) if i % 2 == 0 else tuple(reversed(variants))

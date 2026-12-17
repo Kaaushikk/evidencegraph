@@ -6,9 +6,10 @@ from collections import defaultdict
 from backend.agents.assessment import QUESTION_WORDS
 from backend.agents.models import ResearchState
 from backend.retrieval.bm25 import tokenize
-from backend.retrieval.models import SearchHit
+from backend.retrieval.models import SearchHit, SearchRequest
 
 CONTEXT_POLICY = "subquestion-balanced-v1"
+PAPER_SCOPE_POLICY = "paper-scoped-parents-v1"
 
 
 def names_paper(question: str, document_id: str) -> bool:
@@ -75,3 +76,64 @@ def balanced_context(state: ResearchState, *, limit: int = 10) -> list[SearchHit
             selected[key] = hit
             used_passages.add(hit.passage_id)
     return list(selected.values())
+
+
+def named_paper(question: str, document_ids: set[str]) -> str | None:
+    matches = {doc for doc in document_ids if names_paper(question, doc)}
+    distinct = [
+        doc
+        for doc in matches
+        if not any(doc != other and f"-{doc}-" in f"-{other}-" for other in matches)
+    ]
+    return distinct[0] if len(distinct) == 1 else None
+
+
+def paper_scoped_context(
+    state: ResearchState, search, document_ids: set[str], *, limit: int = 10
+) -> tuple[list[SearchHit], int]:
+    """Retrieve parent passages for named papers and interleave the ranked candidates."""
+    if state.research_plan is None:
+        raise ValueError("Paper-scoped context requires a research plan")
+    fallback = balanced_context(state, limit=limit)
+    ranked = []
+    calls = 0
+    for question in state.research_plan.subquestions:
+        doc = named_paper(question.question, document_ids)
+        if doc is None:
+            ranked.append(fallback)
+            continue
+        hits: dict[str, SearchHit] = {}
+        scores: dict[str, float] = defaultdict(float)
+        for mode in ("hybrid", "keyword"):
+            result = search(
+                SearchRequest(
+                    query=question.question,
+                    mode=mode,
+                    document_id=doc,
+                    expand_parent=True,
+                    top_k=limit,
+                )
+            )
+            calls += 1
+            if (result.corpus_id, result.index_id) != (state.corpus_id, state.index_id):
+                raise ValueError("Paper-scoped search returned a different corpus or index")
+            for rank, hit in enumerate(result.hits, 1):
+                if hit.document_id != doc:
+                    raise ValueError("Paper-scoped search returned a passage from another paper")
+                hits.setdefault(hit.passage_id, hit)
+                scores[hit.passage_id] += 1 / (60 + rank)
+        ranked.append([hits[key] for key in sorted(hits, key=lambda key: (-scores[key], key))])
+
+    # Duplicate parents can't consume another slot. Round-robin selection gives
+    # each paper a chance to enter the prompt before deeper results are considered.
+    selected: dict[str, SearchHit] = {}
+    for depth in range(max(map(len, ranked), default=0)):
+        for group in ranked:
+            if depth < len(group) and len(selected) < limit:
+                hit = group[depth]
+                selected.setdefault(hit.passage_id, hit)
+    for hit in fallback:
+        if len(selected) >= limit:
+            break
+        selected.setdefault(hit.passage_id, hit)
+    return list(selected.values()), calls

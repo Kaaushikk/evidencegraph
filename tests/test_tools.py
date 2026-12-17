@@ -11,8 +11,9 @@ from qdrant_client import QdrantClient
 from test_retrieval import FakeEncoder, passage
 
 from backend.agents.assessment import assess_evidence
-from backend.agents.context import balanced_context
+from backend.agents.context import balanced_context, named_paper, paper_scoped_context
 from backend.agents.models import ResearchPlan, ResearchRequest, RunLimits
+from backend.agents.passage_selection import PassageChoices, rerank_paper_context
 from backend.agents.service import PlanningService, ResearchRunError
 from backend.config import Settings
 from backend.ingestion.pipeline import json_text, jsonl_text
@@ -356,7 +357,7 @@ def test_assessment_keeps_one_covered_subquestion_from_masking_another_gap(local
 
 
 def test_balanced_answer_context_reserves_a_slot_for_each_named_paper(local_tools):
-    tools, _, _, _, settings = local_tools
+    tools, engine, _, _, settings = local_tools
     _, initial = offline_run(settings)
     plan = ResearchPlan(
         subquestions=[
@@ -392,6 +393,33 @@ def test_balanced_answer_context_reserves_a_slot_for_each_named_paper(local_tool
     chosen = balanced_context(state, limit=2)
     assert [hit.document_id for hit in chosen] == ["example", "dense"]
     assert len({hit.passage_id for hit in chosen}) == 2
+
+    pinned = state.model_copy(
+        update={"corpus_id": engine.report["corpus_id"], "index_id": engine.report["index_id"]}
+    )
+    scoped, calls = paper_scoped_context(pinned, engine.search, {"example", "dense"}, limit=2)
+    assert calls == 4
+    assert [hit.document_id for hit in scoped] == ["example", "dense"]
+    assert all(hit.context_passage is not None for hit in scoped)
+    judge = MagicMock()
+    judge.generate_structured.return_value = (
+        PassageChoices(
+            choices=[
+                {"subquestion_id": "q1", "candidate_ids": [2]},
+                {"subquestion_id": "q2", "candidate_ids": [1]},
+            ]
+        ),
+        None,
+        "fixture",
+    )
+    selected, status = rerank_paper_context(pinned, scoped, {"example", "dense"}, judge)
+    assert status == "invalid_result" and selected == scoped
+
+
+def test_paper_scoping_handles_nested_names_and_ambiguous_questions():
+    catalog = {"rag", "adaptive-rag", "flare"}
+    assert named_paper("When does Adaptive-RAG retrieve?", catalog) == "adaptive-rag"
+    assert named_paper("Compare Adaptive-RAG and FLARE", catalog) is None
 
 
 def test_routed_retrieval_retries_a_gap_and_is_idempotent(local_tools):

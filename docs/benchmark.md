@@ -143,3 +143,38 @@ Balancing improved the follow-up arm in this rerun. The first-round arm still
 produced more complete answers, and eleven balanced prompts still missed at
 least one annotated evidence group. The same model scored the answers without
 arm labels.
+
+Paper-scoped selection searches within the paper named in each subquestion,
+using hybrid and keyword search. It reads full parent passages so a relevant
+sentence near a search-window boundary stays in context. A structured model
+call ranks candidates by their support for each subquestion. The selector
+validates candidate IDs against the corresponding paper's list and interleaves
+the selected passages before filling the remaining slots. Ambiguous paper
+names and failed selection use ranked retrieval candidates.
+
+The paper-scoped arm runs up to two additional searches per named subquestion
+and one extra model call per answer for passage selection. It keeps the same
+ten-passage limit and context budget for answer generation. The setup uses
+paper names from the fixed subquestions and no reference labels for selection.
+
+```powershell
+.\.venv\Scripts\python -m evaluations.run_followup_answers --rerank-followups --output work/followup-answer-reranked-audit.json --summary docs/reranked-followup-answer-results.json
+```
+
+The [paper-scoped rerun](reranked-followup-answer-results.json) used the RTX
+4080 and the same Qwen3.5 9B generation and grading setup. All 12 selection
+calls completed. The scoped arm issued 46 additional searches.
+
+| Measure | First round, same run | Balanced follow-ups, prior run | Paper-scoped follow-ups |
+|---|---:|---:|---:|
+| Annotated evidence groups in the prompt | 6 / 24 | 9 / 24 | 13 / 24 |
+| Prompts with both annotated evidence groups | 2 / 12 | 1 / 12 | 3 / 12 |
+| Supported answer points | 8 / 24 | 10 / 24 | 12 / 24 |
+| Complete answers with all claims judged supported | 4 / 12 | 5 / 12 | 6 / 12 |
+| Drafts rejected by validation | 5 / 12 | 6 / 12 | 6 / 12 |
+
+Paper-scoped selection improved annotated passage coverage and won on supported
+reference points on four questions in the paired run. The first round won two,
+and six tied. First-round answer quality varied between runs despite identical
+evidence-group coverage. These previously inspected cases provide a regression
+comparison. A new set and repeated runs are needed to estimate the gain.
