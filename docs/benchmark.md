@@ -21,6 +21,17 @@ scope comparisons where results from separate experiments can appear to
 conflict. A dedicated set of directly conflicting source claims remains open.
 The evidence groups cover representative passages.
 
+The [JSONL export](../evaluations/benchmark.jsonl) adds pinned PDF identifiers
+and hashes, plus a field for prior evaluation exposure. It marks the 12
+multi-paper questions used repeatedly for answer development as diagnostics.
+Forty other questions have already been measured for retrieval. The newest
+28 questions have no recorded evaluation runs and remain a separate pool for
+future measurement.
+
+```powershell
+.\.venv\Scripts\python -m evaluations.export_benchmark
+```
+
 Validate the labels and recreate their search windows using the cached CPU
 encoder:
 
