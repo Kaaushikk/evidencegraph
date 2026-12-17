@@ -1,0 +1,285 @@
+{
+  "cases": [
+    {
+      "case_id": "eval-033",
+      "first_round": {
+        "complete_with_all_claims_supported": false,
+        "context_evidence_groups": 0,
+        "context_fully_covered": false,
+        "has_unsupported_claim": true,
+        "status": "answered",
+        "supported_points": 1
+      },
+      "reference_points": 2,
+      "with_followups": {
+        "complete_with_all_claims_supported": false,
+        "context_evidence_groups": 1,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "status": "invalid_citations",
+        "supported_points": 0
+      }
+    },
+    {
+      "case_id": "eval-034",
+      "first_round": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 0,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "status": "answered",
+        "supported_points": 2
+      },
+      "reference_points": 2,
+      "with_followups": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 0,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "status": "answered",
+        "supported_points": 2
+      }
+    },
+    {
+      "case_id": "eval-035",
+      "first_round": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 2,
+        "context_fully_covered": true,
+        "has_unsupported_claim": false,
+        "status": "answered",
+        "supported_points": 2
+      },
+      "reference_points": 2,
+      "with_followups": {
+        "complete_with_all_claims_supported": false,
+        "context_evidence_groups": 1,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "status": "invalid_citations",
+        "supported_points": 0
+      }
+    },
+    {
+      "case_id": "eval-036",
+      "first_round": {
+        "complete_with_all_claims_supported": false,
+        "context_evidence_groups": 0,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "status": "insufficient_evidence",
+        "supported_points": 0
+      },
+      "reference_points": 2,
+      "with_followups": {
+        "complete_with_all_claims_supported": false,
+        "context_evidence_groups": 2,
+        "context_fully_covered": true,
+        "has_unsupported_claim": false,
+        "status": "insufficient_evidence",
+        "supported_points": 0
+      }
+    },
+    {
+      "case_id": "eval-037",
+      "first_round": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 0,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "status": "answered",
+        "supported_points": 2
+      },
+      "reference_points": 2,
+      "with_followups": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 0,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "status": "answered",
+        "supported_points": 2
+      }
+    },
+    {
+      "case_id": "eval-038",
+      "first_round": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 2,
+        "context_fully_covered": true,
+        "has_unsupported_claim": false,
+        "status": "answered",
+        "supported_points": 2
+      },
+      "reference_points": 2,
+      "with_followups": {
+        "complete_with_all_claims_supported": false,
+        "context_evidence_groups": 1,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "status": "invalid_citations",
+        "supported_points": 0
+      }
+    },
+    {
+      "case_id": "eval-039",
+      "first_round": {
+        "complete_with_all_claims_supported": false,
+        "context_evidence_groups": 1,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "status": "invalid_citations",
+        "supported_points": 0
+      },
+      "reference_points": 2,
+      "with_followups": {
+        "complete_with_all_claims_supported": false,
+        "context_evidence_groups": 1,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "status": "invalid_citations",
+        "supported_points": 0
+      }
+    },
+    {
+      "case_id": "eval-040",
+      "first_round": {
+        "complete_with_all_claims_supported": false,
+        "context_evidence_groups": 0,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "status": "insufficient_evidence",
+        "supported_points": 0
+      },
+      "reference_points": 2,
+      "with_followups": {
+        "complete_with_all_claims_supported": false,
+        "context_evidence_groups": 0,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "status": "invalid_citations",
+        "supported_points": 0
+      }
+    },
+    {
+      "case_id": "eval-041",
+      "first_round": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 0,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "status": "answered",
+        "supported_points": 2
+      },
+      "reference_points": 2,
+      "with_followups": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 1,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "status": "answered",
+        "supported_points": 2
+      }
+    },
+    {
+      "case_id": "eval-042",
+      "first_round": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 1,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "status": "answered",
+        "supported_points": 2
+      },
+      "reference_points": 2,
+      "with_followups": {
+        "complete_with_all_claims_supported": false,
+        "context_evidence_groups": 1,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "status": "invalid_citations",
+        "supported_points": 0
+      }
+    },
+    {
+      "case_id": "eval-043",
+      "first_round": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 0,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "status": "answered",
+        "supported_points": 2
+      },
+      "reference_points": 2,
+      "with_followups": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 0,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "status": "answered",
+        "supported_points": 2
+      }
+    },
+    {
+      "case_id": "eval-044",
+      "first_round": {
+        "complete_with_all_claims_supported": false,
+        "context_evidence_groups": 0,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "status": "invalid_citations",
+        "supported_points": 0
+      },
+      "reference_points": 2,
+      "with_followups": {
+        "complete_with_all_claims_supported": true,
+        "context_evidence_groups": 1,
+        "context_fully_covered": false,
+        "has_unsupported_claim": false,
+        "status": "answered",
+        "supported_points": 2
+      }
+    }
+  ],
+  "comparison_by_supported_reference_points": {
+    "equal": 7,
+    "first_round_better": 4,
+    "followups_better": 1
+  },
+  "identity": {
+    "configured_model": "qwen3.5:9b-q4_K_M",
+    "context_budget_chars": 18000,
+    "dataset_sha256": "e50f38200af90495ffad7ca30d84d741d317ecc772ccc34eac8ad91ad329e709",
+    "followup_context_policy": "subquestion-balanced-v1",
+    "generation_provider": "ollama",
+    "index_id": "d6c522bc6d3d08312f5209922b2fcc9ad829076b82730d7bbbf5136b5c0039d9",
+    "judge_version": "paired-reference-v2",
+    "max_output_tokens": 2048,
+    "prompt_version": "grounded-baseline-v2"
+  },
+  "question_count": 12,
+  "reference_point_count": 24,
+  "scoring": "Qwen judged supported reference points and claims without arm labels.",
+  "summary": {
+    "first_round": {
+      "abstentions": 2,
+      "answers_returned": 8,
+      "answers_with_unsupported_claims": 1,
+      "complete_with_all_claims_supported": 7,
+      "context_evidence_groups": 6,
+      "contexts_fully_covered": 2,
+      "invalid_citations": 2,
+      "supported_points": 15
+    },
+    "with_followups": {
+      "abstentions": 1,
+      "answers_returned": 5,
+      "answers_with_unsupported_claims": 0,
+      "complete_with_all_claims_supported": 5,
+      "context_evidence_groups": 9,
+      "contexts_fully_covered": 1,
+      "invalid_citations": 6,
+      "supported_points": 10
+    }
+  }
+}

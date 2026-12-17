@@ -5,9 +5,11 @@ import hashlib
 import json
 from collections import defaultdict
 from pathlib import Path
+from time import sleep
 
 from pydantic import Field
 
+from backend.agents.context import CONTEXT_POLICY, balanced_context
 from backend.answers.models import GenerationFailed, StrictModel
 from backend.answers.provider import create_generator
 from backend.answers.service import PROMPT_VERSION, SYSTEM_PROMPT, build_context, validate_draft
@@ -16,7 +18,7 @@ from backend.ingestion.pipeline import json_text
 from backend.retrieval.index import load_snapshot
 from backend.retrieval.service import SearchEngine
 from backend.tools.service import RetrievalTools
-from evaluations.development_support import DevelopmentSet, score_case, validate_labels
+from evaluations.development_support import DevelopmentSet, score_case, summarize, validate_labels
 from evaluations.run_followup_comparison import SUBQUESTIONS, retrieve_arms
 
 JUDGE_PROMPT = """Grade the two answers independently. Their order has no meaning.
@@ -51,10 +53,13 @@ def ranked_context(records):
     return sorted(hits.values(), key=lambda hit: (-scores[hit.window_id], hit.window_id))[:10]
 
 
-def generate_answer(case, state, settings, generator):
-    payload, sources = build_context(
-        case.question, ranked_context(state.tool_history), settings.answer_context_max_chars
-    )
+def answer_context(case, state, settings, *, balanced=False):
+    hits = balanced_context(state) if balanced else ranked_context(state.tool_history)
+    return build_context(case.question, hits, settings.answer_context_max_chars)
+
+
+def generate_answer(case, state, settings, generator, *, balanced=False):
+    payload, sources = answer_context(case, state, settings, balanced=balanced)
     if not sources:
         return {
             "status": "insufficient_evidence",
@@ -173,6 +178,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path("work/followup-answer-audit.json"))
     parser.add_argument("--summary", type=Path, help="Export scores without answer or source text")
+    parser.add_argument(
+        "--balance-followups", action="store_true", help="Reserve context slots per subquestion"
+    )
+    parser.add_argument(
+        "--context-only", action="store_true", help="Compare packed contexts without generation"
+    )
     args = parser.parse_args()
     data = Path("evaluations/benchmark-held-out.json").read_bytes()
     dataset = DevelopmentSet.model_validate_json(data)
@@ -189,6 +200,21 @@ def main():
         if engine.report["corpus_id"] != corpus_id:
             parser.error("Search index does not match the benchmark corpus")
         tools = RetrievalTools(lambda: engine, settings)
+        if args.context_only:
+            scores = {"first_round": [], "with_followups": [], "balanced_followups": []}
+            for case in cases:
+                first, routed = retrieve_arms(case, settings, tools)
+                for arm, state in (
+                    ("first_round", first),
+                    ("with_followups", routed),
+                    ("balanced_followups", routed),
+                ):
+                    _, sources = answer_context(
+                        case, state, settings, balanced=arm == "balanced_followups"
+                    )
+                    scores[arm].append({"score": score_case(case, sources)})
+            print(json.dumps({arm: summarize(rows) for arm, rows in scores.items()}))
+            return
         identity = {
             "dataset_sha256": hashlib.sha256(data).hexdigest(),
             "index_id": engine.report["index_id"],
@@ -203,6 +229,8 @@ def main():
             ),
             "max_output_tokens": settings.answer_max_output_tokens,
         }
+        if args.balance_followups:
+            identity["followup_context_policy"] = CONTEXT_POLICY
         audit = {"identity": identity, "cases": {}}
         if args.output.exists():
             audit = json.loads(args.output.read_text(encoding="utf-8"))
@@ -213,7 +241,15 @@ def main():
         def save():
             temporary = args.output.with_suffix(".tmp")
             temporary.write_text(json_text(audit), encoding="utf-8", newline="\n")
-            temporary.replace(args.output)
+            for attempt in range(5):
+                try:
+                    temporary.replace(args.output)
+                    return
+                except PermissionError:
+                    # Windows can briefly deny replacement while another process reads the file.
+                    if attempt == 4:
+                        raise
+                    sleep(0.2)
 
         try:
             for i, case in enumerate(cases):
@@ -227,7 +263,13 @@ def main():
                     first, routed = retrieve_arms(case, settings, tools)
                     for arm, state in (("first_round", first), ("with_followups", routed)):
                         if arm not in variants:
-                            variants[arm] = generate_answer(case, state, settings, generator)
+                            variants[arm] = generate_answer(
+                                case,
+                                state,
+                                settings,
+                                generator,
+                                balanced=args.balance_followups and arm == "with_followups",
+                            )
                             save()
                 order = tuple(variants) if i % 2 == 0 else tuple(reversed(variants))
                 row["judge"] = grade_pair(case, variants, order, generator)

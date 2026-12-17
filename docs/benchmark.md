@@ -111,3 +111,35 @@ case failed because a generated quote did not match its cited source exactly.
 The experiment compares the current ranking and generation pipeline with and
 without follow-up results. The counts come from one local model and one run
 per arm, with assistant-authored reference points.
+
+The balanced selector reserves an initial result per subquestion before
+adding a second candidate per subquestion and filling the remainder by rank
+fusion. Within a subquestion it prioritizes results from a paper named in the
+question, then prefers windows that cover more search terms. It deduplicates
+by parent passage so overlapping windows do not occupy multiple slots.
+The selector does not read benchmark labels or fetch sources the run did
+not retrieve.
+
+To compare balanced follow-up selection with the original first-round arm,
+keep the same model settings and use a new audit path:
+
+```powershell
+.\.venv\Scripts\python -m evaluations.run_followup_answers --balance-followups --output work/followup-answer-balanced-audit.json --summary docs/balanced-followup-answer-results.json
+```
+
+The [balanced rerun](balanced-followup-answer-results.json) used the same
+12 questions, answer prompt, model, and context budget. The first-round arm
+was generated again because model outputs can vary between runs.
+
+| Measure | First round, rerun | Original follow-ups | Balanced follow-ups |
+|---|---:|---:|---:|
+| Annotated evidence groups in the final prompt | 6 / 24 | 7 / 24 | 9 / 24 |
+| Prompts with both annotated evidence groups | 2 / 12 | 0 / 12 | 1 / 12 |
+| Supported reference points | 15 / 24 | 3 / 24 | 10 / 24 |
+| Complete answers with all claims judged supported | 7 / 12 | 1 / 12 | 5 / 12 |
+| Drafts rejected by validation | 2 / 12 | 9 / 12 | 6 / 12 |
+
+Balancing improved the follow-up arm in this rerun. The first-round arm still
+produced more complete answers, and eleven balanced prompts still missed at
+least one annotated evidence group. The same model scored the answers without
+arm labels.

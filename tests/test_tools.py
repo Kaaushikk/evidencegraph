@@ -11,6 +11,7 @@ from qdrant_client import QdrantClient
 from test_retrieval import FakeEncoder, passage
 
 from backend.agents.assessment import assess_evidence
+from backend.agents.context import balanced_context
 from backend.agents.models import ResearchPlan, ResearchRequest, RunLimits
 from backend.agents.service import PlanningService, ResearchRunError
 from backend.config import Settings
@@ -352,6 +353,45 @@ def test_assessment_keeps_one_covered_subquestion_from_masking_another_gap(local
     assert [row.status for row in assessment.coverage] == ["candidate_found", "not_searched"]
     assert assessment.gaps == ["Dense retrieval"]
     assert assessment.sufficient is False
+
+
+def test_balanced_answer_context_reserves_a_slot_for_each_named_paper(local_tools):
+    tools, _, _, _, settings = local_tools
+    _, initial = offline_run(settings)
+    plan = ResearchPlan(
+        subquestions=[
+            {
+                "id": "q1",
+                "question": "Example feedback",
+                "queries": ["feedback"],
+                "mode": "keyword",
+            },
+            {
+                "id": "q2",
+                "question": "Dense retrieval",
+                "queries": ["retrieval"],
+                "mode": "keyword",
+            },
+        ],
+        coverage_targets=["Feedback and retrieval"],
+        limitations=[],
+    )
+    first = tools.execute(
+        KeywordSearchCall(tool="keyword_search", arguments=SearchArguments(query="feedback"))
+    )
+    second = tools.execute(
+        KeywordSearchCall(tool="keyword_search", arguments=SearchArguments(query="retrieval"))
+    )
+    first.subquestion_id = "q1"
+    second.subquestion_id = "q2"
+    # The second search ranks an overlapping hit first, ahead of its own paper.
+    second.search_result.hits.insert(0, first.search_result.hits[0])
+    state = initial.model_copy(
+        update={"research_plan": plan, "tool_history": [first, second], "tool_calls": 2}
+    )
+    chosen = balanced_context(state, limit=2)
+    assert [hit.document_id for hit in chosen] == ["example", "dense"]
+    assert len({hit.passage_id for hit in chosen}) == 2
 
 
 def test_routed_retrieval_retries_a_gap_and_is_idempotent(local_tools):
