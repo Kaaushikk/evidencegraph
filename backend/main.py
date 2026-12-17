@@ -1,14 +1,18 @@
 """Application health and dense, keyword, and hybrid search."""
 
+import asyncio
 import logging
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
-from threading import Lock
-from uuid import UUID
+from threading import BoundedSemaphore, Lock
+from time import monotonic
+from uuid import UUID, uuid4
 
 from fastapi import FastAPI, HTTPException, Response
 
 from backend.agents.models import ResearchRequest, ResearchState
 from backend.agents.service import PlanningService, ResearchRunError
+from backend.agents.workflow import ResearchResult, run_research
 from backend.answers.models import (
     AnswerResponse,
     AskRequest,
@@ -29,14 +33,19 @@ logger = logging.getLogger(__name__)
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings if settings is not None else Settings()
     engine_lock = Lock()
+    research_slots = BoundedSemaphore(2)
 
     @asynccontextmanager
     async def lifespan(app):
-        yield
-        if app.state.answer_service is not None:
-            app.state.answer_service.close()
-        if app.state.search_engine is not None:
-            app.state.search_engine.close()
+        app.state.research_executor = ThreadPoolExecutor(max_workers=2)
+        try:
+            yield
+        finally:
+            await asyncio.to_thread(app.state.research_executor.shutdown, wait=True)
+            if app.state.answer_service is not None:
+                app.state.answer_service.close()
+            if app.state.search_engine is not None:
+                app.state.search_engine.close()
 
     app = FastAPI(
         title="EvidenceGraph",
@@ -69,6 +78,37 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return app.state.search_engine
 
     app.state.retrieval_tools = RetrievalTools(get_search_engine, settings)
+
+    @app.post("/research/answer", response_model=ResearchResult, tags=["research"])
+    async def research_answer(request: ResearchRequest, response: Response) -> ResearchResult:
+        if not research_slots.acquire(blocking=False):
+            raise HTTPException(429, "Research workers are busy")
+        run_id = uuid4()
+        deadline = monotonic() + request.limits.max_wall_seconds
+        try:
+            worker = app.state.research_executor.submit(
+                run_research,
+                request,
+                run_id,
+                deadline,
+                app.state.planning_service,
+                app.state.retrieval_tools,
+            )
+        except RuntimeError:
+            research_slots.release()
+            raise HTTPException(503, "Research worker is unavailable") from None
+        worker.add_done_callback(lambda _: research_slots.release())
+        try:
+            result = await asyncio.wait_for(
+                asyncio.wrap_future(worker), timeout=max(0, deadline - monotonic())
+            )
+        except TimeoutError:
+            raise HTTPException(
+                504, {"message": "Research time limit reached", "run_id": str(run_id)}
+            ) from None
+        if result.state.status == "blocked":
+            response.status_code = result.state.error_status_code or 502
+        return result
 
     @app.post("/research/runs/{run_id}/retrieve", response_model=ResearchState, tags=["research"])
     def retrieve_research_evidence(run_id: UUID) -> ResearchState:

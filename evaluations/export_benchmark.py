@@ -18,13 +18,15 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("evaluations/benchmark.jsonl"))
     args = parser.parse_args()
     development = load("evaluations/development-expanded-v2.json")
-    comparison = load("evaluations/benchmark-held-out-v2.json")
+    comparison = load("evaluations/benchmark-held-out-v3.json")
+    previous_revision = load("evaluations/benchmark-held-out-v2.json")
     original = load("evaluations/benchmark-held-out.json")
     corpus_id, passages = load_snapshot(Settings().corpus_dir)
     validate_labels(development, corpus_id, passages)
     validate_labels(comparison, corpus_id, passages)
-    if comparison.cases[: len(original.cases)] != original.cases:
-        parser.error("Expanded comparison set changed an original benchmark case")
+    prior_by_id = {case.id: case for case in previous_revision.cases}
+    if any(prior_by_id[case.id] != case for case in comparison.cases if case.id in prior_by_id):
+        parser.error("Expanded comparison set changed a retained benchmark case")
     combined = development.cases + comparison.cases
     if (
         (len(development.cases), len(comparison.cases)) != (20, 80)

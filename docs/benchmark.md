@@ -1,9 +1,10 @@
 # Research question benchmark
 
 The benchmark contains 20 [development questions](../evaluations/development-expanded-v2.json)
-for tuning and 80 [held-out questions](../evaluations/benchmark-held-out-v2.json)
-for comparison. The expanded set has 48 single-paper questions, 24 multi-paper
-questions, and eight expected abstentions. Its 16 source papers are separate
+for tuning and 80 [comparison questions](../evaluations/benchmark-held-out-v3.json).
+Across both splits the benchmark has 40 single-paper questions, 30 multi-paper
+questions, 20 conflicting-evidence questions, and 10 expected abstentions.
+The comparison set's 16 source papers are separate
 from the development annotations and the claim-check diagnostic. The original
 [52-question set](../evaluations/benchmark-held-out.json) remains the input to
 the recorded comparisons below.
@@ -15,18 +16,16 @@ unavailable measurements, and unsupported generalizations. Some questions reuse
 evidence across a single-paper question and a comparison. Use paper families
 when interpreting the results.
 
-The benchmark has 100 questions across the two splits. New labels are
-assistant-authored and have no independent human review. The expansion includes
-scope comparisons where results from separate experiments can appear to
-conflict. A dedicated set of directly conflicting source claims remains open.
-The evidence groups cover representative passages.
+The conflicting-evidence questions require two pinned source spans and an
+explanation of how the findings fit together. The set covers competing results,
+differences in experimental scope, and apparently incompatible claims. The
+labels are assistant-authored and have no independent human review.
 
 The [JSONL export](../evaluations/benchmark.jsonl) adds pinned PDF identifiers
 and hashes, plus a field for prior evaluation exposure. It marks the 12
 multi-paper questions used repeatedly for answer development as diagnostics.
-Forty other questions have already been measured for retrieval. The newest
-28 questions have no recorded evaluation runs and remain a separate pool for
-future measurement.
+Twenty other retained questions have already been measured for retrieval.
+The 48 questions marked `not_yet_evaluated` have no recorded evaluation runs.
 
 ```powershell
 .\.venv\Scripts\python -m evaluations.export_benchmark
@@ -36,7 +35,7 @@ Validate the labels and recreate their search windows using the cached CPU
 encoder:
 
 ```powershell
-.\.venv\Scripts\python -m evaluations.run_development --dataset evaluations/benchmark-held-out-v2.json --validate-only
+.\.venv\Scripts\python -m evaluations.run_development --dataset evaluations/benchmark-held-out-v3.json --validate-only
 ```
 
 For the retrieval comparison, use the pinned index and the same questions for

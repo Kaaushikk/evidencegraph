@@ -25,7 +25,7 @@ class EvidenceGroup(LabelModel):
 
 class DevelopmentCase(LabelModel):
     id: str
-    category: Literal["single_document", "multi_document", "unanswerable"]
+    category: Literal["single_document", "multi_document", "conflicting_evidence", "unanswerable"]
     question: str = Field(min_length=1, max_length=1000)
     expected_status: Literal["answered", "insufficient_evidence"]
     reference_points: list[str] = Field(min_length=1)
@@ -47,6 +47,8 @@ class DevelopmentCase(LabelModel):
             }
             if len(documents) < 2:
                 raise ValueError("Multi-document cases require at least two documents")
+        if self.category == "conflicting_evidence" and len(self.evidence_groups) < 2:
+            raise ValueError("Evidence reconciliation requires two or more evidence groups")
         return self
 
 

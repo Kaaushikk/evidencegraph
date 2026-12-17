@@ -149,7 +149,9 @@ class PlanningService:
             history.append(ResearchState.model_validate(values))
             return record.model_copy(deep=True)
 
-    def retrieve(self, run_id: UUID, tools: RetrievalTools) -> ResearchState:
+    def retrieve(
+        self, run_id: UUID, tools: RetrievalTools, *, deadline: float | None = None
+    ) -> ResearchState:
         # Hold the existing run-store lock across routing and tool updates so
         # concurrent requests cannot repeat a round or spend the same budget.
         with self._lock:
@@ -163,7 +165,8 @@ class PlanningService:
                 return initial.model_copy(deep=True)
 
             start = monotonic()
-            deadline = start + initial.remaining_budget.wall_seconds
+            local_deadline = start + initial.remaining_budget.wall_seconds
+            deadline = min(local_deadline, deadline) if deadline is not None else local_deadline
 
             def reason(state: ResearchState):
                 if monotonic() >= deadline:
@@ -208,7 +211,7 @@ class PlanningService:
                 stop_code = reason(state)
                 spent = max(state.elapsed_seconds - initial.elapsed_seconds, monotonic() - start)
                 remaining = state.remaining_budget.model_copy(
-                    update={"wall_seconds": max(0, initial.remaining_budget.wall_seconds - spent)}
+                    update={"wall_seconds": max(0, deadline - start - spent)}
                 )
                 event = TraceEvent(node="retrieve", outcome="stopped", detail=stop_code)
                 final = state.model_copy(
@@ -232,10 +235,19 @@ class PlanningService:
             graph.compile().invoke(initial.model_dump())
             return history[-1].model_copy(deep=True)
 
-    def plan(self, request: ResearchRequest) -> ResearchState:
+    def finish(self, state: ResearchState) -> None:
+        with self._lock:
+            history = self._runs.get(str(state.run_id))
+            if history:
+                history.append(state.model_copy(deep=True))
+
+    def plan(
+        self, request: ResearchRequest, *, run_id: UUID | None = None, deadline: float | None = None
+    ) -> ResearchState:
         limits = request.limits
         initial = ResearchState(
             **request.model_dump(),
+            **({"run_id": run_id} if run_id is not None else {}),
             remaining_budget=RemainingBudget(
                 tool_calls=limits.max_tool_calls,
                 search_calls=limits.max_search_calls,
@@ -246,6 +258,8 @@ class PlanningService:
             ),
         )
         start = monotonic()
+        local_deadline = start + limits.max_wall_seconds
+        deadline = min(local_deadline, deadline) if deadline is not None else local_deadline
 
         def initialize(state: ResearchState):
             return {
@@ -273,7 +287,7 @@ class PlanningService:
                         ],
                     )
                 else:
-                    remaining_time = limits.max_wall_seconds - (monotonic() - start)
+                    remaining_time = deadline - monotonic()
                     if remaining_time <= 0:
                         raise GenerationFailed("Planning wall-time budget exhausted", 504)
                     reserved_tokens = min(
@@ -317,7 +331,7 @@ class PlanningService:
                 ):
                     raise GenerationFailed("Plan exceeds the available search-call budget", 422)
                 elapsed = monotonic() - start
-                if elapsed > limits.max_wall_seconds:
+                if start + elapsed >= deadline:
                     raise GenerationFailed("Planning wall-time budget exhausted", 504)
                 output.update(
                     status="planned",
@@ -354,7 +368,7 @@ class PlanningService:
                 retrieval_rounds=limits.max_retrieval_rounds,
                 model_calls=limits.max_model_calls - output["model_calls"],
                 output_tokens=max(0, limits.max_output_tokens - charged_tokens),
-                wall_seconds=max(0, limits.max_wall_seconds - elapsed),
+                wall_seconds=max(0, deadline - start - elapsed),
             )
             output["trace"] = [*state.trace, event]
             return ResearchState.model_validate(output).model_dump()

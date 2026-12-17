@@ -103,7 +103,7 @@ class EvidenceAssessment(StrictModel):
 
 
 class TraceEvent(StrictModel):
-    node: Literal["initialize", "plan", "tool", "retrieve"]
+    node: Literal["initialize", "plan", "tool", "retrieve", "synthesize"]
     outcome: Literal["ready", "planned", "blocked", "ok", "error", "retry", "stopped"]
     detail: str
     call_id: UUID | None = None
@@ -116,7 +116,9 @@ RetrievalStop = Literal[
 
 class ResearchState(ResearchRequest):
     run_id: UUID = Field(default_factory=uuid4)
-    status: Literal["created", "ready", "planned", "researching", "blocked"] = "created"
+    status: Literal["created", "ready", "planned", "researching", "blocked", "completed"] = (
+        "created"
+    )
     research_plan: ResearchPlan | None = None
     search_history: list[SearchRecord] = Field(default_factory=list)
     tool_history: list[ToolRecord] = Field(default_factory=list, max_length=16)

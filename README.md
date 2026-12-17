@@ -299,6 +299,9 @@ that passes the attribution guard. It keeps only claims judged supported and rep
 the original claim indices, cited source IDs and verdicts in `evidence_support`.
 See [claim support checks](docs/claim-support.md) for usage and limitations.
 
+`POST /research/answer` connects adaptive retrieval to exact citations and
+claim checking. See the [research answer API](docs/research-api.md).
+
 ## Research retrieval tools
 
 An existing planned run can execute `semantic_search`, `keyword_search`, `hybrid_search`

@@ -1,0 +1,104 @@
+{
+  "answer_status": "answered",
+  "checks": {
+    "has_checked_answer_or_explicit_gap": true,
+    "records_answer_outcome": true,
+    "records_retrieval_stop": true,
+    "trace_has_plan": true,
+    "trace_has_retry": true,
+    "trace_has_tool": true
+  },
+  "cited_papers": [
+    "ircot",
+    "reflexion"
+  ],
+  "claims_retained": 5,
+  "corpus_id": "10f64ccac63037d47b182f54a174aa378847d1a44b5543380ce692eda5d86b18",
+  "index_id": "d6c522bc6d3d08312f5209922b2fcc9ad829076b82730d7bbbf5136b5c0039d9",
+  "model": "ollama/qwen3.5:9b-q4_K_M",
+  "model_calls": 3,
+  "passed": true,
+  "retrieval_rounds": 3,
+  "retrieval_stop_reason": "round_limit",
+  "search_calls": 6,
+  "trace": [
+    {
+      "call_id": null,
+      "detail": "State validated",
+      "node": "initialize",
+      "outcome": "ready"
+    },
+    {
+      "call_id": null,
+      "detail": "Search plan validated",
+      "node": "plan",
+      "outcome": "planned"
+    },
+    {
+      "call_id": null,
+      "detail": "Round 1: search uncovered subquestions",
+      "node": "retrieve",
+      "outcome": "ready"
+    },
+    {
+      "call_id": "c6a178c7-39d8-4bd9-b622-35b480f13ddd",
+      "detail": "hybrid_search: 5 passages",
+      "node": "tool",
+      "outcome": "ok"
+    },
+    {
+      "call_id": "10c2f192-baab-4ac1-a8dd-0a6515f1f373",
+      "detail": "hybrid_search: 5 passages",
+      "node": "tool",
+      "outcome": "ok"
+    },
+    {
+      "call_id": null,
+      "detail": "Round 2: search uncovered subquestions",
+      "node": "retrieve",
+      "outcome": "retry"
+    },
+    {
+      "call_id": "83319285-3973-4dc3-9637-6c242f1d44f1",
+      "detail": "hybrid_search: 5 passages",
+      "node": "tool",
+      "outcome": "ok"
+    },
+    {
+      "call_id": "f588ec04-05b2-48ce-9cb2-1f554b97523f",
+      "detail": "hybrid_search: 5 passages",
+      "node": "tool",
+      "outcome": "ok"
+    },
+    {
+      "call_id": null,
+      "detail": "Round 3: search uncovered subquestions",
+      "node": "retrieve",
+      "outcome": "retry"
+    },
+    {
+      "call_id": "e61e87d8-9360-4371-936d-335ad5f4f0bd",
+      "detail": "keyword_search: 5 passages",
+      "node": "tool",
+      "outcome": "ok"
+    },
+    {
+      "call_id": "7111deb6-5df8-4f38-a7ea-a76c7bea206b",
+      "detail": "keyword_search: 5 passages",
+      "node": "tool",
+      "outcome": "ok"
+    },
+    {
+      "call_id": null,
+      "detail": "round_limit",
+      "node": "retrieve",
+      "outcome": "stopped"
+    },
+    {
+      "call_id": null,
+      "detail": "answered",
+      "node": "synthesize",
+      "outcome": "stopped"
+    }
+  ]
+}
