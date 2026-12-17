@@ -55,6 +55,16 @@ abstentions are excluded from these retrieval metrics.
 | Keyword | 38 / 118 | 53 / 118 | 27 / 74 | 18 / 48 |
 | Hybrid | 25 / 118 | 34 / 118 | 20 / 74 | 13 / 48 |
 
+Evidence-group Recall@5 and Recall@10 divide the covered groups in the
+table by all 118 pinned groups. Mean reciprocal rank uses the first result
+covering any pinned group and assigns zero if none qualifies.
+
+| Mode | MRR@5 | MRR@10 |
+|---|---:|---:|
+| Dense | 0.061 | 0.076 |
+| Keyword | 0.288 | 0.309 |
+| Hybrid | 0.148 | 0.153 |
+
 Keyword search covered the most pinned evidence overall. At ten hits, hybrid
 fully covered 2 of 24 multi-paper questions, compared with 1 for keyword and 0
 for dense. The retrieval results measure evidence coverage and leave answer

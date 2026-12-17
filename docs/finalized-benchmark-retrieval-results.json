@@ -97,6 +97,7 @@
           "evidence_groups_total": 118,
           "fully_covered_questions": 4,
           "mean_paper_coverage": 0.7635135135135135,
+          "mean_reciprocal_rank": 0.06126126126126126,
           "micro_evidence_coverage": 0.0847457627118644,
           "unanswerable_questions_not_scored": 6
         }
@@ -161,6 +162,7 @@
           "evidence_groups_total": 118,
           "fully_covered_questions": 13,
           "mean_paper_coverage": 0.8040540540540541,
+          "mean_reciprocal_rank": 0.14774774774774774,
           "micro_evidence_coverage": 0.211864406779661,
           "unanswerable_questions_not_scored": 6
         }
@@ -225,6 +227,7 @@
           "evidence_groups_total": 118,
           "fully_covered_questions": 22,
           "mean_paper_coverage": 0.8716216216216216,
+          "mean_reciprocal_rank": 0.28783783783783784,
           "micro_evidence_coverage": 0.3220338983050847,
           "unanswerable_questions_not_scored": 6
         }
@@ -291,6 +294,7 @@
           "evidence_groups_total": 118,
           "fully_covered_questions": 9,
           "mean_paper_coverage": 0.8581081081081081,
+          "mean_reciprocal_rank": 0.07623337623337623,
           "micro_evidence_coverage": 0.16101694915254236,
           "unanswerable_questions_not_scored": 6
         }
@@ -355,6 +359,7 @@
           "evidence_groups_total": 118,
           "fully_covered_questions": 20,
           "mean_paper_coverage": 0.918918918918919,
+          "mean_reciprocal_rank": 0.15273487773487773,
           "micro_evidence_coverage": 0.288135593220339,
           "unanswerable_questions_not_scored": 6
         }
@@ -419,6 +424,7 @@
           "evidence_groups_total": 118,
           "fully_covered_questions": 27,
           "mean_paper_coverage": 0.9054054054054054,
+          "mean_reciprocal_rank": 0.30938974688974685,
           "micro_evidence_coverage": 0.4491525423728814,
           "unanswerable_questions_not_scored": 6
         }

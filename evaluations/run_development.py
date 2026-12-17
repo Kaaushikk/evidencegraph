@@ -12,7 +12,21 @@ from backend.retrieval.index import load_snapshot
 from backend.retrieval.models import SearchRequest, SearchWindow
 from backend.retrieval.service import SearchEngine
 from backend.retrieval.windows import make_windows
-from evaluations.development_support import DevelopmentSet, score_case, summarize, validate_labels
+from evaluations.development_support import (
+    DevelopmentSet,
+    covers_reference,
+    score_case,
+    summarize,
+    validate_labels,
+)
+
+
+def reciprocal_rank(case, hits):
+    references = [ref for group in case.evidence_groups for ref in group.alternatives]
+    for rank, hit in enumerate(hits, 1):
+        if any(covers_reference(hit, reference) for reference in references):
+            return 1 / rank
+    return 0.0
 
 
 def main():
@@ -96,6 +110,7 @@ def main():
                         "case_id": case.id,
                         "category": case.category,
                         "score": score_case(case, response.hits),
+                        "reciprocal_rank": reciprocal_rank(case, response.hits),
                         "diagnostic_latency_seconds": round(time.perf_counter() - start, 4),
                         "hits": [
                             {
@@ -114,6 +129,8 @@ def main():
                 )
             modes[mode] = {"summary": summarize(rows), "cases": rows}
             summary = modes[mode]["summary"]
+            eligible = [row["reciprocal_rank"] for row in rows if row["score"]["retrieval_scored"]]
+            summary["mean_reciprocal_rank"] = sum(eligible) / len(eligible)
             print(
                 mode,
                 "evidence groups",
