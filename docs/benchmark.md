@@ -75,7 +75,14 @@ resumes from completed arms.
 
 ```powershell
 .\.venv\Scripts\python -m evaluations.run_finalized_answers
+.\.venv\Scripts\python -m evaluations.run_finalized_answers --summary-only
+.\.venv\Scripts\python -m evaluations.grade_finalized_answers
 ```
+
+The grader reviews each answer against the reference points and its quoted
+evidence. It sees anonymous answers in alternating order. The same local
+model generates and grades the answers, so these completeness scores are
+provisional. The summary's abstention and exact citation checks are mechanical.
 
 ## Earlier experiments
 
