@@ -116,6 +116,9 @@ questions, the counts were 11 of 20 and 6 of 20. The comparison measures the
 combined effect of model planning and extra searches. It uses one run per arm
 and includes previously evaluated questions.
 
+The [manual sample review](finalized-answer-manual-review.md) records seven
+paired cases and the user-approved verdicts on four disputed claims.
+
 ## Earlier experiments
 
 For these comparisons, use the pinned index and the same questions for each
