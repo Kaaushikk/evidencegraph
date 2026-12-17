@@ -1,6 +1,7 @@
 """Export the benchmark as JSONL with source provenance and prior evaluation exposure."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -18,15 +19,34 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("evaluations/benchmark.jsonl"))
     args = parser.parse_args()
     development = load("evaluations/development-expanded-v2.json")
-    comparison = load("evaluations/benchmark-held-out-v3.json")
-    previous_revision = load("evaluations/benchmark-held-out-v2.json")
+    comparison_path = Path("evaluations/benchmark-held-out-v4.json")
+    comparison = load(str(comparison_path))
+    previous_revision = load("evaluations/benchmark-held-out-v3.json")
     original = load("evaluations/benchmark-held-out.json")
+    review = json.loads(Path("evaluations/benchmark-review.json").read_text(encoding="utf-8"))
+    reviewed_cases = review["cases"]
+    if (
+        hashlib.sha256(comparison_path.read_text(encoding="utf-8").encode()).hexdigest()
+        != (review["dataset_sha256"])
+    ):
+        parser.error("Review record does not match the comparison dataset")
     corpus_id, passages = load_snapshot(Settings().corpus_dir)
     validate_labels(development, corpus_id, passages)
     validate_labels(comparison, corpus_id, passages)
     prior_by_id = {case.id: case for case in previous_revision.cases}
-    if any(prior_by_id[case.id] != case for case in comparison.cases if case.id in prior_by_id):
-        parser.error("Expanded comparison set changed a retained benchmark case")
+    cases_by_id = {case.id: case for case in comparison.cases}
+    changed = {case_id for case_id, case in cases_by_id.items() if prior_by_id.get(case_id) != case}
+    if (
+        cases_by_id.keys() != prior_by_id.keys()
+        or not reviewed_cases.keys() <= cases_by_id.keys()
+        or changed
+        != {
+            case_id
+            for case_id, row in reviewed_cases.items()
+            if row["verdict"] == "approved_with_revision"
+        }
+    ):
+        parser.error("Comparison changes differ from the approved review revisions")
     combined = development.cases + comparison.cases
     if (
         (len(development.cases), len(comparison.cases)) != (20, 80)
@@ -54,7 +74,11 @@ def main():
                 split=dataset.split,
                 dataset_version=dataset.version,
                 corpus_id=corpus_id,
-                annotation_review=dataset.annotation_review,
+                annotation_review=(
+                    dataset.annotation_review
+                    if dataset.split == "development"
+                    else reviewed_cases.get(case.id, {}).get("verdict", "pending_human_review")
+                ),
                 evaluation_exposure=exposure,
             )
             for group in row["evidence_groups"]:
