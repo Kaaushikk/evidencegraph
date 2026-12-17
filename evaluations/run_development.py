@@ -7,9 +7,11 @@ from pathlib import Path
 
 from backend.config import Settings
 from backend.ingestion.pipeline import json_text
+from backend.retrieval.encoder import SentenceEncoder
 from backend.retrieval.index import load_snapshot
 from backend.retrieval.models import SearchRequest, SearchWindow
 from backend.retrieval.service import SearchEngine
+from backend.retrieval.windows import make_windows
 from evaluations.development_support import DevelopmentSet, score_case, summarize, validate_labels
 
 
@@ -18,12 +20,15 @@ def main():
     parser.add_argument(
         "--dataset", type=Path, default=Path("evaluations/development-expanded-v2.json")
     )
-    parser.add_argument(
-        "--output", type=Path, default=Path("docs/reviewed-development-results.json")
-    )
+    parser.add_argument("--output", type=Path)
     parser.add_argument("--top-k", type=int, choices=range(1, 21), default=5)
     parser.add_argument(
         "--inspect", help="Print annotated source spans for one case without searching"
+    )
+    parser.add_argument(
+        "--validate-only",
+        action="store_true",
+        help="Check evidence spans and rebuild their windows locally",
     )
     args = parser.parse_args()
     data = args.dataset.read_bytes()
@@ -31,6 +36,25 @@ def main():
     settings = Settings()
     corpus_id, passages = load_snapshot(settings.corpus_dir)
     validate_labels(dataset, corpus_id, passages)
+    if args.validate_only:
+        cited = {
+            ref.passage_id
+            for case in dataset.cases
+            for group in case.evidence_groups
+            for ref in group.alternatives
+        }
+        encoder = SentenceEncoder(
+            settings.model_cache_dir, settings.retrieval_dir / "vectors.sqlite3"
+        )
+        windows = [
+            window
+            for passage in passages
+            if passage.passage_id in cited
+            for window in make_windows(passage, encoder)
+        ]
+        validate_labels(dataset, corpus_id, passages, windows)
+        print(f"Validated {len(dataset.cases)} {dataset.split} cases against local search windows")
+        return
     if args.inspect:
         case = next((case for case in dataset.cases if case.id == args.inspect), None)
         if case is None:
@@ -113,8 +137,14 @@ def main():
             "timing_note": "Diagnostic timing includes model warmup and cache reuse",
             "modes": modes,
         }
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json_text(report), encoding="utf-8", newline="\n")
+        default_output = (
+            "docs/reviewed-development-results.json"
+            if dataset.split == "development"
+            else "work/benchmark-retrieval-results.json"
+        )
+        output = args.output or Path(default_output)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json_text(report), encoding="utf-8", newline="\n")
     finally:
         engine.close()
 

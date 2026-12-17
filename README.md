@@ -166,7 +166,7 @@ If Docker cannot connect, open Docker Desktop and wait for its engine to be read
 Planned work includes evaluation of the claim checker, a React interface, and a
 comparison of baseline and adaptive retrieval using the same corpus and model.
 The comparison will measure answer correctness, citation support, abstention,
-latency, tokens, and cost.
+latency, tokens, and cost. See the [benchmark guide](docs/benchmark.md).
 
 ## Layout
 

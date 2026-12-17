@@ -52,7 +52,7 @@ class DevelopmentCase(LabelModel):
 
 class DevelopmentSet(LabelModel):
     version: str
-    split: Literal["development"]
+    split: Literal["development", "held_out"]
     corpus_id: str
     annotation_review: str
     annotation_notes: str

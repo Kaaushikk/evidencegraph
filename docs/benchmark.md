@@ -1,0 +1,29 @@
+# Research question benchmark
+
+The benchmark contains 20 [development questions](../evaluations/development-expanded-v2.json)
+for tuning and 52 [held-out questions](../evaluations/benchmark-held-out.json)
+for comparison. The held-out set has 32 single-paper questions, 12 multi-paper
+questions, and eight expected abstentions. It cites 16 papers outside both
+the development annotations and the claim-check diagnostic.
+
+Each answerable question has reference answer points and one or more evidence
+groups pinned to paper, page, and character offsets. Both source groups are
+needed for a multi-paper answer. The expected abstentions cover missing inputs,
+unavailable measurements, and unsupported generalizations. Some questions reuse
+evidence across a single-paper question and a comparison. Use paper families
+when interpreting the results.
+
+The new labels are assistant-authored and have no independent human review.
+The evidence groups cover representative passages. The set has 72 questions
+across both splits and leaves 28 toward the 100-question target. Genuine
+conflicting-evidence questions remain to be annotated.
+
+Validate the labels and recreate their search windows using the cached CPU
+encoder:
+
+```powershell
+.\.venv\Scripts\python -m evaluations.run_development --dataset evaluations/benchmark-held-out.json --validate-only
+```
+
+For the retrieval comparison, use the pinned index and the same questions for
+each retrieval mode. Keep the held-out results out of tuning decisions.
