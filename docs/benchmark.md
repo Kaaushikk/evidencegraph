@@ -75,3 +75,39 @@ strategy and its extra search budget together.
 ```powershell
 .\.venv\Scripts\python -m evaluations.run_followup_comparison
 ```
+
+The paired answer benchmark uses the same 12 questions and the same initial
+subquestions. It generates one answer from the first round and one from the
+full routed run. Both arms use reciprocal rank fusion over their search results,
+up to ten windows, the same context budget, and the same generation prompt.
+Each answer must pass the existing exact citation checks to count.
+
+The scoring prompt sees the questions, reference points, claims and cited text.
+It receives the answers as A and B with alternating order and no arm labels.
+The same model generates and scores the answers, so the scores are provisional.
+The local audit keeps both drafts and the reasons for each judgment for review.
+
+```powershell
+$env:EG_GENERATION_PROVIDER = 'ollama'
+$env:EG_GENERATION_TIMEOUT_SECONDS = '120'
+$env:EG_ANSWER_MAX_OUTPUT_TOKENS = '2048'
+.\.venv\Scripts\python -m evaluations.run_followup_answers --summary docs/followup-answer-results.json
+```
+
+The [paired result](followup-answer-results.json) used Qwen3.5 9B on an RTX
+4080 Laptop GPU. It compared 12 pairs with 24 reference points per arm.
+
+| Measure | First round | With follow-ups |
+|---|---:|---:|
+| Questions with both annotated evidence groups in the final prompt | 2 / 12 | 0 / 12 |
+| Supported reference points | 14 / 24 | 3 / 24 |
+| Complete answers with all claims judged supported | 7 / 12 | 1 / 12 |
+| Drafts rejected by validation | 2 / 12 | 9 / 12 |
+
+Follow-up retrieval increased the evidence in the untrimmed pool, but ranking
+and the context cap did not preserve that gain at the question level. It also
+led to more rejected drafts in this run. A repeat of the Atlas/REALM follow-up
+case failed because a generated quote did not match its cited source exactly.
+The experiment compares the current ranking and generation pipeline with and
+without follow-up results. The counts come from one local model and one run
+per arm, with assistant-authored reference points.

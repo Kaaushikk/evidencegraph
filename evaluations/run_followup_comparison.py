@@ -67,28 +67,33 @@ def hits_from(records):
     return [hit for record in records if record.search_result for hit in record.search_result.hits]
 
 
+def retrieve_arms(case, settings, tools):
+    subquestions = SUBQUESTIONS[case.id]
+    plan = ResearchPlan(
+        subquestions=[
+            {"id": f"q{i}", "question": text, "queries": [text], "mode": "hybrid"}
+            for i, text in enumerate(subquestions, 1)
+        ],
+        coverage_targets=list(subquestions),
+        limitations=[],
+    )
+    planner = PlanningService(settings, generator_factory=lambda _: FixedPlanner(plan))
+    initial = planner.plan(ResearchRequest(question=case.question))
+    routed = planner.retrieve(initial.run_id, tools)
+    first_round = next(
+        (state for state in planner.snapshots(initial.run_id) if state.retrieval_rounds == 2),
+        routed,
+    )
+    if routed.tool_errors:
+        raise ValueError(f"Retrieval tool failed for {case.id}: {routed.tool_errors}")
+    return first_round, routed
+
+
 def compare(cases, settings, tools, engine):
     rows = []
     for case in cases:
-        subquestions = SUBQUESTIONS[case.id]
-        plan = ResearchPlan(
-            subquestions=[
-                {"id": f"q{i}", "question": text, "queries": [text], "mode": "hybrid"}
-                for i, text in enumerate(subquestions, 1)
-            ],
-            coverage_targets=list(subquestions),
-            limitations=[],
-        )
-        planner = PlanningService(settings, generator_factory=lambda _: FixedPlanner(plan))
-        initial = planner.plan(ResearchRequest(question=case.question))
-        routed = planner.retrieve(initial.run_id, tools)
-        first_round = next(
-            (state for state in planner.snapshots(initial.run_id) if state.retrieval_rounds == 2),
-            routed,
-        )
+        first_round, routed = retrieve_arms(case, settings, tools)
         single = engine.search(SearchRequest(query=case.question, top_k=10, mode="hybrid"))
-        if routed.tool_errors:
-            raise ValueError(f"Retrieval tool failed for {case.id}: {routed.tool_errors}")
         rows.append(
             {
                 "case_id": case.id,
