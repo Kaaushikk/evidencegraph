@@ -19,7 +19,7 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("evaluations/benchmark.jsonl"))
     args = parser.parse_args()
     development = load("evaluations/development-expanded-v2.json")
-    comparison_path = Path("evaluations/benchmark-held-out-v7.json")
+    comparison_path = Path("evaluations/benchmark-held-out-v8.json")
     comparison = load(str(comparison_path))
     previous_revision = load("evaluations/benchmark-held-out-v3.json")
     original = load("evaluations/benchmark-held-out.json")

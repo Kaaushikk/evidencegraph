@@ -1,7 +1,7 @@
 # Research question benchmark
 
 The benchmark contains 20 [development questions](../evaluations/development-expanded-v2.json)
-for tuning and 80 [comparison questions](../evaluations/benchmark-held-out-v7.json).
+for tuning and 80 [comparison questions](../evaluations/benchmark-held-out-v8.json).
 Across both splits the benchmark has 40 single-paper questions, 30 multi-paper
 questions, 20 conflicting-evidence questions, and 10 expected abstentions.
 The comparison set's 16 source papers are separate
@@ -20,8 +20,8 @@ The conflicting-evidence questions require two pinned source spans and an
 explanation of how the findings fit together. The set covers competing results,
 differences in experimental scope, and apparently incompatible claims. The
 labels are assistant-authored. The [review record](../evaluations/benchmark-review.json)
-tracks user review of all 20 conflict cases and 30 other comparison cases,
-including approved evidence and wording corrections. The remaining 30 cases
+tracks user review of all 20 conflict cases and 45 other comparison cases,
+including approved evidence and wording corrections. The remaining 15 cases
 await review.
 
 The [JSONL export](../evaluations/benchmark.jsonl) adds pinned PDF identifiers
@@ -38,7 +38,7 @@ Validate the labels and recreate their search windows using the cached CPU
 encoder:
 
 ```powershell
-.\.venv\Scripts\python -m evaluations.run_development --dataset evaluations/benchmark-held-out-v7.json --validate-only
+.\.venv\Scripts\python -m evaluations.run_development --dataset evaluations/benchmark-held-out-v8.json --validate-only
 ```
 
 For the retrieval comparison, use the pinned index and the same questions for

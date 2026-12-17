@@ -1,5 +1,5 @@
 {
-  "accepted_count": 50,
+  "accepted_count": 65,
   "case_count": 80,
   "cases": {
     "eval-019": {
@@ -122,6 +122,66 @@
       "note": "Abstention is appropriate under the stated scope.",
       "verdict": "supported"
     },
+    "eval-051": {
+      "note": "Abstention is appropriate under the stated scope.",
+      "verdict": "supported"
+    },
+    "eval-052": {
+      "note": "Abstention is appropriate under the stated scope.",
+      "verdict": "supported"
+    },
+    "eval-053": {
+      "note": "Supported against the pinned evidence.",
+      "verdict": "supported"
+    },
+    "eval-054": {
+      "note": "Supported against the pinned evidence.",
+      "verdict": "supported"
+    },
+    "eval-055": {
+      "note": "Supported against the pinned evidence.",
+      "verdict": "supported"
+    },
+    "eval-056": {
+      "note": "Include the Natural Questions experiment in the Atlas excerpt.",
+      "verdict": "approved_with_revision"
+    },
+    "eval-057": {
+      "note": "Supported against the pinned evidence.",
+      "verdict": "supported"
+    },
+    "eval-058": {
+      "note": "Supported against the pinned evidence.",
+      "verdict": "supported"
+    },
+    "eval-059": {
+      "note": "Supported against the pinned evidence.",
+      "verdict": "supported"
+    },
+    "eval-060": {
+      "note": "Supported against the pinned evidence.",
+      "verdict": "supported"
+    },
+    "eval-061": {
+      "note": "Supported against the pinned evidence.",
+      "verdict": "supported"
+    },
+    "eval-062": {
+      "note": "Supported against the pinned evidence.",
+      "verdict": "supported"
+    },
+    "eval-063": {
+      "note": "Include the tested long-form tasks in the FLARE excerpt.",
+      "verdict": "approved_with_revision"
+    },
+    "eval-064": {
+      "note": "Supported against the pinned evidence.",
+      "verdict": "supported"
+    },
+    "eval-065": {
+      "note": "Include the three Open-QA benchmarks in the REALM excerpt.",
+      "verdict": "approved_with_revision"
+    },
     "eval-081": {
       "note": "Clarify Contriever's unsupervised Recall@100 result and use the page-six evidence.",
       "verdict": "approved_with_revision"
@@ -203,12 +263,12 @@
       "verdict": "supported"
     }
   },
-  "dataset": "evaluations/benchmark-held-out-v7.json",
-  "dataset_sha256": "de9c66e3f4ae26400c52c956930a88b45789377a5aa4458a8cccdf63daff4f6b",
+  "dataset": "evaluations/benchmark-held-out-v8.json",
+  "dataset_sha256": "49c924c894b45009863b571b39aadfc5a22fa91120cfde99ae86cfd1d28c7f7b",
   "method": "The reviewer confirmed agreement with the reconciled verdicts after receiving two model reports and the pinned source excerpts.",
-  "pending_count": 30,
+  "pending_count": 15,
   "prior_dataset": "evaluations\\benchmark-held-out-v3.json",
   "prior_sha256": "83b5820b792d8b1652c855714ea16b19c69473258f39ef4eca69d09bace3fe98",
   "reviewer": "user",
-  "scope": "User review of 20 conflicting-evidence cases and 30 other comparison cases."
+  "scope": "User review of 20 conflicting-evidence cases and 45 other comparison cases."
 }
