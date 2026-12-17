@@ -1,5 +1,5 @@
 {
-  "accepted_count": 65,
+  "accepted_count": 80,
   "case_count": 80,
   "cases": {
     "eval-019": {
@@ -182,6 +182,66 @@
       "note": "Include the three Open-QA benchmarks in the REALM excerpt.",
       "verdict": "approved_with_revision"
     },
+    "eval-066": {
+      "note": "Supported against the pinned evidence.",
+      "verdict": "supported"
+    },
+    "eval-067": {
+      "note": "Supported against the pinned evidence.",
+      "verdict": "supported"
+    },
+    "eval-068": {
+      "note": "Include the full human-preference comparison in the WebGPT excerpt.",
+      "verdict": "approved_with_revision"
+    },
+    "eval-069": {
+      "note": "Name the methods explicitly to avoid ambiguous attribution.",
+      "verdict": "approved_with_revision"
+    },
+    "eval-070": {
+      "note": "Name the methods explicitly to avoid ambiguous attribution.",
+      "verdict": "approved_with_revision"
+    },
+    "eval-071": {
+      "note": "Identify answer faithfulness explicitly and attribute the two modules to RAGAS.",
+      "verdict": "approved_with_revision"
+    },
+    "eval-072": {
+      "note": "Include Natural Questions in the Atlas excerpt and attribute the Pile result to RETRO.",
+      "verdict": "approved_with_revision"
+    },
+    "eval-073": {
+      "note": "Supported against the pinned evidence.",
+      "verdict": "supported"
+    },
+    "eval-074": {
+      "note": "Name the methods explicitly to avoid ambiguous attribution.",
+      "verdict": "approved_with_revision"
+    },
+    "eval-075": {
+      "note": "Name the methods explicitly to avoid ambiguous attribution.",
+      "verdict": "approved_with_revision"
+    },
+    "eval-076": {
+      "note": "Name the methods explicitly to avoid ambiguous attribution.",
+      "verdict": "approved_with_revision"
+    },
+    "eval-077": {
+      "note": "Identify the best model in the ALCE evaluation as the source of the ELI5 result.",
+      "verdict": "approved_with_revision"
+    },
+    "eval-078": {
+      "note": "Include the FLARE task scope and the full WebGPT preference comparison in the excerpts.",
+      "verdict": "approved_with_revision"
+    },
+    "eval-079": {
+      "note": "Include the Open-QA benchmark scope in the REALM excerpt and attribute the Pile result to RETRO.",
+      "verdict": "approved_with_revision"
+    },
+    "eval-080": {
+      "note": "Attribute the BM25 result to Contriever and state that the comparisons do not establish a universal ranking.",
+      "verdict": "approved_with_revision"
+    },
     "eval-081": {
       "note": "Clarify Contriever's unsupervised Recall@100 result and use the page-six evidence.",
       "verdict": "approved_with_revision"
@@ -263,12 +323,12 @@
       "verdict": "supported"
     }
   },
-  "dataset": "evaluations/benchmark-held-out-v8.json",
-  "dataset_sha256": "49c924c894b45009863b571b39aadfc5a22fa91120cfde99ae86cfd1d28c7f7b",
+  "dataset": "evaluations/benchmark-held-out-v9.json",
+  "dataset_sha256": "58a1b2e2cbd1080c585ddc63daa53089817d8dcc45d2704f1d4f550bab0ec53a",
   "method": "The reviewer confirmed agreement with the reconciled verdicts after receiving two model reports and the pinned source excerpts.",
-  "pending_count": 15,
+  "pending_count": 0,
   "prior_dataset": "evaluations\\benchmark-held-out-v3.json",
   "prior_sha256": "83b5820b792d8b1652c855714ea16b19c69473258f39ef4eca69d09bace3fe98",
   "reviewer": "user",
-  "scope": "User review of 20 conflicting-evidence cases and 45 other comparison cases."
+  "scope": "User review of all 80 comparison cases."
 }

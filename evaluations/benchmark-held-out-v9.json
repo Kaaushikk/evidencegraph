@@ -1,0 +1,2763 @@
+{
+  "annotation_notes": "The user approved all 80 comparison cases after excerpt-grounded or scoped abstention review.",
+  "annotation_review": "human_reviewed_with_excerpt_scope_caveats",
+  "cases": [
+    {
+      "category": "single_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 982,
+              "char_start": 848,
+              "document_id": "factscore",
+              "page_number": 1,
+              "passage_id": "passage-9b16fd00555925288370ca35f7b0347201d41161e85802041157284c66c75c44"
+            }
+          ],
+          "description": "It breaks text into atomic facts and measures the share of facts supported by a reliable source.",
+          "id": "fact-unit"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "factscore"
+      ],
+      "id": "eval-019",
+      "question": "What is the unit that FActScore checks, and how does it turn these checks into one score?",
+      "reference_points": [
+        "It breaks text into atomic facts and measures the share of facts supported by a reliable source."
+      ]
+    },
+    {
+      "category": "single_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1434,
+              "char_start": 1349,
+              "document_id": "factscore",
+              "page_number": 1,
+              "passage_id": "passage-27c05df37d7dec4a42b5736cb621c00f62ccf46c7d32ca3e6e0f6ee7a9909add"
+            }
+          ],
+          "description": "It combines retrieval with a strong language model.",
+          "id": "fact-auto"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "factscore"
+      ],
+      "id": "eval-020",
+      "question": "What does the FActScore paper's automated estimator combine to reduce manual evaluation costs?",
+      "reference_points": [
+        "It combines retrieval with a strong language model."
+      ]
+    },
+    {
+      "category": "single_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1609,
+              "char_start": 1408,
+              "document_id": "flare",
+              "page_number": 1,
+              "passage_id": "passage-acb096ffcbc9e110c052fb488c97ea024a63d555b4641fd8c003d53fee460e8a"
+            }
+          ],
+          "description": "It uses a prediction of the upcoming sentence as the query and regenerates the sentence when it contains low-confidence tokens.",
+          "id": "flare-trigger"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "flare"
+      ],
+      "id": "eval-021",
+      "question": "What is FLARE's search query based on, and what triggers sentence regeneration?",
+      "reference_points": [
+        "It uses a prediction of the upcoming sentence as the query and regenerates the sentence when it contains low-confidence tokens."
+      ]
+    },
+    {
+      "category": "single_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1713,
+              "char_start": 1645,
+              "document_id": "flare",
+              "page_number": 1,
+              "passage_id": "passage-acb096ffcbc9e110c052fb488c97ea024a63d555b4641fd8c003d53fee460e8a"
+            }
+          ],
+          "description": "It evaluated four long-form knowledge-intensive tasks or datasets.",
+          "id": "flare-scale"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "flare"
+      ],
+      "id": "eval-022",
+      "question": "How many long-form knowledge-intensive tasks did the FLARE abstract report evaluating?",
+      "reference_points": [
+        "It evaluated four long-form knowledge-intensive tasks or datasets."
+      ]
+    },
+    {
+      "category": "single_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1210,
+              "char_start": 1118,
+              "document_id": "ragas",
+              "page_number": 1,
+              "passage_id": "passage-274095aa0d34371262a9c6fdd86810f808b4251a38a91fbb68ef7543afc7c319"
+            }
+          ],
+          "description": "RAGAS aims to evaluate without ground truth human annotations.",
+          "id": "ragas-refs"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "ragas"
+      ],
+      "id": "eval-023",
+      "question": "What kind of reference labels does RAGAS aim to avoid requiring?",
+      "reference_points": [
+        "RAGAS aims to evaluate without ground truth human annotations."
+      ]
+    },
+    {
+      "category": "single_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1049,
+              "char_start": 904,
+              "document_id": "ragas",
+              "page_number": 1,
+              "passage_id": "passage-274095aa0d34371262a9c6fdd86810f808b4251a38a91fbb68ef7543afc7c319"
+            }
+          ],
+          "description": "It identifies retrieving relevant context, faithfully using that context, and evaluating the generation itself.",
+          "id": "ragas-dim"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "ragas"
+      ],
+      "id": "eval-024",
+      "question": "What three challenges does the RAGAS abstract identify for evaluating a RAG pipeline?",
+      "reference_points": [
+        "It identifies retrieving relevant context, faithfully using that context, and evaluating the generation itself."
+      ]
+    },
+    {
+      "category": "single_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 898,
+              "char_start": 818,
+              "document_id": "realm",
+              "page_number": 1,
+              "passage_id": "passage-57f5eded1e9900fd564fde34db43d44a08dde95c8680c8248f3b8d9ded406039"
+            }
+          ],
+          "description": "It trains the retriever without supervision, using masked language modeling as its learning signal.",
+          "id": "realm-signal"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "realm"
+      ],
+      "id": "eval-025",
+      "question": "What signal does REALM use to pretrain its retriever, and is this supervised?",
+      "reference_points": [
+        "It trains the retriever without supervision, using masked language modeling as its learning signal."
+      ]
+    },
+    {
+      "category": "single_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 746,
+              "char_start": 696,
+              "document_id": "realm",
+              "page_number": 1,
+              "passage_id": "passage-57f5eded1e9900fd564fde34db43d44a08dde95c8680c8248f3b8d9ded406039"
+            }
+          ],
+          "description": "It retrieves documents during pretraining, fine-tuning, and inference.",
+          "id": "realm-stages"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "realm"
+      ],
+      "id": "eval-026",
+      "question": "At which model stages does REALM use its document retrieval component?",
+      "reference_points": [
+        "It retrieves documents during pretraining, fine-tuning, and inference."
+      ]
+    },
+    {
+      "category": "single_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 871,
+              "char_start": 746,
+              "document_id": "retro",
+              "page_number": 1,
+              "passage_id": "passage-ec9433157244c3291a93bba6cdd75fe36a197755127e55acb27e683206b74ebc"
+            }
+          ],
+          "description": "The headline experiment uses a database of two trillion tokens.",
+          "id": "retro-db"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "retro"
+      ],
+      "id": "eval-027",
+      "question": "How large is the retrieval database in the headline RETRO experiment?",
+      "reference_points": [
+        "The headline experiment uses a database of two trillion tokens."
+      ]
+    },
+    {
+      "category": "single_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 744,
+              "char_start": 634,
+              "document_id": "retro",
+              "page_number": 1,
+              "passage_id": "passage-ec9433157244c3291a93bba6cdd75fe36a197755127e55acb27e683206b74ebc"
+            }
+          ],
+          "description": "It retrieves chunks using local similarity to preceding tokens.",
+          "id": "retro-match"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "retro"
+      ],
+      "id": "eval-028",
+      "question": "What does RETRO compare to select document chunks while generating text?",
+      "reference_points": [
+        "It retrieves chunks using local similarity to preceding tokens."
+      ]
+    },
+    {
+      "category": "single_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1191,
+              "char_start": 1075,
+              "document_id": "tree-of-thoughts",
+              "page_number": 1,
+              "passage_id": "passage-12e45b392d606e4028b37b2acdc28bf79cd7f761f86f19a44e84bf5b99d1ce6f"
+            }
+          ],
+          "description": "It considers and evaluates choices, looks ahead, and can backtrack.",
+          "id": "tot-search"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "tree-of-thoughts"
+      ],
+      "id": "eval-029",
+      "question": "Which search behaviors does Tree of Thoughts add when choosing reasoning steps?",
+      "reference_points": [
+        "It considers and evaluates choices, looks ahead, and can backtrack."
+      ]
+    },
+    {
+      "category": "single_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1564,
+              "char_start": 1439,
+              "document_id": "tree-of-thoughts",
+              "page_number": 1,
+              "passage_id": "passage-4fda9c5354794db4647dcaf306aaa33c3e12c5681e162e27e8b8469b0e5ccc9a"
+            }
+          ],
+          "description": "It reports 74% for Tree of Thoughts and 4% for GPT-4 with chain-of-thought prompting.",
+          "id": "tot-result"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "tree-of-thoughts"
+      ],
+      "id": "eval-030",
+      "question": "What Game of 24 success rates does Tree of Thoughts report for itself and the GPT-4 chain-of-thought baseline?",
+      "reference_points": [
+        "It reports 74% for Tree of Thoughts and 4% for GPT-4 with chain-of-thought prompting."
+      ]
+    },
+    {
+      "category": "single_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 789,
+              "char_start": 716,
+              "document_id": "webgpt",
+              "page_number": 1,
+              "passage_id": "passage-cec309e8e573bb7b0f1dfe70664ed9dfaa37eaff8c6cd4bfd493e00ff726af63"
+            }
+          ],
+          "description": "It collects references that support its answers.",
+          "id": "web-ref"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "webgpt"
+      ],
+      "id": "eval-031",
+      "question": "What must WebGPT collect while browsing to help humans evaluate factual accuracy?",
+      "reference_points": [
+        "It collects references that support its answers."
+      ]
+    },
+    {
+      "category": "single_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1048,
+              "char_start": 909,
+              "document_id": "webgpt",
+              "page_number": 1,
+              "passage_id": "passage-cec309e8e573bb7b0f1dfe70664ed9dfaa37eaff8c6cd4bfd493e00ff726af63"
+            }
+          ],
+          "description": "They fine-tuned GPT-3 with behavior cloning and used rejection sampling against a reward model trained to predict human preferences.",
+          "id": "web-train"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "webgpt"
+      ],
+      "id": "eval-032",
+      "question": "How did the authors train and select answers for their best WebGPT model?",
+      "reference_points": [
+        "They fine-tuned GPT-3 with behavior cloning and used rejection sampling against a reward model trained to predict human preferences."
+      ]
+    },
+    {
+      "category": "multi_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1623,
+              "char_start": 1470,
+              "document_id": "adaptive-rag",
+              "page_number": 1,
+              "passage_id": "passage-570427068d5db6cd268f0fadb06d4ed222403edfb462e90f50b606b4b61565fa"
+            }
+          ],
+          "description": "Adaptive-RAG chooses between iterative retrieval, single-step retrieval, and no retrieval based on query complexity.",
+          "id": "ar-route"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 1609,
+              "char_start": 1408,
+              "document_id": "flare",
+              "page_number": 1,
+              "passage_id": "passage-acb096ffcbc9e110c052fb488c97ea024a63d555b4641fd8c003d53fee460e8a"
+            }
+          ],
+          "description": "FLARE uses a prediction of the upcoming sentence as the query and regenerates the sentence when it contains low-confidence tokens.",
+          "id": "flare-trigger"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "adaptive-rag",
+        "flare"
+      ],
+      "id": "eval-033",
+      "question": "How do Adaptive-RAG and FLARE differ in the signals that trigger retrieval decisions?",
+      "reference_points": [
+        "Adaptive-RAG chooses between iterative retrieval, single-step retrieval, and no retrieval based on query complexity.",
+        "FLARE uses a prediction of the upcoming sentence as the query and regenerates the sentence when it contains low-confidence tokens."
+      ]
+    },
+    {
+      "category": "multi_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1007,
+              "char_start": 924,
+              "document_id": "alce",
+              "page_number": 1,
+              "passage_id": "passage-85f7c43c804bbd253911813d001dc7f81c55356bc04b49357f6860a7cb7c8858"
+            }
+          ],
+          "description": "ALCE assesses fluency, correctness, and citation quality.",
+          "id": "alce-metric"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 982,
+              "char_start": 848,
+              "document_id": "factscore",
+              "page_number": 1,
+              "passage_id": "passage-9b16fd00555925288370ca35f7b0347201d41161e85802041157284c66c75c44"
+            }
+          ],
+          "description": "FActScore breaks text into atomic facts and measures the share supported by a reliable source.",
+          "id": "fact-unit"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "alce",
+        "factscore"
+      ],
+      "id": "eval-034",
+      "question": "How do ALCE and FActScore differ in what they measure about generated answers?",
+      "reference_points": [
+        "ALCE assesses fluency, correctness, and citation quality.",
+        "FActScore breaks text into atomic facts and measures the share supported by a reliable source."
+      ]
+    },
+    {
+      "category": "multi_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 919,
+              "char_start": 784,
+              "document_id": "ares",
+              "page_number": 1,
+              "passage_id": "passage-f19e69a58753aff902b8de09cca35b85b6584bcd53571dece64ec3fa9391c8af"
+            }
+          ],
+          "description": "It uses a small human-labeled set for prediction-powered inference to mitigate prediction errors.",
+          "id": "ares-ppi"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 1210,
+              "char_start": 1118,
+              "document_id": "ragas",
+              "page_number": 1,
+              "passage_id": "passage-274095aa0d34371262a9c6fdd86810f808b4251a38a91fbb68ef7543afc7c319"
+            }
+          ],
+          "description": "RAGAS aims to evaluate without ground truth human annotations.",
+          "id": "ragas-refs"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "ares",
+        "ragas"
+      ],
+      "id": "eval-035",
+      "question": "Compare the role of human annotations in ARES and RAGAS.",
+      "reference_points": [
+        "It uses a small human-labeled set for prediction-powered inference to mitigate prediction errors.",
+        "RAGAS aims to evaluate without ground truth human annotations."
+      ]
+    },
+    {
+      "category": "multi_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1353,
+              "char_start": 1278,
+              "document_id": "atlas",
+              "page_number": 1,
+              "passage_id": "passage-7ed6c676e5f9756d268f75229459f1e70720e56f030bc14d3e70347161d3ebe8"
+            }
+          ],
+          "description": "Atlas used 64 examples and reached over 42% accuracy on Natural Questions.",
+          "id": "atlas-result"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 898,
+              "char_start": 818,
+              "document_id": "realm",
+              "page_number": 1,
+              "passage_id": "passage-57f5eded1e9900fd564fde34db43d44a08dde95c8680c8248f3b8d9ded406039"
+            }
+          ],
+          "description": "REALM trains the retriever without supervision, using masked language modeling as its learning signal.",
+          "id": "realm-signal"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "atlas",
+        "realm"
+      ],
+      "id": "eval-036",
+      "question": "How does Atlas's Natural Questions example count differ from the type of training signal used by REALM's retriever?",
+      "reference_points": [
+        "Atlas used 64 examples and reached over 42% accuracy on Natural Questions.",
+        "REALM trains the retriever without supervision, using masked language modeling as its learning signal."
+      ]
+    },
+    {
+      "category": "multi_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 822,
+              "char_start": 699,
+              "document_id": "beir",
+              "page_number": 1,
+              "passage_id": "passage-9e4b7cf900a7b47b8c2ac0f1f33bce1c52ac9028ee9b8c8c5a17e93f87454acb"
+            }
+          ],
+          "description": "It selected 17 datasets across open-domain tasks and narrow expert domains.",
+          "id": "beir-scope"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 1333,
+              "char_start": 1255,
+              "document_id": "contriever",
+              "page_number": 1,
+              "passage_id": "passage-4ca384d57781747cbdd3997a4c636aed8e56bb88258a6cf37cc9bae04a141246"
+            }
+          ],
+          "description": "It reported outperforming BM25 on 11 of the 15 datasets it evaluated.",
+          "id": "contr-beir"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "beir",
+        "contriever"
+      ],
+      "id": "eval-037",
+      "question": "What breadth does original BEIR claim for its evaluation, and over how many BEIR datasets does Contriever claim a win against BM25?",
+      "reference_points": [
+        "It selected 17 datasets across open-domain tasks and narrow expert domains.",
+        "It reported outperforming BM25 on 11 of the 15 datasets it evaluated."
+      ]
+    },
+    {
+      "category": "multi_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 854,
+              "char_start": 734,
+              "document_id": "bge-m3",
+              "page_number": 1,
+              "passage_id": "passage-429415dbfb33be2d5c0b6911ab0d060bf00b0f0aa1e2c44ed867efdeedc21e4e"
+            }
+          ],
+          "description": "BGE M3 provides dense, multi-vector, and sparse retrieval.",
+          "id": "bge-modes"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 644,
+              "char_start": 479,
+              "document_id": "colbert-v2",
+              "page_number": 1,
+              "passage_id": "passage-68c2525a7cc3f506c67b7b52dbbe9ba6ebe5a2ca65435e522ae18db3a31ddefd"
+            }
+          ],
+          "description": "ColBERTv2 produces vectors at token granularity and models relevance through token-level comparisons.",
+          "id": "col-vectors"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "bge-m3",
+        "colbert-v2"
+      ],
+      "id": "eval-038",
+      "question": "Compare the kinds of retrieval representations supported by BGE M3 with the granularity of ColBERTv2's late interaction vectors.",
+      "reference_points": [
+        "BGE M3 provides dense, multi-vector, and sparse retrieval.",
+        "ColBERTv2 produces vectors at token granularity and models relevance through token-level comparisons."
+      ]
+    },
+    {
+      "category": "multi_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 621,
+              "char_start": 511,
+              "document_id": "chain-of-thought",
+              "page_number": 1,
+              "passage_id": "passage-99c8272aca308de3fc993c8bc8342a3770ece4b43de04715f990aa9b96e346f5"
+            }
+          ],
+          "description": "The chain-of-thought paper describes a series of short sentences resembling the reasoning a person would use to answer a question.",
+          "id": "cot-unit"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 1191,
+              "char_start": 1075,
+              "document_id": "tree-of-thoughts",
+              "page_number": 1,
+              "passage_id": "passage-12e45b392d606e4028b37b2acdc28bf79cd7f761f86f19a44e84bf5b99d1ce6f"
+            }
+          ],
+          "description": "Tree of Thoughts considers and evaluates choices, looks ahead, and can backtrack.",
+          "id": "tot-search"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "chain-of-thought",
+        "tree-of-thoughts"
+      ],
+      "id": "eval-039",
+      "question": "How does the original chain-of-thought paper represent intermediate reasoning, and what search behaviors does Tree of Thoughts add?",
+      "reference_points": [
+        "The chain-of-thought paper describes a series of short sentences resembling the reasoning a person would use to answer a question.",
+        "Tree of Thoughts considers and evaluates choices, looks ahead, and can backtrack."
+      ]
+    },
+    {
+      "category": "multi_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 744,
+              "char_start": 634,
+              "document_id": "retro",
+              "page_number": 1,
+              "passage_id": "passage-ec9433157244c3291a93bba6cdd75fe36a197755127e55acb27e683206b74ebc"
+            }
+          ],
+          "description": "RETRO retrieves chunks using local similarity to preceding tokens.",
+          "id": "retro-match"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 1609,
+              "char_start": 1408,
+              "document_id": "flare",
+              "page_number": 1,
+              "passage_id": "passage-acb096ffcbc9e110c052fb488c97ea024a63d555b4641fd8c003d53fee460e8a"
+            }
+          ],
+          "description": "FLARE uses a prediction of the upcoming sentence as the query and regenerates the sentence when it contains low-confidence tokens.",
+          "id": "flare-trigger"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "flare",
+        "retro"
+      ],
+      "id": "eval-040",
+      "question": "What supplies the retrieval signal in RETRO, and how does FLARE form its query?",
+      "reference_points": [
+        "RETRO retrieves chunks using local similarity to preceding tokens.",
+        "FLARE uses a prediction of the upcoming sentence as the query and regenerates the sentence when it contains low-confidence tokens."
+      ]
+    },
+    {
+      "category": "multi_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 789,
+              "char_start": 716,
+              "document_id": "webgpt",
+              "page_number": 1,
+              "passage_id": "passage-cec309e8e573bb7b0f1dfe70664ed9dfaa37eaff8c6cd4bfd493e00ff726af63"
+            }
+          ],
+          "description": "WebGPT collects references that support its answers.",
+          "id": "web-ref"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 1007,
+              "char_start": 924,
+              "document_id": "alce",
+              "page_number": 1,
+              "passage_id": "passage-85f7c43c804bbd253911813d001dc7f81c55356bc04b49357f6860a7cb7c8858"
+            }
+          ],
+          "description": "ALCE’s citation-quality dimension is the one directly relevant to those references. ALCE also measures fluency and correctness.",
+          "id": "alce-metric"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "alce",
+        "webgpt"
+      ],
+      "id": "eval-041",
+      "question": "Why does WebGPT collect references, and which ALCE evaluation dimension is directly relevant to those references?",
+      "reference_points": [
+        "WebGPT collects references that support its answers.",
+        "ALCE’s citation-quality dimension is the one directly relevant to those references. ALCE also measures fluency and correctness."
+      ]
+    },
+    {
+      "category": "multi_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 898,
+              "char_start": 818,
+              "document_id": "realm",
+              "page_number": 1,
+              "passage_id": "passage-57f5eded1e9900fd564fde34db43d44a08dde95c8680c8248f3b8d9ded406039"
+            }
+          ],
+          "description": "REALM trains the retriever without supervision, using masked language modeling as its learning signal.",
+          "id": "realm-signal"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 1173,
+              "char_start": 1091,
+              "document_id": "contriever",
+              "page_number": 1,
+              "passage_id": "passage-daefe3066b3a693d4247c7df6d4ba4ec4f442c094172b2b5af957882d7852719"
+            }
+          ],
+          "description": "Contriever studies contrastive learning for training unsupervised dense retrievers.",
+          "id": "contr-train"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "contriever",
+        "realm"
+      ],
+      "id": "eval-042",
+      "question": "Compare what REALM's retriever learns from with how Contriever trains its unsupervised retriever.",
+      "reference_points": [
+        "REALM trains the retriever without supervision, using masked language modeling as its learning signal.",
+        "Contriever studies contrastive learning for training unsupervised dense retrievers."
+      ]
+    },
+    {
+      "category": "multi_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1021,
+              "char_start": 861,
+              "document_id": "colbert-v2",
+              "page_number": 1,
+              "passage_id": "passage-68c2525a7cc3f506c67b7b52dbbe9ba6ebe5a2ca65435e522ae18db3a31ddefd"
+            }
+          ],
+          "description": "It combines residual compression and denoised supervision to address retrieval quality and storage footprint.",
+          "id": "col-design"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 1267,
+              "char_start": 1175,
+              "document_id": "atlas",
+              "page_number": 1,
+              "passage_id": "passage-7ed6c676e5f9756d268f75229459f1e70720e56f030bc14d3e70347161d3ebe8"
+            }
+          ],
+          "description": "The study reports that the document index can be updated easily.",
+          "id": "atlas-index"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "atlas",
+        "colbert-v2"
+      ],
+      "id": "eval-043",
+      "question": "Which issue is addressed by ColBERTv2's compression, and what separate capability does Atlas report for its index?",
+      "reference_points": [
+        "It combines residual compression and denoised supervision to address retrieval quality and storage footprint.",
+        "The study reports that the document index can be updated easily."
+      ]
+    },
+    {
+      "category": "multi_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 782,
+              "char_start": 664,
+              "document_id": "ares",
+              "page_number": 1,
+              "passage_id": "passage-f19e69a58753aff902b8de09cca35b85b6584bcd53571dece64ec3fa9391c8af"
+            }
+          ],
+          "description": "ARES fine-tunes lightweight language model judges using synthetic training data.",
+          "id": "ares-judge"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 1434,
+              "char_start": 1349,
+              "document_id": "factscore",
+              "page_number": 1,
+              "passage_id": "passage-27c05df37d7dec4a42b5736cb621c00f62ccf46c7d32ca3e6e0f6ee7a9909add"
+            }
+          ],
+          "description": "FActScore’s estimator combines retrieval with a strong language model.",
+          "id": "fact-auto"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "ares",
+        "factscore"
+      ],
+      "id": "eval-044",
+      "question": "Contrast how ARES trains its evaluators with what FActScore uses to automate scoring.",
+      "reference_points": [
+        "ARES fine-tunes lightweight language model judges using synthetic training data.",
+        "FActScore’s estimator combines retrieval with a strong language model."
+      ]
+    },
+    {
+      "category": "unanswerable",
+      "evidence_groups": [],
+      "expected_status": "insufficient_evidence",
+      "families": [
+        "adaptive-rag",
+        "flare"
+      ],
+      "id": "eval-046",
+      "question": "Can we compute the winner of a head-to-head Adaptive-RAG versus FLARE trial using identical prompts and a shared frozen index from these papers alone?",
+      "reference_points": [
+        "The cited studies don't establish results from this common controlled trial."
+      ]
+    },
+    {
+      "category": "unanswerable",
+      "evidence_groups": [],
+      "expected_status": "insufficient_evidence",
+      "families": [
+        "atlas"
+      ],
+      "id": "eval-047",
+      "question": "How much would it cost per request to deploy Atlas on my private document collection?",
+      "reference_points": [
+        "The collection and deployment measurements were not provided."
+      ]
+    },
+    {
+      "category": "unanswerable",
+      "evidence_groups": [],
+      "expected_status": "insufficient_evidence",
+      "families": [
+        "retro"
+      ],
+      "id": "eval-049",
+      "question": "How many seconds will RETRO take to answer this question on an unspecified machine?",
+      "reference_points": [
+        "The hardware and run configuration are missing."
+      ]
+    },
+    {
+      "category": "unanswerable",
+      "evidence_groups": [],
+      "expected_status": "insufficient_evidence",
+      "families": [
+        "colbert-v2"
+      ],
+      "id": "eval-050",
+      "question": "What is the measured change in accuracy when Table 1 of the ColBERTv2 paper is reproduced on my unpublished query logs?",
+      "reference_points": [
+        "No results or query logs from that reproduction were provided."
+      ]
+    },
+    {
+      "category": "unanswerable",
+      "evidence_groups": [],
+      "expected_status": "insufficient_evidence",
+      "families": [
+        "bge-m3"
+      ],
+      "id": "eval-051",
+      "question": "Which BGE M3 retrieval mode has guaranteed perfect recall for every corpus?",
+      "reference_points": [
+        "The papers do not establish a universal perfect-recall guarantee."
+      ]
+    },
+    {
+      "category": "unanswerable",
+      "evidence_groups": [],
+      "expected_status": "insufficient_evidence",
+      "families": [
+        "ares"
+      ],
+      "id": "eval-052",
+      "question": "What exact confidence interval would ARES produce on a dataset for which no judge outputs or human labels have been provided?",
+      "reference_points": [
+        "That interval requires data for the specified evaluation."
+      ]
+    },
+    {
+      "category": "single_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1286,
+              "char_start": 1170,
+              "document_id": "adaptive-rag",
+              "page_number": 1,
+              "passage_id": "passage-9303a14bace1a9356985a5219e055ca9a45183b0a8e27117af9c2f6ec4e1c610"
+            }
+          ],
+          "description": "A smaller language model classifies the complexity level of each incoming query.",
+          "id": "ar-classifier"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "adaptive-rag"
+      ],
+      "id": "eval-053",
+      "question": "What kind of model chooses the retrieval strategy in Adaptive-RAG?",
+      "reference_points": [
+        "A smaller language model classifies the complexity level of each incoming query."
+      ]
+    },
+    {
+      "category": "single_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 4765,
+              "char_start": 4553,
+              "document_id": "alce",
+              "page_number": 4,
+              "passage_id": "passage-0b5715922f4b40683d54eb8887a7bd0f029314e4d311228fd7e1bda2100df56a"
+            }
+          ],
+          "description": "Citation precision identifies irrelevant citations. Citation recall tests whether cited passages support the entire output.",
+          "id": "alce-relevance"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "alce"
+      ],
+      "id": "eval-054",
+      "question": "Which ALCE citation metric targets irrelevant citations, and which tests coverage?",
+      "reference_points": [
+        "Citation precision identifies irrelevant citations. Citation recall tests whether cited passages support the entire output."
+      ]
+    },
+    {
+      "category": "single_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 662,
+              "char_start": 578,
+              "document_id": "ares",
+              "page_number": 1,
+              "passage_id": "passage-f19e69a58753aff902b8de09cca35b85b6584bcd53571dece64ec3fa9391c8af"
+            }
+          ],
+          "description": "ARES evaluates context relevance, answer faithfulness and answer relevance.",
+          "id": "ares-dimensions"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "ares"
+      ],
+      "id": "eval-055",
+      "question": "Which three dimensions does ARES use to evaluate RAG systems?",
+      "reference_points": [
+        "ARES evaluates context relevance, answer faithfulness and answer relevance."
+      ]
+    },
+    {
+      "category": "single_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1434,
+              "char_start": 1269,
+              "document_id": "atlas",
+              "page_number": 1,
+              "passage_id": "passage-7ed6c676e5f9756d268f75229459f1e70720e56f030bc14d3e70347161d3ebe8"
+            }
+          ],
+          "description": "The Atlas abstract reports an approximately 3% improvement despite having 50 times fewer parameters than its 540B-parameter comparator.",
+          "id": "atlas-scale"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "atlas"
+      ],
+      "id": "eval-056",
+      "question": "How does Atlas's reported model size compare with the 540B-parameter comparator on the Natural Questions result?",
+      "reference_points": [
+        "The Atlas abstract reports an approximately 3% improvement despite having 50 times fewer parameters than its 540B-parameter comparator."
+      ]
+    },
+    {
+      "category": "single_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1166,
+              "char_start": 1058,
+              "document_id": "beir",
+              "page_number": 1,
+              "passage_id": "passage-9e4b7cf900a7b47b8c2ac0f1f33bce1c52ac9028ee9b8c8c5a17e93f87454acb"
+            }
+          ],
+          "description": "Reranking-based models performed best overall in the reported zero-shot setup, with high computational costs.",
+          "id": "beir-tradeoff"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "beir"
+      ],
+      "id": "eval-057",
+      "question": "What trade-off did BEIR report for reranking in its original zero-shot experiments?",
+      "reference_points": [
+        "Reranking-based models performed best overall in the reported zero-shot setup, with high computational costs."
+      ]
+    },
+    {
+      "category": "single_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1055,
+              "char_start": 987,
+              "document_id": "bge-m3",
+              "page_number": 1,
+              "passage_id": "passage-429415dbfb33be2d5c0b6911ab0d060bf00b0f0aa1e2c44ed867efdeedc21e4e"
+            }
+          ],
+          "description": "The model handles short sentences through longer documents of up to 8,192 tokens.",
+          "id": "bge-length"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "bge-m3"
+      ],
+      "id": "eval-058",
+      "question": "What input lengths does the BGE M3 abstract say the model can process?",
+      "reference_points": [
+        "The model handles short sentences through longer documents of up to 8,192 tokens."
+      ]
+    },
+    {
+      "category": "single_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 4961,
+              "char_start": 4872,
+              "document_id": "chain-of-thought",
+              "page_number": 2,
+              "passage_id": "passage-54a8e9838c2950adee249b15480b805f5ba5f1160fdda80175759ac0d8a83f77"
+            }
+          ],
+          "description": "They manually composed a single set of eight generic few-shot exemplars with chains of thought.",
+          "id": "cot-examples"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "chain-of-thought"
+      ],
+      "id": "eval-059",
+      "question": "How many generic few-shot exemplars did the chain-of-thought authors manually compose for the datasets discussed in their method section?",
+      "reference_points": [
+        "They manually composed a single set of eight generic few-shot exemplars with chains of thought."
+      ]
+    },
+    {
+      "category": "single_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1225,
+              "char_start": 1162,
+              "document_id": "colbert-v2",
+              "page_number": 1,
+              "passage_id": "passage-68c2525a7cc3f506c67b7b52dbbe9ba6ebe5a2ca65435e522ae18db3a31ddefd"
+            }
+          ],
+          "description": "The authors reported reducing the space footprint of late interaction models by a factor of five to eight.",
+          "id": "col-space"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "colbert-v2"
+      ],
+      "id": "eval-060",
+      "question": "How much did ColBERTv2 report shrinking the storage footprint of late interaction?",
+      "reference_points": [
+        "The authors reported reducing the space footprint of late interaction models by a factor of five to eight."
+      ]
+    },
+    {
+      "category": "single_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1629,
+              "char_start": 1497,
+              "document_id": "contriever",
+              "page_number": 1,
+              "passage_id": "passage-4ca384d57781747cbdd3997a4c636aed8e56bb88258a6cf37cc9bae04a141246"
+            }
+          ],
+          "description": "The authors used the contrastive technique as pretraining before fine-tuning on MS MARCO, then evaluated on BEIR.",
+          "id": "contr-pretrain"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "contriever"
+      ],
+      "id": "eval-061",
+      "question": "What role did MS MARCO play in the Contriever result described at the end of its abstract?",
+      "reference_points": [
+        "The authors used the contrastive technique as pretraining before fine-tuning on MS MARCO, then evaluated on BEIR."
+      ]
+    },
+    {
+      "category": "single_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1567,
+              "char_start": 1509,
+              "document_id": "factscore",
+              "page_number": 1,
+              "passage_id": "passage-27c05df37d7dec4a42b5736cb621c00f62ccf46c7d32ca3e6e0f6ee7a9909add"
+            }
+          ],
+          "description": "They evaluated 6,500 generations from 13 recent language models.",
+          "id": "fact-scale"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "factscore"
+      ],
+      "id": "eval-062",
+      "question": "How many generations and models did the authors use the automated FActScore metric to evaluate?",
+      "reference_points": [
+        "They evaluated 6,500 generations from 13 recent language models."
+      ]
+    },
+    {
+      "category": "single_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1789,
+              "char_start": 1610,
+              "document_id": "flare",
+              "page_number": 1,
+              "passage_id": "passage-acb096ffcbc9e110c052fb488c97ea024a63d555b4641fd8c003d53fee460e8a"
+            }
+          ],
+          "description": "It reports superior or competitive performance across the evaluated tasks.",
+          "id": "flare-outcome"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "flare"
+      ],
+      "id": "eval-063",
+      "question": "What level of performance does FLARE report across the tested long-form tasks?",
+      "reference_points": [
+        "It reports superior or competitive performance across the evaluated tasks."
+      ]
+    },
+    {
+      "category": "single_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 554,
+              "char_start": 480,
+              "document_id": "ragas",
+              "page_number": 1,
+              "passage_id": "passage-274095aa0d34371262a9c6fdd86810f808b4251a38a91fbb68ef7543afc7c319"
+            }
+          ],
+          "description": "It identifies a retrieval module and an LLM-based generation module.",
+          "id": "ragas-structure"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "ragas"
+      ],
+      "id": "eval-064",
+      "question": "What two components does the RAGAS abstract identify in a RAG system?",
+      "reference_points": [
+        "It identifies a retrieval module and an LLM-based generation module."
+      ]
+    },
+    {
+      "category": "single_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1381,
+              "char_start": 1248,
+              "document_id": "realm",
+              "page_number": 1,
+              "passage_id": "passage-115cd9f0f6eda8e381d9e5af432c58846818cf6fc02ea9e569ca3a1df73b6ed4"
+            }
+          ],
+          "description": "The abstract reports a margin of 4 to 16 percentage points in absolute accuracy on those Open-QA benchmarks.",
+          "id": "realm-result"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "realm"
+      ],
+      "id": "eval-065",
+      "question": "What accuracy margin does REALM report over previous methods on its three Open-QA benchmarks?",
+      "reference_points": [
+        "The abstract reports a margin of 4 to 16 percentage points in absolute accuracy on those Open-QA benchmarks."
+      ]
+    },
+    {
+      "category": "single_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 943,
+              "char_start": 841,
+              "document_id": "retro",
+              "page_number": 1,
+              "passage_id": "passage-ec9433157244c3291a93bba6cdd75fe36a197755127e55acb27e683206b74ebc"
+            }
+          ],
+          "description": "It reports performance comparable to GPT-3 and Jurassic-1 on the Pile while using 25 times fewer parameters.",
+          "id": "retro-pile"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "retro"
+      ],
+      "id": "eval-066",
+      "question": "What did the RETRO paper report about model size and performance on the Pile?",
+      "reference_points": [
+        "It reports performance comparable to GPT-3 and Jurassic-1 on the Pile while using 25 times fewer parameters."
+      ]
+    },
+    {
+      "category": "single_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1423,
+              "char_start": 1326,
+              "document_id": "tree-of-thoughts",
+              "page_number": 1,
+              "passage_id": "passage-4fda9c5354794db4647dcaf306aaa33c3e12c5681e162e27e8b8469b0e5ccc9a"
+            }
+          ],
+          "description": "They used Game of 24, Creative Writing, and Mini Crosswords.",
+          "id": "tot-tasks"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "tree-of-thoughts"
+      ],
+      "id": "eval-067",
+      "question": "Which three tasks did the Tree of Thoughts authors use to demonstrate planning and search?",
+      "reference_points": [
+        "They used Game of 24, Creative Writing, and Mini Crosswords."
+      ]
+    },
+    {
+      "category": "single_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1207,
+              "char_start": 1050,
+              "document_id": "webgpt",
+              "page_number": 1,
+              "passage_id": "passage-f535e2b90b8093ae617892eff27fa3538352fc968bd23e156049425051cd925e"
+            }
+          ],
+          "description": "Evaluators preferred the model's answers to the top-voted Reddit answer 69% of the time.",
+          "id": "web-pref"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "webgpt"
+      ],
+      "id": "eval-068",
+      "question": "How often did evaluators prefer the best WebGPT model's answers to the top-voted Reddit answer?",
+      "reference_points": [
+        "Evaluators preferred the model's answers to the top-voted Reddit answer 69% of the time."
+      ]
+    },
+    {
+      "category": "multi_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1286,
+              "char_start": 1170,
+              "document_id": "adaptive-rag",
+              "page_number": 1,
+              "passage_id": "passage-9303a14bace1a9356985a5219e055ca9a45183b0a8e27117af9c2f6ec4e1c610"
+            }
+          ],
+          "description": "A smaller language model classifies the complexity level of each incoming query.",
+          "id": "ar-classifier"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 744,
+              "char_start": 634,
+              "document_id": "retro",
+              "page_number": 1,
+              "passage_id": "passage-ec9433157244c3291a93bba6cdd75fe36a197755127e55acb27e683206b74ebc"
+            }
+          ],
+          "description": "RETRO retrieves chunks using local similarity to preceding tokens.",
+          "id": "retro-match"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "adaptive-rag",
+        "retro"
+      ],
+      "id": "eval-069",
+      "question": "What does Adaptive-RAG's classifier predict, and what text does RETRO use as the basis for a similarity search?",
+      "reference_points": [
+        "A smaller language model classifies the complexity level of each incoming query.",
+        "RETRO retrieves chunks using local similarity to preceding tokens."
+      ]
+    },
+    {
+      "category": "multi_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 4765,
+              "char_start": 4553,
+              "document_id": "alce",
+              "page_number": 4,
+              "passage_id": "passage-0b5715922f4b40683d54eb8887a7bd0f029314e4d311228fd7e1bda2100df56a"
+            }
+          ],
+          "description": "Citation precision identifies irrelevant citations. Citation recall tests whether cited passages support the entire output.",
+          "id": "alce-relevance"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 982,
+              "char_start": 848,
+              "document_id": "factscore",
+              "page_number": 1,
+              "passage_id": "passage-9b16fd00555925288370ca35f7b0347201d41161e85802041157284c66c75c44"
+            }
+          ],
+          "description": "FActScore breaks text into atomic facts and measures the share of facts supported by a reliable source.",
+          "id": "fact-unit"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "alce",
+        "factscore"
+      ],
+      "id": "eval-070",
+      "question": "Compare what ALCE counts as irrelevant citations with the basic unit FActScore uses for factual support.",
+      "reference_points": [
+        "Citation precision identifies irrelevant citations. Citation recall tests whether cited passages support the entire output.",
+        "FActScore breaks text into atomic facts and measures the share of facts supported by a reliable source."
+      ]
+    },
+    {
+      "category": "multi_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 662,
+              "char_start": 578,
+              "document_id": "ares",
+              "page_number": 1,
+              "passage_id": "passage-f19e69a58753aff902b8de09cca35b85b6584bcd53571dece64ec3fa9391c8af"
+            }
+          ],
+          "description": "ARES uses answer faithfulness to assess whether the answer stays faithful to the context.",
+          "id": "ares-dimensions"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 554,
+              "char_start": 480,
+              "document_id": "ragas",
+              "page_number": 1,
+              "passage_id": "passage-274095aa0d34371262a9c6fdd86810f808b4251a38a91fbb68ef7543afc7c319"
+            }
+          ],
+          "description": "RAGAS identifies a retrieval module and an LLM-based generation module.",
+          "id": "ragas-structure"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "ares",
+        "ragas"
+      ],
+      "id": "eval-071",
+      "question": "Which ARES dimension checks whether the answer stays faithful to the context, and what two system components does the RAGAS paper identify?",
+      "reference_points": [
+        "ARES uses answer faithfulness to assess whether the answer stays faithful to the context.",
+        "RAGAS identifies a retrieval module and an LLM-based generation module."
+      ]
+    },
+    {
+      "category": "multi_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1434,
+              "char_start": 1269,
+              "document_id": "atlas",
+              "page_number": 1,
+              "passage_id": "passage-7ed6c676e5f9756d268f75229459f1e70720e56f030bc14d3e70347161d3ebe8"
+            }
+          ],
+          "description": "The Atlas abstract reports an approximately 3% improvement despite having 50 times fewer parameters than its 540B-parameter comparator.",
+          "id": "atlas-scale"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 943,
+              "char_start": 841,
+              "document_id": "retro",
+              "page_number": 1,
+              "passage_id": "passage-ec9433157244c3291a93bba6cdd75fe36a197755127e55acb27e683206b74ebc"
+            }
+          ],
+          "description": "RETRO reports performance comparable to GPT-3 and Jurassic-1 on the Pile while using 25 times fewer parameters.",
+          "id": "retro-pile"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "atlas",
+        "retro"
+      ],
+      "id": "eval-072",
+      "question": "Compare the headline size and performance claims for Atlas on Natural Questions and RETRO on the Pile. Keep the reported tasks separate.",
+      "reference_points": [
+        "The Atlas abstract reports an approximately 3% improvement despite having 50 times fewer parameters than its 540B-parameter comparator.",
+        "RETRO reports performance comparable to GPT-3 and Jurassic-1 on the Pile while using 25 times fewer parameters."
+      ]
+    },
+    {
+      "category": "multi_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1166,
+              "char_start": 1058,
+              "document_id": "beir",
+              "page_number": 1,
+              "passage_id": "passage-9e4b7cf900a7b47b8c2ac0f1f33bce1c52ac9028ee9b8c8c5a17e93f87454acb"
+            }
+          ],
+          "description": "Reranking-based models performed best overall in the reported zero-shot setup, with high computational costs.",
+          "id": "beir-tradeoff"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 1225,
+              "char_start": 1162,
+              "document_id": "colbert-v2",
+              "page_number": 1,
+              "passage_id": "passage-68c2525a7cc3f506c67b7b52dbbe9ba6ebe5a2ca65435e522ae18db3a31ddefd"
+            }
+          ],
+          "description": "The authors reported reducing the space footprint of late interaction models by a factor of five to eight.",
+          "id": "col-space"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "beir",
+        "colbert-v2"
+      ],
+      "id": "eval-073",
+      "question": "What cost does the BEIR paper associate with its best general reranking results, and what storage reduction does ColBERTv2 claim for its own architecture?",
+      "reference_points": [
+        "Reranking-based models performed best overall in the reported zero-shot setup, with high computational costs.",
+        "The authors reported reducing the space footprint of late interaction models by a factor of five to eight."
+      ]
+    },
+    {
+      "category": "multi_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1055,
+              "char_start": 987,
+              "document_id": "bge-m3",
+              "page_number": 1,
+              "passage_id": "passage-429415dbfb33be2d5c0b6911ab0d060bf00b0f0aa1e2c44ed867efdeedc21e4e"
+            }
+          ],
+          "description": "The model handles short sentences through longer documents of up to 8,192 tokens.",
+          "id": "bge-length"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 644,
+              "char_start": 479,
+              "document_id": "colbert-v2",
+              "page_number": 1,
+              "passage_id": "passage-68c2525a7cc3f506c67b7b52dbbe9ba6ebe5a2ca65435e522ae18db3a31ddefd"
+            }
+          ],
+          "description": "ColBERTv2 produces vectors at token granularity and models relevance through token-level comparisons.",
+          "id": "col-vectors"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "bge-m3",
+        "colbert-v2"
+      ],
+      "id": "eval-074",
+      "question": "What are the input-length limits BGE M3 reports, and what is the granularity of each ColBERTv2 interaction vector?",
+      "reference_points": [
+        "The model handles short sentences through longer documents of up to 8,192 tokens.",
+        "ColBERTv2 produces vectors at token granularity and models relevance through token-level comparisons."
+      ]
+    },
+    {
+      "category": "multi_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 4961,
+              "char_start": 4872,
+              "document_id": "chain-of-thought",
+              "page_number": 2,
+              "passage_id": "passage-54a8e9838c2950adee249b15480b805f5ba5f1160fdda80175759ac0d8a83f77"
+            }
+          ],
+          "description": "They manually composed a single set of eight generic few-shot exemplars with chains of thought.",
+          "id": "cot-examples"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 1423,
+              "char_start": 1326,
+              "document_id": "tree-of-thoughts",
+              "page_number": 1,
+              "passage_id": "passage-4fda9c5354794db4647dcaf306aaa33c3e12c5681e162e27e8b8469b0e5ccc9a"
+            }
+          ],
+          "description": "The Tree of Thoughts authors used Game of 24, Creative Writing, and Mini Crosswords.",
+          "id": "tot-tasks"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "chain-of-thought",
+        "tree-of-thoughts"
+      ],
+      "id": "eval-075",
+      "question": "How many reasoning exemplars did the chain-of-thought paper prepare, and which tasks were used later to demonstrate Tree of Thoughts?",
+      "reference_points": [
+        "They manually composed a single set of eight generic few-shot exemplars with chains of thought.",
+        "The Tree of Thoughts authors used Game of 24, Creative Writing, and Mini Crosswords."
+      ]
+    },
+    {
+      "category": "multi_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1629,
+              "char_start": 1497,
+              "document_id": "contriever",
+              "page_number": 1,
+              "passage_id": "passage-4ca384d57781747cbdd3997a4c636aed8e56bb88258a6cf37cc9bae04a141246"
+            }
+          ],
+          "description": "The authors used the contrastive technique as pretraining before fine-tuning on MS MARCO, then evaluated on BEIR.",
+          "id": "contr-pretrain"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 898,
+              "char_start": 818,
+              "document_id": "realm",
+              "page_number": 1,
+              "passage_id": "passage-57f5eded1e9900fd564fde34db43d44a08dde95c8680c8248f3b8d9ded406039"
+            }
+          ],
+          "description": "REALM trains the retriever without supervision, using masked language modeling as its learning signal.",
+          "id": "realm-signal"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "contriever",
+        "realm"
+      ],
+      "id": "eval-076",
+      "question": "How did Contriever use MS MARCO, and what signal does REALM use to train its latent retriever?",
+      "reference_points": [
+        "The authors used the contrastive technique as pretraining before fine-tuning on MS MARCO, then evaluated on BEIR.",
+        "REALM trains the retriever without supervision, using masked language modeling as its learning signal."
+      ]
+    },
+    {
+      "category": "multi_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1567,
+              "char_start": 1509,
+              "document_id": "factscore",
+              "page_number": 1,
+              "passage_id": "passage-27c05df37d7dec4a42b5736cb621c00f62ccf46c7d32ca3e6e0f6ee7a9909add"
+            }
+          ],
+          "description": "They evaluated 6,500 generations from 13 recent language models.",
+          "id": "fact-scale"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 1326,
+              "char_start": 1225,
+              "document_id": "alce",
+              "page_number": 1,
+              "passage_id": "passage-85f7c43c804bbd253911813d001dc7f81c55356bc04b49357f6860a7cb7c8858"
+            }
+          ],
+          "description": "In the ALCE evaluation, 49% of the best model's ELI5 generations lacked complete citation support.",
+          "id": "alce-eli5"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "alce",
+        "factscore"
+      ],
+      "id": "eval-077",
+      "question": "What scale did the automatic FActScore study reach, and what ALCE result shows that citation support still had room to improve?",
+      "reference_points": [
+        "They evaluated 6,500 generations from 13 recent language models.",
+        "In the ALCE evaluation, 49% of the best model's ELI5 generations lacked complete citation support."
+      ]
+    },
+    {
+      "category": "multi_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1789,
+              "char_start": 1610,
+              "document_id": "flare",
+              "page_number": 1,
+              "passage_id": "passage-acb096ffcbc9e110c052fb488c97ea024a63d555b4641fd8c003d53fee460e8a"
+            }
+          ],
+          "description": "It reports superior or competitive performance across the evaluated tasks.",
+          "id": "flare-outcome"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 1207,
+              "char_start": 1050,
+              "document_id": "webgpt",
+              "page_number": 1,
+              "passage_id": "passage-f535e2b90b8093ae617892eff27fa3538352fc968bd23e156049425051cd925e"
+            }
+          ],
+          "description": "Evaluators preferred the model's answers to the top-voted Reddit answer 69% of the time.",
+          "id": "web-pref"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "flare",
+        "webgpt"
+      ],
+      "id": "eval-078",
+      "question": "Compare FLARE's claim about its own long-form task results with WebGPT's human preference result against Reddit answers. What did each actually measure?",
+      "reference_points": [
+        "It reports superior or competitive performance across the evaluated tasks.",
+        "Evaluators preferred the model's answers to the top-voted Reddit answer 69% of the time."
+      ]
+    },
+    {
+      "category": "multi_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1381,
+              "char_start": 1248,
+              "document_id": "realm",
+              "page_number": 1,
+              "passage_id": "passage-115cd9f0f6eda8e381d9e5af432c58846818cf6fc02ea9e569ca3a1df73b6ed4"
+            }
+          ],
+          "description": "The abstract reports a margin of 4 to 16 percentage points in absolute accuracy on those Open-QA benchmarks.",
+          "id": "realm-result"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 943,
+              "char_start": 841,
+              "document_id": "retro",
+              "page_number": 1,
+              "passage_id": "passage-ec9433157244c3291a93bba6cdd75fe36a197755127e55acb27e683206b74ebc"
+            }
+          ],
+          "description": "RETRO reports performance comparable to GPT-3 and Jurassic-1 on the Pile while using 25 times fewer parameters.",
+          "id": "retro-pile"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "realm",
+        "retro"
+      ],
+      "id": "eval-079",
+      "question": "Which results might look like conflicting performance claims if their datasets were omitted? Compare REALM's reported margin with the way RETRO describes its performance on the Pile.",
+      "reference_points": [
+        "The abstract reports a margin of 4 to 16 percentage points in absolute accuracy on those Open-QA benchmarks.",
+        "RETRO reports performance comparable to GPT-3 and Jurassic-1 on the Pile while using 25 times fewer parameters."
+      ]
+    },
+    {
+      "category": "multi_document",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1166,
+              "char_start": 1058,
+              "document_id": "beir",
+              "page_number": 1,
+              "passage_id": "passage-9e4b7cf900a7b47b8c2ac0f1f33bce1c52ac9028ee9b8c8c5a17e93f87454acb"
+            }
+          ],
+          "description": "Reranking-based models performed best overall in the reported zero-shot setup, with high computational costs.",
+          "id": "beir-tradeoff"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 1333,
+              "char_start": 1255,
+              "document_id": "contriever",
+              "page_number": 1,
+              "passage_id": "passage-4ca384d57781747cbdd3997a4c636aed8e56bb88258a6cf37cc9bae04a141246"
+            }
+          ],
+          "description": "Contriever reported outperforming BM25 on 11 of the 15 datasets it evaluated.",
+          "id": "contr-beir"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "beir",
+        "contriever"
+      ],
+      "id": "eval-080",
+      "question": "Do BEIR's reported reranking results and Contriever's BM25 wins justify a universal ranking of retrieval methods? Explain the scope of both claims.",
+      "reference_points": [
+        "Reranking-based models performed best overall in the reported zero-shot setup, with high computational costs.",
+        "Contriever reported outperforming BM25 on 11 of the 15 datasets it evaluated.",
+        "These different zero-shot comparisons do not justify a universal ranking of retrieval methods."
+      ]
+    },
+    {
+      "category": "conflicting_evidence",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1278,
+              "char_start": 1181,
+              "document_id": "beir",
+              "page_number": 1,
+              "passage_id": "passage-9e4b7cf900a7b47b8c2ac0f1f33bce1c52ac9028ee9b8c8c5a17e93f87454acb"
+            }
+          ],
+          "description": "BEIR reports that the dense models it evaluated often underperformed other approaches.",
+          "id": "beir-dense-limits"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 2572,
+              "char_start": 2113,
+              "document_id": "contriever",
+              "page_number": 6,
+              "passage_id": "passage-74b464fa6f9b322d2d4c52a8c6207b0ee9185e75fa7136e1f314f6d66f8e05fb"
+            }
+          ],
+          "description": "Fully unsupervised Contriever outperformed BM25 on 11 of 15 BEIR datasets in Recall@100.",
+          "id": "contr-beir"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "beir",
+        "contriever"
+      ],
+      "id": "eval-081",
+      "question": "Dense retrievers often lose to alternatives in the BEIR paper, while Contriever reports beating BM25. Can both findings be correct?",
+      "reference_points": [
+        "BEIR reports that the dense models it evaluated often underperformed other approaches.",
+        "Fully unsupervised Contriever outperformed BM25 on 11 of 15 BEIR datasets in Recall@100.",
+        "The findings can both hold. BEIR reports a pattern across tested models, while the 11-of-15 result concerns one model, one comparator, and one metric. Neither result establishes a general winner."
+      ]
+    },
+    {
+      "category": "conflicting_evidence",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 796,
+              "char_start": 646,
+              "document_id": "colbert-v2",
+              "page_number": 1,
+              "passage_id": "passage-68c2525a7cc3f506c67b7b52dbbe9ba6ebe5a2ca65435e522ae18db3a31ddefd"
+            }
+          ],
+          "description": "The paper describes token-level late interaction as effective but much more storage-intensive before compression.",
+          "id": "col-footprint"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 1225,
+              "char_start": 1162,
+              "document_id": "colbert-v2",
+              "page_number": 1,
+              "passage_id": "passage-68c2525a7cc3f506c67b7b52dbbe9ba6ebe5a2ca65435e522ae18db3a31ddefd"
+            }
+          ],
+          "description": "The authors reported reducing the space footprint of late interaction models by a factor of five to eight.",
+          "id": "col-space"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "colbert-v2"
+      ],
+      "id": "eval-082",
+      "question": "One report describes late interaction as roughly an order of magnitude more space-intensive, and another claim says ColBERTv2 cuts that footprint. Which version does each statement describe?",
+      "reference_points": [
+        "The paper describes token-level late interaction as effective but much more storage-intensive before compression.",
+        "The authors reported reducing the space footprint of late interaction models by a factor of five to eight.",
+        "The overhead concerns late interaction before the proposed compression; the reduction compares the compressed variant with that footprint."
+      ]
+    },
+    {
+      "category": "conflicting_evidence",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 831,
+              "char_start": 706,
+              "document_id": "adaptive-rag",
+              "page_number": 1,
+              "passage_id": "passage-9303a14bace1a9356985a5219e055ca9a45183b0a8e27117af9c2f6ec4e1c610"
+            }
+          ],
+          "description": "Adaptive-RAG describes needless overhead on simple questions and inadequate handling of difficult multi-step questions as different failure modes.",
+          "id": "adaptive-overhead"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 1789,
+              "char_start": 1610,
+              "document_id": "flare",
+              "page_number": 1,
+              "passage_id": "passage-acb096ffcbc9e110c052fb488c97ea024a63d555b4641fd8c003d53fee460e8a"
+            }
+          ],
+          "description": "It reports superior or competitive performance across the evaluated tasks.",
+          "id": "flare-outcome"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "adaptive-rag",
+        "flare"
+      ],
+      "id": "eval-083",
+      "question": "Simple questions allegedly suffer from retrieval overhead, yet FLARE reports strong performance. Is there evidence that every ordinary one-step question needs active retrieval?",
+      "reference_points": [
+        "Adaptive-RAG describes needless overhead on simple questions and inadequate handling of difficult multi-step questions as different failure modes.",
+        "It reports superior or competitive performance across the evaluated tasks.",
+        "The overhead claim concerns simple questions; FLARE tested long-form knowledge-intensive tasks. These do not establish a benefit for every short query."
+      ]
+    },
+    {
+      "category": "conflicting_evidence",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 919,
+              "char_start": 784,
+              "document_id": "ares",
+              "page_number": 1,
+              "passage_id": "passage-f19e69a58753aff902b8de09cca35b85b6584bcd53571dece64ec3fa9391c8af"
+            }
+          ],
+          "description": "It uses a small human-labeled set for prediction-powered inference to mitigate prediction errors.",
+          "id": "ares-ppi"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 1210,
+              "char_start": 1118,
+              "document_id": "ragas",
+              "page_number": 1,
+              "passage_id": "passage-274095aa0d34371262a9c6fdd86810f808b4251a38a91fbb68ef7543afc7c319"
+            }
+          ],
+          "description": "RAGAS aims to evaluate without ground truth human annotations.",
+          "id": "ragas-refs"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "ares",
+        "ragas"
+      ],
+      "id": "eval-084",
+      "question": "ARES uses labeled examples while RAGAS calls itself reference-free. Do their reports disagree about whether every evaluation must have a human-labeled set?",
+      "reference_points": [
+        "It uses a small human-labeled set for prediction-powered inference to mitigate prediction errors.",
+        "RAGAS aims to evaluate without ground truth human annotations.",
+        "ARES uses a small human-annotated set for prediction-powered inference. RAGAS describes a different evaluation procedure. Neither paper establishes one annotation requirement for every evaluation."
+      ]
+    },
+    {
+      "category": "conflicting_evidence",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 3636,
+              "char_start": 3548,
+              "document_id": "factscore",
+              "page_number": 12,
+              "passage_id": "passage-ddbaa88da4045503043059e9a84dfb9e2ddc1a031ff71ed605c8ad51a528ac29"
+            }
+          ],
+          "description": "FActScore evaluates factual precision and explicitly leaves out factual recall.",
+          "id": "fact-recall"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 4765,
+              "char_start": 4553,
+              "document_id": "alce",
+              "page_number": 4,
+              "passage_id": "passage-0b5715922f4b40683d54eb8887a7bd0f029314e4d311228fd7e1bda2100df56a"
+            }
+          ],
+          "description": "Citation precision identifies irrelevant citations. Citation recall tests whether cited passages support the entire output.",
+          "id": "alce-relevance"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "alce",
+        "factscore"
+      ],
+      "id": "eval-085",
+      "question": "If FACTSCORE omits recall, how can ALCE report citation recall? Is one of the papers using the metric incorrectly?",
+      "reference_points": [
+        "FActScore evaluates factual precision and explicitly leaves out factual recall.",
+        "Citation precision identifies irrelevant citations. Citation recall tests whether cited passages support the entire output.",
+        "Factual recall concerns the coverage of facts, and ALCE citation recall concerns support for generated statements. The evaluators measure different quantities."
+      ]
+    },
+    {
+      "category": "conflicting_evidence",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 843,
+              "char_start": 555,
+              "document_id": "atlas",
+              "page_number": 1,
+              "passage_id": "passage-d4caa1201f39d9a6777453ec430604290daed1d0c7e630eabe849fa7055524e3"
+            }
+          ],
+          "description": "The Atlas paper describes heavy parameter demands for knowledge-intensive tasks and motivates retrieval as a way to get by with fewer parameters.",
+          "id": "atlas-size-motivation"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 1434,
+              "char_start": 1269,
+              "document_id": "atlas",
+              "page_number": 1,
+              "passage_id": "passage-7ed6c676e5f9756d268f75229459f1e70720e56f030bc14d3e70347161d3ebe8"
+            }
+          ],
+          "description": "The Atlas abstract reports an approximately 3% improvement despite having 50 times fewer parameters than its 540B-parameter comparator.",
+          "id": "atlas-scale"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "atlas"
+      ],
+      "id": "eval-086",
+      "question": "Atlas motivates retrieval by observing that knowledge-heavy few-shot settings can demand very large models, then reports beating a 540B comparator. Reconcile the two statements.",
+      "reference_points": [
+        "The Atlas paper describes heavy parameter demands for knowledge-intensive tasks and motivates retrieval as a way to get by with fewer parameters.",
+        "The Atlas abstract reports an approximately 3% improvement despite having 50 times fewer parameters than its 540B-parameter comparator.",
+        "The parameter concern motivates a retrieval-augmented design; the head-to-head result is specific to the Natural Questions experiment."
+      ]
+    },
+    {
+      "category": "conflicting_evidence",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 804,
+              "char_start": 623,
+              "document_id": "chain-of-thought",
+              "page_number": 1,
+              "passage_id": "passage-99c8272aca308de3fc993c8bc8342a3770ece4b43de04715f990aa9b96e346f5"
+            }
+          ],
+          "description": "It improved their performance on reasoning tasks that otherwise had flat scaling curves.",
+          "id": "cot-effect"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 1526,
+              "char_start": 1138,
+              "document_id": "chain-of-thought",
+              "page_number": 3,
+              "passage_id": "passage-1999d62bded2588f811ca9ea03b2e07aa28c63802cbcb1400514af6ba80a17bb"
+            }
+          ],
+          "description": "Chain-of-thought yielded only small gains for larger models on the easier sets, while its effect was more pronounced on the two harder sets.",
+          "id": "cot-difficulty"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "chain-of-thought"
+      ],
+      "id": "eval-087",
+      "question": "Chain-of-thought often helps large models, but the benefit was small on some tasks. How does the original paper explain the difference?",
+      "reference_points": [
+        "It improved their performance on reasoning tasks that otherwise had flat scaling curves.",
+        "Chain-of-thought yielded only small gains for larger models on the easier sets, while its effect was more pronounced on the two harder sets.",
+        "The overall claim concerns reasoning tasks with flat baseline scaling; the result varies with difficulty, with smaller gains on easier problems."
+      ]
+    },
+    {
+      "category": "conflicting_evidence",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1526,
+              "char_start": 1138,
+              "document_id": "chain-of-thought",
+              "page_number": 3,
+              "passage_id": "passage-1999d62bded2588f811ca9ea03b2e07aa28c63802cbcb1400514af6ba80a17bb"
+            }
+          ],
+          "description": "Chain-of-thought yielded only small gains for larger models on the easier sets, while its effect was more pronounced on the two harder sets.",
+          "id": "cot-difficulty"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 1564,
+              "char_start": 1439,
+              "document_id": "tree-of-thoughts",
+              "page_number": 1,
+              "passage_id": "passage-4fda9c5354794db4647dcaf306aaa33c3e12c5681e162e27e8b8469b0e5ccc9a"
+            }
+          ],
+          "description": "It reports 74% for Tree of Thoughts and 4% for GPT-4 with chain-of-thought prompting.",
+          "id": "tot-result"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "chain-of-thought",
+        "tree-of-thoughts"
+      ],
+      "id": "eval-088",
+      "question": "Standard reasoning prompts sometimes seem to work, yet Tree of Thoughts reports a very weak chain-of-thought baseline. Does the Game of 24 result overturn the easier arithmetic results?",
+      "reference_points": [
+        "Chain-of-thought yielded only small gains for larger models on the easier sets, while its effect was more pronounced on the two harder sets.",
+        "It reports 74% for Tree of Thoughts and 4% for GPT-4 with chain-of-thought prompting.",
+        "The comparisons use different tasks. The original study reports smaller incremental gains on easier arithmetic; the 4% versus 74% result is specific to Game of 24."
+      ]
+    },
+    {
+      "category": "conflicting_evidence",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 3398,
+              "char_start": 3210,
+              "document_id": "webgpt",
+              "page_number": 2,
+              "passage_id": "passage-c649ef6d35f648ffdd23cb65ff6ef570af46cc3040a3c38ebbe8f4ed02c71b3e"
+            }
+          ],
+          "description": "Evaluators preferred the model's answers to the top-voted Reddit answer 69% of the time.",
+          "id": "web-pref"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 3605,
+              "char_start": 3510,
+              "document_id": "webgpt",
+              "page_number": 2,
+              "passage_id": "passage-c649ef6d35f648ffdd23cb65ff6ef570af46cc3040a3c38ebbe8f4ed02c71b3e"
+            }
+          ],
+          "description": "WebGPT reported 75% true answers and 54% both true and informative on TruthfulQA.",
+          "id": "web-truth"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "webgpt"
+      ],
+      "id": "eval-089",
+      "question": "WebGPT is preferred to the top Reddit answer 69% of the time, but its TruthfulQA truth-and-informativeness result is lower. Which number measures factual quality on TruthfulQA?",
+      "reference_points": [
+        "Evaluators preferred the model's answers to the top-voted Reddit answer 69% of the time.",
+        "WebGPT reported 75% true answers and 54% both true and informative on TruthfulQA.",
+        "The 69% is an ELI5 preference comparison; the TruthfulQA joint truth-and-informativeness number is 54%. They are not the same measure."
+      ]
+    },
+    {
+      "category": "conflicting_evidence",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1326,
+              "char_start": 1225,
+              "document_id": "alce",
+              "page_number": 1,
+              "passage_id": "passage-85f7c43c804bbd253911813d001dc7f81c55356bc04b49357f6860a7cb7c8858"
+            }
+          ],
+          "description": "49% of that model's ELI5 generations lacked complete citation support.",
+          "id": "alce-eli5"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 3398,
+              "char_start": 3210,
+              "document_id": "webgpt",
+              "page_number": 2,
+              "passage_id": "passage-c649ef6d35f648ffdd23cb65ff6ef570af46cc3040a3c38ebbe8f4ed02c71b3e"
+            }
+          ],
+          "description": "Evaluators preferred the model's answers to the top-voted Reddit answer 69% of the time.",
+          "id": "web-pref"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "alce",
+        "webgpt"
+      ],
+      "id": "eval-090",
+      "question": "Should the ALCE ELI5 citation-support shortfall be subtracted from WebGPT's ELI5 preference rate to estimate factual accuracy?",
+      "reference_points": [
+        "49% of that model's ELI5 generations lacked complete citation support.",
+        "Evaluators preferred the model's answers to the top-voted Reddit answer 69% of the time.",
+        "The reported numbers come from different evaluations and measure complete citation support versus preference. Their difference is not an accuracy estimate."
+      ]
+    },
+    {
+      "category": "conflicting_evidence",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1055,
+              "char_start": 987,
+              "document_id": "bge-m3",
+              "page_number": 1,
+              "passage_id": "passage-429415dbfb33be2d5c0b6911ab0d060bf00b0f0aa1e2c44ed867efdeedc21e4e"
+            }
+          ],
+          "description": "The model handles short sentences through longer documents of up to 8,192 tokens.",
+          "id": "bge-length"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 755,
+              "char_start": 321,
+              "document_id": "alce",
+              "page_number": 3,
+              "passage_id": "passage-599a0bc9d4145b8216862b8bb6db07fbce03a3993376c5840a922dc92048d3e4"
+            }
+          ],
+          "description": "ALCE uses 100-word citation passages so they are easier to verify and more of them fit in the context.",
+          "id": "alce-size"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "alce",
+        "bge-m3"
+      ],
+      "id": "eval-091",
+      "question": "ALCE uses 100-word passages, while BGE M3 can process long documents. Does the model's input limit negate the value of short citation passages?",
+      "reference_points": [
+        "The model handles short sentences through longer documents of up to 8,192 tokens.",
+        "ALCE uses 100-word citation passages so they are easier to verify and more of them fit in the context.",
+        "Maximum retriever input length and citation granularity serve different purposes. ALCE uses shorter passages for verifiability and to fit more sources into context."
+      ]
+    },
+    {
+      "category": "conflicting_evidence",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1381,
+              "char_start": 1248,
+              "document_id": "realm",
+              "page_number": 1,
+              "passage_id": "passage-115cd9f0f6eda8e381d9e5af432c58846818cf6fc02ea9e569ca3a1df73b6ed4"
+            }
+          ],
+          "description": "The abstract reports a margin of 4 to 16 percentage points in absolute accuracy on those Open-QA benchmarks.",
+          "id": "realm-result"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 943,
+              "char_start": 841,
+              "document_id": "retro",
+              "page_number": 1,
+              "passage_id": "passage-ec9433157244c3291a93bba6cdd75fe36a197755127e55acb27e683206b74ebc"
+            }
+          ],
+          "description": "It reports performance comparable to GPT-3 and Jurassic-1 on the Pile while using 25 times fewer parameters.",
+          "id": "retro-pile"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "realm",
+        "retro"
+      ],
+      "id": "eval-092",
+      "question": "Does REALM's reported accuracy gain conflict with RETRO reporting comparable performance instead of a gain?",
+      "reference_points": [
+        "The abstract reports a margin of 4 to 16 percentage points in absolute accuracy on those Open-QA benchmarks.",
+        "It reports performance comparable to GPT-3 and Jurassic-1 on the Pile while using 25 times fewer parameters.",
+        "The first compares open-domain QA accuracy with prior methods; the second compares language modeling on the Pile with fewer parameters."
+      ]
+    },
+    {
+      "category": "conflicting_evidence",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1623,
+              "char_start": 1470,
+              "document_id": "adaptive-rag",
+              "page_number": 1,
+              "passage_id": "passage-570427068d5db6cd268f0fadb06d4ed222403edfb462e90f50b606b4b61565fa"
+            }
+          ],
+          "description": "It chooses between iterative retrieval, single-step retrieval, and no retrieval based on query complexity.",
+          "id": "ar-route"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 744,
+              "char_start": 634,
+              "document_id": "retro",
+              "page_number": 1,
+              "passage_id": "passage-ec9433157244c3291a93bba6cdd75fe36a197755127e55acb27e683206b74ebc"
+            }
+          ],
+          "description": "It retrieves chunks using local similarity to preceding tokens.",
+          "id": "retro-match"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "adaptive-rag",
+        "retro"
+      ],
+      "id": "eval-093",
+      "question": "Some retrieval systems can skip retrieval, while RETRO retrieves based on preceding tokens. Are these incompatible rules for what all retrieval models must do?",
+      "reference_points": [
+        "It chooses between iterative retrieval, single-step retrieval, and no retrieval based on query complexity.",
+        "It retrieves chunks using local similarity to preceding tokens.",
+        "Adaptive-RAG chooses a route for the whole question; RETRO uses token-neighborhood retrieval in its language-model design. The rules are architecture-specific."
+      ]
+    },
+    {
+      "category": "conflicting_evidence",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1166,
+              "char_start": 1058,
+              "document_id": "beir",
+              "page_number": 1,
+              "passage_id": "passage-9e4b7cf900a7b47b8c2ac0f1f33bce1c52ac9028ee9b8c8c5a17e93f87454acb"
+            }
+          ],
+          "description": "Reranking-based models performed best overall in the reported zero-shot setup, with high computational costs.",
+          "id": "beir-tradeoff"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 1225,
+              "char_start": 1162,
+              "document_id": "colbert-v2",
+              "page_number": 1,
+              "passage_id": "passage-68c2525a7cc3f506c67b7b52dbbe9ba6ebe5a2ca65435e522ae18db3a31ddefd"
+            }
+          ],
+          "description": "The authors reported reducing the space footprint of late interaction models by a factor of five to eight.",
+          "id": "col-space"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "beir",
+        "colbert-v2"
+      ],
+      "id": "eval-094",
+      "question": "Can BEIR's warning about high reranking cost and ColBERTv2's storage savings be treated as evidence that either approach is always faster?",
+      "reference_points": [
+        "Reranking-based models performed best overall in the reported zero-shot setup, with high computational costs.",
+        "The authors reported reducing the space footprint of late interaction models by a factor of five to eight.",
+        "The BEIR statement concerns computation in reranking; the ColBERTv2 result concerns space footprint. Neither establishes a common latency comparison."
+      ]
+    },
+    {
+      "category": "conflicting_evidence",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1353,
+              "char_start": 1278,
+              "document_id": "atlas",
+              "page_number": 1,
+              "passage_id": "passage-7ed6c676e5f9756d268f75229459f1e70720e56f030bc14d3e70347161d3ebe8"
+            }
+          ],
+          "description": "Atlas used 64 examples and reached over 42% accuracy on Natural Questions.",
+          "id": "atlas-result"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 1173,
+              "char_start": 1091,
+              "document_id": "contriever",
+              "page_number": 1,
+              "passage_id": "passage-daefe3066b3a693d4247c7df6d4ba4ec4f442c094172b2b5af957882d7852719"
+            }
+          ],
+          "description": "It studies contrastive learning for training unsupervised dense retrievers.",
+          "id": "contr-train"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "atlas",
+        "contriever"
+      ],
+      "id": "eval-095",
+      "question": "Can Atlas's 64-example result be taken as evidence that a retriever always needs supervised relevance judgments, given Contriever's training approach?",
+      "reference_points": [
+        "Atlas used 64 examples and reached over 42% accuracy on Natural Questions.",
+        "It studies contrastive learning for training unsupervised dense retrievers.",
+        "The Atlas examples are from a few-shot downstream result. Contriever studies unsupervised contrastive retriever training, a different training requirement."
+      ]
+    },
+    {
+      "category": "conflicting_evidence",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 789,
+              "char_start": 716,
+              "document_id": "webgpt",
+              "page_number": 1,
+              "passage_id": "passage-cec309e8e573bb7b0f1dfe70664ed9dfaa37eaff8c6cd4bfd493e00ff726af63"
+            }
+          ],
+          "description": "It collects references that support its answers.",
+          "id": "web-ref"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 982,
+              "char_start": 848,
+              "document_id": "factscore",
+              "page_number": 1,
+              "passage_id": "passage-9b16fd00555925288370ca35f7b0347201d41161e85802041157284c66c75c44"
+            }
+          ],
+          "description": "It breaks text into atomic facts and measures the share of facts supported by a reliable source.",
+          "id": "fact-unit"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "factscore",
+        "webgpt"
+      ],
+      "id": "eval-096",
+      "question": "Does requiring WebGPT to collect references conflict with using a factuality score that splits text into atomic facts?",
+      "reference_points": [
+        "It collects references that support its answers.",
+        "It breaks text into atomic facts and measures the share of facts supported by a reliable source.",
+        "Collecting references is part of generating an answer; atomic-fact support measures the resulting answer. The requirements can both apply."
+      ]
+    },
+    {
+      "category": "conflicting_evidence",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 746,
+              "char_start": 696,
+              "document_id": "realm",
+              "page_number": 1,
+              "passage_id": "passage-57f5eded1e9900fd564fde34db43d44a08dde95c8680c8248f3b8d9ded406039"
+            }
+          ],
+          "description": "It retrieves documents during pretraining, fine-tuning, and inference.",
+          "id": "realm-stages"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 1609,
+              "char_start": 1408,
+              "document_id": "flare",
+              "page_number": 1,
+              "passage_id": "passage-acb096ffcbc9e110c052fb488c97ea024a63d555b4641fd8c003d53fee460e8a"
+            }
+          ],
+          "description": "It uses a prediction of the upcoming sentence as the query and regenerates the sentence when it contains low-confidence tokens.",
+          "id": "flare-trigger"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "flare",
+        "realm"
+      ],
+      "id": "eval-097",
+      "question": "Contrast a claim that retrieval must happen only before generation with REALM's use of retrieval and FLARE's generation-time search.",
+      "reference_points": [
+        "It retrieves documents during pretraining, fine-tuning, and inference.",
+        "It uses a prediction of the upcoming sentence as the query and regenerates the sentence when it contains low-confidence tokens.",
+        "REALM uses retrieval in training and inference, and FLARE can retrieve while generating. Neither supports the proposed before-generation-only restriction."
+      ]
+    },
+    {
+      "category": "conflicting_evidence",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 644,
+              "char_start": 479,
+              "document_id": "colbert-v2",
+              "page_number": 1,
+              "passage_id": "passage-68c2525a7cc3f506c67b7b52dbbe9ba6ebe5a2ca65435e522ae18db3a31ddefd"
+            }
+          ],
+          "description": "It produces vectors at token granularity and models relevance through token-level comparisons.",
+          "id": "col-vectors"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 854,
+              "char_start": 734,
+              "document_id": "bge-m3",
+              "page_number": 1,
+              "passage_id": "passage-429415dbfb33be2d5c0b6911ab0d060bf00b0f0aa1e2c44ed867efdeedc21e4e"
+            }
+          ],
+          "description": "It provides dense, multi-vector, and sparse retrieval.",
+          "id": "bge-modes"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "bge-m3",
+        "colbert-v2"
+      ],
+      "id": "eval-098",
+      "question": "How can ColBERTv2 represent documents with many token vectors while BGE M3 also provides dense and sparse retrieval in one model?",
+      "reference_points": [
+        "It produces vectors at token granularity and models relevance through token-level comparisons.",
+        "It provides dense, multi-vector, and sparse retrieval.",
+        "ColBERTv2 describes its representation paradigm; BGE M3 supports several retrieval modes, including multi-vector retrieval. The descriptions are compatible."
+      ]
+    },
+    {
+      "category": "conflicting_evidence",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 782,
+              "char_start": 664,
+              "document_id": "ares",
+              "page_number": 1,
+              "passage_id": "passage-f19e69a58753aff902b8de09cca35b85b6584bcd53571dece64ec3fa9391c8af"
+            }
+          ],
+          "description": "ARES fine-tunes lightweight language model judges using synthetic training data.",
+          "id": "ares-judge"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 1434,
+              "char_start": 1349,
+              "document_id": "factscore",
+              "page_number": 1,
+              "passage_id": "passage-27c05df37d7dec4a42b5736cb621c00f62ccf46c7d32ca3e6e0f6ee7a9909add"
+            }
+          ],
+          "description": "FActScore's estimator combines retrieval with a strong language model.",
+          "id": "fact-auto"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "ares",
+        "factscore"
+      ],
+      "id": "eval-099",
+      "question": "If ARES needs a synthetic training set for its judges, why does the FActScore paper discuss a different way to avoid expensive human reviews?",
+      "reference_points": [
+        "ARES fine-tunes lightweight language model judges using synthetic training data.",
+        "FActScore's estimator combines retrieval with a strong language model.",
+        "ARES trains lightweight judges on synthetic data, while FActScore's estimator combines retrieval with a strong language model. The papers solve different evaluation setups."
+      ]
+    },
+    {
+      "category": "conflicting_evidence",
+      "evidence_groups": [
+        {
+          "alternatives": [
+            {
+              "char_end": 1564,
+              "char_start": 1439,
+              "document_id": "tree-of-thoughts",
+              "page_number": 1,
+              "passage_id": "passage-4fda9c5354794db4647dcaf306aaa33c3e12c5681e162e27e8b8469b0e5ccc9a"
+            }
+          ],
+          "description": "It reports 74% for Tree of Thoughts and 4% for GPT-4 with chain-of-thought prompting.",
+          "id": "tot-result"
+        },
+        {
+          "alternatives": [
+            {
+              "char_end": 1415,
+              "char_start": 1292,
+              "document_id": "adaptive-rag",
+              "page_number": 1,
+              "passage_id": "passage-570427068d5db6cd268f0fadb06d4ed222403edfb462e90f50b606b4b61565fa"
+            }
+          ],
+          "description": "The classifier uses automatically collected labels based on model outcomes and dataset biases.",
+          "id": "ar-label"
+        }
+      ],
+      "expected_status": "answered",
+      "families": [
+        "adaptive-rag",
+        "tree-of-thoughts"
+      ],
+      "id": "eval-100",
+      "question": "Does a 74% Game of 24 result justify treating Tree of Thoughts as better than Adaptive-RAG on complex retrieval questions?",
+      "reference_points": [
+        "It reports 74% for Tree of Thoughts and 4% for GPT-4 with chain-of-thought prompting.",
+        "The classifier uses automatically collected labels based on model outcomes and dataset biases.",
+        "The reported Game of 24 result assesses search in a puzzle; Adaptive-RAG learns query complexity for question answering. The cited evidence supplies no common comparison."
+      ]
+    }
+  ],
+  "corpus_id": "10f64ccac63037d47b182f54a174aa378847d1a44b5543380ce692eda5d86b18",
+  "split": "held_out",
+  "version": "benchmark-held-out-v9"
+}
