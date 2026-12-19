@@ -170,6 +170,21 @@ The original failed outcome is included in the denominator.
 | Reported input tokens across successful HTTP requests | 208,316 | 257,786 | 490,023 |
 | Reported output tokens across successful HTTP requests | 28,121 | 34,217 | 56,584 |
 
+| Additional support and completion measures | Fixed dense | Fixed hybrid | Adaptive |
+|---|---:|---:|---:|
+| Returned citations passing exact source and quote checks | 209 / 209 | 305 / 305 | 418 / 418 |
+| Draft claims marked supported by the attribution/support pipeline | 139 / 161 | 191 / 222 | 227 / 259 |
+| Returned answerable answers with no unsupported claim flagged by the model grader | 28 / 46 | 48 / 64 | 55 / 66 |
+| Benchmark tasks completed (complete supported answers plus correct abstentions) | 19 / 80 | 41 / 80 | 49 / 80 |
+
+Draft claim counts include claims the attribution guard flagged and those
+the model could not assess. They measure the internal support decisions
+before final answer filtering. The returned-citation check is mechanical;
+the grader's flag is a separate answer-level faithfulness measurement. An
+exact quote can still be insufficient evidence for its claim, as the manual
+review found. The task-completion denominator includes all 80 attempts,
+including the planning failure.
+
 The single-search hybrid arm recovered more annotated evidence and produced
 more complete answers than fixed dense. Adaptive improved complete-answer
 counts further, including multi-paper and conflicting-evidence questions,

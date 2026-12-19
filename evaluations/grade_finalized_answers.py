@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+from collections import Counter
 from pathlib import Path
 
 from pydantic import Field
@@ -84,9 +85,44 @@ def build_report(audit, grades, dataset, metadata, arms):
         "index_id": index_id,
         "answers": summarize_answers(rows, len(dataset.cases), arms),
         "grades": summarize(grades, arms),
+        "claim_and_task_metrics": {},
         "by_category": {},
         "cases": {},
     }
+    for arm in arms:
+        attempts = [row[arm] for row in rows.values()]
+        assessments = Counter(
+            item["verdict"]
+            for attempt in attempts
+            for item in (attempt.get("support_report") or {}).get("assessments", [])
+        )
+        citations = sum(
+            len(claim["evidence"])
+            for attempt in attempts
+            for claim in attempt.get("answer", {}).get("claims", [])
+        )
+        checked_citations = sum(
+            len(claim["evidence"])
+            for attempt in attempts
+            if attempt.get("citation_check") == "passed"
+            for claim in attempt.get("answer", {}).get("claims", [])
+        )
+        answered_graded = [
+            key for key in grades if rows[key][arm].get("answer", {}).get("status") == "answered"
+        ]
+        faithful = sum(not grades[key][arm]["unsupported_claim"] for key in answered_graded)
+        complete = report["grades"]["arms"][arm]["complete_answers_without_unsupported_claims"]
+        correct_abstentions = report["answers"]["arms"][arm]["correct_abstentions"]
+        report["claim_and_task_metrics"][arm] = {
+            "draft_claim_assessments": dict(assessments),
+            "draft_claims_assessed": sum(assessments.values()),
+            "returned_citations": citations,
+            "returned_citations_exactly_validated": checked_citations,
+            "returned_answerable_answers_graded": len(answered_graded),
+            "returned_graded_answers_without_flagged_claims": faithful,
+            "benchmark_tasks_completed": complete + correct_abstentions,
+            "benchmark_tasks_total": len(rows),
+        }
     for category in sorted({row["category"] for row in rows.values()}):
         subset = {key: row for key, row in rows.items() if row["category"] == category}
         subset_grades = {key: grades[key] for key in subset if key in grades}
