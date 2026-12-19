@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+from math import ceil
 from pathlib import Path
 from statistics import median
 from time import perf_counter
@@ -23,33 +24,56 @@ ARMS = {
     },
     "adaptive": {"planner_mode": "model", "limits": {"max_wall_seconds": 180}},
 }
+THREE_ARMS = {
+    "fixed_dense": {**ARMS["one_search"], "planner_mode": "single_question_dense"},
+    "fixed_hybrid": ARMS["one_search"],
+    "adaptive": ARMS["adaptive"],
+}
 
 
-def run_case(client, case, arm):
+def run_case(client, case, arm, arms=ARMS):
     start = perf_counter()
-    response = client.post("/research/answer", json={"question": case.question, **ARMS[arm]})
+    response = client.post("/research/answer", json={"question": case.question, **arms[arm]})
     row = {"http_status": response.status_code, "seconds": round(perf_counter() - start, 3)}
     if not response.is_success:
         return {**row, "error": response.json()}
     result = ResearchResult.model_validate(response.json())
     validate_draft(result.answer, result.sources)
+    state = result.state
+    if state.corpus_id is None or state.index_id is None:
+        raise ValueError("Successful research request has no corpus or index identity")
+    if arm.startswith("fixed_"):
+        expected_mode = arm.removeprefix("fixed_")
+        if state.search_calls != 1 or [s.mode for s in state.search_history] != [expected_mode]:
+            raise ValueError(f"Fixed workflow did not execute exactly one {expected_mode} search")
     return {
         **row,
         "answer": result.answer.model_dump(),
         "sources": [source.model_dump() for source in result.sources],
-        "model_calls": result.state.model_calls,
-        "search_calls": result.state.search_calls,
-        "stop_reason": result.state.retrieval_stop_reason,
+        "model_calls": state.model_calls,
+        "search_calls": state.search_calls,
+        "search_modes": [item.mode for item in state.search_history],
+        "stop_reason": state.retrieval_stop_reason,
+        "corpus_id": state.corpus_id,
+        "index_id": state.index_id,
+        "tool_calls": state.tool_calls,
+        "output_budget_charged": state.limits.max_output_tokens
+        - state.remaining_budget.output_tokens,
+        "usage": {
+            "planning": state.usage.model_dump(),
+            "generation": state.answer.usage.model_dump() if state.answer else None,
+            "verification": state.answer.verification_usage.model_dump() if state.answer else None,
+        },
         "citation_check": "passed",
         "evidence_coverage": score_case(case, result.sources),
         "support_report": result.evidence_support.model_dump() if result.evidence_support else None,
     }
 
 
-def summarize(rows, expected_pair_count):
-    paired = [row for row in rows.values() if ARMS.keys() <= row.keys()]
+def summarize(rows, expected_pair_count, arms=ARMS):
+    paired = [row for row in rows.values() if arms.keys() <= row.keys()]
     results = {}
-    for arm in ARMS:
+    for arm in arms:
         attempts = [row[arm] for row in paired]
         statuses = [attempt.get("answer", {}).get("status") for attempt in attempts]
         answerable = [
@@ -82,6 +106,17 @@ def summarize(rows, expected_pair_count):
             if attempts
             else None,
         }
+        observed = [attempt for attempt in attempts if "tool_calls" in attempt]
+        if observed:
+            durations = sorted(attempt["seconds"] for attempt in attempts)
+            results[arm].update(
+                p95_seconds=durations[ceil(0.95 * len(durations)) - 1],
+                requests_with_usage=len(observed),
+                average_tool_calls=sum(a["tool_calls"] for a in observed) / len(observed),
+                average_search_calls=sum(a["search_calls"] for a in observed) / len(observed),
+                average_model_calls=sum(a["model_calls"] for a in observed) / len(observed),
+                total_output_budget_charged=sum(a["output_budget_charged"] for a in observed),
+            )
     return {"paired_questions": len(paired), "expected_pairs": expected_pair_count, "arms": results}
 
 
@@ -90,11 +125,20 @@ def main():
     parser.add_argument(
         "--dataset", type=Path, default=Path("evaluations/benchmark-held-out-v9.json")
     )
-    parser.add_argument("--output", type=Path, default=Path("work/finalized-v9-answer-audit.json"))
+    parser.add_argument("--output", type=Path)
+    parser.add_argument(
+        "--three-way", action="store_true", help="Compare fixed dense, fixed hybrid and adaptive"
+    )
     parser.add_argument(
         "--summary-only", action="store_true", help="Read the saved audit without running the model"
     )
     args = parser.parse_args()
+    arms = THREE_ARMS if args.three_way else ARMS
+    args.output = args.output or Path(
+        "work/three-way-v9-answer-audit.json"
+        if args.three_way
+        else "work/finalized-v9-answer-audit.json"
+    )
     data = args.dataset.read_text(encoding="utf-8")
     dataset = DevelopmentSet.model_validate_json(data)
     settings = Settings(generation_provider="ollama", generation_timeout_seconds=120)
@@ -107,7 +151,7 @@ def main():
         "answer_tokens": settings.answer_max_output_tokens,
         "context_chars": settings.answer_context_max_chars,
         "thinking": settings.ollama_thinking,
-        "arms": ARMS,
+        "arms": arms,
     }
     rows = {}
     if args.output.exists():
@@ -118,7 +162,7 @@ def main():
     if args.summary_only:
         if not rows:
             parser.error("No answer audit found")
-        print(json_text(summarize(rows, len(dataset.cases))), end="")
+        print(json_text(summarize(rows, len(dataset.cases), arms)), end="")
         return
     args.output.parent.mkdir(parents=True, exist_ok=True)
     temp = args.output.with_suffix(".tmp")
@@ -127,11 +171,13 @@ def main():
             row = rows.setdefault(
                 case.id, {"category": case.category, "expected": case.expected_status}
             )
-            order = list(ARMS) if i % 2 == 0 else list(reversed(ARMS))
+            order = list(arms)
+            offset = i % len(order)
+            order = order[offset:] + order[:offset]
             for arm in order:
                 if arm in row:
                     continue
-                row[arm] = run_case(client, case, arm)
+                row[arm] = run_case(client, case, arm, arms)
                 temp.write_text(json_text({"metadata": metadata, "cases": rows}), encoding="utf-8")
                 temp.replace(args.output)
                 answer = row[arm].get("answer", {})

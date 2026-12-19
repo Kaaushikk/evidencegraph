@@ -43,13 +43,17 @@ def fake_service(plan=None):
     return PlanningService(Settings(_env_file=None), generator_factory=factory), generator, factory
 
 
-def test_real_graph_offline_plan_preserves_question_and_node_snapshots():
+@pytest.mark.parametrize(
+    ("planner_mode", "mode"), [("single_question", "hybrid"), ("single_question_dense", "dense")]
+)
+def test_real_graph_offline_plan_preserves_question_and_node_snapshots(planner_mode, mode):
     service, generator, factory = fake_service()
     result = service.plan(
-        ResearchRequest(question="How does ReAct work?", planner_mode="single_question")
+        ResearchRequest(question="How does ReAct work?", planner_mode=planner_mode)
     )
     assert result.status == "planned"
     assert result.research_plan.subquestions[0].queries == [result.question]
+    assert result.research_plan.subquestions[0].mode == mode
     assert result.model_calls == result.search_calls == 0
     assert result.answer is None and result.model is None
     factory.assert_not_called()

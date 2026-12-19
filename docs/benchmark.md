@@ -119,6 +119,32 @@ and includes previously evaluated questions.
 The [manual sample review](finalized-answer-manual-review.md) records seven
 paired cases and the user-approved verdicts on four disputed claims.
 
+### Matched three-architecture ablation
+
+The three-arm runner evaluates the same finalized 80 questions afresh. Both
+fixed arms use the whole question and one search (dense or hybrid). The
+adaptive arm uses the existing planner and bounded router, which can select
+dense, BM25 and hybrid tools and issue additional searches. All three arms
+share the research answer path, exact excerpt selection, context limits,
+attribution and support checking, and local model settings. Each fixed-arm
+attempt checks the recorded retrieval mode and search count. The request order
+rotates across questions. The judge sees anonymous answers in rotating order
+and scores against each question's reference points and quoted evidence.
+
+```powershell
+.\.venv\Scripts\python -m evaluations.run_finalized_answers --three-way
+.\.venv\Scripts\python -m evaluations.grade_finalized_answers --audit work/three-way-v9-answer-audit.json --report docs/three-way-answer-results.json
+```
+
+The new audit paths preserve the earlier paired run. Model scores remain
+provisional same-model judgments. The scope of the adaptive workflow includes
+planning and tool choice as well as extra retrieval. Median and nearest-rank
+P95 latency include the entire user request. Output-budget charges include
+reservations on unsuccessful model calls and can exceed actual generated
+token counts. Per-stage reported usage is kept in the audit. The fixed dense
+and fixed hybrid arms isolate the retrieval mode difference within the shared
+answer path.
+
 ## Earlier experiments
 
 For these comparisons, use the pinned index and the same questions for each

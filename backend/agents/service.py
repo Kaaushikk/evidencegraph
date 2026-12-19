@@ -271,14 +271,16 @@ class PlanningService:
             output = state.model_dump()
             reserved_tokens = 0
             try:
-                if state.planner_mode == "single_question":
+                if state.planner_mode != "model":
                     plan = ResearchPlan(
                         subquestions=[
                             {
                                 "id": "q1",
                                 "question": state.question,
                                 "queries": [state.question],
-                                "mode": "hybrid",
+                                "mode": "dense"
+                                if state.planner_mode == "single_question_dense"
+                                else "hybrid",
                             }
                         ],
                         coverage_targets=[state.question],

@@ -167,7 +167,7 @@ def run_research(
             sources=sources,
             corpus_id=state.corpus_id,
             index_id=state.index_id,
-            retrieval_mode="hybrid",
+            retrieval_mode="dense" if request.planner_mode == "single_question_dense" else "hybrid",
             model=name,
             prompt_version=EXCERPT_POLICY,
             usage=usage,

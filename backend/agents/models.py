@@ -55,7 +55,7 @@ class RunLimits(StrictModel):
 
 class ResearchRequest(StrictModel):
     question: Query
-    planner_mode: Literal["model", "single_question"] = "model"
+    planner_mode: Literal["model", "single_question", "single_question_dense"] = "model"
     limits: RunLimits = Field(default_factory=RunLimits)
 
 
