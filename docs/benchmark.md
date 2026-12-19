@@ -145,6 +145,43 @@ token counts. Per-stage reported usage is kept in the audit. The fixed dense
 and fixed hybrid arms isolate the retrieval mode difference within the shared
 answer path.
 
+The [measured ablation](three-way-answer-results.json) used Qwen3.5 9B with
+the RTX 4080 Laptop GPU and the same corpus and index as the previous run.
+All 240 requests were attempted. All successful fixed-arm requests made
+exactly one search of their configured mode. The adaptive workflow made
+144 hybrid and 160 keyword searches; it made no dense-only searches in this
+run. One adaptive request returned HTTP 502 during planning (eval-030).
+The original failed outcome is included in the denominator.
+
+| Measure | Fixed dense | Fixed hybrid | Adaptive |
+|---|---:|---:|---:|
+| Answers with checked citations (74 answerable) | 46 | 64 | 66 |
+| Full annotated source coverage (74) | 4 | 13 | 23 |
+| Correct abstentions (6) | 6 | 6 | 6 |
+| Supported reference points (139), model-graded | 42 | 78 | 101 |
+| Complete supported answers (74), model-graded | 13 | 35 | 43 |
+| Answers with unsupported claims, model-graded | 18 | 16 | 11 |
+| Complete multi-paper answers (24), model-graded | 2 | 8 | 11 |
+| Complete conflicting-evidence answers (20), model-graded | 2 | 7 | 9 |
+| Median response time over 80 attempts | 6.73 s | 8.50 s | 14.49 s |
+| P95 response time over 80 attempts | 17.56 s | 15.15 s | 21.14 s |
+| Mean searches per successful HTTP request | 1.00 | 1.00 | 3.85 |
+| Mean model calls per successful HTTP request | 1.59 | 1.81 | 2.87 |
+| Reported input tokens across successful HTTP requests | 208,316 | 257,786 | 490,023 |
+| Reported output tokens across successful HTTP requests | 28,121 | 34,217 | 56,584 |
+
+The single-search hybrid arm recovered more annotated evidence and produced
+more complete answers than fixed dense. Adaptive improved complete-answer
+counts further, including multi-paper and conflicting-evidence questions,
+while increasing time, model usage and searches. Reported tokens sum available
+provider usage records from the 80, 80 and 79 successful HTTP requests,
+respectively. They exclude missing provider usage, the failed adaptive plan,
+and the separate grading pass. Local model calls incurred no hosted-model API
+charge; electricity and hardware costs were not measured. These are one-run
+results on the same finalized sample, and the [manual review](finalized-answer-manual-review.md)
+from the earlier paired run demonstrates that the model judge can miss claims
+with overbroad scope.
+
 ## Earlier experiments
 
 For these comparisons, use the pinned index and the same questions for each

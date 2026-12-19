@@ -109,6 +109,14 @@ def summarize(rows, expected_pair_count, arms=ARMS):
         observed = [attempt for attempt in attempts if "tool_calls" in attempt]
         if observed:
             durations = sorted(attempt["seconds"] for attempt in attempts)
+            usage_records = [
+                usage
+                for attempt in observed
+                for usage in attempt["usage"].values()
+                if usage is not None
+                and usage.get("input_tokens") is not None
+                and usage.get("output_tokens") is not None
+            ]
             results[arm].update(
                 p95_seconds=durations[ceil(0.95 * len(durations)) - 1],
                 requests_with_usage=len(observed),
@@ -116,6 +124,9 @@ def summarize(rows, expected_pair_count, arms=ARMS):
                 average_search_calls=sum(a["search_calls"] for a in observed) / len(observed),
                 average_model_calls=sum(a["model_calls"] for a in observed) / len(observed),
                 total_output_budget_charged=sum(a["output_budget_charged"] for a in observed),
+                stages_with_reported_usage=len(usage_records),
+                reported_input_tokens=sum(u["input_tokens"] for u in usage_records),
+                reported_output_tokens=sum(u["output_tokens"] for u in usage_records),
             )
     return {"paired_questions": len(paired), "expected_pairs": expected_pair_count, "arms": results}
 

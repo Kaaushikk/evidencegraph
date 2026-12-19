@@ -115,6 +115,10 @@ def build_report(audit, grades, dataset, metadata, arms):
                 if field in attempt
             }
             report["cases"][key][arm]["status"] = attempt.get("answer", {}).get("status")
+            if "error" in attempt:
+                report["cases"][key][arm]["errors"] = (
+                    attempt["error"].get("state", {}).get("tool_errors", [])
+                )
             if key in grades:
                 report["cases"][key][arm]["grade"] = grades[key][arm]
     return report
