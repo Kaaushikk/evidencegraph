@@ -197,6 +197,10 @@ results on the same finalized sample, and the [manual review](finalized-answer-m
 from the earlier paired run demonstrates that the model judge can miss claims
 with overbroad scope.
 
+The [failure analysis](three-way-failure-analysis.md) breaks these results down
+by answer outcome, paired gains and losses, retrieval budgets and a generation-free
+parent-context replay. It records the rationale for the next context experiment.
+
 ## Earlier experiments
 
 For these comparisons, use the pinned index and the same questions for each

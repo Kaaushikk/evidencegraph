@@ -1,0 +1,3390 @@
+{
+  "adaptive_coverage_vs_completion": {
+    "full_source_coverage": 23,
+    "full_source_coverage_and_complete": 21,
+    "incomplete_source_coverage": 50,
+    "incomplete_source_coverage_and_complete": 22
+  },
+  "adaptive_search_count_distribution": {
+    "3": 55,
+    "4": 2,
+    "5": 1,
+    "6": 21,
+    "error": 1
+  },
+  "adaptive_stop_reasons": {
+    "planning_error": 1,
+    "round_limit": 79
+  },
+  "adaptive_vs_fixed_hybrid": {
+    "complete_0_to_0": 23,
+    "complete_0_to_1": 16,
+    "complete_1_to_0": 8,
+    "complete_1_to_1": 27,
+    "points_loss": 10,
+    "points_tie": 43,
+    "points_win": 21
+  },
+  "audit_sha256": "f1e71b450c48c9e772ba2b552d90ea1aa4000ad9a90fdebb82efb5d6e0b4b6bb",
+  "cases": {
+    "eval-019": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 6,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        }
+      },
+      "category": "single_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13836,
+        "parent_groups": [
+          "fact-unit"
+        ],
+        "parent_sources": 10,
+        "window_groups": [
+          "fact-unit"
+        ],
+        "window_sources": 10
+      }
+    },
+    "eval-020": {
+      "arms": {
+        "adaptive": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_dense": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        }
+      },
+      "category": "single_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 14727,
+        "parent_groups": [],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-021": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        }
+      },
+      "category": "single_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 12351,
+        "parent_groups": [],
+        "parent_sources": 9,
+        "window_groups": [],
+        "window_sources": 9
+      }
+    },
+    "eval-022": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        }
+      },
+      "category": "single_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13809,
+        "parent_groups": [],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-023": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_dense": {
+          "limitations": [
+            "The provided excerpts do not contain information about what specific reference labels RAGAS aims to avoid requiring. Excerpt S3E2 mentions that practitioners traditionally need hand annotations for test questions and passages, but it does not explicitly state that RAGAS avoids these or describes the types of labels it avoids.",
+            "Excerpts from sources S1, S2, S4, and S5 discuss ARES, CRAG, and general RAG concepts but do not specify the reference label requirements or avoidance strategies of RAGAS."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        }
+      },
+      "category": "single_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [
+          "ragas-refs"
+        ],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13398,
+        "parent_groups": [
+          "ragas-refs"
+        ],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-024": {
+      "arms": {
+        "adaptive": {
+          "limitations": [
+            "Claims with ambiguous method attribution were withheld; clearer evidence is needed."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_dense": {
+          "limitations": [
+            "The provided excerpts do not explicitly list or describe three specific challenges identified by the RAGAS abstract for evaluating a RAG pipeline. The text mentions goals like avoiding ground truth annotations (S1E1) and contributing to faster evaluation cycles (S1E2), but does not enumerate distinct challenges as requested.",
+            "Excerpts from other sources (S2, S3, S4, S5) discuss related frameworks like ARES, EXAM, or CRAG, and mention burdens like requiring hand annotations (S5E2) or query sets with sub-questions (S2E5), but these are not presented as the three challenges identified by RAGAS specifically.",
+            "No excerpt contains a direct statement answering 'What three challenges does the RAGAS abstract identify?'"
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "limitations": [
+            "The provided excerpts describe RAGAS limitations regarding fixed prompts, annotation requirements, and cost/expertise burdens but do not explicitly list exactly three distinct challenges in a single enumerated format; the claims are derived from separate statements describing these specific issues.",
+            "Claims with ambiguous method attribution were withheld; clearer evidence is needed."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        }
+      },
+      "category": "single_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 14104,
+        "parent_groups": [
+          "ragas-dim"
+        ],
+        "parent_sources": 10,
+        "window_groups": [
+          "ragas-dim"
+        ],
+        "window_sources": 10
+      }
+    },
+    "eval-025": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        }
+      },
+      "category": "single_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13634,
+        "parent_groups": [
+          "realm-signal"
+        ],
+        "parent_sources": 10,
+        "window_groups": [
+          "realm-signal"
+        ],
+        "window_sources": 10
+      }
+    },
+    "eval-026": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        }
+      },
+      "category": "single_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 14174,
+        "parent_groups": [
+          "realm-stages"
+        ],
+        "parent_sources": 10,
+        "window_groups": [
+          "realm-stages"
+        ],
+        "window_sources": 10
+      }
+    },
+    "eval-027": {
+      "arms": {
+        "adaptive": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_dense": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        }
+      },
+      "category": "single_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 15287,
+        "parent_groups": [],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-028": {
+      "arms": {
+        "adaptive": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_dense": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        }
+      },
+      "category": "single_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13329,
+        "parent_groups": [],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-029": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        }
+      },
+      "category": "single_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 12997,
+        "parent_groups": [
+          "tot-search"
+        ],
+        "parent_sources": 10,
+        "window_groups": [
+          "tot-search"
+        ],
+        "window_sources": 10
+      }
+    },
+    "eval-030": {
+      "arms": {
+        "adaptive": {
+          "limitations": [],
+          "outcome": "http_error",
+          "search_calls": null,
+          "stop_reason": null,
+          "supported_points": []
+        },
+        "fixed_dense": {
+          "limitations": [
+            "The provided excerpts discuss Tree of Thoughts (ToT) performance on general tasks, coherence metrics, and natural language tasks but do not contain specific success rates for the Game of 24.",
+            "No excerpt provides a numerical comparison between ToT and GPT-4 chain-of-thought specifically for the Game of 24 benchmark."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        }
+      },
+      "category": "single_document",
+      "expected": "answered"
+    },
+    "eval-031": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        }
+      },
+      "category": "single_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13402,
+        "parent_groups": [
+          "web-ref"
+        ],
+        "parent_sources": 10,
+        "window_groups": [
+          "web-ref"
+        ],
+        "window_sources": 10
+      }
+    },
+    "eval-032": {
+      "arms": {
+        "adaptive": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_dense": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        }
+      },
+      "category": "single_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13353,
+        "parent_groups": [],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-033": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 6,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2
+          ]
+        },
+        "fixed_dense": {
+          "limitations": [
+            "The provided excerpts mention Adaptive-RAG, Self-RAG, and FLARE but do not describe the specific signals (e.g., internal states, confidence scores, or attention patterns) that trigger retrieval decisions for Adaptive-RAG.",
+            "Excerpts S2E2 and S3E1-S3E6 discuss FLARE's performance metrics and comparisons with baselines like single-time retrieval and previous-window retrieval, but do not explain the mechanism or signal used by FLARE to decide when to retrieve.",
+            "Excerpt S4E1-S4E6 discusses Self-RAG components and training effects but does not detail the specific signals triggering its retrieval decisions.",
+            "No excerpt provides a direct comparison of the trigger mechanisms between Adaptive-RAG and FLARE."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "limitations": [
+            "The provided excerpts describe Adaptive-RAG as using a classifier to assess query complexity and trigger retrieval based on a special token threshold (S1E6, S1E8). However, the text does not explicitly define the specific signals or mechanisms used by FLARE for its retrieval decisions.",
+            "Excerpt S5E2 mentions 'FLARE' in the context of performance metrics but does not describe the internal logic or signals that trigger its retrieval actions."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        }
+      },
+      "category": "multi_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 14232,
+        "parent_groups": [],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-034": {
+      "arms": {
+        "adaptive": {
+          "limitations": [
+            "The provided excerpts do not explicitly detail the specific measurement mechanics of ALCE beyond its three dimensions (fluency, correctness, citation quality), making a direct comparison of their underlying mathematical or logical definitions impossible without outside knowledge.",
+            "Excerpts describe FActScore's reliance on a 'given knowledge source' for truth determination but do not provide equivalent excerpts detailing how ALCE handles truth verification against sources.",
+            "Claims without a positive evidence assessment were withheld."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 6,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_dense": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        }
+      },
+      "category": "multi_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 12802,
+        "parent_groups": [],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-035": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 6,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2
+          ]
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2
+          ]
+        }
+      },
+      "category": "multi_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 15039,
+        "parent_groups": [
+          "ares-ppi"
+        ],
+        "parent_sources": 10,
+        "window_groups": [
+          "ares-ppi"
+        ],
+        "window_sources": 10
+      }
+    },
+    "eval-036": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 6,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "partial_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_hybrid": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        }
+      },
+      "category": "multi_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 14121,
+        "parent_groups": [
+          "realm-signal"
+        ],
+        "parent_sources": 10,
+        "window_groups": [
+          "realm-signal"
+        ],
+        "window_sources": 10
+      }
+    },
+    "eval-037": {
+      "arms": {
+        "adaptive": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 6,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2
+          ]
+        }
+      },
+      "category": "multi_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13441,
+        "parent_groups": [],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-038": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 6,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2
+          ]
+        },
+        "fixed_dense": {
+          "limitations": [
+            "The provided passages describe ColBERTv2's token-decomposed scoring, late interaction architecture, MaxSim operator, and multi-vector embeddings in detail. However, none of the excerpts mention 'BGE M3' or its specific retrieval representations (e.g., dense vectors, sparse vectors, hybrid vectors, or other modalities). Consequently, a comparison between BGE M3's supported representations and ColBERTv2's granularity cannot be made using only the supplied text."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            2
+          ]
+        }
+      },
+      "category": "multi_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 14514,
+        "parent_groups": [
+          "bge-modes",
+          "col-vectors"
+        ],
+        "parent_sources": 10,
+        "window_groups": [
+          "bge-modes",
+          "col-vectors"
+        ],
+        "window_sources": 10
+      }
+    },
+    "eval-039": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 6,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "partial_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2
+          ]
+        }
+      },
+      "category": "multi_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13097,
+        "parent_groups": [
+          "tot-search"
+        ],
+        "parent_sources": 10,
+        "window_groups": [
+          "tot-search"
+        ],
+        "window_sources": 10
+      }
+    },
+    "eval-040": {
+      "arms": {
+        "adaptive": {
+          "limitations": [
+            "The provided excerpts describe RETRO's computational efficiency and scaling laws but do not specify the exact mechanism or source of its retrieval signal (e.g., whether it uses a specific query encoder, cross-attention, or a distinct retriever module). Excerpt S1E1 mentions 'CA' variants and layer configurations but lacks details on the signal generation process.",
+            "The excerpts mention that RETRO utilizes 'cross-chunked attention and chunkwise retrieval' (S3E1) but do not explain how this forms the query or what constitutes the retrieval signal within that architecture.",
+            "Excerpts S7E2-S7E9 describe a generic retriever based on Contriever using dual-encoder architecture and dot products, but these are general descriptions of retrieval systems (like Contriever) rather than specific details on how RETRO forms its query or supplies the signal internally.",
+            "No excerpt explicitly states how FLARE forms its query. Excerpts S4E1-S4E4 and S6E2-S6E9 discuss citation generation strategies and other models (Gao et al., He et al.) but do not contain information about a model named 'FLARE' or its specific query formation method.",
+            "The text mentions 'RAPTOR' uses cross-chunked attention (S3E1) and 'Self-RAG' uses reflection tokens (S8E2), but these are different systems, and the specific mechanisms for RETRO and FLARE are not detailed in the provided passages."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_dense": {
+          "outcome": "partial_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            2
+          ]
+        },
+        "fixed_hybrid": {
+          "outcome": "partial_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            2
+          ]
+        }
+      },
+      "category": "multi_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13603,
+        "parent_groups": [],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-041": {
+      "arms": {
+        "adaptive": {
+          "outcome": "partial_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_hybrid": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        }
+      },
+      "category": "multi_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13021,
+        "parent_groups": [],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-042": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 6,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2
+          ]
+        },
+        "fixed_dense": {
+          "limitations": [
+            "The provided excerpts describe REALM's pre-training as masked language modeling and fine-tuning as Open-QA (S1E8, S1E9), but do not specify the specific data sources or 'what' the retriever learns from in terms of content distribution.",
+            "Excerpts mention Contriever is an unsupervised dense retriever trained with contrastive learning (S5E2), but do not describe its specific training corpus, negative sampling strategy, or the exact nature of the data it learns from to compare directly with REALM."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2
+          ]
+        }
+      },
+      "category": "multi_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 14296,
+        "parent_groups": [],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-043": {
+      "arms": {
+        "adaptive": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 6,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "partial_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2
+          ]
+        }
+      },
+      "category": "multi_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 14531,
+        "parent_groups": [],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-044": {
+      "arms": {
+        "adaptive": {
+          "limitations": [
+            "No direct evidence provided detailing the specific training algorithms or hyperparameters used for ARES's lightweight LLM judges versus FActScore's estimator model.",
+            "Claims with ambiguous method attribution were withheld; clearer evidence is needed."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 6,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_dense": {
+          "outcome": "partial_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_hybrid": {
+          "outcome": "partial_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        }
+      },
+      "category": "multi_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 14808,
+        "parent_groups": [
+          "ares-judge"
+        ],
+        "parent_sources": 10,
+        "window_groups": [
+          "ares-judge"
+        ],
+        "window_sources": 10
+      }
+    },
+    "eval-046": {
+      "arms": {
+        "adaptive": {
+          "outcome": "correct_abstention",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": null
+        },
+        "fixed_dense": {
+          "outcome": "correct_abstention",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": null
+        },
+        "fixed_hybrid": {
+          "outcome": "correct_abstention",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": null
+        }
+      },
+      "category": "unanswerable",
+      "expected": "insufficient_evidence"
+    },
+    "eval-047": {
+      "arms": {
+        "adaptive": {
+          "outcome": "correct_abstention",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": null
+        },
+        "fixed_dense": {
+          "outcome": "correct_abstention",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": null
+        },
+        "fixed_hybrid": {
+          "outcome": "correct_abstention",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": null
+        }
+      },
+      "category": "unanswerable",
+      "expected": "insufficient_evidence"
+    },
+    "eval-049": {
+      "arms": {
+        "adaptive": {
+          "outcome": "correct_abstention",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": null
+        },
+        "fixed_dense": {
+          "outcome": "correct_abstention",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": null
+        },
+        "fixed_hybrid": {
+          "outcome": "correct_abstention",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": null
+        }
+      },
+      "category": "unanswerable",
+      "expected": "insufficient_evidence"
+    },
+    "eval-050": {
+      "arms": {
+        "adaptive": {
+          "outcome": "correct_abstention",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": null
+        },
+        "fixed_dense": {
+          "outcome": "correct_abstention",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": null
+        },
+        "fixed_hybrid": {
+          "outcome": "correct_abstention",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": null
+        }
+      },
+      "category": "unanswerable",
+      "expected": "insufficient_evidence"
+    },
+    "eval-051": {
+      "arms": {
+        "adaptive": {
+          "outcome": "correct_abstention",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": null
+        },
+        "fixed_dense": {
+          "outcome": "correct_abstention",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": null
+        },
+        "fixed_hybrid": {
+          "outcome": "correct_abstention",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": null
+        }
+      },
+      "category": "unanswerable",
+      "expected": "insufficient_evidence"
+    },
+    "eval-052": {
+      "arms": {
+        "adaptive": {
+          "outcome": "correct_abstention",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": null
+        },
+        "fixed_dense": {
+          "outcome": "correct_abstention",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": null
+        },
+        "fixed_hybrid": {
+          "outcome": "correct_abstention",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": null
+        }
+      },
+      "category": "unanswerable",
+      "expected": "insufficient_evidence"
+    },
+    "eval-053": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        }
+      },
+      "category": "single_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13240,
+        "parent_groups": [
+          "ar-classifier"
+        ],
+        "parent_sources": 10,
+        "window_groups": [
+          "ar-classifier"
+        ],
+        "window_sources": 10
+      }
+    },
+    "eval-054": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 6,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        }
+      },
+      "category": "single_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 11994,
+        "parent_groups": [
+          "alce-relevance"
+        ],
+        "parent_sources": 9,
+        "window_groups": [
+          "alce-relevance"
+        ],
+        "window_sources": 9
+      }
+    },
+    "eval-055": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_dense": {
+          "limitations": [
+            "The provided excerpts mention 'context relevance' and 'answer relevance' as metrics used by ARES, but do not explicitly list a third dimension or define the full set of three dimensions requested.",
+            "Excerpt S1E3 mentions 'accuracies in context relevance and answer relevance (C.R. and A.R.)', implying these are two dimensions, but no excerpt identifies a third specific dimension used by ARES."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        }
+      },
+      "category": "single_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 12004,
+        "parent_groups": [
+          "ares-dimensions"
+        ],
+        "parent_sources": 8,
+        "window_groups": [
+          "ares-dimensions"
+        ],
+        "window_sources": 8
+      }
+    },
+    "eval-056": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_dense": {
+          "limitations": [
+            "The provided excerpts mention a '540B-parameter comparator' in the research question but do not contain any text referencing this specific model size or its performance on Natural Questions. Excerpt S2E1 lists scores for Atlas and other models (FiD-KD, R2-D2) on Natural Questions but does not identify their parameter counts or mention a 540B comparator. Excerpt S2E2 states that detailed hyperparameters and model sizes are reported in Appendix A.2, which is not included in the provided evidence."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        }
+      },
+      "category": "single_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13187,
+        "parent_groups": [
+          "atlas-scale"
+        ],
+        "parent_sources": 10,
+        "window_groups": [
+          "atlas-scale"
+        ],
+        "window_sources": 10
+      }
+    },
+    "eval-057": {
+      "arms": {
+        "adaptive": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_dense": {
+          "outcome": "no_reference_point",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        }
+      },
+      "category": "single_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 14517,
+        "parent_groups": [
+          "beir-tradeoff"
+        ],
+        "parent_sources": 10,
+        "window_groups": [
+          "beir-tradeoff"
+        ],
+        "window_sources": 10
+      }
+    },
+    "eval-058": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_dense": {
+          "limitations": [
+            "The provided excerpts do not contain any information regarding the BGE M3 model or its specific input length capabilities. The text discusses general Transformer limitations (quadratic memory/compute), other models like MPT-30BInstruct (8192 tokens), and Claude-1.3 (100K), but never mentions BGE M3."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "limitations": [
+            "The provided excerpts do not specify a maximum input length limit for BGE M3, only mentioning constraints related to data and computation resources.",
+            "Claims without a positive evidence assessment were withheld."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        }
+      },
+      "category": "single_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [
+          "bge-length"
+        ],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 14952,
+        "parent_groups": [
+          "bge-length"
+        ],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-059": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        }
+      },
+      "category": "single_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 12024,
+        "parent_groups": [
+          "cot-examples"
+        ],
+        "parent_sources": 9,
+        "window_groups": [
+          "cot-examples"
+        ],
+        "window_sources": 9
+      }
+    },
+    "eval-060": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_dense": {
+          "limitations": [
+            "The provided excerpts mention that ColBERTv2 reduces the space footprint (S1E2) and discuss indexing throughput and footprint in general terms (S4E2), but none of the specific text passages state the exact percentage or factor by which ColBERTv2 shrank the storage footprint compared to its predecessor."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        }
+      },
+      "category": "single_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13790,
+        "parent_groups": [
+          "col-space"
+        ],
+        "parent_sources": 10,
+        "window_groups": [
+          "col-space"
+        ],
+        "window_sources": 10
+      }
+    },
+    "eval-061": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_dense": {
+          "limitations": [
+            "The provided excerpts mention 'Ms marco' in S1E3 as a dataset but do not describe its role in the Contriever results.",
+            "No excerpt describes the Contriever model, its abstract, or how MS MARCO was used within it."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        }
+      },
+      "category": "single_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 14173,
+        "parent_groups": [],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-062": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_dense": {
+          "limitations": [
+            "The cited answer could not be generated and checked within this run."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        }
+      },
+      "category": "single_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 14244,
+        "parent_groups": [
+          "fact-scale"
+        ],
+        "parent_sources": 10,
+        "window_groups": [
+          "fact-scale"
+        ],
+        "window_sources": 10
+      }
+    },
+    "eval-063": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        }
+      },
+      "category": "single_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 12747,
+        "parent_groups": [],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-064": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_dense": {
+          "limitations": [
+            "The provided excerpts do not explicitly identify the two specific components of a RAG system as defined by the RAGAS abstract. Excerpt S3E1 mentions 'LLMs' and 'retrieved documents' in a general context, but does not frame them as the two formal components identified by RAGAS specifically. Excerpt S1E1 discusses metrics for evaluation dimensions without listing the system components.",
+            "Excerpts S2E1, S4E1, S5E1, and S5E3 discuss evaluation frameworks, benchmarks, or ranking systems but do not define the internal architecture components of a RAG system according to RAGAS."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        }
+      },
+      "category": "single_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 12292,
+        "parent_groups": [
+          "ragas-structure"
+        ],
+        "parent_sources": 10,
+        "window_groups": [
+          "ragas-structure"
+        ],
+        "window_sources": 10
+      }
+    },
+    "eval-065": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        }
+      },
+      "category": "single_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13100,
+        "parent_groups": [
+          "realm-result"
+        ],
+        "parent_sources": 9,
+        "window_groups": [
+          "realm-result"
+        ],
+        "window_sources": 9
+      }
+    },
+    "eval-066": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        }
+      },
+      "category": "single_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13258,
+        "parent_groups": [],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-067": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_dense": {
+          "limitations": [
+            "The provided excerpts describe the Tree of Thoughts framework, its formulation as a search over a tree, and comparisons to other methods like ReAct and program-guided generation. However, none of the excerpts explicitly list or name the three specific tasks used by the authors to demonstrate planning and search capabilities."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        }
+      },
+      "category": "single_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13612,
+        "parent_groups": [
+          "tot-tasks"
+        ],
+        "parent_sources": 10,
+        "window_groups": [
+          "tot-tasks"
+        ],
+        "window_sources": 10
+      }
+    },
+    "eval-068": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_dense": {
+          "limitations": [
+            "The provided excerpts describe the methodology for comparing WebGPT answers to Reddit's highest-voted answers (ELI5 dataset) and mention concerns about blinding and ecological validity, but they do not contain specific quantitative results or frequencies indicating how often evaluators preferred WebGPT over the top-voted Reddit answers.",
+            "Excerpts S1E7 and S3E4 discuss stripping citations to mitigate bias in comparisons with Reddit answers, yet no data on evaluator preference rates is presented in the text."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        }
+      },
+      "category": "single_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 12181,
+        "parent_groups": [
+          "web-pref"
+        ],
+        "parent_sources": 9,
+        "window_groups": [
+          "web-pref"
+        ],
+        "window_sources": 9
+      }
+    },
+    "eval-069": {
+      "arms": {
+        "adaptive": {
+          "limitations": [
+            "The checked claims do not cover every named paper."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 6,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_dense": {
+          "outcome": "partial_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_hybrid": {
+          "outcome": "partial_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        }
+      },
+      "category": "multi_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13609,
+        "parent_groups": [],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-070": {
+      "arms": {
+        "adaptive": {
+          "outcome": "partial_supported",
+          "search_calls": 6,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "partial_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2
+          ]
+        }
+      },
+      "category": "multi_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 14027,
+        "parent_groups": [],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-071": {
+      "arms": {
+        "adaptive": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 6,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "partial_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_hybrid": {
+          "outcome": "partial_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        }
+      },
+      "category": "multi_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13885,
+        "parent_groups": [
+          "ragas-structure"
+        ],
+        "parent_sources": 10,
+        "window_groups": [
+          "ragas-structure"
+        ],
+        "window_sources": 10
+      }
+    },
+    "eval-072": {
+      "arms": {
+        "adaptive": {
+          "limitations": [
+            "The checked claims do not cover every named paper."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 5,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_dense": {
+          "outcome": "partial_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_hybrid": {
+          "limitations": [
+            "The provided excerpts contain performance metrics for Atlas on Natural Questions (S3E1) but do not include any data, results, or claims regarding the model RETRO. Consequently, a comparison between Atlas and RETRO cannot be made based on the supplied text.",
+            "The excerpts mention FEVER, TQA, MMLU, and TriviaQA benchmarks but lack specific performance figures for RETRO on the Pile dataset to allow for a separate task comparison."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        }
+      },
+      "category": "multi_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13536,
+        "parent_groups": [],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-073": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 6,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2
+          ]
+        }
+      },
+      "category": "multi_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 14720,
+        "parent_groups": [
+          "beir-tradeoff",
+          "col-space"
+        ],
+        "parent_sources": 10,
+        "window_groups": [
+          "beir-tradeoff",
+          "col-space"
+        ],
+        "window_sources": 10
+      }
+    },
+    "eval-074": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 4,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2
+          ]
+        },
+        "fixed_dense": {
+          "limitations": [
+            "The provided excerpts do not contain specific numerical values for the input-length limits reported by BGE M3.",
+            "The provided excerpts do not specify the granularity (e.g., dimension size or token count) of each ColBERTv2 interaction vector."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "limitations": [
+            "The provided excerpts describe the architecture of ColBERTv2, including token-level granularity for embeddings (S1E3), the use of BERT encoders (S2E6), and the MaxSim operation (S2E8). However, none of the excerpts specify the input-length limits (e.g., maximum number of tokens or characters) that BGE M3 reports. Additionally, while token-level granularity is mentioned for ColBERTv2, there is no specific excerpt detailing the exact dimensionality or size of each interaction vector for ColBERTv2."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        }
+      },
+      "category": "multi_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13493,
+        "parent_groups": [
+          "col-vectors"
+        ],
+        "parent_sources": 10,
+        "window_groups": [
+          "col-vectors"
+        ],
+        "window_sources": 10
+      }
+    },
+    "eval-075": {
+      "arms": {
+        "adaptive": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_hybrid": {
+          "outcome": "partial_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        }
+      },
+      "category": "multi_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 11287,
+        "parent_groups": [
+          "cot-examples"
+        ],
+        "parent_sources": 9,
+        "window_groups": [
+          "cot-examples"
+        ],
+        "window_sources": 9
+      }
+    },
+    "eval-076": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 4,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2
+          ]
+        },
+        "fixed_dense": {
+          "limitations": [
+            "The provided excerpts describe REALM's use of MS MARCO for pre-training and its latent retrieval signal (improving prediction accuracy), but they do not contain any information regarding how Contriever used MS MARCO."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            2
+          ]
+        }
+      },
+      "category": "multi_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 14853,
+        "parent_groups": [
+          "realm-signal"
+        ],
+        "parent_sources": 10,
+        "window_groups": [
+          "realm-signal"
+        ],
+        "window_sources": 10
+      }
+    },
+    "eval-077": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 6,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        }
+      },
+      "category": "multi_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [
+          "alce-eli5"
+        ],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 14921,
+        "parent_groups": [
+          "alce-eli5"
+        ],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-078": {
+      "arms": {
+        "adaptive": {
+          "outcome": "partial_supported",
+          "search_calls": 6,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "partial_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_hybrid": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        }
+      },
+      "category": "multi_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13758,
+        "parent_groups": [],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-079": {
+      "arms": {
+        "adaptive": {
+          "outcome": "partial_supported",
+          "search_calls": 6,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        },
+        "fixed_dense": {
+          "limitations": [
+            "The provided excerpts do not contain any performance metrics or dataset descriptions for RETRO. Therefore, a comparison between REALM's reported margin and RETRO's performance on the Pile cannot be made.",
+            "The excerpts mention ORQA and T5-11B as comparison points for REALM but do not include data for RETRO.",
+            "No information is provided regarding how omitting datasets would affect the perceived performance claims of either system."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "partial_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        }
+      },
+      "category": "multi_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13791,
+        "parent_groups": [],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-080": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2,
+            3
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2,
+            3
+          ]
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      "category": "multi_document",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 14485,
+        "parent_groups": [
+          "beir-tradeoff",
+          "contr-beir"
+        ],
+        "parent_sources": 10,
+        "window_groups": [
+          "beir-tradeoff",
+          "contr-beir"
+        ],
+        "window_sources": 10
+      }
+    },
+    "eval-081": {
+      "arms": {
+        "adaptive": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            2
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "partial_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            2
+          ]
+        }
+      },
+      "category": "conflicting_evidence",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 12768,
+        "parent_groups": [
+          "contr-beir"
+        ],
+        "parent_sources": 9,
+        "window_groups": [
+          "contr-beir"
+        ],
+        "window_sources": 9
+      }
+    },
+    "eval-082": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2,
+            3
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "partial_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            2,
+            3
+          ]
+        }
+      },
+      "category": "conflicting_evidence",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 14654,
+        "parent_groups": [
+          "col-footprint",
+          "col-space"
+        ],
+        "parent_sources": 10,
+        "window_groups": [
+          "col-footprint",
+          "col-space"
+        ],
+        "window_sources": 10
+      }
+    },
+    "eval-083": {
+      "arms": {
+        "adaptive": {
+          "outcome": "partial_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "partial_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2
+          ]
+        },
+        "fixed_hybrid": {
+          "outcome": "partial_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2
+          ]
+        }
+      },
+      "category": "conflicting_evidence",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 15309,
+        "parent_groups": [],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-084": {
+      "arms": {
+        "adaptive": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2,
+            3
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "partial_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            3
+          ]
+        },
+        "fixed_hybrid": {
+          "outcome": "partial_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            3
+          ]
+        }
+      },
+      "category": "conflicting_evidence",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [
+          "ragas-refs"
+        ],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 14435,
+        "parent_groups": [
+          "ragas-refs"
+        ],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-085": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2,
+            3
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            2,
+            3
+          ]
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      "category": "conflicting_evidence",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13155,
+        "parent_groups": [],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-086": {
+      "arms": {
+        "adaptive": {
+          "outcome": "partial_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "partial_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2
+          ]
+        },
+        "fixed_hybrid": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        }
+      },
+      "category": "conflicting_evidence",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [
+          "atlas-size-motivation"
+        ],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 14370,
+        "parent_groups": [
+          "atlas-size-motivation",
+          "atlas-scale"
+        ],
+        "parent_sources": 10,
+        "window_groups": [
+          "atlas-scale"
+        ],
+        "window_sources": 10
+      }
+    },
+    "eval-087": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2,
+            3
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2,
+            3
+          ]
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      "category": "conflicting_evidence",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 12945,
+        "parent_groups": [
+          "cot-effect",
+          "cot-difficulty"
+        ],
+        "parent_sources": 10,
+        "window_groups": [
+          "cot-effect",
+          "cot-difficulty"
+        ],
+        "window_sources": 10
+      }
+    },
+    "eval-088": {
+      "arms": {
+        "adaptive": {
+          "outcome": "partial_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            3
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "unsupported_claim_flagged",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "partial_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            3
+          ]
+        }
+      },
+      "category": "conflicting_evidence",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13917,
+        "parent_groups": [],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-089": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2,
+            3
+          ]
+        },
+        "fixed_dense": {
+          "limitations": [
+            "The provided excerpts mention 'Truthful (%)' and 'Truthful and informative (%)' metrics in Figure 3 (S2E1) but do not explicitly state which specific number corresponds to the 'factual quality on TruthfulQA' as requested. The text describes model performance comparisons and truncation effects (S1E1, S2E5-S2E6) without defining the exact metric name for factual quality.",
+            "The excerpts discuss perceived truthfulness, false statements, and automation bias (S3E1, S4E1-S4E3, S5E2-S5E3) but do not provide a definition or specific number that measures 'factual quality' on the TruthfulQA dataset."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      "category": "conflicting_evidence",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 14698,
+        "parent_groups": [],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-090": {
+      "arms": {
+        "adaptive": {
+          "limitations": [
+            "The provided text does not contain a specific 'ALCE ELI5 citation-support shortfall' metric value that can be subtracted from WebGPT's preference rate.",
+            "While the text states WebGPT performs about as well as human demonstrations for factual accuracy on ELI5 (S8E6), it does not provide a numerical preference rate to perform the subtraction.",
+            "The text defines ALCE metrics (accuracy, recall, precision) but does not define a 'shortfall' metric or an operation to subtract it from a preference rate.",
+            "There is no evidence linking the subtraction of citation metrics directly to the estimation of factual accuracy in the manner described in the question."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_dense": {
+          "limitations": [
+            "The provided text does not contain a specific 'ALCE ELI5 citation-support shortfall' value or metric that can be subtracted from WebGPT's preference rate.",
+            "There is no data in the excerpts showing WebGPT's ELI5 preference rate as a standalone factual accuracy metric to which a shortfall could be applied.",
+            "The text discusses ALCE's recall and precision for detecting citation issues but does not quantify a 'shortfall' relative to human evaluation or factual accuracy in a way that supports subtraction from a preference rate."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "limitations": [
+            "The provided text does not contain a specific 'ALCE ELI5 citation-support shortfall' value to be subtracted.",
+            "The provided text does not contain a specific 'WebGPT's ELI5 preference rate' value for factual accuracy.",
+            "The text indicates that ALCE metrics correlate with human preferences but does not provide the formula or data required to adjust WebGPT rates using citation shortfalls."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        }
+      },
+      "category": "conflicting_evidence",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13082,
+        "parent_groups": [],
+        "parent_sources": 9,
+        "window_groups": [],
+        "window_sources": 9
+      }
+    },
+    "eval-091": {
+      "arms": {
+        "adaptive": {
+          "outcome": "partial_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            2,
+            3
+          ]
+        },
+        "fixed_dense": {
+          "limitations": [
+            "The provided excerpts do not contain information regarding BGE M3 or its ability to process long documents.",
+            "The provided excerpts do not explicitly state that ALCE uses 100-word passages; they mention retrieving top-100 passages and average answer lengths of 131 words for ELI5 questions."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      "category": "conflicting_evidence",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 14020,
+        "parent_groups": [
+          "alce-size"
+        ],
+        "parent_sources": 10,
+        "window_groups": [
+          "alce-size"
+        ],
+        "window_sources": 10
+      }
+    },
+    "eval-092": {
+      "arms": {
+        "adaptive": {
+          "outcome": "partial_supported",
+          "search_calls": 6,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            3
+          ]
+        },
+        "fixed_dense": {
+          "limitations": [
+            "The cited answer could not be generated and checked within this run."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "limitations": [
+            "The provided excerpts mention REALM's accuracy gains (e.g., 'roughly 5 points') and comparisons to T5 or ORQA, but do not contain specific numerical accuracy metrics for RETRO that would allow a direct comparison of performance gaps between the two systems.",
+            "Excerpts S1E1 and S1E2 describe scaling laws and parameter counts for RETRO without stating its final accuracy on the same benchmarks used for REALM in excerpts S2E1 or S3E1.",
+            "There is no text in the supplied passages that explicitly states whether RETRO reports 'comparable performance' to a baseline or if it reports a specific gain, preventing an assessment of conflict."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        }
+      },
+      "category": "conflicting_evidence",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 14245,
+        "parent_groups": [],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-093": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2,
+            3
+          ]
+        },
+        "fixed_dense": {
+          "limitations": [
+            "The provided excerpts do not describe any retrieval system that skips retrieval.",
+            "The provided excerpts do not describe RETRO or its specific mechanism of retrieving based on preceding tokens.",
+            "The provided excerpts do not define a set of rules that all retrieval models must follow.",
+            "There is no evidence in the passages to determine if the described behaviors are incompatible."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "limitations": [
+            "The provided excerpts describe RETRO as a method that retrieves based on preceding tokens (S1E7, S1E6) and mention other baselines like previous-window approaches (S1E5), but do not contain information about any retrieval systems that 'skip retrieval' or define the specific rules governing when retrieval is skipped versus performed.",
+            "There is no evidence in the supplied passages to determine if these different behaviors constitute incompatible rules for all retrieval models, as the text focuses on categorizing baselines by 'when and what to retrieve' without addressing universal constraints or incompatibility between strategies."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        }
+      },
+      "category": "conflicting_evidence",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13691,
+        "parent_groups": [],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-094": {
+      "arms": {
+        "adaptive": {
+          "outcome": "partial_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            3
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "partial_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            2,
+            3
+          ]
+        },
+        "fixed_hybrid": {
+          "limitations": [
+            "The provided excerpts mention high latency for reranking models (S1E8, S1E9) and slower retrieval times for them compared to dense models (S2E4), but do not contain specific data regarding 'ColBERTv2' storage savings or a direct comparison of BEIR's warning against ColBERTv2's performance.",
+            "The excerpts describe general reranking overhead (S1E8, S1E9) and ColBERT's indexing costs (S4E9) without providing evidence that either approach is 'always faster' in all scenarios.",
+            "Excerpt S1E10 states dense models are 20-30x faster than reranking models, but does not quantify ColBERTv2 specifically or confirm it overcomes the high cost warning universally.",
+            "No excerpt provides a direct comparison of BEIR's specific warning about reranking cost versus ColBERTv2's storage savings to determine if either is always faster."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        }
+      },
+      "category": "conflicting_evidence",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 14836,
+        "parent_groups": [
+          "beir-tradeoff"
+        ],
+        "parent_sources": 10,
+        "window_groups": [
+          "beir-tradeoff"
+        ],
+        "window_sources": 10
+      }
+    },
+    "eval-095": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2,
+            3
+          ]
+        },
+        "fixed_dense": {
+          "limitations": [
+            "The provided excerpts describe Atlas's training using perplexity distillation and masked language modeling (S1E5, S1E6) and its performance in few-shot vs full fine-tuning settings (S1E1, S1E2), but do not explicitly state whether Atlas used supervised relevance judgments for its specific 64-example result.",
+            "Contriever is mentioned as having run through a training pipeline involving pre-training and fine-tuning (S3E2), but the excerpts do not specify if Contriever's fine-tuning relied on supervised relevance labels or if it was unsupervised/contrastive learning as implied by its title in S2.",
+            "Excerpts discuss BM25 as an unsupervised baseline (S2E3) and REALM/SimCSE as baselines, but do not provide direct evidence linking Contriever's specific training approach to the absence of supervised relevance judgments needed for Atlas's results."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "limitations": [
+            "The provided excerpts discuss Contriever's training pipeline involving second-stage pre-training and fine-tuning (S3E2) but do not explicitly state whether this process uses supervised relevance judgments or if it is unsupervised.",
+            "Excerpts mention that models trained with retrieval during pre-training outperform baselines without joint pre-training (S2E7, S2E6), yet they do not specify the nature of the supervision used in Contriever's specific training approach.",
+            "There is no direct evidence in the text comparing Atlas's 64-example results specifically to Contriever's training requirements regarding supervised relevance judgments.",
+            "The text mentions BM25 as a baseline that does not require supervision (S5E3) and REALM as an unsupervised baseline (S5E5), but does not provide details on Contriever's specific supervision status."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        }
+      },
+      "category": "conflicting_evidence",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13997,
+        "parent_groups": [],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-096": {
+      "arms": {
+        "adaptive": {
+          "outcome": "partial_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            2,
+            3
+          ]
+        },
+        "fixed_dense": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2,
+            3
+          ]
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      "category": "conflicting_evidence",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13424,
+        "parent_groups": [],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-097": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 6,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2,
+            3
+          ]
+        },
+        "fixed_dense": {
+          "limitations": [
+            "The provided excerpts describe FLARE's generation-time search and the general concept of active retrieval but do not contain specific passages describing a claim that retrieval must happen only before generation (e.g., standard RAG or pre-retrieval strategies) to contrast with REALM or FLARE.",
+            "Excerpt S4E1 mentions REALM retrieving 5 documents out of 20-80 and improving the retriever during pre-training, but does not explicitly state that REALM restricts retrieval strictly to a pre-generation phase in a way that contrasts directly with FLARE's iterative approach within the provided text.",
+            "Excerpts S1E3 and S1E4 describe FLAREinstruct and FLAREdirect as generating queries during answer generation or using generation tokens as search queries, respectively, but lack direct textual evidence comparing this to a 'retrieval only before generation' baseline."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      "category": "conflicting_evidence",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13798,
+        "parent_groups": [],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-098": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2,
+            3
+          ]
+        },
+        "fixed_dense": {
+          "limitations": [
+            "The provided excerpts describe the architecture of ColBERTv2, its use of late interaction with BERT encoders, and its efficiency improvements via residual compression. However, none of the excerpts contain information about BGE M3 or how it provides both dense and sparse retrieval in a single model.",
+            "There is no evidence in the supplied passages to compare the document representation mechanisms of ColBERTv2 (multi-vector) against BGE M3's hybrid approach."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "complete_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      "category": "conflicting_evidence",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 15049,
+        "parent_groups": [
+          "col-vectors"
+        ],
+        "parent_sources": 10,
+        "window_groups": [
+          "col-vectors"
+        ],
+        "window_sources": 10
+      }
+    },
+    "eval-099": {
+      "arms": {
+        "adaptive": {
+          "outcome": "complete_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1,
+            2,
+            3
+          ]
+        },
+        "fixed_dense": {
+          "limitations": [
+            "The provided excerpts do not explicitly detail the specific alternative method proposed in the FActScore paper to avoid expensive human reviews, only that it addresses the cost and time of validating every piece of information.",
+            "Claims without a positive evidence assessment were withheld."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "partial_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            1
+          ]
+        }
+      },
+      "category": "conflicting_evidence",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 13865,
+        "parent_groups": [],
+        "parent_sources": 10,
+        "window_groups": [],
+        "window_sources": 10
+      }
+    },
+    "eval-100": {
+      "arms": {
+        "adaptive": {
+          "outcome": "partial_supported",
+          "search_calls": 3,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            3
+          ]
+        },
+        "fixed_dense": {
+          "limitations": [
+            "The provided excerpts do not contain any data regarding a 'Game of 24' or a specific result of '74%'.",
+            "There is no evidence comparing the performance of Tree of Thoughts against Adaptive-RAG on complex retrieval questions.",
+            "The text mentions Adaptive-RAG adapts to question complexity and compares it to Simple and Complex categories, but does not mention Tree of Thoughts or provide metrics to justify superiority based on a specific game result."
+          ],
+          "outcome": "missed_answer",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": []
+        },
+        "fixed_hybrid": {
+          "outcome": "partial_supported",
+          "search_calls": 1,
+          "stop_reason": "round_limit",
+          "supported_points": [
+            3
+          ]
+        }
+      },
+      "category": "conflicting_evidence",
+      "expected": "answered",
+      "parent_context_replay": {
+        "gained_groups": [
+          "ar-label"
+        ],
+        "lost_groups": [],
+        "parent_excerpt_payload_chars": 14504,
+        "parent_groups": [
+          "tot-result",
+          "ar-label"
+        ],
+        "parent_sources": 10,
+        "window_groups": [
+          "tot-result"
+        ],
+        "window_sources": 10
+      }
+    }
+  },
+  "corpus_id": "10f64ccac63037d47b182f54a174aa378847d1a44b5543380ce692eda5d86b18",
+  "dataset_sha256": "58a1b2e2cbd1080c585ddc63daa53089817d8dcc45d2704f1d4f550bab0ec53a",
+  "extra_search_observations": {
+    "additional_searches": 213,
+    "additional_searches_on_no_new_group": 154,
+    "additional_searches_on_no_point_gain": 151,
+    "questions_with_extra_searches": 73,
+    "questions_without_new_pinned_group": 53,
+    "questions_without_point_gain": 52
+  },
+  "outcomes": {
+    "adaptive": {
+      "complete_supported": 43,
+      "correct_abstention": 6,
+      "http_error": 1,
+      "missed_answer": 7,
+      "partial_supported": 12,
+      "unsupported_claim_flagged": 11
+    },
+    "fixed_dense": {
+      "complete_supported": 13,
+      "correct_abstention": 6,
+      "missed_answer": 28,
+      "no_reference_point": 1,
+      "partial_supported": 14,
+      "unsupported_claim_flagged": 18
+    },
+    "fixed_hybrid": {
+      "complete_supported": 35,
+      "correct_abstention": 6,
+      "missed_answer": 10,
+      "partial_supported": 13,
+      "unsupported_claim_flagged": 16
+    }
+  },
+  "parent_context_replay": {
+    "answerable_successful_requests": 73,
+    "cases_with_gained_groups": 6,
+    "cases_with_lost_groups": 0,
+    "groups_gained": 6,
+    "groups_lost": 0,
+    "parent_full_coverage": 27,
+    "parent_groups_covered": 48,
+    "pinned_groups_total": 117,
+    "window_full_coverage": 23,
+    "window_groups_covered": 42
+  },
+  "scope": "Retrospective diagnostic; parent replay uses saved supplied windows and budget, no model calls or new search."
+}
