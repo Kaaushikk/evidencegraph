@@ -201,6 +201,25 @@ The [failure analysis](three-way-failure-analysis.md) breaks these results down
 by answer outcome, paired gains and losses, retrieval budgets and a generation-free
 parent-context replay. It records the rationale for the next context experiment.
 
+### Research parent-passage comparison
+
+The research endpoint now accepts `expand_parent`. Both arms below use the
+same adaptive planner, router, answer prompt and claim checks. The parent arm
+hydrates the selected windows from the pinned corpus before applying the same
+context budgets. Each request independently runs the route rather than reusing
+an earlier completed answer. We rotate arm order and use the same local model
+for anonymous answer grading. Compare the development set separately from
+the previously evaluated comparison set, which is an exposed regression
+diagnostic. Coverage in the parent arm scores the actual supplied context;
+window-based scores use the original offsets.
+
+```powershell
+.\.venv\Scripts\python -m evaluations.run_finalized_answers --context-comparison --dataset evaluations/development-expanded-v2.json --output work/context-development-answer-audit.json
+.\.venv\Scripts\python -m evaluations.grade_finalized_answers --dataset evaluations/development-expanded-v2.json --audit work/context-development-answer-audit.json --output work/context-development-answer-grades.json --report docs/research-parent-development-results.json
+.\.venv\Scripts\python -m evaluations.run_finalized_answers --context-comparison
+.\.venv\Scripts\python -m evaluations.grade_finalized_answers --audit work/context-v9-answer-audit.json --report docs/research-parent-comparison-results.json
+```
+
 ## Earlier experiments
 
 For these comparisons, use the pinned index and the same questions for each

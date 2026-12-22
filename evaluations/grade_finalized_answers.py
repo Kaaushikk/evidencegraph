@@ -13,7 +13,7 @@ from backend.answers.provider import create_generator
 from backend.config import Settings
 from backend.ingestion.pipeline import json_text
 from evaluations.development_support import DevelopmentSet
-from evaluations.run_finalized_answers import ARMS, THREE_ARMS
+from evaluations.run_finalized_answers import ARMS, CONTEXT_ARMS, THREE_ARMS
 from evaluations.run_finalized_answers import summarize as summarize_answers
 
 PROMPT = (
@@ -145,6 +145,7 @@ def build_report(audit, grades, dataset, metadata, arms):
                     "tool_calls",
                     "stop_reason",
                     "citation_check",
+                    "context_policy",
                     "evidence_coverage",
                     "usage",
                 )
@@ -171,17 +172,23 @@ def main():
     args = parser.parse_args()
     source = args.audit.read_text(encoding="utf-8")
     audit = json.loads(source)
-    arms = audit["metadata"]["arms"]
-    if arms not in (ARMS, THREE_ARMS):
+    arms = next(
+        (
+            candidate
+            for candidate in (ARMS, THREE_ARMS, CONTEXT_ARMS)
+            if candidate == audit["metadata"]["arms"]
+        ),
+        None,
+    )
+    if arms is None:
         parser.error("Unsupported answer benchmark configuration")
     three_way = arms == THREE_ARMS
-    args.output = args.output or Path(
-        "work/three-way-v9-answer-grades.json"
-        if three_way
-        else "work/finalized-v9-answer-grades.json"
-    )
-    # dict keys in persisted JSON are sorted; use the original experiment order.
-    arms = THREE_ARMS if three_way else ARMS
+    default_output = "work/finalized-v9-answer-grades.json"
+    if three_way:
+        default_output = "work/three-way-v9-answer-grades.json"
+    elif arms == CONTEXT_ARMS:
+        default_output = "work/context-v9-answer-grades.json"
+    args.output = args.output or Path(default_output)
     schema = TripleGrade if three_way else PairGrade
     data = args.dataset.read_text(encoding="utf-8")
     if audit["metadata"]["dataset_sha256"] != hashlib.sha256(data.encode()).hexdigest():

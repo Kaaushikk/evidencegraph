@@ -27,6 +27,7 @@ from backend.answers.models import (
 from backend.answers.service import ABSTENTION, build_context, validate_draft
 from backend.answers.support import check_support
 from backend.answers.verification import verify_and_filter
+from backend.retrieval.context import with_parent_context
 from backend.retrieval.index import load_snapshot
 from backend.tools.service import RetrievalTools
 
@@ -99,13 +100,22 @@ def run_research(
     state = planner.retrieve(run_id, tools, deadline=deadline)
     start = monotonic()
     model = BudgetedAnswerModel(planner, state, deadline)
-    _, hits = build_context(
-        state.question, balanced_context(state), planner.settings.answer_context_max_chars
-    )
+    selected = balanced_context(state)
+    passages = None
+    draft = abstention("No usable evidence was retrieved within the research limits.")
+    if request.expand_parent and selected:
+        try:
+            corpus_id, passages = load_snapshot(planner.settings.corpus_dir)
+            if corpus_id != state.corpus_id:
+                raise ValueError("The evidence corpus changed during this run")
+            selected = with_parent_context(selected, {p.passage_id: p for p in passages})
+        except (OSError, ValueError):
+            selected = []
+            draft = abstention("The original passages could not be verified for this run.")
+    _, hits = build_context(state.question, selected, planner.settings.answer_context_max_chars)
     payload, sources, excerpts = excerpt_context(
         state.question, hits, planner.settings.answer_context_max_chars
     )
-    draft = abstention("No usable evidence was retrieved within the research limits.")
     attribution = support = name = None
     usage, verification_usage = TokenUsage(), TokenUsage()
     generation_calls = verification_calls = 0
@@ -118,9 +128,10 @@ def run_research(
             draft = materialize_draft(picked, excerpts)
             validate_draft(draft, sources)
             if draft.status == "answered":
-                corpus_id, passages = load_snapshot(planner.settings.corpus_dir)
-                if corpus_id != state.corpus_id:
-                    raise GenerationFailed("The evidence corpus changed during this run")
+                if passages is None:
+                    corpus_id, passages = load_snapshot(planner.settings.corpus_dir)
+                    if corpus_id != state.corpus_id:
+                        raise GenerationFailed("The evidence corpus changed during this run")
                 catalog = {passage.document_id for passage in passages}
                 draft, attribution, _ = verify_and_filter(draft, sources, method_catalog=catalog)
                 draft, support, verification_usage, _ = check_support(
@@ -178,6 +189,7 @@ def run_research(
             generation_calls=generation_calls,
             verification_calls=verification_calls,
             verification_usage=verification_usage,
+            context_policy="parent_passage" if request.expand_parent else "matched_window",
             claim_verification=attribution,
             evidence_support=support,
         )

@@ -8,6 +8,15 @@ source records, and the run trace. A comparison with multiple named papers
 requires retained citations from all those papers. Use the run ID to inspect
 snapshots at `GET /research/runs/{run_id}`.
 
+The optional `expand_parent` request flag (default `false`) uses the full
+original passage around each selected search window for answer evidence. The
+server verifies the corpus, parent identity and exact matching text before
+expansion. It retains the matching window and rank metadata, reapplies both
+existing context caps, and uses the actual supplied parent for excerpt
+selection, quote validation and claim checks. The response records the context
+policy. A missing or mismatched parent produces an explicit abstention without
+generation. Expansion makes no additional search or model calls by itself.
+
 The request returns HTTP 504 when its wall-time allowance expires. The scheduler
 does not start another search or model call after the deadline. A synchronous
 operation already dispatched can finish in the background, and late answers are

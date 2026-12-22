@@ -15,6 +15,7 @@ from backend.answers.service import validate_draft
 from backend.config import Settings
 from backend.ingestion.pipeline import json_text
 from backend.main import create_app
+from backend.retrieval.context import evidence_context
 from evaluations.development_support import DevelopmentSet, score_case
 
 ARMS = {
@@ -28,6 +29,10 @@ THREE_ARMS = {
     "fixed_dense": {**ARMS["one_search"], "planner_mode": "single_question_dense"},
     "fixed_hybrid": ARMS["one_search"],
     "adaptive": ARMS["adaptive"],
+}
+CONTEXT_ARMS = {
+    "matched_window": ARMS["adaptive"],
+    "parent_passage": {**ARMS["adaptive"], "expand_parent": True},
 }
 
 
@@ -46,6 +51,14 @@ def run_case(client, case, arm, arms=ARMS):
         expected_mode = arm.removeprefix("fixed_")
         if state.search_calls != 1 or [s.mode for s in state.search_history] != [expected_mode]:
             raise ValueError(f"Fixed workflow did not execute exactly one {expected_mode} search")
+    if arm in CONTEXT_ARMS:
+        if state.answer is None or state.answer.context_policy != arm:
+            raise ValueError(f"Answer did not report the requested {arm} policy")
+        if any(
+            (source.context_passage is not None) != (arm == "parent_passage")
+            for source in result.sources
+        ):
+            raise ValueError(f"Supplied sources do not match the {arm} policy")
     return {
         **row,
         "answer": result.answer.model_dump(),
@@ -65,7 +78,10 @@ def run_case(client, case, arm, arms=ARMS):
             "verification": state.answer.verification_usage.model_dump() if state.answer else None,
         },
         "citation_check": "passed",
-        "evidence_coverage": score_case(case, result.sources),
+        "evidence_coverage": score_case(
+            case, [evidence_context(source) for source in result.sources]
+        ),
+        "context_policy": state.answer.context_policy if state.answer else None,
         "support_report": result.evidence_support.model_dump() if result.evidence_support else None,
     }
 
@@ -137,19 +153,26 @@ def main():
         "--dataset", type=Path, default=Path("evaluations/benchmark-held-out-v9.json")
     )
     parser.add_argument("--output", type=Path)
-    parser.add_argument(
+    comparisons = parser.add_mutually_exclusive_group()
+    comparisons.add_argument(
         "--three-way", action="store_true", help="Compare fixed dense, fixed hybrid and adaptive"
+    )
+    comparisons.add_argument(
+        "--context-comparison",
+        action="store_true",
+        help="Compare adaptive windows and expanded parents",
     )
     parser.add_argument(
         "--summary-only", action="store_true", help="Read the saved audit without running the model"
     )
     args = parser.parse_args()
-    arms = THREE_ARMS if args.three_way else ARMS
-    args.output = args.output or Path(
-        "work/three-way-v9-answer-audit.json"
-        if args.three_way
-        else "work/finalized-v9-answer-audit.json"
-    )
+    arms = ARMS
+    default_output = "work/finalized-v9-answer-audit.json"
+    if args.three_way:
+        arms, default_output = THREE_ARMS, "work/three-way-v9-answer-audit.json"
+    elif args.context_comparison:
+        arms, default_output = CONTEXT_ARMS, "work/context-v9-answer-audit.json"
+    args.output = args.output or Path(default_output)
     data = args.dataset.read_text(encoding="utf-8")
     dataset = DevelopmentSet.model_validate_json(data)
     settings = Settings(generation_provider="ollama", generation_timeout_seconds=120)
