@@ -220,6 +220,66 @@ window-based scores use the original offsets.
 .\.venv\Scripts\python -m evaluations.grade_finalized_answers --audit work/context-v9-answer-audit.json --report docs/research-parent-comparison-results.json
 ```
 
+The [development results](research-parent-development-results.json) and
+[comparison results](research-parent-comparison-results.json) record all
+200 requests on Qwen3.5 9B, with the same corpus/index, 18,000-character
+context cap, and 16,384-token model context. Both reports retain per-question
+answers' status, coverage, grading, tool usage and latency. There were no
+HTTP errors in either run. The reference-point totals are 27 and 139.
+
+| Development (20 questions, 16 answerable) | Matched windows | Parent passages |
+|---|---:|---:|
+| Pinned evidence groups covered (25) | 8 | 10 |
+| Fully covered answerable questions (16) | 5 | 6 |
+| Complete supported answers (16), model-graded | 14 | 14 |
+| Supported reference points (27), model-graded | 23 | 25 |
+| Correct expected abstentions (4) | 4 | 3 |
+| Completed tasks (20) | 18 | 17 |
+| Exact citations validated | 120 / 120 | 136 / 136 |
+| Median latency | 15.29 s | 16.98 s |
+
+The development set's one additional returned answer in the parent arm on
+an expected abstention, dev-20, discussed supporting results of individual
+methods and stated in its limitations that no universal guarantee was
+established. Its answer status still failed the expected-abstention contract.
+The same 14 answerable questions were complete in both arms.
+
+| Exposed comparison (80 questions, 74 answerable) | Matched windows | Parent passages |
+|---|---:|---:|
+| Pinned evidence groups covered (118) | 43 | 49 |
+| Fully covered answerable questions (74) | 24 | 28 |
+| Returned answers on answerable cases (74) | 69 | 65 |
+| Complete supported answers (74), model-graded | 42 | 42 |
+| Supported reference points (139), model-graded | 90 | 87 |
+| Complete multi-paper answers (24), model-graded | 11 | 13 |
+| Complete conflicting-evidence answers (20), model-graded | 8 | 7 |
+| Correct expected abstentions (6) | 6 | 6 |
+| Returned answers with unsupported claims flagged | 15 | 13 |
+| Completed tasks (80) | 48 | 48 |
+| Exact citations validated | 439 / 439 | 415 / 415 |
+| Median latency | 14.29 s | 15.36 s |
+| P95 latency | 20.89 s | 21.82 s |
+| Mean searches | 3.84 | 3.84 |
+| Reported input tokens | 497,713 | 598,432 |
+| Reported output tokens | 56,019 | 58,049 |
+
+Parent expansion gained nine complete answers and lost nine, with 33 complete
+in both and 23 incomplete in both. Four parent-arm support-check responses
+were invalid (eval-021, eval-036, eval-063 and eval-073), leaving 16 claims
+unassessed and withheld by the existing verifier. No such invalid support
+response occurred in the matching-window arm. This identifies a reliability
+tradeoff for further investigation without assigning a cause to the larger
+context from these observations alone.
+
+Parent expansion improves delivery of pinned evidence at the same search
+count and character cap, with higher reported input tokens and median time.
+It did not improve the aggregate complete-answer count in either set and
+reduced completed development tasks by one. Keep it opt-in while using the
+matched-window default for normal requests. Both modes passed exact citation
+checks. The answer scores are same-model judgments and the comparison set
+has been evaluated previously, so the results characterize this regression
+experiment rather than independent estimates of generalization.
+
 ## Earlier experiments
 
 For these comparisons, use the pinned index and the same questions for each
