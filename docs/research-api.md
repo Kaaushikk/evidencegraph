@@ -24,6 +24,27 @@ complete decision set is valid and marks them supported. The support report
 records `repair_attempted`. Missing or invalid repair results continue to
 withhold the unassessed claims.
 
+The optional `focus_papers` flag selects a paper-focused retrieval strategy for
+model-planned questions. Recognized paper names in the original question and
+research plan determine document filters. The workflow searches each paper using
+hybrid retrieval over the full paper, hybrid retrieval over its opening two
+pages, and keyword retrieval over the full paper, subject to the existing run
+limits. It also searches the collection for topics outside the named papers.
+Candidate passages are deduplicated and interleaved. Expanded parent passages
+can be reranked by the model before up to ten are supplied to answer generation.
+The synthesis prompt uses the original question and planned coverage. When the
+draft reports evidence gaps, a bounded answerability check evaluates whether its
+claims provide the requested result. Citation and evidence-support validation
+still apply. All model calls share the existing output and wall-time budgets.
+
+The separate optional `review_answer` flag requests a full draft revision using
+the same supplied excerpts. Development results showed a quality tradeoff, so
+this flag remains experimental and defaults to false.
+
+```json
+{"question":"Compare the retrieval strategies of Adaptive-RAG and FLARE.","focus_papers":true,"expand_parent":true}
+```
+
 The request returns HTTP 504 when its wall-time allowance expires. The scheduler
 does not start another search or model call after the deadline. A synchronous
 operation already dispatched can finish in the background, and late answers are

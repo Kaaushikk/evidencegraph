@@ -22,6 +22,7 @@ from backend.agents.routing import next_searches, stop_reason
 from backend.answers.models import GenerationFailed, GenerationUnavailable
 from backend.answers.provider import create_generator
 from backend.config import Settings
+from backend.retrieval.index import load_snapshot
 from backend.tools.models import ToolCall, ToolRecord
 from backend.tools.service import SEARCH_MODES, RetrievalTools, failed_record
 
@@ -164,6 +165,14 @@ class PlanningService:
             if initial.retrieval_stop_reason is not None:
                 return initial.model_copy(deep=True)
 
+            catalog = set()
+            if initial.focus_papers and initial.planner_mode == "model":
+                try:
+                    _, passages = load_snapshot(self.settings.corpus_dir)
+                    catalog = {passage.document_id for passage in passages}
+                except (OSError, ValueError):
+                    pass
+
             start = monotonic()
             local_deadline = start + initial.remaining_budget.wall_seconds
             deadline = min(local_deadline, deadline) if deadline is not None else local_deadline
@@ -171,13 +180,13 @@ class PlanningService:
             def reason(state: ResearchState):
                 if monotonic() >= deadline:
                     return "time_limit"
-                return stop_reason(state)
+                return stop_reason(state, catalog)
 
             def route(state: ResearchState):
                 return "stop" if reason(state) else "round"
 
             def run_round(state: ResearchState):
-                searches = next_searches(state)
+                searches = next_searches(state, catalog)
                 # Routing and node execution can straddle the deadline.
                 if reason(state):
                     return state.model_dump()

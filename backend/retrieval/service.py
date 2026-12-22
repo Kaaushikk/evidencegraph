@@ -102,16 +102,18 @@ class SearchEngine:
                 dense = encoder.encode([request.query])[0].tolist()
             except Exception as exc:
                 raise SearchUnavailable("Local embedding model is unavailable") from exc
-        query_filter = None
+        conditions = []
         if request.document_id:
-            query_filter = models.Filter(
-                must=[
-                    models.FieldCondition(
-                        key="document_id",
-                        match=models.MatchValue(value=request.document_id),
-                    )
-                ]
+            conditions.append(
+                models.FieldCondition(
+                    key="document_id", match=models.MatchValue(value=request.document_id)
+                )
             )
+        if request.max_page is not None:
+            conditions.append(
+                models.FieldCondition(key="page_number", range=models.Range(lte=request.max_page))
+            )
+        query_filter = models.Filter(must=conditions) if conditions else None
         hits = {}
         score_type = {"dense": "cosine", "keyword": "bm25", "hybrid": "rrf"}[request.mode]
         limit = min(self.report["window_count"], max(20, request.top_k * 4))

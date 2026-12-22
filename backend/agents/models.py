@@ -57,6 +57,8 @@ class ResearchRequest(StrictModel):
     question: Query
     planner_mode: Literal["model", "single_question", "single_question_dense"] = "model"
     expand_parent: bool = False
+    focus_papers: bool = False
+    review_answer: bool = False
     limits: RunLimits = Field(default_factory=RunLimits)
 
 

@@ -54,10 +54,12 @@ def split_excerpts(text: str) -> list[str]:
     return excerpts
 
 
-def excerpt_context(question: str, sources: list[SourceRecord], max_chars: int):
+def excerpt_context(question: str, sources: list[SourceRecord], max_chars: int, *, coverage=None):
     supplied = []
     lookup = {}
     payload = {"question": question, "evidence": []}
+    if coverage:
+        payload["planned_coverage"] = coverage
     for source in sources:
         excerpts = {
             f"{source.source_id}E{index}": text

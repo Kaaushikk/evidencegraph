@@ -13,7 +13,13 @@ from backend.answers.provider import create_generator
 from backend.config import Settings
 from backend.ingestion.pipeline import json_text
 from evaluations.development_support import DevelopmentSet
-from evaluations.run_finalized_answers import ARMS, CONTEXT_ARMS, THREE_ARMS
+from evaluations.run_finalized_answers import (
+    ARMS,
+    CONTEXT_ARMS,
+    FOCUS_ARMS,
+    REVIEW_ARMS,
+    THREE_ARMS,
+)
 from evaluations.run_finalized_answers import summarize as summarize_answers
 
 PROMPT = (
@@ -179,7 +185,7 @@ def main():
     arms = next(
         (
             candidate
-            for candidate in (ARMS, THREE_ARMS, CONTEXT_ARMS)
+            for candidate in (ARMS, THREE_ARMS, CONTEXT_ARMS, FOCUS_ARMS, REVIEW_ARMS)
             if candidate == audit["metadata"]["arms"]
         ),
         None,
@@ -192,6 +198,8 @@ def main():
         default_output = "work/three-way-v9-answer-grades.json"
     elif arms == CONTEXT_ARMS:
         default_output = "work/context-v9-answer-grades.json"
+    elif arms == FOCUS_ARMS:
+        default_output = "work/focus-v9-answer-grades.json"
     args.output = args.output or Path(default_output)
     schema = TripleGrade if three_way else PairGrade
     data = args.dataset.read_text(encoding="utf-8")

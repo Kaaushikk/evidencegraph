@@ -34,6 +34,14 @@ CONTEXT_ARMS = {
     "matched_window": ARMS["adaptive"],
     "parent_passage": {**ARMS["adaptive"], "expand_parent": True},
 }
+FOCUS_ARMS = {
+    "parent_passage": CONTEXT_ARMS["parent_passage"],
+    "paper_focused": {**CONTEXT_ARMS["parent_passage"], "focus_papers": True},
+}
+REVIEW_ARMS = {
+    "parent_passage": CONTEXT_ARMS["parent_passage"],
+    "reviewed_focus": {**FOCUS_ARMS["paper_focused"], "review_answer": True},
+}
 
 
 def run_case(client, case, arm, arms=ARMS):
@@ -59,6 +67,14 @@ def run_case(client, case, arm, arms=ARMS):
             for source in result.sources
         ):
             raise ValueError(f"Supplied sources do not match the {arm} policy")
+    if arm in {"paper_focused", "reviewed_focus"} and (
+        not state.focus_papers
+        or not state.expand_parent
+        or any(source.context_passage is None for source in result.sources)
+    ):
+        raise ValueError("Paper-focused request did not retain its context configuration")
+    if arm == "reviewed_focus" and not state.review_answer:
+        raise ValueError("Reviewed request did not retain its answer-review configuration")
     return {
         **row,
         "answer": result.answer.model_dump(),
@@ -154,6 +170,11 @@ def main():
     )
     parser.add_argument("--output", type=Path)
     parser.add_argument(
+        "--reference-audit",
+        type=Path,
+        help="Reuse the parent-passage control from an existing matching answer audit",
+    )
+    parser.add_argument(
         "--case-ids", nargs="+", help="Run a specified diagnostic subset of the dataset"
     )
     comparisons = parser.add_mutually_exclusive_group()
@@ -165,6 +186,16 @@ def main():
         action="store_true",
         help="Compare adaptive windows and expanded parents",
     )
+    comparisons.add_argument(
+        "--focus-comparison",
+        action="store_true",
+        help="Compare parent context with focused paper searches",
+    )
+    comparisons.add_argument(
+        "--review-comparison",
+        action="store_true",
+        help="Compare parent context against paper-focused retrieval and answer review",
+    )
     parser.add_argument(
         "--summary-only", action="store_true", help="Read the saved audit without running the model"
     )
@@ -175,6 +206,10 @@ def main():
         arms, default_output = THREE_ARMS, "work/three-way-v9-answer-audit.json"
     elif args.context_comparison:
         arms, default_output = CONTEXT_ARMS, "work/context-v9-answer-audit.json"
+    elif args.focus_comparison:
+        arms, default_output = FOCUS_ARMS, "work/focus-v9-answer-audit.json"
+    elif args.review_comparison:
+        arms, default_output = REVIEW_ARMS, "work/review-v9-answer-audit.json"
     args.output = args.output or Path(default_output)
     data = args.dataset.read_text(encoding="utf-8")
     dataset = DevelopmentSet.model_validate_json(data)
@@ -198,6 +233,27 @@ def main():
     }
     if args.case_ids:
         metadata["case_ids"] = [case.id for case in dataset.cases]
+    reference = None
+    if args.reference_audit:
+        if arms not in (FOCUS_ARMS, REVIEW_ARMS):
+            parser.error("Reference audit reuse requires a focus or review comparison")
+        reference = json.loads(args.reference_audit.read_text(encoding="utf-8"))
+        prior_metadata = reference["metadata"]
+        if any(
+            prior_metadata.get(key) != value for key, value in metadata.items() if key != "arms"
+        ):
+            parser.error("Reference audit does not match this dataset or model configuration")
+        if prior_metadata.get("arms", {}).get("parent_passage") != arms["parent_passage"]:
+            parser.error("Reference audit does not contain the matching parent-passage arm")
+        if any(
+            "parent_passage" not in reference["cases"].get(case.id, {}) for case in dataset.cases
+        ):
+            parser.error("Reference audit is missing control attempts")
+        metadata["reference_audit_sha256"] = hashlib.sha256(
+            args.reference_audit.read_bytes()
+        ).hexdigest()
+    if arms in (FOCUS_ARMS, REVIEW_ARMS):
+        metadata["focus_policy"] = "scoped-reranked-global-v5"
     rows = {}
     if args.output.exists():
         saved = json.loads(args.output.read_text(encoding="utf-8"))
@@ -216,6 +272,8 @@ def main():
             row = rows.setdefault(
                 case.id, {"category": case.category, "expected": case.expected_status}
             )
+            if reference is not None:
+                row.setdefault("parent_passage", reference["cases"][case.id]["parent_passage"])
             order = list(arms)
             offset = i % len(order)
             order = order[offset:] + order[:offset]

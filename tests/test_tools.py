@@ -11,10 +11,16 @@ from qdrant_client import QdrantClient
 from test_retrieval import FakeEncoder, passage
 
 from backend.agents.assessment import assess_evidence
-from backend.agents.context import balanced_context, named_paper, paper_scoped_context
+from backend.agents.context import (
+    balanced_context,
+    focused_context,
+    named_paper,
+    paper_scoped_context,
+)
 from backend.agents.models import ResearchPlan, ResearchRequest, RunLimits
 from backend.agents.passage_selection import PassageChoices, rerank_paper_context
 from backend.agents.service import PlanningService, ResearchRunError
+from backend.answers.models import TokenUsage
 from backend.config import Settings
 from backend.ingestion.pipeline import json_text, jsonl_text
 from backend.main import create_app
@@ -420,6 +426,67 @@ def test_paper_scoping_handles_nested_names_and_ambiguous_questions():
     catalog = {"rag", "adaptive-rag", "flare"}
     assert named_paper("When does Adaptive-RAG retrieve?", catalog) == "adaptive-rag"
     assert named_paper("Compare Adaptive-RAG and FLARE", catalog) is None
+
+
+def test_focused_retrieval_searches_both_named_papers_and_retains_both(local_tools):
+    tools, _, _, _, settings = local_tools
+    generator = MagicMock()
+    generator.generate_structured.return_value = (
+        ResearchPlan(
+            subquestions=[
+                {
+                    "id": "q1",
+                    "question": "Example feedback",
+                    "queries": ["feedback"],
+                    "mode": "keyword",
+                },
+                {
+                    "id": "q2",
+                    "question": "Dense retrieval",
+                    "queries": ["retrieval"],
+                    "mode": "keyword",
+                },
+            ],
+            coverage_targets=["Compare feedback and retrieval"],
+            limitations=[],
+        ),
+        TokenUsage(input_tokens=1, output_tokens=1),
+        "fixture",
+    )
+    planner = PlanningService(settings, generator_factory=lambda _: generator)
+    initial = planner.plan(ResearchRequest(question="Compare Example and Dense", focus_papers=True))
+    state = planner.retrieve(initial.run_id, tools)
+    assert state.search_calls == 7
+    assert sum(r.call.tool == "keyword_search" for r in state.tool_history) == 2
+    assert {
+        (r.call.arguments.document_id, r.call.arguments.max_page)
+        for r in state.tool_history
+        if r.call.arguments.document_id is not None
+    } == {
+        ("example", None),
+        ("example", 2),
+        ("dense", None),
+        ("dense", 2),
+    }
+    assert all(r.status == "ok" for r in state.tool_history)
+    assert all(
+        r.call.arguments.document_id is None or h.document_id == r.call.arguments.document_id
+        for r in state.tool_history
+        for h in r.search_result.hits
+    )
+    assert {h.document_id for h in focused_context(state, limit=2)} == {"example", "dense"}
+    assert len({h.passage_id for h in focused_context(state)}) == len(focused_context(state))
+    blocked = tools.execute(
+        HybridSearchCall(
+            tool="hybrid_search",
+            arguments=SearchArguments(
+                query="feedback",
+                document_id="example",
+                max_page=1,
+            ),
+        )
+    )
+    assert blocked.status == "ok" and blocked.search_result.hits == []
 
 
 def test_routed_retrieval_retries_a_gap_and_is_idempotent(local_tools):

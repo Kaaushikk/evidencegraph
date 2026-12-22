@@ -79,13 +79,44 @@ def balanced_context(state: ResearchState, *, limit: int = 10) -> list[SearchHit
 
 
 def named_paper(question: str, document_ids: set[str]) -> str | None:
+    distinct = named_papers(question, document_ids)
+    return distinct[0] if len(distinct) == 1 else None
+
+
+def named_papers(question: str, document_ids: set[str]) -> list[str]:
     matches = {doc for doc in document_ids if names_paper(question, doc)}
-    distinct = [
+    if "tree-of-thoughts" in document_ids and names_paper(question, "tree-of-thought"):
+        matches.add("tree-of-thoughts")
+    return sorted(
         doc
         for doc in matches
         if not any(doc != other and f"-{doc}-" in f"-{other}-" for other in matches)
+    )
+
+
+def focused_context(state: ResearchState, *, limit: int = 10) -> list[SearchHit]:
+    """Reserve space for both full-paper search and overview evidence per paper."""
+    groups = [
+        record.search_result.hits
+        for record in state.tool_history
+        if record.search_result is not None
     ]
-    return distinct[0] if len(distinct) == 1 else None
+    if not any(
+        record.search_result is not None and record.call.arguments.document_id
+        for record in state.tool_history
+    ):
+        return balanced_context(state, limit=limit)
+    selected = {}
+    for depth in range(max(map(len, groups), default=0)):
+        for group in groups:
+            if depth < len(group) and len(selected) < limit:
+                hit = group[depth]
+                selected.setdefault(hit.passage_id, hit)
+    for hit in balanced_context(state, limit=limit):
+        if len(selected) >= limit:
+            break
+        selected.setdefault(hit.passage_id, hit)
+    return list(selected.values())
 
 
 def paper_scoped_context(

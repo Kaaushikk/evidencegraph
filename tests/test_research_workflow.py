@@ -211,6 +211,120 @@ def test_research_api_deadline_returns_before_inflight_search_finishes():
     model.assert_not_called()
 
 
+def test_answer_review_can_abstain_when_draft_only_contains_related_facts():
+    settings = Settings(_env_file=None)
+    app = create_app(settings)
+    fact = "Agents keep verbal feedback in memory."
+    result = evidence_response(fact)
+    engine = MagicMock()
+    engine.report = {"corpus_id": result.corpus_id, "index_id": result.index_id}
+    engine.search.return_value = result
+    app.state.search_engine = engine
+    generator = MagicMock()
+
+    def reply(prompt, payload, schema):
+        if "Review and revise" in prompt:
+            assert json.loads(payload)["draft"]["claims"][0]["text"] == fact
+            body = {
+                "status": "insufficient_evidence",
+                "claims": [],
+                "limitations": ["No runtime measurements."],
+            }
+        else:
+            body = {
+                "status": "answered",
+                "claims": [{"text": fact, "evidence": ["S1E1"]}],
+                "limitations": [],
+            }
+        return schema.model_validate(body), TokenUsage(input_tokens=10, output_tokens=10), "fixture"
+
+    generator.generate_structured.side_effect = reply
+    app.state.planning_service = PlanningService(settings, generator_factory=lambda _: generator)
+    with TestClient(app) as client:
+        response = client.post(
+            "/research/answer",
+            json={
+                "question": "How long does the system take?",
+                "planner_mode": "single_question",
+                "review_answer": True,
+                "limits": {"max_search_calls": 1, "max_retrieval_rounds": 1},
+            },
+        )
+        response.raise_for_status()
+        body = response.json()
+    assert body["answer"]["status"] == "insufficient_evidence"
+    assert body["answer"]["limitations"] == ["No runtime measurements."]
+    assert body["state"]["answer"]["generation_calls"] == 2
+    assert body["state"]["answer"]["usage"]["output_tokens"] == 20
+    assert body["state"]["model_calls"] == 2
+
+
+@pytest.mark.parametrize("contradictory_decision", [False, True])
+def test_focused_answerability_check_abstains_only_on_consistent_non_answer(
+    monkeypatch, contradictory_decision
+):
+    settings = Settings(_env_file=None)
+    app = create_app(settings)
+    fact = "Agents keep verbal feedback in memory."
+    result = evidence_response(fact)
+    engine = MagicMock()
+    engine.report = {"corpus_id": result.corpus_id, "index_id": result.index_id}
+    engine.search.return_value = result
+    app.state.search_engine = engine
+    monkeypatch.setattr(
+        "backend.agents.workflow.load_snapshot", lambda _: (result.corpus_id, result.hits)
+    )
+    generator = MagicMock()
+
+    def reply(_, payload, schema):
+        if schema.__name__ == "AnswerabilityDecision":
+            assert json.loads(payload)["draft"]["limitations"] == ["No runtime measurements."]
+            data = {
+                "status": "insufficient_evidence",
+                "reason": "The requested duration is missing.",
+                "direct_claim_indices": [1] if contradictory_decision else [],
+                "requested_kind": "entity" if contradictory_decision else "quantity",
+                "supplied_value": "verbal feedback" if contradictory_decision else None,
+            }
+        elif schema.__name__ == "SupportDecisions":
+            data = {
+                "decisions": [
+                    {"claim_index": 1, "verdict": "supported", "explanation": "Directly supported."}
+                ]
+            }
+        else:
+            data = {
+                "status": "answered",
+                "claims": [{"text": fact, "evidence": ["S1E1"]}],
+                "limitations": ["No runtime measurements."],
+            }
+        return schema.model_validate(data), TokenUsage(input_tokens=10, output_tokens=10), "fixture"
+
+    generator.generate_structured.side_effect = reply
+    app.state.planning_service = PlanningService(settings, generator_factory=lambda _: generator)
+    with TestClient(app) as client:
+        response = client.post(
+            "/research/answer",
+            json={
+                "question": "What information is stored?"
+                if contradictory_decision
+                else "How long does the system take?",
+                "planner_mode": "single_question",
+                "focus_papers": True,
+                "limits": {"max_search_calls": 1, "max_retrieval_rounds": 1},
+            },
+        )
+        response.raise_for_status()
+        body = response.json()
+    assert body["answer"]["status"] == (
+        "answered" if contradictory_decision else "insufficient_evidence"
+    )
+    if not contradictory_decision:
+        assert body["answer"]["limitations"] == ["The requested duration is missing."]
+    assert body["state"]["answer"]["generation_calls"] == 2
+    assert body["state"]["model_calls"] == (3 if contradictory_decision else 2)
+
+
 def test_research_api_abstains_with_a_gap_when_searches_return_no_hits():
     app = create_app(Settings(_env_file=None))
     engine = MagicMock()

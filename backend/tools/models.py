@@ -15,6 +15,7 @@ class SearchArguments(StrictModel):
     query: str = Field(min_length=1, max_length=1000)
     top_k: int = Field(default=5, ge=1, le=10)
     document_id: str | None = Field(default=None, pattern=r"^[a-z][a-z0-9-]{0,79}$")
+    max_page: int | None = Field(default=None, ge=1)
 
 
 class FetchArguments(StrictModel):
