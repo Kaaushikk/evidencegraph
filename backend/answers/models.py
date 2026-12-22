@@ -83,6 +83,7 @@ class EvidenceSupportReport(StrictModel):
     model: str | None
     assessments: list[SupportAssessment] = Field(min_length=1, max_length=6)
     retained_claim_indices: list[int]
+    repair_attempted: bool = False
 
 
 class AnswerResponse(BaseModel):

@@ -280,6 +280,34 @@ checks. The answer scores are same-model judgments and the comparison set
 has been evaluated previously, so the results characterize this regression
 experiment rather than independent estimates of generalization.
 
+### Repair of invalid expanded-context verification responses
+
+The expanded-context failures included four invalid decision sets that
+caused 16 eligible claims to be withheld. Expanded-context requests now
+make at most one repair attempt within their existing budgets when the
+initial decision set is invalid. The repair schema requires `claim_N`
+properties for exactly the supplied eligible claim indices. It uses the
+same claims and evidence and withholds unassessed claims if the repair
+fails. The ordinary matched-window support path is unchanged.
+
+```powershell
+.\.venv\Scripts\python -m evaluations.run_finalized_answers --context-comparison --case-ids eval-021 eval-036 eval-063 eval-073 --output work/parent-repair-answer-audit.json
+.\.venv\Scripts\python -m evaluations.grade_finalized_answers --audit work/parent-repair-answer-audit.json --output work/parent-repair-answer-grades.json --report docs/parent-repair-diagnostic-results.json
+```
+
+The [targeted rerun](parent-repair-diagnostic-results.json) deliberately
+selected the four previous invalid-verdict cases. All four previously
+abstaining expanded-context requests returned answers. The invalid result
+recurred for eval-021, eval-036 and eval-073; all three repairs completed.
+Eval-063 completed without repair. The matched-window arm yielded 2/4
+complete supported answers; repaired parent context yielded 3/4. The model
+grader still flagged an unsupported claim in eval-036. Both arms had four
+successful HTTP requests and all final citation references and quotations
+validated (23 in the matched-window arm, 18 in the parent arm). This tests
+recovery of invalid outputs on selected diagnostics. It leaves the original
+100-question paired results frozen and does not estimate a population-wide
+improvement. The expanded context remains opt-in.
+
 ## Earlier experiments
 
 For these comparisons, use the pinned index and the same questions for each

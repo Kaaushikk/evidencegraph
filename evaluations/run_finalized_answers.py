@@ -153,6 +153,9 @@ def main():
         "--dataset", type=Path, default=Path("evaluations/benchmark-held-out-v9.json")
     )
     parser.add_argument("--output", type=Path)
+    parser.add_argument(
+        "--case-ids", nargs="+", help="Run a specified diagnostic subset of the dataset"
+    )
     comparisons = parser.add_mutually_exclusive_group()
     comparisons.add_argument(
         "--three-way", action="store_true", help="Compare fixed dense, fixed hybrid and adaptive"
@@ -175,6 +178,12 @@ def main():
     args.output = args.output or Path(default_output)
     data = args.dataset.read_text(encoding="utf-8")
     dataset = DevelopmentSet.model_validate_json(data)
+    if args.case_ids:
+        ids = set(args.case_ids)
+        cases = [case for case in dataset.cases if case.id in ids]
+        if len(cases) != len(args.case_ids):
+            parser.error("Case IDs must be unique and exist in the dataset")
+        dataset = dataset.model_copy(update={"cases": cases})
     settings = Settings(generation_provider="ollama", generation_timeout_seconds=120)
     metadata = {
         "dataset": dataset.version,
@@ -187,6 +196,8 @@ def main():
         "thinking": settings.ollama_thinking,
         "arms": arms,
     }
+    if args.case_ids:
+        metadata["case_ids"] = [case.id for case in dataset.cases]
     rows = {}
     if args.output.exists():
         saved = json.loads(args.output.read_text(encoding="utf-8"))

@@ -16,6 +16,13 @@ existing context caps, and uses the actual supplied parent for excerpt
 selection, quote validation and claim checks. The response records the context
 policy. A missing or mismatched parent produces an explicit abstention without
 generation. Expansion makes no additional search or model calls by itself.
+For expanded contexts only, an invalid set of claim-support decisions can
+trigger one repair request within the existing model, token and wall-time
+budgets. Its schema requires a separate field for every eligible claim.
+The repair receives the same evidence and retains claims only when the
+complete decision set is valid and marks them supported. The support report
+records `repair_attempted`. Missing or invalid repair results continue to
+withhold the unassessed claims.
 
 The request returns HTTP 504 when its wall-time allowance expires. The scheduler
 does not start another search or model call after the deadline. A synchronous

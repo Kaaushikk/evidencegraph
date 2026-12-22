@@ -152,6 +152,10 @@ def build_report(audit, grades, dataset, metadata, arms):
                 if field in attempt
             }
             report["cases"][key][arm]["status"] = attempt.get("answer", {}).get("status")
+            support = attempt.get("support_report") or {}
+            if "repair_attempted" in support:
+                report["cases"][key][arm]["support_status"] = support["status"]
+                report["cases"][key][arm]["repair_attempted"] = support["repair_attempted"]
             if "error" in attempt:
                 report["cases"][key][arm]["errors"] = (
                     attempt["error"].get("state", {}).get("tool_errors", [])
@@ -194,6 +198,12 @@ def main():
     if audit["metadata"]["dataset_sha256"] != hashlib.sha256(data.encode()).hexdigest():
         parser.error("Dataset does not match the answer audit")
     dataset = DevelopmentSet.model_validate_json(data)
+    if "case_ids" in audit["metadata"]:
+        ids = audit["metadata"]["case_ids"]
+        subset = [case for case in dataset.cases if case.id in ids]
+        if [case.id for case in subset] != ids:
+            parser.error("Audit subset differs from the ordered dataset")
+        dataset = dataset.model_copy(update={"cases": subset})
     cases = audit["cases"]
     if any(c.id not in cases or not arms.keys() <= cases[c.id].keys() for c in dataset.cases):
         parser.error("Wait for all matched answer runs before grading")

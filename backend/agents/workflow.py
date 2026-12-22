@@ -135,7 +135,7 @@ def run_research(
                 catalog = {passage.document_id for passage in passages}
                 draft, attribution, _ = verify_and_filter(draft, sources, method_catalog=catalog)
                 draft, support, verification_usage, _ = check_support(
-                    draft, sources, attribution, model
+                    draft, sources, attribution, model, repair_invalid=request.expand_parent
                 )
                 verification_calls = model.attempts - generation_calls
                 validate_draft(draft, sources)

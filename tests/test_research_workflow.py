@@ -14,8 +14,13 @@ from backend.config import Settings
 from backend.main import create_app
 
 
-@pytest.mark.parametrize("valid_parent", [True, False])
-def test_research_parent_context_verifies_source_and_cites_beyond_window(monkeypatch, valid_parent):
+@pytest.mark.parametrize(
+    ("valid_parent", "repair"),
+    [(True, "none"), (False, "none"), (True, "success"), (True, "failed")],
+)
+def test_research_parent_context_verifies_source_and_cites_beyond_window(
+    monkeypatch, valid_parent, repair
+):
     settings = Settings(_env_file=None)
     app = create_app(settings)
     parent, hit = sample()
@@ -40,13 +45,22 @@ def test_research_parent_context_verifies_source_and_cites_beyond_window(monkeyp
                 "claims": [{"text": fact, "evidence": ["S1E2"]}],
                 "limitations": [],
             }
-        else:
+        elif schema.__name__ == "RepairedSupportDecisions":
             assert fact in json.loads(payload)["sources"]["S1"]
             data = {
-                "decisions": [
-                    {"claim_index": 1, "verdict": "supported", "explanation": "Present in parent."}
-                ]
+                "claim_1" if repair == "success" else "claim_2": {
+                    "verdict": "supported",
+                    "explanation": "Present in parent.",
+                }
             }
+        else:
+            assert fact in json.loads(payload)["sources"]["S1"]
+            decision = {
+                "claim_index": 1,
+                "verdict": "supported",
+                "explanation": "Present in parent.",
+            }
+            data = {"decisions": [decision, decision] if repair != "none" else [decision]}
         return schema.model_validate(data), TokenUsage(input_tokens=10, output_tokens=10), "test"
 
     generator.generate_structured.side_effect = model_reply
@@ -64,12 +78,21 @@ def test_research_parent_context_verifies_source_and_cites_beyond_window(monkeyp
         response.raise_for_status()
         body = response.json()
     assert body["state"]["search_calls"] == 1
-    if valid_parent:
+    if valid_parent and repair != "failed":
         assert body["answer"]["status"] == "answered"
         assert body["state"]["answer"]["context_policy"] == "parent_passage"
         assert body["sources"][0]["text"] == hit.text
         assert body["sources"][0]["context_passage"]["text"] == parent.text
         assert body["answer"]["claims"][0]["evidence"][0]["quote"] == fact
+        assert body["evidence_support"]["repair_attempted"] == (repair == "success")
+        assert body["state"]["answer"]["verification_calls"] == (2 if repair == "success" else 1)
+        if repair == "success":
+            assert body["state"]["answer"]["verification_usage"]["output_tokens"] == 20
+    elif valid_parent:
+        assert body["answer"]["status"] == "insufficient_evidence"
+        assert body["evidence_support"]["repair_attempted"]
+        assert body["evidence_support"]["status"] == "invalid_result"
+        assert body["state"]["model_calls"] == 3
     else:
         assert body["answer"]["status"] == "insufficient_evidence"
         assert body["sources"] == []
