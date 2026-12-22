@@ -308,6 +308,74 @@ recovery of invalid outputs on selected diagnostics. It leaves the original
 100-question paired results frozen and does not estimate a population-wide
 improvement. The expanded context remains opt-in.
 
+### Full rerun with verifier repair
+
+After the targeted diagnostic, both context policies were rerun on all 20
+development and 80 comparison questions (200 fresh answer attempts). The
+model, corpus/index, context and answer budgets, and grading prompt match the
+earlier parent-context comparison. The fresh matched-window arm controls for
+run-to-run variation, while prior results remain frozen. These comparison
+questions have already been evaluated and are exposed diagnostics.
+
+```powershell
+.\.venv\Scripts\python -m evaluations.run_finalized_answers --context-comparison --dataset evaluations/development-expanded-v2.json --output work/parent-repair-full-development-audit.json
+.\.venv\Scripts\python -m evaluations.grade_finalized_answers --dataset evaluations/development-expanded-v2.json --audit work/parent-repair-full-development-audit.json --output work/parent-repair-full-development-grades.json --report docs/parent-repair-development-results.json
+.\.venv\Scripts\python -m evaluations.run_finalized_answers --context-comparison --output work/parent-repair-full-comparison-audit.json
+.\.venv\Scripts\python -m evaluations.grade_finalized_answers --audit work/parent-repair-full-comparison-audit.json --output work/parent-repair-full-comparison-grades.json --report docs/parent-repair-comparison-results.json
+```
+
+Both new measurement files are available for [development](parent-repair-development-results.json)
+and [comparison](parent-repair-comparison-results.json). The complete-answer
+and supported-reference-point counts are provisional same-model grades.
+
+| Measure | Earlier windows | Earlier parents | Fresh windows | Repaired parents |
+|---|---:|---:|---:|---:|
+| Complete development answers (16) | 14 | 14 | 13 | 12 |
+| Complete comparison answers (74) | 42 | 42 | 38 | 44 |
+| Complete answers across both sets (90) | 56 | 56 | 51 | 56 |
+| Supported reference points across both sets (166) | 113 | 112 | 105 | 113 |
+| Correct abstentions across both sets (10) | 10 | 9 | 10 | 8 |
+| Completed tasks across both sets (100) | 66 | 65 | 61 | 64 |
+
+The exposed comparison set increased complete parent answers from 42 to 44,
+while the unchanged window arm varied from 42 to 38 on the fresh run. The
+development parent result decreased from 14 to 12. Across both sets the
+parent improvement in completion was zero, with one additional supported
+reference point and one fewer correct abstention in the new run. The newly
+returned answer on eval-046 described limitations of the published comparisons
+but failed the expected-abstention status. The adverse development abstention
+case dev-20 also recurred.
+
+| Fresh comparison reliability and efficiency (80 pairs) | Matched windows | Repaired parents |
+|---|---:|---:|
+| Full pinned evidence coverage (74) | 24 | 28 |
+| Pinned groups covered (118) | 43 | 49 |
+| Returned answerable answers (74) | 67 | 68 |
+| Complete supported multi-paper answers (24) | 10 | 15 |
+| Complete supported conflicting-evidence answers (20) | 6 | 5 |
+| Invalid terminal verifier results | 1 | 0 |
+| Repair attempts with complete verifier decisions | 0 | 5 / 5 |
+| Exact citations validated | 420 / 420 | 438 / 438 |
+| Median latency | 13.82 s | 15.04 s |
+| Mean searches | 3.84 | 3.84 |
+| Reported input tokens | 497,108 | 611,342 |
+| Reported output tokens | 56,976 | 58,759 |
+
+All five repair attempts completed their verifier decision set. Four returned
+an answer; three of those were judged complete and one was flagged for
+unsupported claims. Eval-034 still abstained because the retained claims did
+not cover every named paper. No repairs were needed on the development set.
+The comparison repair eliminates the terminal invalid verifier outputs in
+this run (four in the earlier parent run) while preserving the guardrails.
+All 200 fresh HTTP requests completed and every returned citation passed
+exact validation. The fresh comparison has better parent answer completeness
+than the window control, particularly on multi-paper cases, but aggregate
+completion across both sets is unchanged from the previous parent run.
+The additional input context, higher latency, and abstention regressions
+support keeping expanded passages opt-in. This is a demonstrated reliability
+improvement and a mixed answer-quality result, with no claim of a stable
+population-wide accuracy increase.
+
 ## Earlier experiments
 
 For these comparisons, use the pinned index and the same questions for each
