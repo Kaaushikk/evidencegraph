@@ -28,7 +28,9 @@ def mentioned_methods(text: str, catalog: set[str]) -> set[str]:
     return found
 
 
-def verify_and_filter(draft: DraftAnswer, sources, *, method_catalog: set[str]):
+def verify_and_filter(
+    draft: DraftAnswer, sources, *, method_catalog: set[str], contextual: bool = False
+):
     if not draft.claims:
         raise GenerationFailed("Attribution checks require at least one claim")
     known = {source.source_id: source for source in sources}
@@ -45,7 +47,14 @@ def verify_and_filter(draft: DraftAnswer, sources, *, method_catalog: set[str]):
             anchored.update(quoted)
             # Own-paper provenance supports its named method unless the quote points
             # at a competing named method without naming the paper's method itself.
-            if not quoted or source.document_id in quoted:
+            own_result = contextual and re.search(
+                r"\b(?:our|the proposed)\s+"
+                r"(?:method|model|approach|system|framework|technique|results?)\b",
+                evidence.quote,
+                re.IGNORECASE,
+            )
+            generic_rag = contextual and quoted == {"rag"} and source.document_id != "rag"
+            if not quoted or source.document_id in quoted or own_result or generic_rag:
                 anchored.add(source.document_id)
         missing = named - anchored
         if missing:
@@ -85,7 +94,7 @@ def verify_and_filter(draft: DraftAnswer, sources, *, method_catalog: set[str]):
     )
     report = ClaimVerificationReport(
         assessments=assessments,
-        policy_version=POLICY_VERSION,
+        policy_version=POLICY_VERSION + ("+contextual-v1" if contextual else ""),
         recognized_methods=sorted(catalog),
         retained_claim_indices=retained,
         removed_claim_indices=removed,

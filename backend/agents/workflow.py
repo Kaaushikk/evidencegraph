@@ -7,7 +7,7 @@ from uuid import UUID
 
 from pydantic import Field, ValidationError
 
-from backend.agents.context import balanced_context, focused_context, named_paper, named_papers
+from backend.agents.context import balanced_context, explicit_papers, focused_context, named_paper
 from backend.agents.models import ResearchRequest, ResearchState, StrictModel, TraceEvent
 from backend.agents.passage_selection import rerank_paper_context
 from backend.agents.service import PlanningService
@@ -29,7 +29,7 @@ from backend.answers.models import (
 )
 from backend.answers.service import ABSTENTION, build_context, validate_draft
 from backend.answers.support import check_support
-from backend.answers.verification import verify_and_filter
+from backend.answers.verification import mentioned_methods, verify_and_filter
 from backend.retrieval.context import with_parent_context
 from backend.retrieval.index import load_snapshot
 from backend.tools.service import RetrievalTools
@@ -179,7 +179,6 @@ def run_research(
         state.question,
         hits,
         planner.settings.answer_context_max_chars,
-        coverage=state.research_plan.coverage_targets if request.focus_papers else None,
     )
     attribution = support = name = None
     usage, verification_usage = model.total_usage, TokenUsage()
@@ -197,10 +196,12 @@ the question asks how findings relate. Skip tangential details. For a requested
 universal guarantee, new controlled experiment or exact measurement that these
 passages cannot establish, abstain and specify the missing evidence. Do not answer
 an easier related question instead. Preserve all requested parts when supported.
+For questions asking whether a conclusion follows from different reported findings,
+answer the logical question using their actual scopes. A direct comparative trial
+is only necessary when the question asks for its outcome. A supported negative
+answer to a proposed inference is a complete answer. Do not require measurements,
+datasets, architecture details or direct comparisons that the question did not ask for.
 """
-                prompt += (
-                    "\nUse planned coverage only if it directly follows from the original question."
-                )
             picked, usage, name = model.generate_structured(
                 prompt, payload, excerpt_schema(excerpts)
             )
@@ -262,7 +263,9 @@ an easier related question instead. Preserve all requested parts when supported.
                     if corpus_id != state.corpus_id:
                         raise GenerationFailed("The evidence corpus changed during this run")
                 catalog = {passage.document_id for passage in passages}
-                draft, attribution, _ = verify_and_filter(draft, sources, method_catalog=catalog)
+                draft, attribution, _ = verify_and_filter(
+                    draft, sources, method_catalog=catalog, contextual=request.focus_papers
+                )
                 checking_claims = True
                 draft, support, verification_usage, _ = check_support(
                     draft, sources, attribution, model, repair_invalid=request.expand_parent
@@ -275,11 +278,18 @@ an easier related question instead. Preserve all requested parts when supported.
                     if (paper := named_paper(question.question, catalog))
                 }
                 if request.focus_papers:
-                    expected = set(named_papers(state.question, catalog)) or expected
+                    expected = set(explicit_papers(state.question, catalog)) or expected
                 cited = {ref.source_id for claim in draft.claims for ref in claim.evidence}
                 cited_papers = {
                     source.document_id for source in sources if source.source_id in cited
                 }
+                if request.focus_papers:
+                    by_id = {source.source_id: source for source in sources}
+                    for claim in draft.claims:
+                        named = mentioned_methods(claim.text, catalog)
+                        for ref in claim.evidence:
+                            if by_id[ref.source_id].document_id in expected:
+                                cited_papers.update(named & mentioned_methods(ref.quote, catalog))
                 if draft.claims and len(expected) > 1 and not expected <= cited_papers:
                     draft = abstention("The checked claims do not cover every named paper.")
         except (GenerationFailed, GenerationUnavailable, ValidationError, OSError, ValueError):

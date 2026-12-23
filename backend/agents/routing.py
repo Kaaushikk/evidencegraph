@@ -1,7 +1,7 @@
 """Choose bounded local searches from the plan and its uncovered subquestions."""
 
 from backend.agents.assessment import QUESTION_WORDS, normalize_query
-from backend.agents.context import named_papers
+from backend.agents.context import explicit_papers, named_papers
 from backend.agents.models import ResearchState, RetrievalStop
 from backend.retrieval.bm25 import tokenize
 from backend.tools.models import (
@@ -58,14 +58,15 @@ def next_searches(state: ResearchState, catalog: set[str] | None = None):
 def focused_papers(state: ResearchState, catalog: set[str] | None):
     if not state.focus_papers or not catalog:
         return []
-    original = named_papers(state.question, catalog)
+    original = explicit_papers(state.question, catalog)
     if not original:
         return []
+    excluded = set(named_papers(state.question, catalog)) - set(original)
     additional = [
         paper
         for sub in state.research_plan.subquestions
-        for paper in named_papers(sub.question, catalog)
-        if paper not in original
+        for paper in explicit_papers(sub.question, catalog)
+        if paper not in original and paper not in excluded
     ]
     return list(dict.fromkeys([*original, *additional]))
 

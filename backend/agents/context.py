@@ -94,6 +94,23 @@ def named_papers(question: str, document_ids: set[str]) -> list[str]:
     )
 
 
+def explicit_papers(question: str, document_ids: set[str]) -> list[str]:
+    """Avoid interpreting a generic framework mention as a second requested paper."""
+    papers = named_papers(question, document_ids)
+    if (
+        "rag" in papers
+        and len(papers) > 1
+        and re.search(
+            r"\bRAG\s+(?:systems?|pipelines?|architectures?|evaluations?|applications?)\b"
+            r"|\b(?:in|for|of)\s+RAG\b(?!\s+(?:paper|model|method|approach))",
+            question,
+            re.IGNORECASE,
+        )
+    ):
+        papers.remove("rag")
+    return papers
+
+
 def focused_context(state: ResearchState, *, limit: int = 10) -> list[SearchHit]:
     """Reserve space for both full-paper search and overview evidence per paper."""
     groups = [

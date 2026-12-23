@@ -15,6 +15,7 @@ from backend.ingestion.pipeline import json_text
 from evaluations.development_support import DevelopmentSet
 from evaluations.run_finalized_answers import (
     ARMS,
+    ATTRIBUTION_ARMS,
     CONTEXT_ARMS,
     FOCUS_ARMS,
     REVIEW_ARMS,
@@ -185,7 +186,14 @@ def main():
     arms = next(
         (
             candidate
-            for candidate in (ARMS, THREE_ARMS, CONTEXT_ARMS, FOCUS_ARMS, REVIEW_ARMS)
+            for candidate in (
+                ARMS,
+                THREE_ARMS,
+                CONTEXT_ARMS,
+                FOCUS_ARMS,
+                REVIEW_ARMS,
+                ATTRIBUTION_ARMS,
+            )
             if candidate == audit["metadata"]["arms"]
         ),
         None,

@@ -32,10 +32,16 @@ pages, and keyword retrieval over the full paper, subject to the existing run
 limits. It also searches the collection for topics outside the named papers.
 Candidate passages are deduplicated and interleaved. Expanded parent passages
 can be reranked by the model before up to ten are supplied to answer generation.
-The synthesis prompt uses the original question and planned coverage. When the
+The synthesis prompt uses the original question so additional planner coverage
+targets cannot make the model demand unrequested facts. When the
 draft reports evidence gaps, a bounded answerability check evaluates whether its
 claims provide the requested result. Citation and evidence-support validation
 still apply. All model calls share the existing output and wall-time budgets.
+For focused answers, a paper's own explicitly stated result and generic RAG
+references can be retained for the semantic verifier. A named method can also
+be addressed by a cited result reported in another named comparison paper when
+the quotation explicitly identifies that method. Generic RAG framework mentions
+do not automatically require citations to the original RAG research paper.
 
 The separate optional `review_answer` flag requests a full draft revision using
 the same supplied excerpts. Development results showed a quality tradeoff, so

@@ -67,3 +67,49 @@ complete supported answers increased by two against the regraded control. The
 focused variant has a substantive retrieval gain and fewer unsupported answers;
 completeness still needs work. The measured reports are
 [development](focus-v5-development-results.json) and [comparison](focus-v5-comparison-results.json).
+
+## Contextual attribution and question-scope correction
+
+The full focused run exposed three attribution and scope failures. The initial
+guard withheld a paper's own result when the exact quotation also named its
+baseline, even when the quotation explicitly identified the authors' method.
+Generic references to RAG could similarly block a RAGAS or ARES claim or cause
+retrieval to require an unintended second paper. Finally, requiring a separate
+citation from every named method's paper could reject a comparison experiment
+reported in one paper. The corrected focused workflow allows these claims to
+reach the semantic verifier, preserves the original strict attribution behavior
+for other workflows, and recognizes explicitly identified comparison methods
+in cited evidence. The synthesis prompt also avoids unrequested planner scope.
+
+The corrected workflow generated fresh answers for all 100 questions. The
+versioned focused answers above served as the frozen control, with dataset and
+reference audit hashes checked. Both answers were graded in anonymous pairs.
+The previous focused workflow's complete comparison answer count was 45/74 in
+its original report and 47/74 in this regrading.
+
+| Metric | Previous focused control, regraded | Corrected focused workflow |
+| --- | ---: | ---: |
+| Complete development answers | 12/16 | 12/16 |
+| Complete comparison answers | 47/74 | 59/74 |
+| Overall complete supported answers | 59/90 | 71/90 |
+| Supported reference points | 113/166 | 136/166 |
+| Answerable cases with unsupported claims | 9 | 3 |
+| Correct abstentions | 9/10 | 9/10 |
+| Full annotated evidence coverage | 56/90 | 55/90 |
+| Terminal invalid support assessments | 0 | 0 |
+| Exact returned citations validated | 610/610 | 624/624 |
+| Benchmark tasks completed | 68/100 | 80/100 |
+
+All 100 corrected requests completed successfully. Median comparison latency
+increased from 18.58 seconds to 20.63 seconds. Twelve previously abstaining
+answerable comparison questions returned answers, while `eval-095` newly
+abstained. The complete answer score improved by 12 questions in the paired
+grading. Three answerable comparison questions still abstained, and one of
+the ten unanswerable questions received an answer. The automatic grader is
+unchanged and the comparison questions have already been evaluated in earlier
+experiments, so the results characterize performance on this benchmark.
+
+Measured reports: [development](attribution-final-development-results.json) and
+[comparison](attribution-final-comparison-results.json). The source attribution
+regression tests cover explicit own-paper results, generic RAG references, and
+the original cross-method misattribution failure.

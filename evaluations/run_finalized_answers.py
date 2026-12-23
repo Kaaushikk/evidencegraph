@@ -42,6 +42,10 @@ REVIEW_ARMS = {
     "parent_passage": CONTEXT_ARMS["parent_passage"],
     "reviewed_focus": {**FOCUS_ARMS["paper_focused"], "review_answer": True},
 }
+ATTRIBUTION_ARMS = {
+    "prior_focus": FOCUS_ARMS["paper_focused"],
+    "paper_focused": FOCUS_ARMS["paper_focused"],
+}
 
 
 def run_case(client, case, arm, arms=ARMS):
@@ -196,6 +200,11 @@ def main():
         action="store_true",
         help="Compare parent context against paper-focused retrieval and answer review",
     )
+    comparisons.add_argument(
+        "--attribution-comparison",
+        action="store_true",
+        help="Compare a saved focused audit against corrected scope and attribution",
+    )
     parser.add_argument(
         "--summary-only", action="store_true", help="Read the saved audit without running the model"
     )
@@ -210,6 +219,10 @@ def main():
         arms, default_output = FOCUS_ARMS, "work/focus-v9-answer-audit.json"
     elif args.review_comparison:
         arms, default_output = REVIEW_ARMS, "work/review-v9-answer-audit.json"
+    elif args.attribution_comparison:
+        arms, default_output = ATTRIBUTION_ARMS, "work/attribution-v9-answer-audit.json"
+        if not args.reference_audit:
+            parser.error("Attribution comparison requires the prior focused audit")
     args.output = args.output or Path(default_output)
     data = args.dataset.read_text(encoding="utf-8")
     dataset = DevelopmentSet.model_validate_json(data)
@@ -234,26 +247,31 @@ def main():
     if args.case_ids:
         metadata["case_ids"] = [case.id for case in dataset.cases]
     reference = None
+    control_arm, reference_arm = (
+        ("prior_focus", "paper_focused")
+        if arms == ATTRIBUTION_ARMS
+        else ("parent_passage", "parent_passage")
+    )
     if args.reference_audit:
-        if arms not in (FOCUS_ARMS, REVIEW_ARMS):
+        if arms not in (FOCUS_ARMS, REVIEW_ARMS, ATTRIBUTION_ARMS):
             parser.error("Reference audit reuse requires a focus or review comparison")
         reference = json.loads(args.reference_audit.read_text(encoding="utf-8"))
         prior_metadata = reference["metadata"]
         if any(
-            prior_metadata.get(key) != value for key, value in metadata.items() if key != "arms"
+            prior_metadata.get(key) != value
+            for key, value in metadata.items()
+            if key not in {"arms", "case_ids"}
         ):
             parser.error("Reference audit does not match this dataset or model configuration")
-        if prior_metadata.get("arms", {}).get("parent_passage") != arms["parent_passage"]:
-            parser.error("Reference audit does not contain the matching parent-passage arm")
-        if any(
-            "parent_passage" not in reference["cases"].get(case.id, {}) for case in dataset.cases
-        ):
+        if prior_metadata.get("arms", {}).get(reference_arm) != arms[control_arm]:
+            parser.error("Reference audit does not contain the matching control arm")
+        if any(reference_arm not in reference["cases"].get(case.id, {}) for case in dataset.cases):
             parser.error("Reference audit is missing control attempts")
         metadata["reference_audit_sha256"] = hashlib.sha256(
             args.reference_audit.read_bytes()
         ).hexdigest()
-    if arms in (FOCUS_ARMS, REVIEW_ARMS):
-        metadata["focus_policy"] = "scoped-reranked-global-v5"
+    if arms in (FOCUS_ARMS, REVIEW_ARMS, ATTRIBUTION_ARMS):
+        metadata["focus_policy"] = "contextual-attribution-v6"
     rows = {}
     if args.output.exists():
         saved = json.loads(args.output.read_text(encoding="utf-8"))
@@ -273,7 +291,7 @@ def main():
                 case.id, {"category": case.category, "expected": case.expected_status}
             )
             if reference is not None:
-                row.setdefault("parent_passage", reference["cases"][case.id]["parent_passage"])
+                row.setdefault(control_arm, reference["cases"][case.id][reference_arm])
             order = list(arms)
             offset = i % len(order)
             order = order[offset:] + order[:offset]

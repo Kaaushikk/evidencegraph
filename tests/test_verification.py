@@ -14,8 +14,8 @@ from backend.answers.models import (
     GenerationUnavailable,
     TokenUsage,
 )
-from backend.answers.service import AnswerService
-from backend.answers.verification import mentioned_methods
+from backend.answers.service import AnswerService, build_context
+from backend.answers.verification import mentioned_methods, verify_and_filter
 from backend.config import Settings
 from backend.main import create_app
 
@@ -119,6 +119,46 @@ def test_competing_method_in_quote_does_not_gain_paper_author_attribution():
     service, _, _ = service_for_claims([claim], "ReAct interleaves thoughts and actions.")
     result = service.answer(AskRequest(question="Feedback?"), verify_claims=True)
     assert result.claim_verification.assessments[0].unanchored_methods == ["reflexion"]
+
+
+@pytest.mark.parametrize(
+    "document,quote,claim,catalog,expected",
+    [
+        (
+            "ragas",
+            "Evaluating RAG systems involves relevance.",
+            "RAGAS evaluates relevance.",
+            {"ragas", "rag"},
+            "answered",
+        ),
+        (
+            "tree-of-thoughts",
+            "Chain-of-thought solved 4%; our method solved 74%.",
+            "Tree of Thoughts solved 74%.",
+            {"chain-of-thought", "tree-of-thoughts"},
+            "answered",
+        ),
+        (
+            "reflexion",
+            "ReAct interleaves thoughts and actions.",
+            "Reflexion interleaves thoughts and actions.",
+            {"react", "reflexion"},
+            "insufficient_evidence",
+        ),
+    ],
+)
+def test_contextual_attribution_retains_own_results_for_semantic_check(
+    document, quote, claim, catalog, expected
+):
+    result = evidence_response(quote)
+    result.hits[0].document_id = document
+    _, sources = build_context("question", result.hits, 10000)
+    response = draft(quote=quote, text=claim)
+    filtered, report, _ = verify_and_filter(
+        response, sources, method_catalog=catalog, contextual=True
+    )
+    assert filtered.status == expected
+    assert report.policy_version.endswith("+contextual-v1")
 
 
 def test_baseline_alias_is_conservatively_withheld_not_called_contradicted():

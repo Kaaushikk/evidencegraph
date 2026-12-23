@@ -9,6 +9,11 @@ from the development annotations and the claim-check diagnostic. The original
 [52-question set](../evaluations/benchmark-held-out.json) remains the input to
 the recorded comparisons below.
 
+The latest [paper-focused retrieval and contextual attribution evaluation](paper-focused-retrieval.md#contextual-attribution-and-question-scope-correction)
+produced 71/90 complete supported answers, 9/10 correct abstentions, and 624
+exactly validated returned citations on all 100 questions. The report includes
+paired control scores, previous experiments, and remaining errors.
+
 Each answerable question has reference answer points and one or more evidence
 groups pinned to paper, page, and character offsets. Both source groups are
 needed for a multi-paper answer. The expected abstentions cover missing inputs,

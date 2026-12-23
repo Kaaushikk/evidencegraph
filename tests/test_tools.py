@@ -13,6 +13,7 @@ from test_retrieval import FakeEncoder, passage
 from backend.agents.assessment import assess_evidence
 from backend.agents.context import (
     balanced_context,
+    explicit_papers,
     focused_context,
     named_paper,
     paper_scoped_context,
@@ -426,6 +427,8 @@ def test_paper_scoping_handles_nested_names_and_ambiguous_questions():
     catalog = {"rag", "adaptive-rag", "flare"}
     assert named_paper("When does Adaptive-RAG retrieve?", catalog) == "adaptive-rag"
     assert named_paper("Compare Adaptive-RAG and FLARE", catalog) is None
+    assert explicit_papers("What does ARES evaluate in RAG systems?", {"rag", "ares"}) == ["ares"]
+    assert explicit_papers("Compare RAG and ARES", {"rag", "ares"}) == ["ares", "rag"]
 
 
 def test_focused_retrieval_searches_both_named_papers_and_retains_both(local_tools):
