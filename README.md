@@ -53,8 +53,16 @@ Expected healthy response:
 
 The React and TypeScript workspace submits research questions, displays request
 status and elapsed time, and renders cited answers, evidence gaps, and search
-and model-call counts. Citation links open the corresponding PDF page. The
-interface uses the paper-focused research workflow with expanded passages.
+and model-call counts. The interface uses the paper-focused research workflow
+with expanded passages.
+
+The **Evidence** view distinguishes cited passages from other context supplied
+to the answer model. Selecting an inline citation opens the matching card with
+its exact quotation, associated answer claim, PDF page, passage offsets, and
+original text. The **Action trace** view shows the research plan, provisional
+coverage assessment, recorded search rounds, tool arguments, returned passages,
+tool failures, retrieval stopping decision, and claim support assessment.
+Both views are available for completed runs, including abstentions.
 
 Start the backend and complete the corpus ingestion and indexing steps below.
 For local generation, start Ollama and use the local provider in the PowerShell

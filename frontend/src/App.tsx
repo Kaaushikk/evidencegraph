@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { askResearch, checkBackend, QUESTION_LIMIT, safePdfUrl, type ResearchResult } from "./api";
+import ActionTrace from "./ActionTrace";
+import EvidencePanel from "./EvidencePanel";
 
 type Health = "checking" | "ready" | "unavailable";
 type Run =
@@ -14,21 +16,27 @@ const EXAMPLES = [
   { label: "Investigate context length", question: "What does Lost in the Middle report about where evidence appears in long contexts?" },
 ];
 
-function Citation({ id, result }: { id: string; result: ResearchResult }) {
+function Citation({ id, result, onInspect }: { id: string; result: ResearchResult; onInspect: (id: string) => void }) {
   const source = result.sources.find((entry) => entry.source_id === id);
-  const url = source && safePdfUrl(source.pdf_url);
-  return url ? (
-    <a className="citation" href={url} target="_blank" rel="noreferrer" title={`${source.title}, page ${source.page_number}`}>
+  return source ? (
+    <button type="button" className="citation" onClick={() => onInspect(id)} aria-label={`Inspect citation ${id}`} title={`${source.title}, page ${source.page_number}`}>
       {id}
-    </a>
+    </button>
   ) : <span className="citation">{id}</span>;
 }
 
 function Answer({ result }: { result: ResearchResult }) {
+  const [view, setView] = useState<"answer" | "evidence" | "trace">("answer");
+  const [selectedSource, setSelectedSource] = useState<string | null>(null);
   const { answer, state, sources } = result;
   const citedIds = new Set(answer.claims.flatMap((claim) => claim.evidence.map((ref) => ref.source_id)));
   const citedSources = sources.filter((source) => citedIds.has(source.source_id));
   const answered = answer.status === "answered";
+
+  function inspectSource(id: string) {
+    setSelectedSource(id);
+    setView("evidence");
+  }
 
   return (
     <>
@@ -40,13 +48,21 @@ function Answer({ result }: { result: ResearchResult }) {
           <span className="subtle">Citation text checked</span>}
       </div>
       <h2 className="answered-question">{state.question}</h2>
+      <div className="result-navigation" role="group" aria-label="Research result views">
+        <button type="button" aria-pressed={view === "answer"} onClick={() => setView("answer")}>Answer</button>
+        <button type="button" aria-pressed={view === "evidence"} onClick={() => { setSelectedSource(null); setView("evidence"); }}>Evidence <span>{sources.length}</span></button>
+        <button type="button" aria-pressed={view === "trace"} onClick={() => setView("trace")}>Action trace <span>{state.retrieval_rounds} rounds</span></button>
+      </div>
+      {view === "evidence" && <EvidencePanel key={selectedSource ?? "all-sources"} result={result} selectedId={selectedSource} />}
+      {view === "trace" && <ActionTrace result={result} onInspect={inspectSource} />}
+      {view === "answer" && <>
       {answered ? (
         <div className="claims">
           {answer.claims.map((claim, index) => (
             <p key={index}>
               {claim.text}{" "}
               {[...new Set(claim.evidence.map((ref) => ref.source_id))].map((id) => (
-                <Citation key={id} id={id} result={result} />
+                <Citation key={id} id={id} result={result} onInspect={inspectSource} />
               ))}
             </p>
           ))}
@@ -68,7 +84,7 @@ function Answer({ result }: { result: ResearchResult }) {
               const url = safePdfUrl(source.pdf_url);
               return (
                 <li key={source.source_id}>
-                  <span className="reference-id">{source.source_id}</span>
+                  <button type="button" className="reference-id source-jump" aria-label={`Inspect source ${source.source_id}`} onClick={() => inspectSource(source.source_id)}>{source.source_id}</button>
                   <div>
                     {url ? <a href={url} target="_blank" rel="noreferrer">{source.title} <span aria-hidden="true">↗</span></a> : <span>{source.title}</span>}
                     <span className="page">Page {source.page_number}</span>
@@ -84,6 +100,7 @@ function Answer({ result }: { result: ResearchResult }) {
         <div><dt>Model calls</dt><dd>{state.model_calls}</dd></div>
         <div><dt>Research time</dt><dd>{state.elapsed_seconds.toFixed(1)}s</dd></div>
       </dl>
+      </>}
     </>
   );
 }
