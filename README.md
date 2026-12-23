@@ -49,6 +49,51 @@ Expected healthy response:
 {"status":"ready","services":{"postgres":{"status":"up","detail":null},"qdrant":{"status":"up","detail":null}}}
 ```
 
+## Research web interface
+
+The React and TypeScript workspace submits research questions, displays request
+status and elapsed time, and renders cited answers, evidence gaps, and search
+and model-call counts. Citation links open the corresponding PDF page. The
+interface uses the paper-focused research workflow with expanded passages.
+
+Start the backend and complete the corpus ingestion and indexing steps below.
+For local generation, start Ollama and use the local provider in the PowerShell
+session running the backend:
+
+```powershell
+.\scripts\start-local-model.ps1 -WarmModel
+$env:EG_GENERATION_PROVIDER = 'ollama'
+.\.venv\Scripts\python -m uvicorn backend.main:app --host 127.0.0.1 --port 8013
+```
+
+In another terminal, with Node.js 24 installed:
+
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
+
+Open <http://127.0.0.1:5173>. Vite forwards `/api` to the local FastAPI service
+on port 8013. The frontend requires no model credentials of its own.
+
+Build and test the interface:
+
+```powershell
+npm run build
+npx playwright install chromium
+npm test
+# With the backend, index and model running:
+$env:EG_LIVE_TEST = '1'
+npm test
+```
+
+On Windows, set `$env:PLAYWRIGHT_CHANNEL = 'msedge'` to use an installed Microsoft
+Edge browser for the tests. For a local production-build preview, run
+`npm run preview` and open <http://127.0.0.1:4173>.
+Set `$env:EG_TEST_PREVIEW = '1'` after building to run the browser suite against
+that production bundle.
+
 ## Checks
 
 ```powershell
