@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import type { SessionDetail, SessionProgress, SessionStatus } from "../src/api";
 
 const passage = {
   passage_id: "passage-reflexion-fixture",
@@ -83,26 +84,85 @@ async function mockHealth(page: Page) {
   await page.route("**/api/health", (route) => route.fulfill({ json: { status: "ready" } }));
 }
 
+function session(id: string, question: string, status: SessionStatus, answered = true, revision = 1): SessionDetail {
+  const answer = result(question, answered);
+  answer.state.run_id = id;
+  const completed = status === "completed";
+  return {
+    session_id: id, question, status, revision, updated_at: "2026-12-24T19:30:00Z", error: null,
+    progress: { search_calls: completed ? 2 : 0, retrieval_rounds: completed ? 2 : 0,
+      model_calls: completed ? 4 : 0, elapsed_seconds: completed ? 12.5 : 0,
+      trace: (completed ? answer.state.trace : answer.state.trace.slice(0, 1)) as SessionProgress["trace"] },
+    result: completed ? answer as SessionDetail["result"] : null,
+  };
+}
+
+async function mockSessions(page: Page, options: { answered?: boolean; wait?: Promise<void>; failFirst?: boolean; interrupt?: boolean } = {}) {
+  const records = new Map<string, SessionDetail>();
+  const submissions: string[] = [];
+  const resumes: string[] = [];
+  const streams = new Map<string, number>();
+  const answered = options.answered ?? true;
+  await page.route("**/api/research/sessions", (route) => route.fulfill({ json: [...records.values()] }));
+  await page.route("**/api/research/sessions/*", (route) => {
+    const id = new URL(route.request().url()).pathname.split("/").at(-1)!;
+    if (route.request().method() === "PUT") {
+      const question = route.request().postDataJSON().question;
+      submissions.push(id);
+      if (options.failFirst && submissions.length === 1) {
+        records.set(id, session(id, question, "pending"));
+        return route.fulfill({ status: 503, json: { detail: "Research worker is unavailable" } });
+      }
+      if (!records.has(id) || records.get(id)!.status === "pending") records.set(id, session(id, question, options.interrupt ? "interrupted" : "running"));
+      return route.fulfill({ status: 202, json: records.get(id) });
+    }
+    return route.fulfill({ status: records.has(id) ? 200 : 404, json: records.get(id) ?? { detail: "Research session not found" } });
+  });
+  await page.route("**/api/research/sessions/*/resume", (route) => {
+    const id = new URL(route.request().url()).pathname.split("/").at(-2)!;
+    resumes.push(id);
+    records.set(id, session(id, records.get(id)!.question, "running", answered, 2));
+    return route.fulfill({ status: 202, json: records.get(id) });
+  });
+  await page.route("**/api/research/sessions/*/events", async (route) => {
+    const id = new URL(route.request().url()).pathname.split("/").at(-2)!;
+    const count = (streams.get(id) ?? 0) + 1;
+    streams.set(id, count);
+    const record = records.get(id)!;
+    if (options.wait && count === 1) {
+      record.revision += 1;
+      record.progress.retrieval_rounds = 1;
+      record.progress.trace = result(record.question).state.trace.slice(0, 3) as SessionProgress["trace"];
+    } else {
+      await options.wait;
+      records.set(id, session(id, record.question, "completed", answered, record.revision + 1));
+    }
+    const data = records.get(id)!;
+    await route.fulfill({ contentType: "text/event-stream", body: `id: ${data.revision}\nevent: progress\ndata: ${JSON.stringify(data)}\n\n` });
+  });
+  return { records, submissions, resumes, streams };
+}
+
 test("submits valid input, shows actual pending state, renders answer and citation", async ({ page }) => {
   await mockHealth(page);
   const question = "What does Reflexion store?";
   let release!: () => void;
   const wait = new Promise<void>((resolve) => { release = resolve; });
-  await page.route("**/api/research/answer", async (route) => {
-    await wait;
-    await route.fulfill({ json: result(question) });
-  });
+  const mocked = await mockSessions(page, { wait });
   await page.goto("/");
   await expect(page.getByRole("button", { name: "Backend ready. Check backend again" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Run research" })).toBeDisabled();
   await page.getByLabel("Research question").fill("   ");
   await expect(page.getByRole("button", { name: "Run research" })).toBeDisabled();
   await page.getByLabel("Research question").fill(question);
-  const submitted = page.waitForRequest("**/api/research/answer");
+  const submitted = page.waitForRequest((request) => request.method() === "PUT" && request.url().includes("/api/research/sessions/"));
   await page.getByRole("button", { name: "Run research" }).click();
   expect((await submitted).postDataJSON()).toMatchObject({ question, focus_papers: true, expand_parent: true });
   await expect(page.getByRole("heading", { name: "Research in progress" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Researching" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Researching", exact: true })).toBeDisabled();
+  await expect(page.getByLabel("Recorded research progress").getByText("Round 1: search uncovered subquestions")).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Research in progress" })).toBeVisible();
   release();
   await expect(page.getByRole("heading", { name: question })).toBeVisible();
   await expect(page.getByText("Reflexion stores reflective feedback in an episodic memory buffer.")).toBeVisible();
@@ -122,11 +182,14 @@ test("submits valid input, shows actual pending state, renders answer and citati
   await expect(additional.getByText("Context only")).toBeVisible();
   await page.getByRole("button", { name: "Answer", exact: true }).click();
   await expect(page.getByText("Reflexion stores reflective feedback in an episodic memory buffer.")).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("Reflexion stores reflective feedback in an episodic memory buffer.")).toBeVisible();
+  expect(mocked.submissions).toHaveLength(1);
 });
 
 test("inspects recorded search rounds, tool details, failures and fetched passages", async ({ page }) => {
   await mockHealth(page);
-  await page.route("**/api/research/answer", (route) => route.fulfill({ json: result(route.request().postDataJSON().question) }));
+  await mockSessions(page);
   await page.goto("/");
   await page.getByLabel("Research question").fill("What does Reflexion store?");
   await page.getByRole("button", { name: "Run research" }).click();
@@ -155,7 +218,7 @@ test("inspects recorded search rounds, tool details, failures and fetched passag
 test("loads an example and renders an evidence gap on mobile", async ({ page }) => {
   await mockHealth(page);
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.route("**/api/research/answer", (route) => route.fulfill({ json: result(route.request().postDataJSON().question, false) }));
+  await mockSessions(page, { answered: false });
   await page.goto("/");
   await page.getByRole("button", { name: "Compare two agents" }).click();
   await expect(page.getByLabel("Research question")).toHaveValue(/ReAct and Reflexion/);
@@ -171,22 +234,31 @@ test("loads an example and renders an evidence gap on mobile", async ({ page }) 
 
 test("shows backend failure and retries the same question", async ({ page }) => {
   await mockHealth(page);
-  let attempts = 0;
   const question = "How does feedback work?";
-  await page.route("**/api/research/answer", (route) => {
-    expect(route.request().postDataJSON().question).toBe(question);
-    attempts += 1;
-    return attempts === 1
-      ? route.fulfill({ status: 503, json: { detail: "Research worker is unavailable" } })
-      : route.fulfill({ json: result(question) });
-  });
+  const mocked = await mockSessions(page, { failFirst: true });
   await page.goto("/");
   await page.getByLabel("Research question").fill(question);
   await page.getByRole("button", { name: "Run research" }).click();
   await expect(page.getByRole("alert")).toContainText("Research worker is unavailable");
-  await page.getByRole("button", { name: "Try again" }).click();
+  await page.getByRole("button", { name: "Resume session" }).click();
   await expect(page.getByText("Cited answer", { exact: true })).toBeVisible();
-  expect(attempts).toBe(2);
+  expect(mocked.submissions).toHaveLength(2);
+  expect(mocked.submissions[0]).toBe(mocked.submissions[1]);
+});
+
+test("restores an interrupted session and resumes its existing ID", async ({ page }) => {
+  await mockHealth(page);
+  const mocked = await mockSessions(page, { interrupt: true });
+  await page.goto("/");
+  await page.getByLabel("Research question").fill("Resume my research");
+  await page.getByRole("button", { name: "Run research" }).click();
+  await expect(page.getByRole("button", { name: "Resume session" })).toBeVisible();
+  await page.reload();
+  await page.getByRole("button", { name: "Resume session" }).click();
+  await expect(page.getByText("Cited answer", { exact: true })).toBeVisible();
+  expect(mocked.submissions).toHaveLength(1);
+  expect(mocked.resumes).toEqual(mocked.submissions);
+  await expect(page.getByRole("region", { name: "Saved research sessions" }).getByText("Completed")).toBeVisible();
 });
 
 test("renders a real answer from the local research backend", async ({ page }) => {
@@ -196,12 +268,19 @@ test("renders a real answer from the local research backend", async ({ page }) =
   await expect(page.getByRole("button", { name: "Backend ready. Check backend again" })).toBeVisible({ timeout: 10_000 });
   await page.screenshot({ path: test.info().outputPath("workspace.png"), fullPage: true });
   await page.getByLabel("Research question").fill("What does Reflexion store in its episodic memory buffer?");
-  const response = page.waitForResponse("**/api/research/answer", { timeout: 195_000 });
+  const response = page.waitForResponse((response) => response.request().method() === "PUT" && response.url().includes("/api/research/sessions/"));
   await page.getByRole("button", { name: "Run research" }).click();
   await expect(page.getByRole("heading", { name: "Research in progress" })).toBeVisible();
   const live = await response;
-  expect(live.status()).toBe(200);
-  const data = await live.json();
+  expect(live.status()).toBe(202);
+  const sessionId = (await live.json()).session_id;
+  await page.reload();
+  await expect(page.getByText("Cited answer", { exact: true })).toBeVisible({ timeout: 195_000 });
+  const saved = await page.request.get(`/api/research/sessions/${sessionId}`);
+  expect(saved.status()).toBe(200);
+  const record = await saved.json();
+  expect(record.status).toBe("completed");
+  const data = record.result;
   expect(data.state.answer.model).toContain("ollama/");
   expect(data.answer.status).toBe("answered");
   expect(data.answer.claims.length).toBeGreaterThan(0);
@@ -227,5 +306,7 @@ test("renders a real answer from the local research backend", async ({ page }) =
   await firstSearch.locator(".retrieved-hit > summary").first().click();
   await expect(firstSearch.locator(".passage-text").first()).toBeVisible();
   await page.screenshot({ path: test.info().outputPath("live-trace.png"), fullPage: true });
+  await page.reload();
+  await expect(page.getByText("Cited answer", { exact: true })).toBeVisible({ timeout: 10_000 });
   console.log(`Live research: ${data.state.run_id}, ${data.answer.claims.length} claims, ${data.state.search_calls} searches, ${data.state.elapsed_seconds.toFixed(1)}s.`);
 });

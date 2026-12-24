@@ -1,14 +1,57 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { askResearch, checkBackend, QUESTION_LIMIT, safePdfUrl, type ResearchResult } from "./api";
+import {
+  checkBackend, getSession, isSessionMissing, listSessions, QUESTION_LIMIT, resumeResearch,
+  safePdfUrl, startResearch, validateCompletedResult, watchSession,
+  type ResearchResult, type SessionDetail, type SessionProgress, type SessionSummary,
+} from "./api";
 import ActionTrace from "./ActionTrace";
 import EvidencePanel from "./EvidencePanel";
 
 type Health = "checking" | "ready" | "unavailable";
 type Run =
   | { kind: "idle" }
-  | { kind: "running"; question: string; startedAt: number }
-  | { kind: "complete"; question: string; result: ResearchResult }
-  | { kind: "failed"; question: string; message: string };
+  | { kind: "running"; sessionId: string; question: string; startedAt: number; progress: SessionProgress; connected: boolean }
+  | { kind: "complete"; sessionId: string; question: string; result: ResearchResult }
+  | { kind: "failed"; sessionId: string; question: string; message: string; recoverable: boolean; known: boolean };
+
+const SELECTION_KEY = "evidencegraph.selected-session";
+const EMPTY_PROGRESS: SessionProgress = { search_calls: 0, retrieval_rounds: 0, model_calls: 0, elapsed_seconds: 0, trace: [] };
+
+function rememberSession(id: string, question: string) {
+  try { localStorage.setItem(SELECTION_KEY, JSON.stringify({ id, question })); } catch { /* Server history remains accessible. */ }
+}
+
+function savedSelection(): { id: string; question: string } | null {
+  try {
+    const item = JSON.parse(localStorage.getItem(SELECTION_KEY) ?? "null");
+    return item && typeof item.id === "string" && typeof item.question === "string" ? item : null;
+  } catch { return null; }
+}
+
+function sessionStatusLabel(status: SessionSummary["status"]) {
+  return { pending: "Waiting", running: "Researching", interrupted: "Interrupted", failed: "Failed", completed: "Completed" }[status];
+}
+
+function elapsedTime(seconds: number) {
+  return `${Math.floor(seconds / 60).toString().padStart(2, "0")}:${(seconds % 60).toString().padStart(2, "0")}`;
+}
+
+function LiveProgress({ progress }: { progress: SessionProgress }) {
+  return (
+    <div className="live-progress" aria-label="Recorded research progress">
+      <div className="live-progress-metrics">
+        <span><strong>{progress.retrieval_rounds}</strong> rounds</span>
+        <span><strong>{progress.search_calls}</strong> searches</span>
+        <span><strong>{progress.model_calls}</strong> model calls</span>
+      </div>
+      {progress.trace.length > 0 ? (
+        <ol className="live-events" aria-live="polite">
+          {progress.trace.map((event, index) => <li key={`${event.call_id ?? event.node}-${index}`}><span className={`live-event-dot ${event.outcome}`} /><span>{event.detail}</span></li>)}
+        </ol>
+      ) : <p className="subtle">Waiting for the first saved checkpoint.</p>}
+    </div>
+  );
+}
 
 const EXAMPLES = [
   { label: "Compare two agents", question: "How do ReAct and Reflexion differ in their use of feedback?" },
@@ -111,6 +154,8 @@ export default function App() {
   const [elapsed, setElapsed] = useState(0);
   const [health, setHealth] = useState<Health>("checking");
   const [healthCheck, setHealthCheck] = useState(0);
+  const [recentSessions, setRecentSessions] = useState<SessionSummary[]>([]);
+  const [historyAvailable, setHistoryAvailable] = useState(true);
   const activeRequest = useRef<AbortController | null>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
@@ -123,7 +168,13 @@ export default function App() {
     return () => controller.abort();
   }, [healthCheck]);
 
-  useEffect(() => () => activeRequest.current?.abort(), []);
+  useEffect(() => {
+    const controller = new AbortController();
+    void refreshHistory(controller.signal);
+    const selection = savedSelection();
+    if (selection) void openSession(selection.id, selection.question, "load");
+    return () => { controller.abort(); activeRequest.current?.abort(); };
+  }, []);
 
   useEffect(() => {
     if (run.kind !== "running") return;
@@ -133,16 +184,50 @@ export default function App() {
     return () => window.clearInterval(timer);
   }, [run]);
 
-  async function submitQuestion(value: string) {
-    const submitted = value.trim();
-    if (!submitted || submitted.length > QUESTION_LIMIT || activeRequest.current) return;
+  async function refreshHistory(signal = new AbortController().signal) {
+    try {
+      const sessions = await listSessions(signal);
+      if (!signal.aborted) { setRecentSessions(sessions); setHistoryAvailable(true); }
+    } catch { if (!signal.aborted) setHistoryAvailable(false); }
+  }
+
+  function renderSession(detail: SessionDetail) {
+    const { session_id: id, question: submitted, status } = detail;
+    if (status === "completed") {
+      setRun({ kind: "complete", question: submitted, sessionId: id, result: validateCompletedResult(detail.result) });
+    } else if (status === "running") {
+      setElapsed(Math.floor(detail.progress.elapsed_seconds));
+      setRun({ kind: "running", question: submitted, sessionId: id, progress: detail.progress, connected: true,
+        startedAt: Date.now() - detail.progress.elapsed_seconds * 1000 });
+    } else {
+      setRun({ kind: "failed", question: submitted, sessionId: id, known: true,
+        recoverable: status !== "failed", message: detail.error ?? (status === "pending" ? "Session saved. Resume when a research worker is available." : "Research could not be completed.") });
+    }
+  }
+
+  async function openSession(id: string, submitted: string, operation: "start" | "load" | "resume") {
+    activeRequest.current?.abort();
     const controller = new AbortController();
     activeRequest.current = controller;
+    rememberSession(id, submitted);
+    setQuestion(submitted);
     setElapsed(0);
-    setRun({ kind: "running", question: submitted, startedAt: Date.now() });
+    setRun({ kind: "running", sessionId: id, question: submitted, startedAt: Date.now(), progress: EMPTY_PROGRESS, connected: true });
     try {
-      const result = await askResearch(submitted, controller.signal);
-      if (!controller.signal.aborted) setRun({ kind: "complete", question: submitted, result });
+      const detail = await (operation === "start" ? startResearch(id, submitted, controller.signal) :
+        operation === "resume" ? resumeResearch(id, controller.signal) : getSession(id, controller.signal));
+      if (controller.signal.aborted) return;
+      renderSession(detail);
+      void refreshHistory(controller.signal);
+      if (detail.status === "running") {
+        const terminal = await watchSession(id, controller.signal, (summary) => {
+          if (controller.signal.aborted) return;
+          setRun((current) => current.kind === "running" && current.sessionId === id ? { ...current, progress: summary.progress } : current);
+        }, (connected) => {
+          if (!controller.signal.aborted) setRun((current) => current.kind === "running" && current.sessionId === id ? { ...current, connected } : current);
+        });
+        if (!controller.signal.aborted) renderSession(terminal);
+      }
     } catch (error) {
       if (controller.signal.aborted) return;
       let message = "The research request could not be completed.";
@@ -153,15 +238,25 @@ export default function App() {
       } else if (error instanceof Error) {
         message = error.message;
       }
-      setRun({ kind: "failed", question: submitted, message });
+      setRun({ kind: "failed", sessionId: id, question: submitted, message, recoverable: true,
+        known: operation !== "start" && !isSessionMissing(error) });
     } finally {
-      if (activeRequest.current === controller) activeRequest.current = null;
+      if (activeRequest.current === controller) {
+        activeRequest.current = null;
+        void refreshHistory(controller.signal);
+      }
     }
+  }
+
+  function submitQuestion(value: string) {
+    const submitted = value.trim();
+    if (!submitted || submitted.length > QUESTION_LIMIT || activeRequest.current) return;
+    void openSession(crypto.randomUUID(), submitted, "start");
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    void submitQuestion(question);
+    submitQuestion(question);
   }
 
   const running = run.kind === "running";
@@ -216,6 +311,19 @@ export default function App() {
               ))}
             </div>
             <div className="research-note"><span className="note-dot" aria-hidden="true" /><p>The agent retrieves passages, checks citations, and reports evidence gaps when it cannot establish an answer.</p></div>
+            <section className="session-history" aria-label="Saved research sessions">
+              <div className="history-heading"><h2>Recent research</h2><button type="button" className="history-refresh" aria-label="Refresh saved sessions" onClick={() => void refreshHistory()}>↻</button></div>
+              {!historyAvailable ? <p className="subtle">Session history is unavailable.</p> : recentSessions.length === 0 ? (
+                <p className="subtle">Your saved research will appear here.</p>
+              ) : recentSessions.slice(0, 8).map((session) => (
+                <button className="session-item" type="button" key={session.session_id}
+                  aria-pressed={run.kind !== "idle" && run.sessionId === session.session_id}
+                  onClick={() => void openSession(session.session_id, session.question, "load")}>
+                  <span className="session-question">{session.question}</span>
+                  <span className={`session-label ${session.status}`}><i />{sessionStatusLabel(session.status)}</span>
+                </button>
+              ))}
+            </section>
           </aside>
 
           <section className="answer-panel" aria-label="Research answer" aria-busy={running}>
@@ -232,21 +340,25 @@ export default function App() {
                 </div>
               )}
               {running && (
-                <div className="empty-state running-state" aria-live="polite">
+                <div className="empty-state running-state">
                   <span className="spinner large" aria-hidden="true" />
                   <h2>Research in progress</h2>
                   <p>{run.question}</p>
-                  <span className="elapsed">Elapsed {Math.floor(elapsed / 60).toString().padStart(2, "0")}:{(elapsed % 60).toString().padStart(2, "0")}</span>
-                  <p className="subtle">Waiting for the research API to return its answer.</p>
+                  <span className="elapsed">Elapsed {elapsedTime(elapsed)}</span>
+                  <p className="subtle" role="status">{run.connected ? "Receiving saved research checkpoints." : "Reconnecting to the saved session…"}</p>
+                  <LiveProgress progress={run.progress} />
                 </div>
               )}
-              {run.kind === "complete" && <Answer result={run.result} />}
+              {run.kind === "complete" && <Answer key={run.sessionId} result={run.result} />}
               {run.kind === "failed" && (
                 <div className="empty-state failed-state" role="alert">
                   <div className="error-icon" aria-hidden="true">!</div>
-                  <h2>Research could not finish</h2>
+                  <h2>{run.recoverable ? "Research needs to resume" : "Research could not finish"}</h2>
                   <p>{run.message}</p>
-                  <button className="secondary-button" onClick={() => { setQuestion(run.question); void submitQuestion(run.question); }}>Try again</button>
+                  <button className="secondary-button" onClick={() => {
+                    if (run.recoverable) void openSession(run.sessionId, run.question, run.known ? "resume" : "start");
+                    else submitQuestion(run.question);
+                  }}>{run.recoverable ? "Resume session" : "Try again"}</button>
                 </div>
               )}
             </div>

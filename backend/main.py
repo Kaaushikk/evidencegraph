@@ -8,10 +8,13 @@ from threading import BoundedSemaphore, Lock
 from time import monotonic
 from uuid import UUID, uuid4
 
-from fastapi import FastAPI, HTTPException, Response
+import psycopg
+from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.responses import StreamingResponse
 
 from backend.agents.models import ResearchRequest, ResearchState
 from backend.agents.service import PlanningService, ResearchRunError
+from backend.agents.sessions import SessionConflict, SessionDetail, SessionStore, SessionSummary
 from backend.agents.workflow import ResearchResult, run_research
 from backend.answers.models import (
     AnswerResponse,
@@ -56,6 +59,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.search_engine = None
     app.state.answer_service = None
     app.state.planning_service = PlanningService(settings)
+    app.state.session_store = SessionStore(settings)
 
     @app.post("/research/plan", response_model=ResearchState, tags=["research"])
     def plan_research(request: ResearchRequest, response: Response) -> ResearchState:
@@ -78,6 +82,158 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return app.state.search_engine
 
     app.state.retrieval_tools = RetrievalTools(get_search_engine, settings)
+
+    def get_session(session_id: UUID):
+        try:
+            record = app.state.session_store.get(session_id)
+        except psycopg.Error as exc:
+            logger.warning("Research session storage unavailable (%s)", type(exc).__name__)
+            raise HTTPException(503, "Research session storage is unavailable") from None
+        if record is None:
+            raise HTTPException(404, "Research session not found")
+        return record
+
+    def run_session(claim):
+        store = app.state.session_store
+        record = claim.record
+        try:
+            checkpoint = record.checkpoint
+            remaining = (
+                checkpoint.remaining_budget.wall_seconds
+                if checkpoint
+                else record.request.limits.max_wall_seconds
+            )
+            planner = PlanningService(
+                settings,
+                generator_factory=app.state.planning_service.generator_factory,
+                checkpoint=lambda state: store.checkpoint(claim, state),
+            )
+            result = run_research(
+                record.request,
+                record.session_id,
+                monotonic() + remaining,
+                planner,
+                app.state.retrieval_tools,
+                resume_state=checkpoint,
+            )
+            if result.state.status == "blocked":
+                store.fail(
+                    claim,
+                    result.state.tool_errors[-1]
+                    if result.state.tool_errors
+                    else "A research plan could not be completed.",
+                )
+            else:
+                store.complete(claim, result)
+        except Exception as exc:
+            logger.warning("Research session interrupted (%s)", type(exc).__name__)
+            try:
+                store.fail(
+                    claim,
+                    "Research was interrupted. Resume from the saved checkpoint.",
+                    interrupted=True,
+                )
+            except psycopg.Error:
+                # The lost connection also releases its worker lock; a reader can recover it.
+                pass
+        finally:
+            claim.connection.close()
+
+    def start_session(record):
+        if record.status in {"running", "completed", "failed"}:
+            return record.detail()
+        if not research_slots.acquire(blocking=False):
+            raise HTTPException(429, "Research workers are busy; resume this saved session later")
+        try:
+            claim = app.state.session_store.claim(record.session_id)
+        except psycopg.Error:
+            research_slots.release()
+            raise HTTPException(503, "Research session storage is unavailable") from None
+        if claim is None:
+            research_slots.release()
+            return get_session(record.session_id).detail()
+        try:
+            worker = app.state.research_executor.submit(run_session, claim)
+        except RuntimeError:
+            try:
+                app.state.session_store.fail(
+                    claim, "Research worker is unavailable", interrupted=True
+                )
+            finally:
+                claim.connection.close()
+                research_slots.release()
+            raise HTTPException(503, "Research worker is unavailable") from None
+        worker.add_done_callback(lambda _: research_slots.release())
+        return claim.record.detail()
+
+    @app.put(
+        "/research/sessions/{session_id}",
+        response_model=SessionDetail,
+        status_code=202,
+        tags=["research"],
+    )
+    def create_session(session_id: UUID, request: ResearchRequest):
+        try:
+            record = app.state.session_store.create(session_id, request)
+        except SessionConflict as exc:
+            raise HTTPException(409, str(exc)) from exc
+        except psycopg.Error:
+            raise HTTPException(503, "Research session storage is unavailable") from None
+        return start_session(record)
+
+    @app.get("/research/sessions", response_model=list[SessionSummary], tags=["research"])
+    def list_sessions():
+        try:
+            return app.state.session_store.list_recent()
+        except psycopg.Error:
+            raise HTTPException(503, "Research session storage is unavailable") from None
+
+    @app.get("/research/sessions/{session_id}", response_model=SessionDetail, tags=["research"])
+    def read_session(session_id: UUID):
+        return get_session(session_id).detail()
+
+    @app.post(
+        "/research/sessions/{session_id}/resume",
+        response_model=SessionDetail,
+        status_code=202,
+        tags=["research"],
+    )
+    def resume_session(session_id: UUID):
+        return start_session(get_session(session_id))
+
+    @app.get("/research/sessions/{session_id}/events", tags=["research"])
+    async def session_events(session_id: UUID, request: Request):
+        initial = await asyncio.to_thread(get_session, session_id)
+
+        async def stream():
+            record = initial
+            last_revision = -1
+            heartbeat = monotonic()
+            while not await request.is_disconnected():
+                if record.revision != last_revision:
+                    data = record.summary().model_dump_json()
+                    yield f"id: {record.revision}\nevent: progress\ndata: {data}\n\n"
+                    last_revision = record.revision
+                    heartbeat = monotonic()
+                if record.status != "running":
+                    return
+                if monotonic() - heartbeat >= 10:
+                    yield ": keep-alive\n\n"
+                    heartbeat = monotonic()
+                await asyncio.sleep(0.5)
+                try:
+                    record = await asyncio.to_thread(get_session, session_id)
+                except HTTPException:
+                    return
+
+        return StreamingResponse(
+            stream(),
+            media_type="text/event-stream",
+            headers={
+                "Cache-Control": "no-cache",
+                "X-Accel-Buffering": "no",
+            },
+        )
 
     @app.post("/research/answer", response_model=ResearchResult, tags=["research"])
     async def research_answer(request: ResearchRequest, response: Response) -> ResearchResult:

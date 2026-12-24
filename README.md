@@ -64,6 +64,15 @@ coverage assessment, recorded search rounds, tool arguments, returned passages,
 tool failures, retrieval stopping decision, and claim support assessment.
 Both views are available for completed runs, including abstentions.
 
+Research submitted through the web workspace is saved as a PostgreSQL-backed
+session. The recent research list restores previous answers and their evidence
+and trace after a refresh or backend restart. During a run, the workspace
+receives the recorded checkpoint progress through server-sent events. If the
+backend stops unexpectedly, resume the saved session to continue from its last
+checkpoint and remaining budget. Completed searches and the pending search round
+are retained. A model or search call interrupted before its checkpoint may need
+to run again. Model attempts are reserved against the budget before dispatch.
+
 Start the backend and complete the corpus ingestion and indexing steps below.
 For local generation, start Ollama and use the local provider in the PowerShell
 session running the backend:

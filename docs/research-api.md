@@ -8,6 +8,46 @@ source records, and the run trace. A comparison with multiple named papers
 requires retained citations from all those papers. Use the run ID to inspect
 snapshots at `GET /research/runs/{run_id}`.
 
+## Durable research sessions
+
+The web workspace uses the asynchronous session endpoints and the same research
+workflow. PostgreSQL stores each request, latest cumulative checkpoint, revision,
+status, and completed response. Session IDs are client-generated UUIDs.
+
+| Endpoint | Behavior |
+| --- | --- |
+| `PUT /research/sessions/{session_id}` | Create and start a run, or return the existing session for the identical request |
+| `GET /research/sessions` | List the 20 most recently updated sessions |
+| `GET /research/sessions/{session_id}` | Read its status, checkpoint progress, and completed result |
+| `GET /research/sessions/{session_id}/events` | Stream `progress` events with the latest revision, counts, and recorded trace |
+| `POST /research/sessions/{session_id}/resume` | Continue a pending or interrupted session from its saved checkpoint |
+
+The session endpoints return HTTP 202 when a request is accepted. An existing
+ID with a different request returns HTTP 409. The existing two-worker limit
+applies to both the asynchronous session workflow and the blocking answer API.
+If both workers are occupied, the requested session is saved and can be resumed
+when a slot is available. A PostgreSQL advisory lock prevents two workers from
+executing the same session concurrently. When a worker disappears, a read of
+its session detects the released lock and marks the session interrupted.
+
+Checkpoint updates commit after planning, search-round allocation, and each
+completed tool call. The pending search queue is persisted alongside its round
+budget. Model calls reserve budget before dispatch and record the remaining
+budget after completion. Recovery retains completed retrieval work and can
+restart the current model stage if it was interrupted. The final checkpoint and
+answer commit atomically. Browser refresh or disconnection does not cancel the
+background worker. Events are checkpoint-level progress updates, with the final
+full cited answer retrieved from the session endpoint. The synchronous
+`POST /research/answer` and its in-memory snapshots remain available for
+benchmark and direct API callers.
+
+Run the PostgreSQL recovery integration tests with the local database running:
+
+```powershell
+$env:EG_TEST_POSTGRES = '1'
+.\.venv\Scripts\python -m pytest tests/test_sessions.py -q
+```
+
 The optional `expand_parent` request flag (default `false`) uses the full
 original passage around each selected search window for answer evidence. The
 server verifies the corpus, parent identity and exact matching text before

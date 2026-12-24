@@ -11,6 +11,7 @@ from pydantic import ValidationError
 
 from backend.agents.assessment import assess_evidence
 from backend.agents.models import (
+    PendingSearch,
     RemainingBudget,
     ResearchPlan,
     ResearchRequest,
@@ -56,13 +57,26 @@ class ResearchRunError(RuntimeError):
 
 
 class PlanningService:
-    """Stores at most 100 runs in RAM; snapshots are lost on process restart."""
+    """In-memory graph state with an optional durable checkpoint sink."""
 
-    def __init__(self, settings: Settings, *, generator_factory=None):
+    def __init__(self, settings: Settings, *, generator_factory=None, checkpoint=None):
         self.settings = settings
         self.generator_factory = generator_factory or create_generator
         self._runs = OrderedDict()
         self._lock = RLock()
+        self.checkpoint = checkpoint
+
+    def publish(self, state: ResearchState) -> None:
+        if self.checkpoint is not None:
+            self.checkpoint(state)
+
+    def _append(self, history, state: ResearchState) -> None:
+        self.publish(state)
+        history.append(state)
+
+    def restore(self, state: ResearchState) -> None:
+        with self._lock:
+            self._runs[str(state.run_id)] = [state.model_copy(deep=True)]
 
     def snapshots(self, run_id: UUID) -> list[ResearchState] | None:
         with self._lock:
@@ -70,7 +84,13 @@ class PlanningService:
             return [state.model_copy(deep=True) for state in values] if values else None
 
     def execute_tool(
-        self, run_id: UUID, call: ToolCall, tools: RetrievalTools, *, subquestion_id=None
+        self,
+        run_id: UUID,
+        call: ToolCall,
+        tools: RetrievalTools,
+        *,
+        subquestion_id=None,
+        consume_pending=False,
     ) -> ToolRecord:
         # Serialize calls while validating budgets and appending each state atomically.
         # This prototype is process-local; durable/concurrent orchestration is later work.
@@ -85,6 +105,12 @@ class PlanningService:
                 raise ResearchRunError("This run has exhausted its tool-call budget", 429)
             if state.remaining_budget.wall_seconds <= 0:
                 raise ResearchRunError("This run has exhausted its execution-time budget", 429)
+            if consume_pending and (
+                not state.pending_searches
+                or state.pending_searches[0]
+                != PendingSearch(subquestion_id=subquestion_id, call=call)
+            ):
+                raise ResearchRunError("Search does not match the pending checkpoint", 409)
             is_search = call.tool in SEARCH_MODES
             if is_search and state.search_calls >= state.limits.max_search_calls:
                 record = failed_record(
@@ -98,6 +124,8 @@ class PlanningService:
             values["retrieval_stop_reason"] = None
             values["tool_calls"] += 1
             values["tool_history"] = [*state.tool_history, record]
+            if consume_pending:
+                values["pending_searches"] = state.pending_searches[1:]
             values["evidence_assessment"] = assess_evidence(
                 state.research_plan, values["tool_history"]
             )
@@ -147,7 +175,7 @@ class PlanningService:
                     else f"{call.tool}: {record.error.code}",
                 ),
             ]
-            history.append(ResearchState.model_validate(values))
+            self._append(history, ResearchState.model_validate(values))
             return record.model_copy(deep=True)
 
     def retrieve(
@@ -180,40 +208,62 @@ class PlanningService:
             def reason(state: ResearchState):
                 if monotonic() >= deadline:
                     return "time_limit"
+                if state.pending_searches:
+                    if state.remaining_budget.wall_seconds <= 0:
+                        return "time_limit"
+                    if state.remaining_budget.search_calls <= 0:
+                        return "search_limit"
+                    if state.remaining_budget.tool_calls <= 0:
+                        return "tool_limit"
+                    return None
                 return stop_reason(state, catalog)
 
             def route(state: ResearchState):
                 return "stop" if reason(state) else "round"
 
             def run_round(state: ResearchState):
-                searches = next_searches(state, catalog)
                 # Routing and node execution can straddle the deadline.
                 if reason(state):
                     return state.model_dump()
-                remaining = state.remaining_budget.model_copy(
-                    update={"retrieval_rounds": state.remaining_budget.retrieval_rounds - 1}
-                )
-                event = TraceEvent(
-                    node="retrieve",
-                    outcome="retry" if state.retrieval_rounds else "ready",
-                    detail=f"Round {state.retrieval_rounds + 1}: search uncovered subquestions",
-                )
-                history.append(
-                    state.model_copy(
-                        update={
-                            "retrieval_rounds": state.retrieval_rounds + 1,
-                            "remaining_budget": remaining,
-                            "trace": [*state.trace, event],
-                        }
+                if not state.pending_searches:
+                    searches = next_searches(state, catalog)[
+                        : min(
+                            state.remaining_budget.search_calls, state.remaining_budget.tool_calls
+                        )
+                    ]
+                    remaining = state.remaining_budget.model_copy(
+                        update={"retrieval_rounds": state.remaining_budget.retrieval_rounds - 1}
                     )
-                )
-                for subquestion_id, call in searches:
-                    budget = history[-1].remaining_budget
-                    if min(budget.search_calls, budget.tool_calls, budget.wall_seconds) <= 0:
+                    event = TraceEvent(
+                        node="retrieve",
+                        outcome="retry" if state.retrieval_rounds else "ready",
+                        detail=f"Round {state.retrieval_rounds + 1}: search uncovered subquestions",
+                    )
+                    self._append(
+                        history,
+                        state.model_copy(
+                            update={
+                                "retrieval_rounds": state.retrieval_rounds + 1,
+                                "pending_searches": [
+                                    PendingSearch(subquestion_id=sub, call=call)
+                                    for sub, call in searches
+                                ],
+                                "remaining_budget": remaining,
+                                "trace": [*state.trace, event],
+                            }
+                        ),
+                    )
+                while history[-1].pending_searches:
+                    if reason(history[-1]):
                         break
-                    if monotonic() >= deadline:
-                        break
-                    self.execute_tool(run_id, call, tools, subquestion_id=subquestion_id)
+                    pending = history[-1].pending_searches[0]
+                    self.execute_tool(
+                        run_id,
+                        pending.call,
+                        tools,
+                        subquestion_id=pending.subquestion_id,
+                        consume_pending=True,
+                    )
                 return history[-1].model_dump()
 
             def stop(state: ResearchState):
@@ -226,12 +276,13 @@ class PlanningService:
                 final = state.model_copy(
                     update={
                         "retrieval_stop_reason": stop_code,
+                        "pending_searches": [],
                         "remaining_budget": remaining,
                         "elapsed_seconds": initial.elapsed_seconds + spent,
                         "trace": [*state.trace, event],
                     }
                 )
-                history.append(final)
+                self._append(history, final)
                 return final.model_dump()
 
             graph = StateGraph(ResearchState)
@@ -248,13 +299,18 @@ class PlanningService:
         with self._lock:
             history = self._runs.get(str(state.run_id))
             if history:
-                history.append(state.model_copy(deep=True))
+                self._append(history, state.model_copy(deep=True))
 
     def plan(
-        self, request: ResearchRequest, *, run_id: UUID | None = None, deadline: float | None = None
+        self,
+        request: ResearchRequest,
+        *,
+        run_id: UUID | None = None,
+        deadline: float | None = None,
+        resume_state: ResearchState | None = None,
     ) -> ResearchState:
         limits = request.limits
-        initial = ResearchState(
+        initial = resume_state or ResearchState(
             **request.model_dump(),
             **({"run_id": run_id} if run_id is not None else {}),
             remaining_budget=RemainingBudget(
@@ -267,10 +323,12 @@ class PlanningService:
             ),
         )
         start = monotonic()
-        local_deadline = start + limits.max_wall_seconds
+        local_deadline = start + initial.remaining_budget.wall_seconds
         deadline = min(local_deadline, deadline) if deadline is not None else local_deadline
 
         def initialize(state: ResearchState):
+            if state.status == "ready":
+                return state.model_dump()
             return {
                 "status": "ready",
                 "trace": [TraceEvent(node="initialize", outcome="ready", detail="State validated")],
@@ -301,8 +359,13 @@ class PlanningService:
                     remaining_time = deadline - monotonic()
                     if remaining_time <= 0:
                         raise GenerationFailed("Planning wall-time budget exhausted", 504)
+                    if (
+                        state.remaining_budget.model_calls <= 0
+                        or state.remaining_budget.output_tokens < 128
+                    ):
+                        raise GenerationFailed("Planning model budget exhausted", 429)
                     reserved_tokens = min(
-                        self.settings.answer_max_output_tokens, limits.max_output_tokens
+                        self.settings.answer_max_output_tokens, state.remaining_budget.output_tokens
                     )
                     settings = self.settings.model_copy(
                         update={
@@ -314,7 +377,25 @@ class PlanningService:
                     )
                     generator = self.generator_factory(settings)
                     try:
-                        output["model_calls"] = 1
+                        output["model_calls"] = state.model_calls + 1
+                        output["usage"] = {"input_tokens": None, "output_tokens": None}
+                        self.publish(
+                            state.model_copy(
+                                update={
+                                    "model_calls": state.model_calls + 1,
+                                    "elapsed_seconds": state.elapsed_seconds
+                                    + max(0, deadline - remaining_time - start),
+                                    "remaining_budget": state.remaining_budget.model_copy(
+                                        update={
+                                            "model_calls": state.remaining_budget.model_calls - 1,
+                                            "output_tokens": state.remaining_budget.output_tokens
+                                            - reserved_tokens,
+                                            "wall_seconds": max(0, remaining_time),
+                                        }
+                                    ),
+                                }
+                            )
+                        )
                         plan, usage, model = generator.generate_structured(
                             SYSTEM_PROMPT,
                             json.dumps(
@@ -370,15 +451,17 @@ class PlanningService:
             elapsed = monotonic() - start
             usage = output["usage"]
             charged_tokens = usage.get("output_tokens")
-            if charged_tokens is None:
+            if output["model_calls"] == state.model_calls:
+                charged_tokens = 0
+            elif charged_tokens is None:
                 charged_tokens = reserved_tokens if output["model_calls"] else 0
-            output["elapsed_seconds"] = elapsed
+            output["elapsed_seconds"] = state.elapsed_seconds + elapsed
             output["remaining_budget"] = RemainingBudget(
                 tool_calls=limits.max_tool_calls,
                 search_calls=limits.max_search_calls,
                 retrieval_rounds=limits.max_retrieval_rounds,
                 model_calls=limits.max_model_calls - output["model_calls"],
-                output_tokens=max(0, limits.max_output_tokens - charged_tokens),
+                output_tokens=max(0, state.remaining_budget.output_tokens - charged_tokens),
                 wall_seconds=max(0, deadline - start - elapsed),
             )
             output["trace"] = [*state.trace, event]
@@ -393,7 +476,7 @@ class PlanningService:
         graph = builder.compile()
         snapshots = []
         for values in graph.stream(initial.model_dump(), stream_mode="values"):
-            snapshots.append(ResearchState.model_validate(values))
+            self._append(snapshots, ResearchState.model_validate(values))
         with self._lock:
             self._runs[str(initial.run_id)] = snapshots
             while len(self._runs) > 100:

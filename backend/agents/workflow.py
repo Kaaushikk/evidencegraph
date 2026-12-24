@@ -91,6 +91,26 @@ class BudgetedAnswerModel:
         self.tokens = state.remaining_budget.output_tokens
         self.attempts = 0
         self.total_usage = TokenUsage(input_tokens=0, output_tokens=0)
+        self.state = state
+        self.start = monotonic()
+
+    def publish_budget(self):
+        if self.planner.checkpoint is not None:
+            self.planner.publish(
+                self.state.model_copy(
+                    update={
+                        "model_calls": self.state.model_calls + self.attempts,
+                        "elapsed_seconds": self.state.elapsed_seconds + monotonic() - self.start,
+                        "remaining_budget": self.state.remaining_budget.model_copy(
+                            update={
+                                "model_calls": self.calls,
+                                "output_tokens": self.tokens,
+                                "wall_seconds": max(0, self.deadline - monotonic()),
+                            }
+                        ),
+                    }
+                )
+            )
 
     def generate_structured(self, prompt, payload, schema):
         remaining = self.deadline - monotonic()
@@ -114,6 +134,7 @@ class BudgetedAnswerModel:
         self.attempts += 1
         self.tokens -= cap
         try:
+            self.publish_budget()
             result, usage, name = generator.generate_structured(prompt, payload, schema)
             self.total_usage = TokenUsage(
                 input_tokens=self.total_usage.input_tokens + usage.input_tokens
@@ -135,6 +156,7 @@ class BudgetedAnswerModel:
             raise
         finally:
             generator.close()
+            self.publish_budget()
 
 
 def abstention(reason: str) -> DraftAnswer:
@@ -147,14 +169,43 @@ def run_research(
     deadline: float,
     planner: PlanningService,
     tools: RetrievalTools,
+    *,
+    resume_state: ResearchState | None = None,
 ) -> ResearchResult:
-    state = planner.plan(request, run_id=run_id, deadline=deadline)
+    if resume_state is not None and (
+        resume_state.run_id != run_id
+        or ResearchRequest.model_validate(
+            resume_state.model_dump(include=set(ResearchRequest.model_fields))
+        )
+        != request
+    ):
+        raise ValueError("Checkpoint belongs to a different research request")
+    if resume_state is not None and resume_state.status in {"planned", "researching"}:
+        planner.restore(resume_state)
+        state = resume_state
+    else:
+        state = planner.plan(request, run_id=run_id, deadline=deadline, resume_state=resume_state)
     if state.status == "blocked":
         return ResearchResult(
             state=state, answer=abstention("A research plan could not be completed."), sources=[]
         )
     state = planner.retrieve(run_id, tools, deadline=deadline)
     start = monotonic()
+    if planner.checkpoint is not None:
+        if not state.trace or state.trace[-1].node != "synthesize":
+            state = state.model_copy(
+                update={
+                    "trace": [
+                        *state.trace,
+                        TraceEvent(
+                            node="synthesize",
+                            outcome="ready",
+                            detail="Preparing and checking cited answer",
+                        ),
+                    ]
+                }
+            )
+        planner.publish(state)
     model = BudgetedAnswerModel(planner, state, deadline)
     selected = focused_context(state, limit=30) if request.focus_papers else balanced_context(state)
     passages = None

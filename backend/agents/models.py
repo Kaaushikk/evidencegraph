@@ -6,7 +6,7 @@ from uuid import UUID, uuid4
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from backend.answers.models import AnswerResponse, TokenUsage
-from backend.tools.models import ToolRecord
+from backend.tools.models import ToolCall, ToolRecord
 
 
 class StrictModel(BaseModel):
@@ -112,6 +112,11 @@ class TraceEvent(StrictModel):
     call_id: UUID | None = None
 
 
+class PendingSearch(StrictModel):
+    subquestion_id: str = Field(pattern=r"^q[1-3]$")
+    call: ToolCall
+
+
 RetrievalStop = Literal[
     "coverage_reached", "round_limit", "search_limit", "tool_limit", "time_limit", "no_new_queries"
 ]
@@ -131,6 +136,7 @@ class ResearchState(ResearchRequest):
     retrieved_passage_ids: list[str] = Field(default_factory=list)
     evidence_assessment: EvidenceAssessment | None = None
     retrieval_rounds: int = Field(default=0, ge=0)
+    pending_searches: list[PendingSearch] = Field(default_factory=list, max_length=16)
     retrieval_stop_reason: RetrievalStop | None = None
     search_calls: int = Field(default=0, ge=0)
     model_calls: int = Field(default=0, ge=0)

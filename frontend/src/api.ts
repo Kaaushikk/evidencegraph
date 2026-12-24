@@ -108,7 +108,30 @@ export interface ResearchResult {
 }
 
 export const QUESTION_LIMIT = 1000;
-const RESEARCH_TIMEOUT_MS = 205_000;
+
+export type SessionStatus = "pending" | "running" | "interrupted" | "failed" | "completed";
+
+export interface SessionProgress {
+  search_calls: number;
+  retrieval_rounds: number;
+  model_calls: number;
+  elapsed_seconds: number;
+  trace: TraceEvent[];
+}
+
+export interface SessionSummary {
+  session_id: string;
+  question: string;
+  status: SessionStatus;
+  revision: number;
+  updated_at: string;
+  error: string | null;
+  progress: SessionProgress;
+}
+
+export interface SessionDetail extends SessionSummary {
+  result: ResearchResult | null;
+}
 
 export async function checkBackend(signal: AbortSignal): Promise<boolean> {
   const response = await fetch("/api/health", { signal, cache: "no-store" });
@@ -117,10 +140,27 @@ export async function checkBackend(signal: AbortSignal): Promise<boolean> {
   return status.status === "ready";
 }
 
-export async function askResearch(question: string, signal: AbortSignal): Promise<ResearchResult> {
-  const timeout = AbortSignal.timeout(RESEARCH_TIMEOUT_MS);
-  const response = await fetch("/api/research/answer", {
-    method: "POST",
+class ResearchApiError extends Error {
+  constructor(public status: number, message: string) { super(message); }
+}
+
+async function requestJson<T>(path: string, signal: AbortSignal, options: RequestInit = {}): Promise<T> {
+  const response = await fetch(path, {
+    ...options,
+    cache: "no-store",
+    signal: AbortSignal.any([signal, AbortSignal.timeout(20_000)]),
+  });
+  if (!response.ok) {
+    const body: { detail?: string | { message?: string } } = await response.json().catch(() => ({}));
+    const detail = typeof body.detail === "string" ? body.detail : body.detail?.message;
+    throw new ResearchApiError(response.status, detail || `Research request failed (HTTP ${response.status}).`);
+  }
+  return response.json() as Promise<T>;
+}
+
+export function startResearch(sessionId: string, question: string, signal: AbortSignal): Promise<SessionDetail> {
+  return requestJson(sessionPath(sessionId), signal, {
+    method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       question,
@@ -129,16 +169,25 @@ export async function askResearch(question: string, signal: AbortSignal): Promis
       focus_papers: true,
       limits: { max_wall_seconds: 180 },
     }),
-    signal: AbortSignal.any([signal, timeout]),
   });
+}
 
-  if (!response.ok) {
-    const body: { detail?: string | { message?: string } } = await response.json().catch(() => ({}));
-    const detail = typeof body.detail === "string" ? body.detail : body.detail?.message;
-    throw new Error(detail || `Research request failed (HTTP ${response.status}).`);
-  }
+function sessionPath(id: string) { return `/api/research/sessions/${encodeURIComponent(id)}`; }
 
-  const result: ResearchResult = await response.json();
+export function getSession(id: string, signal: AbortSignal): Promise<SessionDetail> {
+  return requestJson(sessionPath(id), signal);
+}
+
+export function resumeResearch(id: string, signal: AbortSignal): Promise<SessionDetail> {
+  return requestJson(`${sessionPath(id)}/resume`, signal, { method: "POST" });
+}
+
+export function listSessions(signal: AbortSignal): Promise<SessionSummary[]> {
+  return requestJson("/api/research/sessions", signal);
+}
+
+export function validateCompletedResult(result: ResearchResult | null): ResearchResult {
+  if (!result) throw new Error("The saved session does not contain a completed answer.");
   if (result.state?.status !== "completed" || !Array.isArray(result.answer?.claims) ||
       !Array.isArray(result.answer?.limitations) || !Array.isArray(result.sources) ||
       !Array.isArray(result.state.trace) || !Array.isArray(result.state.tool_history) ||
@@ -146,6 +195,69 @@ export async function askResearch(question: string, signal: AbortSignal): Promis
     throw new Error("The backend returned an incomplete research response.");
   }
   return result;
+}
+
+export function isSessionMissing(error: unknown) {
+  return error instanceof ResearchApiError && error.status === 404;
+}
+
+export function watchSession(
+  id: string, signal: AbortSignal, onProgress: (summary: SessionSummary) => void,
+  onConnection: (connected: boolean) => void,
+): Promise<SessionDetail> {
+  return new Promise((resolve, reject) => {
+    let stream: EventSource | undefined;
+    let retry: number | undefined;
+    let settled = false;
+    function close() {
+      stream?.close();
+      if (retry !== undefined) window.clearTimeout(retry);
+      stream = undefined;
+      retry = undefined;
+    }
+    function abort() {
+      settled = true;
+      close();
+      signal.removeEventListener("abort", abort);
+      reject(new DOMException("Session view closed", "AbortError"));
+    }
+    function finish(detail: SessionDetail) {
+      if (settled) return;
+      settled = true;
+      close();
+      signal.removeEventListener("abort", abort);
+      resolve(detail);
+    }
+    function reconnect() {
+      if (settled || signal.aborted) return;
+      close();
+      onConnection(false);
+      retry = window.setTimeout(connect, 1500);
+    }
+    function connect() {
+      if (settled || signal.aborted) return;
+      close();
+      const current = new EventSource(`${sessionPath(id)}/events`);
+      stream = current;
+      current.onopen = () => { if (stream === current) onConnection(true); };
+      current.onerror = () => { if (stream === current) reconnect(); };
+      current.addEventListener("progress", (event) => {
+        if (stream !== current || settled) return;
+        let summary: SessionSummary;
+        try { summary = JSON.parse((event as MessageEvent<string>).data); }
+        catch { reconnect(); return; }
+        if (summary.session_id !== id) { reconnect(); return; }
+        onProgress(summary);
+        if (summary.status !== "running") {
+          close();
+          getSession(id, signal).then(finish, reconnect);
+        }
+      });
+    }
+    if (signal.aborted) { abort(); return; }
+    signal.addEventListener("abort", abort, { once: true });
+    connect();
+  });
 }
 
 export function safePdfUrl(raw: string): string | undefined {
