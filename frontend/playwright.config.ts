@@ -1,7 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const preview = process.env.EG_TEST_PREVIEW === "1";
-const baseURL = preview ? "http://127.0.0.1:4173" : "http://127.0.0.1:5173";
+const port = process.env.EG_WEB_PORT || (preview ? "4173" : "5173");
+const baseURL = `http://127.0.0.1:${port}`;
 
 export default defineConfig({
   testDir: "./tests",

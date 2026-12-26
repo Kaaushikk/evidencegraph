@@ -9,24 +9,31 @@ A separate baseline answers questions with citations using a single search.
 
 ## Local setup (Windows PowerShell)
 
-Requires Python 3.12, Git, and Docker Desktop running with Linux containers.
+Requires Python 3.12, Git, Node.js 24 with npm, and Docker Desktop running with
+Linux containers. Install Ollama separately if you want local answer generation.
+From a fresh checkout, run the initializer to install the pinned Python and Node
+dependencies, start both databases and wait for readiness, retrieve and ingest
+the pinned PDFs, build the hybrid index and compile the frontend.
 
 ```powershell
-cd C:\projects\evidencegraph
-py -3.12 -m venv .venv
-.\.venv\Scripts\python -m pip install -r requirements-dev.lock
-.\.venv\Scripts\python -m pip install --no-deps -e .
-Copy-Item .env.example .env
-docker compose up -d
+git clone https://github.com/Kaaushikk/evidencegraph.git
+cd evidencegraph
+.\scripts\initialize.ps1
 .\.venv\Scripts\python -m uvicorn backend.main:app --host 127.0.0.1 --port 8013
 ```
 
-Copy `.env.example` only on first setup; preserve an existing `.env`.
+The initializer creates `.env` only if it is absent. It preserves existing
+credentials and Docker volumes. A failed initialization can be rerun after
+resolving the reported error.
 The sample credentials are for local development. The health and retrieval endpoints work without an LLM API key.
 Services bind to localhost. PostgreSQL uses host port 5434 and Qdrant uses 6335 to
-reduce collisions with other projects. If changing these ports, update `compose.yaml`
-and `.env` together. Changing a password on an initialized PostgreSQL volume also
+reduce collisions with other projects. If changing these ports, update
+`EG_POSTGRES_PORT`, `EG_QDRANT_PORT`, `EG_POSTGRES_DSN` and `EG_QDRANT_URL` in `.env`.
+Changing a password on an initialized PostgreSQL volume also
 requires updating the database user's password.
+
+See [Local deployment](docs/local-deployment.md) for prerequisite checks, cached
+input initialization, parallel isolated installations and cleanup guidance.
 
 ## Verify
 
@@ -227,12 +234,11 @@ generation credits. Local model/server failures are reported separately. See
 Stop local services with `docker compose stop`; named volumes preserve database data.
 If Docker cannot connect, open Docker Desktop and wait for its engine to be ready.
 
-## Roadmap
+## Evaluation
 
-Planned work includes evaluation of the claim checker, a React interface, and a
-comparison of baseline and adaptive retrieval using the same corpus and model.
-The comparison will measure answer correctness, citation support, abstention,
-latency, tokens, and cost. See the [benchmark guide](docs/benchmark.md).
+The [benchmark guide](docs/benchmark.md) records the completed comparisons of
+fixed dense, fixed hybrid and adaptive retrieval, including answer correctness,
+citation support, abstention, latency, and token usage.
 
 ## Layout
 
@@ -312,13 +318,14 @@ $run = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8013/research/plan -
 Invoke-RestMethod "http://127.0.0.1:8013/research/runs/$($run.run_id)"
 ```
 
-The graph currently runs initialization and planning only. Model mode uses the selected
+The `/research/plan` endpoint runs initialization and planning. Model mode uses the selected
 provider for at most one structured generation call, returns 1–3 subquestions with search strategies, and
 rejects invalid or repeated queries and excess planned searches. Provider failures
 produce an inspectable blocked state with the corresponding HTTP error status.
 `single_question` preserves the question as one hybrid query; it performs no model
-decomposition and is never a silent fallback. Snapshots are held in RAM for the most
-recent 100 runs, per API process; durable persistence is a later milestone.
+decomposition and is never a silent fallback. The older plan endpoint keeps snapshots
+in RAM for the most recent 100 runs per API process. Full adaptive research is available
+through `/research/answer` and the persistent `/research/sessions` API.
 
 ```powershell
 # Real services, all search modes, parent contexts, no-evidence abstention, graph API:
