@@ -137,6 +137,12 @@ The original PDF and encoder caches were copied using `-CachedInputs` to avoid
 repeated downloads. The database volumes, corpus snapshot, embedding cache,
 index and frontend build were created from scratch.
 
+A separate first-download check used empty input directories. All 30 PDFs
+downloaded and passed their pinned SHA-256 checksums, and ingestion reproduced
+the same corpus metadata. The encoder downloaded at its pinned revision into
+an empty cache and matched the cached model's 384-dimensional query vector
+within an absolute tolerance of 1e-6.
+
 | Verification | Result |
 | --- | --- |
 | Papers, pages, passages | 30, 571, 2,309 |
