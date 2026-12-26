@@ -94,7 +94,7 @@ this flag remains experimental and defaults to false.
 The request returns HTTP 504 when its wall-time allowance expires. The scheduler
 does not start another search or model call after the deadline. A synchronous
 operation already dispatched can finish in the background, and late answers are
-discarded. At most two full research requests can occupy workers at once.
+discarded. At most two expensive API operations can occupy workers at once.
 Model calls and output tokens share the run budget across planning, generation,
 and verification.
 
@@ -104,7 +104,9 @@ from both papers. The automated tests also cover an explicit evidence gap
 without invoking the model, the HTTP deadline during an in-flight search,
 and a retrieved passage containing instructions. That last test uses a mock
 model to check that source instructions stay in the evidence payload and
-that the answer schema rejects a citation ID outside the supplied excerpts.
+that the answer schema rejects a citation ID outside the supplied excerpts. The
+[reliability and security checks](reliability-and-security.md) also include a
+live local-model malicious-source control and HTTP request admission limits.
 
 ```powershell
 .\.venv\Scripts\python -m evaluations.run_research_acceptance

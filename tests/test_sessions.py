@@ -13,7 +13,7 @@ from backend.agents.models import ResearchRequest, RunLimits
 from backend.agents.service import PlanningService
 from backend.agents.sessions import SessionConflict, SessionStore
 from backend.agents.workflow import run_research
-from backend.answers.models import TokenUsage
+from backend.answers.models import GenerationFailed, TokenUsage
 from backend.answers.service import validate_draft
 from backend.config import Settings
 from backend.main import create_app
@@ -208,6 +208,58 @@ def test_postgres_checkpoint_after_interruption_resumes_pending_round_and_surviv
     finally:
         if claim and not claim.connection.closed:
             claim.connection.close()
+        with store._connect() as connection:
+            connection.execute(
+                "DELETE FROM evidencegraph_research_sessions WHERE session_id=%s", (session_id,)
+            )
+
+
+@pytest.mark.skipif(os.getenv("EG_TEST_POSTGRES") != "1", reason="Requires local PostgreSQL")
+def test_transient_planning_failure_can_resume_without_resetting_budget(monkeypatch):
+    settings = Settings()
+    request, engine, generator, tools = workflow_fixture(monkeypatch, settings)
+    session_id = uuid4()
+    original = generator.generate_structured.side_effect
+    failed = False
+
+    def temporarily_unavailable(prompt, payload, schema):
+        nonlocal failed
+        if not failed:
+            failed = True
+            raise GenerationFailed("Model temporarily unavailable", 503)
+        return original(prompt, payload, schema)
+
+    generator.generate_structured.side_effect = temporarily_unavailable
+    app = create_app(settings)
+    app.state.search_engine = engine
+    app.state.retrieval_tools = tools
+    app.state.planning_service = PlanningService(settings, generator_factory=lambda _: generator)
+    store = app.state.session_store
+    url = f"/research/sessions/{session_id}"
+    try:
+        with TestClient(app) as client:
+            assert client.put(url, json=request.model_dump(mode="json")).status_code == 202
+            assert client.get(f"{url}/events").status_code == 200
+            previous = store.get(session_id)
+            assert previous.status == "interrupted"
+            assert previous.checkpoint.model_calls == 1
+            assert (
+                previous.checkpoint.remaining_budget.model_calls
+                == request.limits.max_model_calls - 1
+            )
+            assert client.post(f"{url}/resume").status_code == 202
+            assert client.get(f"{url}/events").status_code == 200
+            result = store.get(session_id)
+            assert result.status == "completed"
+            assert result.result.answer.status == "answered"
+            assert result.checkpoint.model_calls == 4
+            assert any(event.outcome == "blocked" for event in result.checkpoint.trace)
+            assert (
+                result.checkpoint.remaining_budget.output_tokens
+                < previous.checkpoint.remaining_budget.output_tokens
+            )
+            validate_draft(result.result.answer, result.result.sources)
+    finally:
         with store._connect() as connection:
             connection.execute(
                 "DELETE FROM evidencegraph_research_sessions WHERE session_id=%s", (session_id,)

@@ -97,7 +97,7 @@ function session(id: string, question: string, status: SessionStatus, answered =
   };
 }
 
-async function mockSessions(page: Page, options: { answered?: boolean; wait?: Promise<void>; failFirst?: boolean; interrupt?: boolean } = {}) {
+async function mockSessions(page: Page, options: { answered?: boolean; wait?: Promise<void>; failFirst?: boolean; interrupt?: boolean; unsafeLinks?: boolean; streamFailures?: number } = {}) {
   const records = new Map<string, SessionDetail>();
   const submissions: string[] = [];
   const resumes: string[] = [];
@@ -128,6 +128,7 @@ async function mockSessions(page: Page, options: { answered?: boolean; wait?: Pr
     const id = new URL(route.request().url()).pathname.split("/").at(-2)!;
     const count = (streams.get(id) ?? 0) + 1;
     streams.set(id, count);
+    if (count <= (options.streamFailures ?? 0)) return route.abort("connectionfailed");
     const record = records.get(id)!;
     if (options.wait && count === 1) {
       record.revision += 1;
@@ -135,7 +136,14 @@ async function mockSessions(page: Page, options: { answered?: boolean; wait?: Pr
       record.progress.trace = result(record.question).state.trace.slice(0, 3) as SessionProgress["trace"];
     } else {
       await options.wait;
-      records.set(id, session(id, record.question, "completed", answered, record.revision + 1));
+      const completed = session(id, record.question, "completed", answered, record.revision + 1);
+      if (options.unsafeLinks && completed.result) {
+        completed.result.sources = [
+          { ...source, pdf_url: "javascript:alert(1)", context_passage: { ...passage, pdf_url: "javascript:alert(1)" } },
+          { ...otherSource, pdf_url: "https://user:password@arxiv.org/pdf/fake" },
+        ] as NonNullable<SessionDetail["result"]>["sources"];
+      }
+      records.set(id, completed);
     }
     const data = records.get(id)!;
     await route.fulfill({ contentType: "text/event-stream", body: `id: ${data.revision}\nevent: progress\ndata: ${JSON.stringify(data)}\n\n` });
@@ -259,6 +267,38 @@ test("restores an interrupted session and resumes its existing ID", async ({ pag
   expect(mocked.submissions).toHaveLength(1);
   expect(mocked.resumes).toEqual(mocked.submissions);
   await expect(page.getByRole("region", { name: "Saved research sessions" }).getByText("Completed")).toBeVisible();
+});
+
+test("renders untrusted evidence literally and suppresses unsafe document links", async ({ page }) => {
+  await mockHealth(page);
+  await mockSessions(page, { unsafeLinks: true });
+  await page.goto("/");
+  await page.getByLabel("Research question").fill("Inspect untrusted documents");
+  await page.getByRole("button", { name: "Run research" }).click();
+  await expect(page.getByText("Cited answer", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Inspect citation S1" }).click();
+  const card = page.getByRole("article", { name: `Source S1, ${source.title}` });
+  await expect(card.locator(".passage-text")).toContainText("<img src=x onerror=alert(1)>");
+  await expect(card.locator("img")).toHaveCount(0);
+  await expect(card.getByRole("link")).toHaveCount(0);
+  await page.getByRole("button", { name: "All context (2)" }).click();
+  const additional = page.getByRole("article", { name: `Source S2, ${otherSource.title}` });
+  await expect(additional.getByRole("link")).toHaveCount(0);
+});
+
+test("bounds progress reconnection attempts and recovers the same session", async ({ page }) => {
+  test.setTimeout(55_000);
+  await mockHealth(page);
+  const mocked = await mockSessions(page, { streamFailures: 8 });
+  await page.goto("/");
+  await page.getByLabel("Research question").fill("Recover after the progress connection fails");
+  await page.getByRole("button", { name: "Run research" }).click();
+  await expect(page.getByRole("alert")).toContainText("Research progress connection was lost", { timeout: 45_000 });
+  const id = mocked.submissions[0];
+  expect(mocked.streams.get(id)).toBe(8);
+  await page.getByRole("button", { name: "Resume session" }).click();
+  await expect(page.getByText("Cited answer", { exact: true })).toBeVisible();
+  expect(mocked.submissions.every((submitted) => submitted === id)).toBe(true);
 });
 
 test("renders a real answer from the local research backend", async ({ page }) => {

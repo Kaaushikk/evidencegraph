@@ -3,14 +3,15 @@
 import asyncio
 import logging
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, contextmanager
 from threading import BoundedSemaphore, Lock
 from time import monotonic
 from uuid import UUID, uuid4
 
 import psycopg
 from fastapi import FastAPI, HTTPException, Request, Response
-from fastapi.responses import StreamingResponse
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse, StreamingResponse
 
 from backend.agents.models import ResearchRequest, ResearchState
 from backend.agents.service import PlanningService, ResearchRunError
@@ -25,6 +26,7 @@ from backend.answers.models import (
 from backend.answers.service import AnswerService
 from backend.config import Settings
 from backend.health import HealthReport, check_services
+from backend.http_limits import RequestLimits
 from backend.retrieval.models import SearchRequest, SearchResponse, SearchUnavailable
 from backend.retrieval.service import SearchEngine
 from backend.tools.models import ToolCall, ToolRecord
@@ -37,6 +39,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings if settings is not None else Settings()
     engine_lock = Lock()
     research_slots = BoundedSemaphore(2)
+
+    @contextmanager
+    def work_slot():
+        if not research_slots.acquire(blocking=False):
+            raise HTTPException(429, "Research workers are busy", headers={"Retry-After": "2"})
+        try:
+            yield
+        finally:
+            research_slots.release()
 
     @asynccontextmanager
     async def lifespan(app):
@@ -60,10 +71,22 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.answer_service = None
     app.state.planning_service = PlanningService(settings)
     app.state.session_store = SessionStore(settings)
+    app.add_middleware(
+        RequestLimits,
+        requests_per_minute=settings.requests_per_minute,
+        burst=settings.request_burst,
+    )
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid_request(_request, _exc):
+        return JSONResponse(
+            {"detail": "Invalid request fields or limits; check the API schema"}, status_code=422
+        )
 
     @app.post("/research/plan", response_model=ResearchState, tags=["research"])
     def plan_research(request: ResearchRequest, response: Response) -> ResearchState:
-        result = app.state.planning_service.plan(request)
+        with work_slot():
+            result = app.state.planning_service.plan(request)
         if result.status == "blocked":
             response.status_code = result.error_status_code or 502
         return result
@@ -117,11 +140,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 resume_state=checkpoint,
             )
             if result.state.status == "blocked":
+                budget = result.state.remaining_budget
+                retryable = (
+                    result.state.error_status_code in {429, 502, 503, 504}
+                    and budget.model_calls > 0
+                    and budget.output_tokens >= 128
+                    and budget.wall_seconds > 0
+                )
                 store.fail(
                     claim,
                     result.state.tool_errors[-1]
                     if result.state.tool_errors
                     else "A research plan could not be completed.",
+                    interrupted=retryable,
                 )
             else:
                 store.complete(claim, result)
@@ -143,7 +174,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if record.status in {"running", "completed", "failed"}:
             return record.detail()
         if not research_slots.acquire(blocking=False):
-            raise HTTPException(429, "Research workers are busy; resume this saved session later")
+            raise HTTPException(
+                429,
+                "Research workers are busy; resume this saved session later",
+                headers={"Retry-After": "2"},
+            )
         try:
             claim = app.state.session_store.claim(record.session_id)
         except psycopg.Error:
@@ -238,7 +273,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.post("/research/answer", response_model=ResearchResult, tags=["research"])
     async def research_answer(request: ResearchRequest, response: Response) -> ResearchResult:
         if not research_slots.acquire(blocking=False):
-            raise HTTPException(429, "Research workers are busy")
+            raise HTTPException(429, "Research workers are busy", headers={"Retry-After": "2"})
         run_id = uuid4()
         deadline = monotonic() + request.limits.max_wall_seconds
         try:
@@ -269,16 +304,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.post("/research/runs/{run_id}/retrieve", response_model=ResearchState, tags=["research"])
     def retrieve_research_evidence(run_id: UUID) -> ResearchState:
         try:
-            return app.state.planning_service.retrieve(run_id, app.state.retrieval_tools)
+            with work_slot():
+                return app.state.planning_service.retrieve(run_id, app.state.retrieval_tools)
         except ResearchRunError as exc:
             raise HTTPException(exc.status_code, str(exc)) from exc
 
     @app.post("/research/runs/{run_id}/tools", response_model=ToolRecord, tags=["research"])
     def execute_research_tool(run_id: UUID, call: ToolCall, response: Response) -> ToolRecord:
         try:
-            record = app.state.planning_service.execute_tool(
-                run_id, call, app.state.retrieval_tools
-            )
+            with work_slot():
+                record = app.state.planning_service.execute_tool(
+                    run_id, call, app.state.retrieval_tools
+                )
         except ResearchRunError as exc:
             raise HTTPException(exc.status_code, str(exc)) from exc
         if record.error:
@@ -299,7 +336,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.post("/search", response_model=SearchResponse, tags=["search"])
     def semantic_search(request: SearchRequest) -> SearchResponse:
         try:
-            return get_search_engine().search(request)
+            with work_slot():
+                return get_search_engine().search(request)
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
         except SearchUnavailable as exc:
@@ -308,7 +346,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.post("/ask", response_model=AnswerResponse, tags=["answers"])
     def ask(request: AskRequest) -> AnswerResponse:
-        return answer_request(request, verify_claims=False)
+        with work_slot():
+            return answer_request(request, verify_claims=False)
 
     @app.post(
         "/ask/verified",
@@ -319,7 +358,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         "This is not a semantic entailment or factual-accuracy guarantee.",
     )
     def ask_verified(request: AskRequest) -> AnswerResponse:
-        return answer_request(request, verify_claims=True)
+        with work_slot():
+            return answer_request(request, verify_claims=True)
 
     @app.post(
         "/ask/evidence-checked",
@@ -328,7 +368,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         summary="Answer with an experimental claim-to-evidence assessment",
     )
     def ask_evidence_checked(request: AskRequest) -> AnswerResponse:
-        return answer_request(request, verify_claims=True, verify_support=True)
+        with work_slot():
+            return answer_request(request, verify_claims=True, verify_support=True)
 
     def answer_request(
         request: AskRequest, *, verify_claims: bool, verify_support: bool = False

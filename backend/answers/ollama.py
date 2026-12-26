@@ -14,7 +14,10 @@ class OllamaGenerator:
         self.settings = settings
         self.client = client or httpx.Client(
             base_url=settings.ollama_url,
-            timeout=httpx.Timeout(settings.generation_timeout_seconds, connect=5),
+            timeout=httpx.Timeout(
+                settings.generation_timeout_seconds,
+                connect=min(5, settings.generation_timeout_seconds),
+            ),
             trust_env=False,
         )
 

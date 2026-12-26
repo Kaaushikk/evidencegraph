@@ -329,6 +329,15 @@ class PlanningService:
         def initialize(state: ResearchState):
             if state.status == "ready":
                 return state.model_dump()
+            if state.status == "blocked":
+                return {
+                    "status": "ready",
+                    "error_status_code": None,
+                    "trace": [
+                        *state.trace,
+                        TraceEvent(node="initialize", outcome="ready", detail="Resume planning"),
+                    ],
+                }
             return {
                 "status": "ready",
                 "trace": [TraceEvent(node="initialize", outcome="ready", detail="State validated")],

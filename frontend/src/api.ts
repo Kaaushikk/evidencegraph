@@ -209,22 +209,31 @@ export function watchSession(
     let stream: EventSource | undefined;
     let retry: number | undefined;
     let settled = false;
+    let failures = 0;
+    let lastRevision = -1;
+    const deadline = window.setTimeout(() => fail(new Error("Research progress timed out. Reopen the saved session to check its status.")), 330_000);
     function close() {
       stream?.close();
       if (retry !== undefined) window.clearTimeout(retry);
       stream = undefined;
       retry = undefined;
     }
-    function abort() {
+    function fail(error: Error) {
+      if (settled) return;
       settled = true;
       close();
+      window.clearTimeout(deadline);
       signal.removeEventListener("abort", abort);
-      reject(new DOMException("Session view closed", "AbortError"));
+      reject(error);
+    }
+    function abort() {
+      fail(new DOMException("Session view closed", "AbortError"));
     }
     function finish(detail: SessionDetail) {
       if (settled) return;
       settled = true;
       close();
+      window.clearTimeout(deadline);
       signal.removeEventListener("abort", abort);
       resolve(detail);
     }
@@ -232,7 +241,12 @@ export function watchSession(
       if (settled || signal.aborted) return;
       close();
       onConnection(false);
-      retry = window.setTimeout(connect, 1500);
+      failures += 1;
+      if (failures >= 8) {
+        fail(new Error("Research progress connection was lost. Reopen the saved session when the backend is available."));
+        return;
+      }
+      retry = window.setTimeout(connect, Math.min(1500 * failures, 5000));
     }
     function connect() {
       if (settled || signal.aborted) return;
@@ -247,6 +261,8 @@ export function watchSession(
         try { summary = JSON.parse((event as MessageEvent<string>).data); }
         catch { reconnect(); return; }
         if (summary.session_id !== id) { reconnect(); return; }
+        if (summary.status === "running" && summary.revision > lastRevision) failures = 0;
+        lastRevision = Math.max(lastRevision, summary.revision);
         onProgress(summary);
         if (summary.status !== "running") {
           close();
@@ -263,7 +279,8 @@ export function watchSession(
 export function safePdfUrl(raw: string): string | undefined {
   try {
     const url = new URL(raw);
-    return url.protocol === "https:" || url.protocol === "http:" ? url.href : undefined;
+    return (url.protocol === "https:" || url.protocol === "http:") && !url.username && !url.password
+      ? url.href : undefined;
   } catch {
     return undefined;
   }

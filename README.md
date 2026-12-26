@@ -73,6 +73,10 @@ checkpoint and remaining budget. Completed searches and the pending search round
 are retained. A model or search call interrupted before its checkpoint may need
 to run again. Model attempts are reserved against the budget before dispatch.
 
+See [Reliability and security](docs/reliability-and-security.md) for execution
+limits, local HTTP protections, session recovery, secret handling and reproducible
+failure and malicious-source tests.
+
 Start the backend and complete the corpus ingestion and indexing steps below.
 For local generation, start Ollama and use the local provider in the PowerShell
 session running the backend:
