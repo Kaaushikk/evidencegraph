@@ -80,7 +80,8 @@ judgments. Compare to the [published retrieval measurements](benchmark.md#finali
 
 ### Reproduction check
 
-The label export reproduced all 100 records byte-for-byte, and both splits passed
+The label export reproduced all 100 records byte-for-byte with canonical LF
+line endings, enforced by `.gitattributes` for fresh checkouts. Both splits passed
 validation against rebuilt search windows. Retesting the 80 comparison questions
 on the same index reproduced every dense and keyword ranking at both cutoffs.
 The hybrid results varied slightly across runs:
