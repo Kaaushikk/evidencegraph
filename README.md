@@ -1,398 +1,141 @@
 # EvidenceGraph
 
-EvidenceGraph is a research assistant for AI papers. It searches a collection of
-30 papers and lets you trace results back to the source page and passage.
+EvidenceGraph is a local, evidence-grounded research assistant for AI papers. It plans research, searches a pinned collection of 30 papers, follows up when evidence is missing, and returns cited claims with an inspectable action trace. Users can open the original passage behind a citation, see gaps in the evidence, and resume interrupted research sessions.
 
-The research workflow breaks complex questions into smaller ones, runs
-follow-up searches when evidence is missing, and records why it stopped.
-A separate baseline answers questions with citations using a single search.
+## What it does
 
-## Local setup (Windows PowerShell)
+- **Adaptive research** with typed LangGraph planning, semantic, BM25 and hybrid search, bounded follow-up queries, and paper-focused retrieval.
+- **Evidence checking** with constrained excerpt selection, exact source and quote validation, attribution checks, and model-based claim support assessment.
+- **Research workspace** built with React and TypeScript, with interactive source cards, search rounds, streamed progress and durable PostgreSQL sessions.
+- **Reproducible evaluation** with a 100-question benchmark, pinned corpus and index, measured comparisons with single-search baselines, and failure analysis.
 
-Requires Python 3.12, Git, Node.js 24 with npm, and Docker Desktop running with
-Linux containers. Install Ollama separately if you want local answer generation.
-From a fresh checkout, run the initializer to install the pinned Python and Node
-dependencies, start both databases and wait for readiness, retrieve and ingest
-the pinned PDFs, build the hybrid index and compile the frontend.
+## Measured results
+
+The matched three-architecture experiment attempted all 80 comparison questions per arm using the same corpus, index, local Qwen3.5 9B model, context budget and answer-checking path. Answer-completeness scores are model-graded.
+
+| Measure | Fixed dense | Fixed hybrid | Adaptive |
+| --- | ---: | ---: | ---: |
+| Complete supported answers (74 answerable) | 13 | 35 | 43 |
+| Correct abstentions (6 unanswerable) | 6 | 6 | 6 |
+| Median response time (80 attempts) | 6.73 s | 8.50 s | 14.49 s |
+| Mean searches (successful requests) | 1.00 | 1.00 | 3.85 |
+
+A later attribution and question-scope correction produced the following results on the 100-question benchmark, compared with the previous paper-focused answers regraded in anonymous pairs.
+
+| Measure | Prior focused | Corrected focused |
+| --- | ---: | ---: |
+| Complete supported answers (90 answerable) | 59 | 71 |
+| Supported reference points (166) | 113 | 136 |
+| Answerable cases with unsupported claims | 9 | 3 |
+| Correct abstentions (10 unanswerable) | 9 | 9 |
+| Returned citations passing exact validation | 610/610 | 624/624 |
+| Median comparison latency | 18.58 s | 20.63 s |
+
+The comparisons use a local model as generator and judge. The 80 comparison questions were exposed during iterative development, so the final scores describe this benchmark. The recorded experiments include a manual review sample and remaining errors. See the [benchmark report](docs/benchmark.md), [reproduction instructions](docs/benchmark-methodology.md) and [limitations](docs/limitations.md).
+
+## Architecture
+
+```mermaid
+flowchart LR
+    UI[React workspace] --> API[FastAPI]
+    API --> Graph[LangGraph research workflow]
+    API <--> PG[(PostgreSQL sessions)]
+    Graph --> Tools[Typed retrieval tools]
+    Tools <--> Q[(Qdrant dense and sparse index)]
+    Graph --> LM[Local Ollama or configured OpenAI]
+    PDF[Pinned PDF corpus] --> Ingest[Parse, chunk and embed]
+    Ingest --> Q
+    Ingest --> Files[Versioned source passages]
+    Files --> Tools
+    Files --> Graph
+```
+
+The workflow plans 1–3 subquestions, searches using typed tools, assesses provisional coverage and repeats within its budgets. It assembles excerpts, generates claims, verifies citation text and assesses claim support before returning an answer or explicit abstention. PostgreSQL stores the latest cumulative checkpoint and completed session result. See the detailed [architecture and execution flow](docs/architecture.md).
+
+## Quick start (Windows PowerShell)
+
+Requires Python 3.12, Git, Node.js 24 with npm, Docker Desktop with Linux containers, and internet access for first-time downloads. Ollama is required for the default local generation provider.
 
 ```powershell
 git clone https://github.com/Kaaushikk/evidencegraph.git
 cd evidencegraph
 .\scripts\initialize.ps1
-.\.venv\Scripts\python -m uvicorn backend.main:app --host 127.0.0.1 --port 8013
 ```
 
-The initializer creates `.env` only if it is absent. It preserves existing
-credentials and Docker volumes. A failed initialization can be rerun after
-resolving the reported error.
-The sample credentials are for local development. The health and retrieval endpoints work without an LLM API key.
-Services bind to localhost. PostgreSQL uses host port 5434 and Qdrant uses 6335 to
-reduce collisions with other projects. If changing these ports, update
-`EG_POSTGRES_PORT`, `EG_QDRANT_PORT`, `EG_POSTGRES_DSN` and `EG_QDRANT_URL` in `.env`.
-Changing a password on an initialized PostgreSQL volume also
-requires updating the database user's password.
+The initializer creates `.env` if needed, installs the locked dependencies, waits for PostgreSQL and Qdrant, validates and ingests the pinned PDFs, builds the CPU hybrid index and compiles the frontend. Existing credentials and named volumes are preserved. For cached inputs and alternate ports, see [local deployment](docs/local-deployment.md).
 
-See [Local deployment](docs/local-deployment.md) for prerequisite checks, cached
-input initialization, parallel isolated installations and cleanup guidance.
-
-## Verify
-
-In another terminal:
+Install Ollama, then run these commands in the repository root:
 
 ```powershell
-Invoke-RestMethod http://127.0.0.1:8013/health/live
-Invoke-RestMethod http://127.0.0.1:8013/health
-```
-
-- `/health/live`: HTTP 200 if the API is alive, independent of databases.
-- `/health`: HTTP 200 only when a PostgreSQL `SELECT 1` and Qdrant `/readyz` succeed.
-  Returns HTTP 503 with individual service states otherwise. Probes run concurrently
-  with configurable timeouts and sanitized failure details.
-- API documentation: <http://127.0.0.1:8013/docs>.
-
-Expected healthy response:
-
-```json
-{"status":"ready","services":{"postgres":{"status":"up","detail":null},"qdrant":{"status":"up","detail":null}}}
-```
-
-## Research web interface
-
-The React and TypeScript workspace submits research questions, displays request
-status and elapsed time, and renders cited answers, evidence gaps, and search
-and model-call counts. The interface uses the paper-focused research workflow
-with expanded passages.
-
-The **Evidence** view distinguishes cited passages from other context supplied
-to the answer model. Selecting an inline citation opens the matching card with
-its exact quotation, associated answer claim, PDF page, passage offsets, and
-original text. The **Action trace** view shows the research plan, provisional
-coverage assessment, recorded search rounds, tool arguments, returned passages,
-tool failures, retrieval stopping decision, and claim support assessment.
-Both views are available for completed runs, including abstentions.
-
-Research submitted through the web workspace is saved as a PostgreSQL-backed
-session. The recent research list restores previous answers and their evidence
-and trace after a refresh or backend restart. During a run, the workspace
-receives the recorded checkpoint progress through server-sent events. If the
-backend stops unexpectedly, resume the saved session to continue from its last
-checkpoint and remaining budget. Completed searches and the pending search round
-are retained. A model or search call interrupted before its checkpoint may need
-to run again. Model attempts are reserved against the budget before dispatch.
-
-See [Reliability and security](docs/reliability-and-security.md) for execution
-limits, local HTTP protections, session recovery, secret handling and reproducible
-failure and malicious-source tests.
-
-Start the backend and complete the corpus ingestion and indexing steps below.
-For local generation, start Ollama and use the local provider in the PowerShell
-session running the backend:
-
-```powershell
+ollama pull qwen3.5:9b-q4_K_M
 .\scripts\start-local-model.ps1 -WarmModel
-$env:EG_GENERATION_PROVIDER = 'ollama'
 .\.venv\Scripts\python -m uvicorn backend.main:app --host 127.0.0.1 --port 8013
 ```
 
-In another terminal, with Node.js 24 installed:
+The generated `.env` defaults to Ollama. The optional OpenAI provider needs `EG_GENERATION_PROVIDER=openai`, a local `EG_OPENAI_API_KEY`, and available credit. See [model setup](docs/local-model-setup.md) for GPU placement checks. Keep credentials in the ignored `.env` file.
+
+In a second terminal:
 
 ```powershell
 cd frontend
-npm ci
-npm run dev
+npm run preview
 ```
 
-Open <http://127.0.0.1:5173>. Vite forwards `/api` to the local FastAPI service
-on port 8013. The frontend requires no model credentials of its own.
+Open <http://127.0.0.1:4173> and ask, for example, “How do ReAct and Reflexion differ in their use of feedback?” Select a citation to inspect the original passage. The Action trace view exposes the recorded searches, provisional coverage, stop reason and claim assessments. Refresh the page to reopen a saved session.
 
-Build and test the interface:
+The backend health endpoints are <http://127.0.0.1:8013/health/live> and <http://127.0.0.1:8013/health>. API documentation is at <http://127.0.0.1:8013/docs>. Stop the backend and frontend with Ctrl+C, and stop the local databases with `docker compose stop`.
+
+## API example
 
 ```powershell
-npm run build
-npx playwright install chromium
-npm test
-# With the backend, index and model running:
-$env:EG_LIVE_TEST = '1'
-npm test
+$question = @{
+    question = 'Compare the retrieval strategies of Adaptive-RAG and FLARE.'
+    focus_papers = $true
+    expand_parent = $true
+} | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8013/research/answer -ContentType application/json -Body $question
 ```
 
-On Windows, set `$env:PLAYWRIGHT_CHANNEL = 'msedge'` to use an installed Microsoft
-Edge browser for the tests. For a local production-build preview, run
-`npm run preview` and open <http://127.0.0.1:4173>.
-Set `$env:EG_TEST_PREVIEW = '1'` after building to run the browser suite against
-that production bundle.
+| Endpoint | Purpose |
+| --- | --- |
+| `POST /search` | Dense, keyword or hybrid retrieval with provenance |
+| `POST /ask` | Historical single-pass cited baseline |
+| `POST /research/answer` | Complete synchronous research workflow, used by benchmark runners |
+| `PUT /research/sessions/{id}` | Start a durable research run |
+| `GET /research/sessions/{id}` | Read checkpoint progress and completed result |
+| `GET /research/sessions/{id}/events` | Stream checkpoint-level progress |
+| `POST /research/sessions/{id}/resume` | Resume from a persisted checkpoint |
 
-## Checks
+See [research API](docs/research-api.md) for exact request options, session behavior and limits.
+
+## Verify and evaluate
+
+Run from the repository root with the local services and index initialized:
 
 ```powershell
+$env:EG_TEST_POSTGRES = '1'
+$env:EG_TEST_NETWORK = '1'
 .\.venv\Scripts\python -m pytest -q
-.\.venv\Scripts\python -m ruff check .
-.\.venv\Scripts\python -m ruff format --check .
+.\.venv\Scripts\python -m evaluations.run_acceptance --output work/install-acceptance.json
+.\.venv\Scripts\python -m evaluations.verify_published_results
 ```
 
-Tests cover dependency failures, readiness status, real probe behavior through mocked
-connections, timeout handling, and credential redaction. They do not require Docker.
-An optional GitHub Actions template is in `docs/ci.yaml.example`. To enable it, authorize GitHub CLI with the `workflow` scope, copy the template to `.github/workflows/ci.yaml`, and push.
+The first two commands cover backend behavior and real retrieval acceptance without answer generation. The last reconstructs aggregate model-grade and outcome counts from the published per-case reports. To also rerun the optional local GPU security tests, set `EG_LIVE_SECURITY_TEST=1` before pytest. To run browser tests, use `npm test` from `frontend` after installing Playwright Chromium (`npx playwright install chromium`), or set `PLAYWRIGHT_CHANNEL=msedge` on Windows. Set `EG_TEST_PREVIEW=1` to test the production bundle and `EG_LIVE_TEST=1` to include a real generated answer.
 
-## Ingest the 30-paper corpus
+Follow the [benchmark methodology](docs/benchmark-methodology.md) for label validation, retrieval evaluation, full matched answer experiments and grading. Those commands use new audit paths so the measured historical results are preserved.
 
-```powershell
-.\.venv\Scripts\python -m backend.ingestion --download
-# Repeat using cached PDFs, without network access:
-.\.venv\Scripts\python -m backend.ingestion
-```
+## Scope and documentation
 
-The default manifest `corpus/expanded.json` pins 30 paper versions and PDF checksums.
-The original ten-paper `corpus/seed.json` is retained for historical reproduction
-with `--manifest corpus/seed.json`. Downloads are sequential and cached. See
-[the expansion report](docs/corpus-and-planning.md) for scope and quality limits.
+This is a local, single-user system over a curated corpus. It uses bounded local search, has no automatic internet browsing, and relies on model judgments for semantic support. See [limitations](docs/limitations.md) and [reliability and security](docs/reliability-and-security.md) for the operational boundary and safeguards.
 
-`data/processed/current.json` points to an immutable snapshot containing document
-metadata, page text, passages, and an ingestion report. Each passage retains its paper
-version, source URL, physical PDF page number, character offsets, and file checksum.
-Repeating ingestion with the same inputs produces the same IDs and snapshot.
-PDFs and extracted text stay local under ignored `data/`; metadata is committed.
+| Area | Location |
+| --- | --- |
+| Application and research workflow | `backend/`, `frontend/` |
+| Pinned paper manifest and ingestion | `corpus/`, [ingestion guide](docs/ingestion.md) |
+| Retrieval | [dense retrieval](docs/dense-retrieval.md), [hybrid retrieval](docs/hybrid-retrieval.md) |
+| Benchmark datasets and runners | `evaluations/`, [benchmark results](docs/benchmark.md) |
+| Detailed experiments | [failure analysis](docs/three-way-failure-analysis.md), [paper-focused retrieval](docs/paper-focused-retrieval.md) |
+| Deployment and service checks | [deployment guide](docs/local-deployment.md), `compose.yaml`, `scripts/` |
+| Tests | `tests/`, `frontend/tests/` |
 
-See [the ingestion guide](docs/ingestion.md) for data contracts, inspection commands,
-and extraction limitations. No LLM key, GPU, or running database is required for this step.
-
-## Build and query semantic search
-
-With Qdrant running and ingestion complete:
-
-```powershell
-.\.venv\Scripts\python -m backend.retrieval index
-.\.venv\Scripts\python -m backend.retrieval search "How do agents use feedback to improve across attempts?" --top-k 5
-```
-
-The first indexing run downloads a pinned `all-MiniLM-L6-v2` model and uses the CPU.
-Later runs reuse cached embeddings. Long passages are split into token-safe search
-windows without changing the original corpus. Results include matching text, page
-links, original passage IDs, and exact character offsets.
-
-Restart the API after building or changing the index. Search loads the cached model
-on its first request; normal queries do not download a model or call an LLM API.
-
-```powershell
-$body = @{ query = "How do agents use feedback to improve across attempts?"; top_k = 5 } | ConvertTo-Json
-Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8013/search -ContentType application/json -Body $body
-# Initial development smoke check (not a held-out benchmark):
-.\.venv\Scripts\python -m evaluations.run_dense
-```
-
-See [the dense retrieval guide](docs/dense-retrieval.md) for filtering, caching,
-index versioning, evaluation limitations, and troubleshooting.
-
-## Keyword and hybrid search
-
-When upgrading a dense-only index, rebuild it once, then restart the API:
-
-```powershell
-.\.venv\Scripts\python -m backend.retrieval index
-.\.venv\Scripts\python -m backend.retrieval search "ALFWorld" --mode keyword
-.\.venv\Scripts\python -m backend.retrieval search "How do agents learn from feedback?" --mode hybrid
-.\.venv\Scripts\python -m evaluations.run_hybrid
-```
-
-`POST /search` accepts `"mode": "dense"`, `"keyword"`, or `"hybrid"`. The default remains
-`dense` for compatibility. Keyword retrieval uses corpus-fitted BM25 sparse vectors;
-hybrid uses Qdrant reciprocal rank fusion. Both vector types share the same 3,755
-source windows. Paper filters and parent-passage deduplication apply to every mode.
-Keyword requests do not load or call the embedding model. Responses label similarity,
-BM25, and fusion scores separately; these scores are not interchangeable confidence values.
-
-See [the hybrid guide](docs/hybrid-retrieval.md) and the measured comparison in
-`docs/hybrid-dev-results.json`. This is a development source-paper check, not an
-answer-accuracy benchmark.
-
-## Ask a question with citations
-
-The local setup uses Ollama with `qwen3.5:9b-q4_K_M`. Install Ollama, pull the model, set
-`EG_GENERATION_PROVIDER=ollama` in `.env`, and restart the API. See the
-[local model setup](docs/local-model-setup.md) for commands and GPU verification.
-An optional OpenAI provider remains available through `EG_GENERATION_PROVIDER=openai`,
-a locally configured `EG_OPENAI_API_KEY`, and available API credit. Keep credentials
-out of Git. Providers never silently fall back to each other.
-
-```powershell
-$body = @{ question = "How do ReAct and Reflexion differ in their use of feedback?"; mode = "hybrid"; top_k = 8 } | ConvertTo-Json
-Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8013/ask -ContentType application/json -Body $body
-```
-
-`/ask` retrieves once and makes at most one model request. Answers include short claims,
-`[S1]` source labels, verbatim supporting quotes, source/page links and passages, corpus
-and index IDs, prompt/model versions, and token usage. Invalid references or non-matching
-quotes fail closed rather than appearing as a successful answer. Reference/quote checks
-do not establish that a claim is entailed by its evidence; that is a later evaluation step.
-
-With no usable passages, the endpoint abstains without calling the model. The model can
-also abstain when retrieved text cannot answer the question. A missing key returns 503;
-exhausted API credit/quota returns 429; timeout returns 504. Search remains usable without
-generation credits. Local model/server failures are reported separately. See
-[local setup](docs/local-model-setup.md) and the historical [answer guide](docs/grounded-answers.md).
-
-Stop local services with `docker compose stop`; named volumes preserve database data.
-If Docker cannot connect, open Docker Desktop and wait for its engine to be ready.
-
-## Evaluation
-
-The [benchmark guide](docs/benchmark.md) records the completed comparisons of
-fixed dense, fixed hybrid and adaptive retrieval, including answer correctness,
-citation support, abstention, latency, and token usage.
-
-## Layout
-
-```text
-backend/       FastAPI, health probes, PDF ingestion, dense retrieval
-corpus/        Pinned source-paper manifest
-evaluations/   Development retrieval questions and runner
-tests/         Health, ingestion, retrieval, provenance, and failure checks
-compose.yaml   PostgreSQL and Qdrant with persistent volumes
-docs/          Guides, measured reports, optional CI template
-```
-
-## Technical references
-
-- [FastAPI testing](https://fastapi.tiangolo.com/tutorial/testing/)
-- [Pydantic settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/)
-- [Qdrant service API](https://api.qdrant.tech/api-reference/service/healthz)
-
-## Development evidence evaluation
-
-```powershell
-.\.venv\Scripts\python -m evaluations.run_development
-.\.venv\Scripts\python -m evaluations.run_development --inspect dev-11
-```
-
-The 20-question development set contains 10 single-paper, 6 multi-paper, and 4
-unanswerable cases. Its 24 positive evidence groups use source/page character spans.
-Evaluation checks that returned windows contain those spans, including when the
-same span appears in overlapping parent passages. The original labels were
-assistant-reviewed and seeded by filtered hybrid search. On December 10, the user
-completed a human batch review against supplied excerpts: 13 supported, 4 appropriate
-abstentions, and 3 partly supported cases needing revision or fuller evidence
-(dev-11, dev-14, dev-15). Verdicts and caveats are in `evaluations/development-review.csv`
-and `evaluations/development-review.json`. This does not establish full-corpus absence,
-exhaustive evidence alternatives, or approval of all labels. Historical datasets/reports
-retain their original metadata; the current review sidecar is bound to the unchanged
-expanded dataset by SHA-256.
-
-The current 30-paper top-five comparison covers 3/24 annotated groups with dense search and
-8/24 with keyword or hybrid search. This measures known-span coverage, not answer
-accuracy or exhaustive relevance recall. Unanswerable cases are reserved for answer
-evaluation and do not enter retrieval-coverage denominators. The runner makes no
-paid model requests. Local answer verification uses a separate acceptance report.
-
-See [the evaluation guide](docs/development-evaluation.md), `evaluations/development-expanded.json`,
-and `docs/expanded-development-results.json`. The original ten-paper dataset and
-reports remain unchanged. The 20 questions still focus on the original papers;
-this expansion checks additional distractors, not coverage of 20 new research topics.
-
-## Optional parent-passage context
-
-Add `"expand_parent": true` to a `/search` or `/ask` request to include the complete
-original passage around a matching search window. Matching IDs, scores, and rankings
-are preserved; the extra context is returned separately in `context_passage`.
-For answers, supporting quotes are checked against the context actually supplied.
-The existing character budget applies, and the default remains window-only.
-
-```powershell
-.\.venv\Scripts\python -m evaluations.run_context_ablation
-```
-
-With frozen expanded-corpus rankings, parent context covers 5/24 known groups for
-dense, 10/24 for keyword, and 9/24 for hybrid search, compared with 3/24, 8/24, and
-8/24 respectively. It also adds context characters. These are incomplete development
-annotations, and this retrieval experiment does not establish answer quality. See the
-[Parent context review](docs/parent-context-review.md) and `docs/expanded-context-ablation.json`.
-The original baseline and context reports retain their original ten-paper corpus and index identities.
-
-## Plan research and inspect state
-
-```powershell
-$body = @{ question = "How do ReAct and Reflexion use feedback?" } | ConvertTo-Json
-Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8013/research/plan -ContentType application/json -Body $body
-# Explicit zero-model mode for inspecting graph state without credits:
-$body = @{ question = "How does ReAct work?"; planner_mode = "single_question" } | ConvertTo-Json
-$run = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8013/research/plan -ContentType application/json -Body $body
-Invoke-RestMethod "http://127.0.0.1:8013/research/runs/$($run.run_id)"
-```
-
-The `/research/plan` endpoint runs initialization and planning. Model mode uses the selected
-provider for at most one structured generation call, returns 1–3 subquestions with search strategies, and
-rejects invalid or repeated queries and excess planned searches. Provider failures
-produce an inspectable blocked state with the corresponding HTTP error status.
-`single_question` preserves the question as one hybrid query; it performs no model
-decomposition and is never a silent fallback. The older plan endpoint keeps snapshots
-in RAM for the most recent 100 runs per API process. Full adaptive research is available
-through `/research/answer` and the persistent `/research/sessions` API.
-
-```powershell
-# Real services, all search modes, parent contexts, no-evidence abstention, graph API:
-.\.venv\Scripts\python -m evaluations.run_acceptance
-# Real model inference (local Ollama or configured OpenAI), at most four calls:
-.\.venv\Scripts\python -m evaluations.run_acceptance --live --output docs/local-model-acceptance.json
-```
-
-Local checks do not establish live generation quality. The live command checks a
-cited comparison, an unanswerable question, a focused plan, and a comparison plan.
-Full responses stay in ignored `data/acceptance/` for human semantic review.
-See [Planner implementation and limitations](docs/corpus-and-planning.md).
-
-The December 9 local run passed all four structural/behavior smoke checks using
-Qwen3.5 9B on the RTX 4080 Laptop GPU. These are development checks, not an answer
-accuracy benchmark or independent semantic review. The assistant's sample review
-still flagged an attribution/generalization issue in the comparison. See
-`docs/local-model-acceptance.json`, `docs/local-runtime-report.json`, and
-[local setup and findings](docs/local-model-setup.md).
-
-## Review follow-up and attribution checks
-
-The user approved the three revised development answers on December 10 after
-reviewing both reports and the stronger dev-15 source excerpts. The active reviewed
-set is `evaluations/development-expanded-v2.json`; the retrieval evaluator defaults
-to it and writes `docs/reviewed-development-results.json`. Approval and caveats are
-recorded in `evaluations/review-followup.json`. Original labels, candidate and historical
-results remain preserved. This is excerpt-based human review, not full-paper or
-held-out answer-accuracy verification. The context-ablation command retains its
-historical v1 defaults; pass matching v2 dataset, baseline and a new output path to
-run a new ablation.
-
-`POST /ask/verified` accepts the same body as `/ask` and adds a limited, deterministic
-citation-attribution guard. It withholds claims about named methods without own-paper
-or explicit quoted-name anchors and exposes original claims and per-claim decisions
-in `claim_verification`. It makes no additional model calls. `/ask` remains the fixed
-baseline. Despite the route name, this is **not** semantic entailment verification:
-anchored claims can still be wrong, and valid but ambiguously cited claims can be
-withheld. On the reviewed sample it withholds the known bad claim 4 and also supported
-claim 5. See [the implementation, experiments and limits](docs/attribution-fix.md).
-
-`POST /ask/evidence-checked` adds an experimental model assessment of every claim
-that passes the attribution guard. It keeps only claims judged supported and reports
-the original claim indices, cited source IDs and verdicts in `evidence_support`.
-See [claim support checks](docs/claim-support.md) for usage and limitations.
-
-`POST /research/answer` connects adaptive retrieval to exact citations and
-claim checking. See the [research answer API](docs/research-api.md).
-
-## Research retrieval tools
-
-An existing planned run can execute `semantic_search`, `keyword_search`, `hybrid_search`
-and `fetch_passage` through `POST /research/runs/{run_id}/tools`. Tool inputs and outputs
-are typed; source IDs, input arguments, results/errors and counters are saved in the
-run's inspectable RAM history. Tools never generate answers or call a hosted LLM.
-
-```powershell
-$body = @{ question = "How do agents use feedback?"; planner_mode = "single_question" } | ConvertTo-Json
-$run = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8013/research/plan -ContentType application/json -Body $body
-$body = @{ tool = "hybrid_search"; arguments = @{ query = "Reflexion feedback memory"; top_k = 5 } } | ConvertTo-Json -Depth 3
-$result = Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8013/research/runs/$($run.run_id)/tools" -ContentType application/json -Body $body
-$body = @{ tool = "fetch_passage"; arguments = @{ passage_id = $result.search_result.hits[0].passage_id } } | ConvertTo-Json -Depth 3
-Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:8013/research/runs/$($run.run_id)/tools" -ContentType application/json -Body $body
-Invoke-RestMethod "http://127.0.0.1:8013/research/runs/$($run.run_id)"
-.\.venv\Scripts\python -m evaluations.run_tools
-```
-
-This is manual tool execution over a planned state, not autonomous execution of the
-research plan. See [the retrieval tools guide](docs/retrieval-tools.md) for budgets,
-logging, error semantics and the measured local-service smoke check.
+The original baseline and experimental reports remain available under `docs/`. Downloaded PDFs, processed text, model caches, raw run audits and credentials remain local under ignored paths.

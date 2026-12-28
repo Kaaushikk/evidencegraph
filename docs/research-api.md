@@ -5,7 +5,8 @@ mode and limits as `POST /research/plan`. It plans and searches, retries gaps,
 assembles exact citation excerpts, and checks each generated claim against its
 cited passages. The response includes the answer or an explicit abstention,
 source records, and the run trace. A comparison with multiple named papers
-requires retained citations from all those papers. Use the run ID to inspect
+requires evidence for each named method. The focused policy also accepts an
+explicitly identified comparison reported by a cited paper. Use the run ID to inspect
 snapshots at `GET /research/runs/{run_id}`.
 
 ## Durable research sessions

@@ -1,5 +1,9 @@
 # Research question benchmark
 
+For a fresh evaluation, use the [reproduction guide](benchmark-methodology.md).
+It includes setup checks, new audit paths, metric definitions and a command to
+verify the published per-case totals without generation.
+
 The benchmark contains 20 [development questions](../evaluations/development-expanded-v2.json)
 for tuning and 80 [comparison questions](../evaluations/benchmark-held-out-v9.json).
 Across both splits the benchmark has 40 single-paper questions, 30 multi-paper
