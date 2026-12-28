@@ -45,7 +45,7 @@ def identity_for(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def run(root, split, settings, focused=False):
+def run(root, split, settings, focused=False, anchored=False):
     name = "benchmark-held-out-v9" if split == "held-out" else "development-expanded-v2"
     dataset_path = root / f"{name}-table.json"
     dataset = DevelopmentSet.model_validate_json(dataset_path.read_bytes())
@@ -61,6 +61,9 @@ def run(root, split, settings, focused=False):
         mode = "focused"
         control_arm = arm = "paper_focused"
         configuration = FOCUS_ARMS["paper_focused"]
+    if anchored:
+        original["table"] = root / f"table-{split}-focused-audit.json"
+        mode = "anchored"
     controls = {variant: read(path) for variant, path in original.items()}
     control_config = controls["native"]["metadata"]
     actual_config = {
@@ -85,6 +88,11 @@ def run(root, split, settings, focused=False):
     # Preserve the identity of the completed first experiment.
     if not focused:
         identity.pop("control_arm")
+    if anchored:
+        identity["policy"] = "native-anchored-ocr-v1"
+        identity["reference_index_id"] = read(
+            settings.ocr_reference_retrieval_dir / "current.json"
+        )["index_id"]
     audit_path = root / f"table-{split}-{mode}-audit.json"
     audit = load_checkpoint(audit_path, identity)
     with TestClient(create_app(settings)) as client:
@@ -100,9 +108,16 @@ def run(root, split, settings, focused=False):
     return dataset, controls, audit, audit_path
 
 
-def grade(root, split, dataset, controls, audit, audit_path, settings, focused=False):
+def grade(
+    root, split, dataset, controls, audit, audit_path, settings, focused=False, anchored=False
+):
     mode = "focused" if focused else "adaptive"
     variants = ("native", "table") if focused else VARIANTS
+    new_variant = "table"
+    if anchored:
+        mode = "anchored"
+        variants = ("native", "table", "anchored")
+        new_variant = "anchored"
     path = root / f"table-{split}-{mode}-grades.json"
     result = load_checkpoint(
         path,
@@ -118,10 +133,14 @@ def grade(root, split, dataset, controls, audit, audit_path, settings, focused=F
             if case.id in result["cases"]:
                 continue
             attempts = {
-                v: d["cases"][case.id][audit["identity"].get("control_arm", "adaptive")]
+                v: (
+                    d["cases"][case.id]
+                    if anchored and v == "table"
+                    else d["cases"][case.id][audit["identity"].get("control_arm", "adaptive")]
+                )
                 for v, d in controls.items()
             }
-            attempts["table"] = audit["cases"][case.id]
+            attempts[new_variant] = audit["cases"][case.id]
             for attempt in attempts.values():
                 if attempt["http_status"] == 200:
                     validate_draft(
@@ -147,7 +166,7 @@ def grade(root, split, dataset, controls, audit, audit_path, settings, focused=F
                     "answers": answers,
                 }
                 grades, _, _ = generator.generate_structured(
-                    PROMPT, json_text(payload), PairGrade if focused else TripleGrade
+                    PROMPT, json_text(payload), PairGrade if len(variants) == 2 else TripleGrade
                 )
                 judgments = grades.model_dump()
             for slot, variant in slots.items():
@@ -201,30 +220,48 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--focused", action="store_true")
+    parser.add_argument(
+        "--anchored", action="store_true", help="Use native-anchored focused retrieval"
+    )
     args = parser.parse_args()
+    if args.anchored:
+        args.focused = True
     settings = Settings(
         generation_provider="ollama",
         generation_timeout_seconds=120,
         corpus_dir=args.root / "table-corpus",
         retrieval_dir=args.root / "table-index",
         ocr_context_weight=1.0 if args.focused else 0.9,
+        ocr_reference_corpus_dir=args.root / "native-corpus" if args.anchored else None,
+        ocr_reference_retrieval_dir=args.root / "native-index" if args.anchored else None,
     )
     all_cases = {}
     for split in ("development", "held-out"):
-        data = run(args.root, split, settings, args.focused)
-        graded = grade(args.root, split, *data, settings, args.focused)
+        data = run(args.root, split, settings, args.focused, args.anchored)
+        graded = grade(args.root, split, *data, settings, args.focused, args.anchored)
         all_cases.update(graded["cases"])
     report = {
         "question_count": len(all_cases),
         "summary": summarize(
-            list(all_cases.values()), ("native", "table") if args.focused else VARIANTS
+            list(all_cases.values()),
+            ("native", "table", "anchored")
+            if args.anchored
+            else ("native", "table")
+            if args.focused
+            else VARIANTS,
         ),
         "cases": all_cases,
         "same_model_blind_grading": True,
     }
     save(
         args.root
-        / ("table-focused-comparison.json" if args.focused else "table-adaptive-comparison.json"),
+        / (
+            "table-anchored-comparison.json"
+            if args.anchored
+            else "table-focused-comparison.json"
+            if args.focused
+            else "table-adaptive-comparison.json"
+        ),
         report,
     )
     print(json_text(report["summary"]))

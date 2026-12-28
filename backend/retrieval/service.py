@@ -19,6 +19,7 @@ from backend.retrieval.models import (
     SearchResponse,
     SearchUnavailable,
 )
+from backend.retrieval.ocr_supplement import supplement_native
 
 RRF_K = 60
 
@@ -33,6 +34,7 @@ class SearchEngine:
         self.encoder_lock = Lock()
         self.context_lock = Lock()
         self.parents = None
+        self.native_engine = None
         try:
             self.report = json.loads(
                 (settings.retrieval_dir / "current.json").read_text(encoding="utf-8")
@@ -67,8 +69,47 @@ class SearchEngine:
                 != self.report["window_count"]
             ):
                 raise ValueError("Indexed collection is incomplete")
+            if settings.ocr_reference_corpus_dir or settings.ocr_reference_retrieval_dir:
+                if (
+                    not settings.ocr_reference_corpus_dir
+                    or not settings.ocr_reference_retrieval_dir
+                ):
+                    raise ValueError("Both OCR reference paths are required")
+                reference_settings = settings.model_copy(
+                    update={
+                        "corpus_dir": settings.ocr_reference_corpus_dir,
+                        "retrieval_dir": settings.ocr_reference_retrieval_dir,
+                        "ocr_reference_corpus_dir": None,
+                        "ocr_reference_retrieval_dir": None,
+                    }
+                )
+                native_id, native_passages = load_snapshot(reference_settings.corpus_dir)
+                candidate_id, candidate_passages = load_snapshot(settings.corpus_dir)
+                parents = {p.passage_id: p for p in candidate_passages}
+                native_keys = {p.passage_id for p in native_passages}
+                if (
+                    candidate_id != self.report["corpus_id"]
+                    or native_id == candidate_id
+                    or any(parents.get(p.passage_id) != p for p in native_passages)
+                    or any(
+                        not p.ocr_recovered
+                        for p in candidate_passages
+                        if p.passage_id not in native_keys
+                    )
+                ):
+                    raise ValueError("OCR reference is not an unchanged subset of the candidate")
+                self.native_engine = SearchEngine(reference_settings, encoder=encoder)
+                if (
+                    self.native_engine.report["corpus_id"] != native_id
+                    or self.native_engine.report["encoder"] != self.report["encoder"]
+                    or self.native_engine.report["windowing"] != self.report["windowing"]
+                ):
+                    raise ValueError("OCR reference index is incompatible")
+                self.parents = parents
         except Exception as exc:
             self.client.close()
+            if self.native_engine is not None:
+                self.native_engine.close()
             raise SearchUnavailable("Build the hybrid search index and check Qdrant") from exc
 
     @property
@@ -87,8 +128,26 @@ class SearchEngine:
 
     def close(self):
         self.client.close()
+        if self.native_engine is not None:
+            self.native_engine.close()
 
     def search(self, request: SearchRequest) -> SearchResponse:
+        if self.native_engine is None:
+            return self._search(request)
+        if request.mode != "keyword":
+            self.native_engine._encoder = self.encoder
+        native = self.native_engine._search(request)
+        recovered = self._search(request, ocr_only=True)
+        hits = supplement_native(request, native.hits, recovered.hits)
+        return recovered.model_copy(
+            update={
+                "hits": hits,
+                "ranking_policy": "native_anchored_ocr",
+                "reference_index_id": native.index_id,
+            }
+        )
+
+    def _search(self, request: SearchRequest, *, ocr_only: bool = False) -> SearchResponse:
         sparse = self.bm25.query_vector(request.query)
         dense = None
         if request.mode != "keyword":
@@ -103,6 +162,10 @@ class SearchEngine:
             except Exception as exc:
                 raise SearchUnavailable("Local embedding model is unavailable") from exc
         conditions = []
+        if ocr_only:
+            conditions.append(
+                models.FieldCondition(key="ocr_recovered", match=models.MatchValue(value=True))
+            )
         if request.document_id:
             conditions.append(
                 models.FieldCondition(

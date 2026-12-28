@@ -33,6 +33,7 @@ from backend.answers.table_evidence import TABLE_INSTRUCTION, table_rows
 from backend.answers.verification import mentioned_methods, verify_and_filter
 from backend.retrieval.context import with_parent_context
 from backend.retrieval.index import load_snapshot
+from backend.retrieval.ocr_supplement import matching_table_row
 from backend.tools.service import RetrievalTools
 
 
@@ -213,6 +214,24 @@ def run_research(
         if request.focus_papers
         else balanced_context(state, ocr_weight=planner.settings.ocr_context_weight)
     )
+    # A coordinate-verified numeric row can be decisive despite ranking behind
+    # native prose. Retain one explicitly matching table from the retrieval trace.
+    table_hit = next(
+        (
+            hit
+            for record in state.tool_history
+            if record.search_result is not None
+            for hit in record.search_result.hits
+            if record.search_result.ranking_policy == "native_anchored_ocr"
+            and matching_table_row(state.question, hit)
+        ),
+        None,
+    )
+    if table_hit is not None:
+        selected = [
+            table_hit,
+            *[hit for hit in selected if hit.passage_id != table_hit.passage_id],
+        ][: 30 if request.focus_papers else 10]
     passages = None
     draft = abstention("No usable evidence was retrieved within the research limits.")
     if request.expand_parent and selected:
@@ -226,10 +245,25 @@ def run_research(
             draft = abstention("The original passages could not be verified for this run.")
     if request.focus_papers and selected:
         catalog = {p.document_id for p in passages or []}
+        retained_table = next(
+            (
+                hit
+                for hit in selected
+                if table_hit is not None
+                and hit.passage_id == table_hit.passage_id
+                and table_rows(hit)
+            ),
+            None,
+        )
         if catalog and model.calls >= 3:
             selected, _ = rerank_paper_context(state, selected, catalog, model)
         else:
             selected = selected[:10]
+        if retained_table is not None:
+            selected = [
+                retained_table,
+                *[hit for hit in selected if hit.passage_id != retained_table.passage_id],
+            ][:10]
     _, hits = build_context(state.question, selected, planner.settings.answer_context_max_chars)
     payload, sources, excerpts = excerpt_context(
         state.question,

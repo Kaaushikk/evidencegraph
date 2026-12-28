@@ -13,7 +13,8 @@ from backend.ingestion.models import Passage
 from backend.ingestion.pipeline import json_text, jsonl_text
 from backend.main import create_app
 from backend.retrieval.index import build_index, load_snapshot
-from backend.retrieval.models import SearchRequest, SearchResponse, SearchUnavailable
+from backend.retrieval.models import SearchHit, SearchRequest, SearchResponse, SearchUnavailable
+from backend.retrieval.ocr_supplement import supplement_native
 from backend.retrieval.service import SearchEngine
 from backend.retrieval.windows import make_windows
 
@@ -35,6 +36,21 @@ class FakeEncoder:
             ],
             dtype=np.float32,
         )
+
+
+def test_ocr_supplement_preserves_native_order_and_requires_novel_evidence():
+    def hit(doc, text, ocr=False):
+        row = passage(doc, text).model_copy(update={"ocr_recovered": ocr})
+        return SearchHit(**row.model_dump(), window_id=doc, token_count=6, score=0.5)
+
+    first = hit("first", "retrieval improves accuracy")
+    second = hit("second", "retrieval uses evidence")
+    duplicate = hit("duplicate", "retrieval improves accuracy", True)
+    useful = hit("useful", "retrieval latency throughput memory", True)
+    request = SearchRequest(query="retrieval latency throughput memory", top_k=2)
+    assert supplement_native(request, [first, second], [duplicate]) == [first, second]
+    assert supplement_native(request, [first, second], [useful]) == [first, useful]
+    assert supplement_native(request, [first], [useful]) == [first, useful]
 
 
 def passage(

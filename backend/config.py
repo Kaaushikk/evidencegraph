@@ -20,6 +20,8 @@ class Settings(BaseSettings):
     health_timeout_seconds: float = Field(default=3.0, gt=0, le=30)
     corpus_dir: Path = Path("data/processed")
     retrieval_dir: Path = Path("data/retrieval")
+    ocr_reference_corpus_dir: Path | None = None
+    ocr_reference_retrieval_dir: Path | None = None
     model_cache_dir: Path = Path("data/models")
     openai_api_key: SecretStr | None = Field(
         default=None, validation_alias=AliasChoices("EG_OPENAI_API_KEY", "OPENAI_API_KEY")

@@ -156,3 +156,35 @@ The weighting experiment was unsuccessful, so the setting defaults to 1.0. The t
 Both experiments had zero HTTP request errors. The [balanced report](ocr-table-adaptive-results.json) and [focused report](ocr-table-focused-results.json) retain per-case scores. Prior controls were regraded, so their scores can differ from earlier published evaluations. The model and corpus variants are recorded in the local audit checkpoints. The comparison does not establish an adaptive quality benefit from OCR; the native index remains the default, while the table-aware OCR candidate is retained for optional use. The table correction addresses the concrete misattribution independently of the overall benchmark performance.
 
 To repeat the benchmark in the existing isolated workspace, build the current OCR version with the commands above using `work/ocr-comparison/table-corpus` and `work/ocr-comparison/table-index`. Make the two migrated datasets using `evaluations.migrate_ocr_labels --table-metadata`, saving them as `development-expanded-v2-table.json` and `benchmark-held-out-v9-table.json` under `work/ocr-comparison`. The experiment also needs the original saved adaptive audits and native paper-focused audits, which were generated using the existing benchmark runners. Run `.venv\\Scripts\\python -m evaluations.run_ocr_adaptive --root work/ocr-comparison` for the balanced experiment or add `--focused` for the production workflow. Each attempt and grade is checkpointed.
+
+## Native-anchored OCR retrieval
+
+The comparison between native and table-aware focused answers found eight native-complete cases that became incomplete with OCR and two gains. Five losses had OCR passages in their final answer context, and three had no OCR context. Three losses (eval-036, eval-075 and eval-076) lost previously covered annotated evidence groups. The additive corpus also changes BM25 corpus frequencies and native hybrid rank fusion, so adding pages can displace existing passages even when no OCR passage reaches the answer. Model planning and judging variability also affect paired results.
+
+The optional native-anchored policy validates that the native corpus is an unchanged subset of the table-aware OCR corpus, with matching encoder/window settings. Native ranking is computed using its original index and vocabulary. A second search is restricted to OCR passages. At most one OCR passage can replace the last native result, and only if it adds at least two previously uncovered query terms and matches three terms, or supplies a verified table matching the query. The result keeps the requested top-k limit, identifies the candidate corpus and the native reference index, and preserves evidence provenance. The native configuration remains the default.
+
+| Labeled evidence groups (143 total) | Native | Table-aware OCR | Anchored OCR |
+| --- | ---: | ---: | ---: |
+| Dense top 5 | 12 | 12 | 12 |
+| Keyword top 5 | 46 | 45 | 46 |
+| Hybrid top 5 | 32 | 29 | 30 |
+| Dense top 10 | 25 | 24 | 25 |
+| Keyword top 10 | 63 | 61 | 63 |
+| Hybrid top 10 | 43 | 43 | 43 |
+
+The anchored top-five retrieval runs included at least one OCR hit for 18 dense, 9 keyword and 14 hybrid queries out of 100. At top ten, these counts were 14, 5 and 7. However, the final paper-focused answer context selected no OCR sources in the original benchmark; its labels were created against native evidence. The following anonymous same-model regrade includes the saved native and table-aware controls and 100 newly generated native-anchored answers.
+
+| Metric | Native | Table-aware OCR | Native-anchored OCR |
+| --- | ---: | ---: | ---: |
+| Complete supported answers (90) | 73 | 66 | 72 |
+| Supported reference points (166) | 139 | 127 | 139 |
+| Answerable cases with unsupported claims | 2 | 5 | 3 |
+| Correct abstentions (10) | 9 | 9 | 9 |
+| Returned exact validated citations | 624 | 635 | 604 |
+| Median seconds | 20.61 | 29.07 | 25.46 |
+
+All 100 new requests succeeded and all 604 citations and 997 supplied source windows were validated. Seven cases gained completeness over table-aware OCR and one lost it. Against native, one gained and two lost. The policy recovered most of the prior quality regression and still costs additional retrieval time. It does not demonstrate superiority over native. The [matched report](ocr-native-anchored-results.json) includes individual outcomes and paired gains/losses. The native index remains active.
+
+To use the experimental policy, set `EG_CORPUS_DIR` and `EG_RETRIEVAL_DIR` to the table-aware candidate directories and set `EG_OCR_REFERENCE_CORPUS_DIR` and `EG_OCR_REFERENCE_RETRIEVAL_DIR` to the corresponding preserved native corpus and index. In the existing evaluation workspace, run `python -m evaluations.run_ocr_adaptive --root work/ocr-comparison --anchored` to resume or repeat the full comparison. Use separate fresh output paths for independent experiments. Raw answer and retrieval audits remain local.
+
+A separate live check found that recovered table page 14 was retrieved but initially discarded by the final model-based passage selector. A narrow reservation now carries one explicitly matching coordinate-verified row into answer context, even when a later reranker would drop it. It requires a matching row and named column in the original question and is limited to native-anchored search results. The two live table questions then correctly returned the HotpotQA and ALFWorld values, with two exact OCR citations each. A direct check of all 100 benchmark questions confirmed zero matches to the new reservation condition; the completed benchmark is unchanged by this targeted fix. The aggregate report includes the two regression outcomes and per-split retrieval measures.
