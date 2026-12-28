@@ -101,3 +101,24 @@ equal-score boundaries. The [per-split retrieval report](ocr-retrieval-results.j
 contains coverage, full-question coverage, mean reciprocal rank, and per-case
 evidence-group gains and losses. These results do not demonstrate improved retrieval
 on the existing benchmark. The matched answer evaluation is separate.
+
+## Matched answer results
+
+Both corpora completed all 100 questions for fixed dense, fixed hybrid and adaptive research (600 attempts total). The original and OCR benchmark versions use identical questions and reference points, the same local Qwen3.5 9B model/digest and 16K context, fixed workflow limits, identical current answer pipeline and anonymous same-model grading. There were no HTTP request errors. A CPU-only exploratory attempt was excluded; the resumed comparison used GPU placement, with different warm/cache and concurrent activity across runs. Timing differences are descriptive.
+
+| Metric | Fixed dense native / OCR | Fixed hybrid native / OCR | Adaptive native / OCR |
+| --- | ---: | ---: | ---: |
+| Complete supported answers (90) | 21 / 21 | 42 / 45 | 54 / 53 |
+| Supported reference points (166) | 56 / 54 | 93 / 100 | 121 / 119 |
+| Answerable cases with unsupported claims | 21 / 24 | 19 / 17 | 13 / 14 |
+| Correct abstentions (10) | 10 / 10 | 10 / 10 | 10 / 10 |
+| Returned exact validated citations | 280 / 286 | 379 / 394 | 550 / 557 |
+| Median seconds | 8.79 / 10.20 | 11.20 / 12.38 | 20.55 / 21.27 |
+
+All 2,446 returned citations were independently rechecked against the indexed evidence text; 52 OCR-corpus citations used OCR-recovered passages. Source windows were also matched against immutable parent passage text, page offsets and PDF checksums. Exact validation establishes extraction fidelity at the cited span, while semantic correctness and OCR fidelity to the rendering require separate assessment.
+
+The OCR experiment increased searchable material and slightly improved fixed hybrid answer completeness, while adaptive quality was slightly lower and latency was higher in all three arms. Treat these differences as measurements on the existing benchmark with same-model grading. The experiment does not establish a universal quality gain. The [aggregate answer report](ocr-answer-comparison.json) and individual [native comparison](ocr-native-held-out-answer-results.json), [native development](ocr-native-development-answer-results.json), [OCR comparison](ocr-candidate-held-out-answer-results.json), and [OCR development](ocr-candidate-development-answer-results.json) reports retain metrics and per-case outcomes.
+
+## Index selection
+
+A targeted live research check on ReAct page 14 Table 5 returned both HotpotQA exact-match numbers with exact citations, but swapped their model attribution. The rendered table assigns 29.4 to PaLM-540B and 30.8 to GPT-3; the generated answer reversed them. This failure demonstrates that OCR recovery and exact quotation checks do not establish table-cell relationships. Together with the slightly weaker measured adaptive results and lower top-five annotated coverage, it supports retaining the native index as the default. The OCR snapshot and collection are available for isolated experiments, and no prior snapshot or benchmark artifact was removed. The separate corpus/index directory environment variables above select the OCR candidate; unset them to return to the original active paths. An activation can be reconsidered after table-aware evidence handling and further validation.

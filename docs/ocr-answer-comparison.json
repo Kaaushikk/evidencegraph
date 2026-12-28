@@ -1,0 +1,84 @@
+{
+  "candidate": {
+    "arms": {
+      "adaptive": {
+        "complete": 53,
+        "correct_abstentions": 10,
+        "errors": 0,
+        "median_seconds": 21.2705,
+        "returned_citations": 557,
+        "supported_points": 119,
+        "unsupported_answers": 14,
+        "validated_citations": 557
+      },
+      "fixed_dense": {
+        "complete": 21,
+        "correct_abstentions": 10,
+        "errors": 0,
+        "median_seconds": 10.199,
+        "returned_citations": 286,
+        "supported_points": 54,
+        "unsupported_answers": 24,
+        "validated_citations": 286
+      },
+      "fixed_hybrid": {
+        "complete": 45,
+        "correct_abstentions": 10,
+        "errors": 0,
+        "median_seconds": 12.3835,
+        "returned_citations": 394,
+        "supported_points": 100,
+        "unsupported_answers": 17,
+        "validated_citations": 394
+      }
+    },
+    "audit": {
+      "attempts": 300,
+      "citations": 1237,
+      "ocr_citations": 52,
+      "ocr_sources": 103,
+      "source_windows": 1985
+    }
+  },
+  "native": {
+    "arms": {
+      "adaptive": {
+        "complete": 54,
+        "correct_abstentions": 10,
+        "errors": 0,
+        "median_seconds": 20.552500000000002,
+        "returned_citations": 550,
+        "supported_points": 121,
+        "unsupported_answers": 13,
+        "validated_citations": 550
+      },
+      "fixed_dense": {
+        "complete": 21,
+        "correct_abstentions": 10,
+        "errors": 0,
+        "median_seconds": 8.792,
+        "returned_citations": 280,
+        "supported_points": 56,
+        "unsupported_answers": 21,
+        "validated_citations": 280
+      },
+      "fixed_hybrid": {
+        "complete": 42,
+        "correct_abstentions": 10,
+        "errors": 0,
+        "median_seconds": 11.2045,
+        "returned_citations": 379,
+        "supported_points": 93,
+        "unsupported_answers": 19,
+        "validated_citations": 379
+      }
+    },
+    "audit": {
+      "attempts": 300,
+      "citations": 1209,
+      "ocr_citations": 0,
+      "ocr_sources": 0,
+      "source_windows": 1982
+    }
+  }
+}
