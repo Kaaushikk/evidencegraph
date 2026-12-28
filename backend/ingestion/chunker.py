@@ -48,6 +48,7 @@ def chunk_page(page: PageText, paper: Paper, settings: ChunkSettings) -> list[Pa
                 char_end=end,
                 word_count=end_word - start_word,
                 text=text,
+                ocr_recovered=True if page.ocr and page.ocr.get("accepted") else None,
             )
         )
         if end_word == len(words):

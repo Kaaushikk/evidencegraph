@@ -2,12 +2,14 @@
 
 import hashlib
 import re
+import subprocess
 import unicodedata
 from pathlib import Path
 
 from pypdf import PdfReader
 
 from backend.ingestion.models import PageText, Paper
+from backend.ingestion.ocr import LocalOCR
 
 MAX_PDF_BYTES = 40 * 1024 * 1024
 MAX_PAGES = 500
@@ -32,7 +34,7 @@ def assess_page_text(text: str) -> list[str]:
     return []
 
 
-def extract_pages(path: Path, paper: Paper) -> list[PageText]:
+def extract_pages(path: Path, paper: Paper, ocr: LocalOCR | None = None) -> list[PageText]:
     if not path.exists():
         raise ValueError(f"Missing PDF: {path}. Run with --download first.")
     if path.stat().st_size > MAX_PDF_BYTES:
@@ -51,14 +53,34 @@ def extract_pages(path: Path, paper: Paper) -> list[PageText]:
             raise ValueError(f"PDF must contain between 1 and {MAX_PAGES} pages")
         pages = []
         for number, page in enumerate(reader.pages, start=1):
-            text = normalize_text(page.extract_text() or "")
+            try:
+                text = normalize_text(page.extract_text() or "")
+                warnings = assess_page_text(text)
+            except Exception:
+                if ocr is None:
+                    raise
+                text, warnings = "", ["native_extraction_failed"]
+            recovery = None
+            if ocr is not None and (warnings or not text):
+                try:
+                    recovered, recovery = ocr.recover(path, number, text)
+                    recovered = normalize_text(recovered)
+                    if recovery["accepted"] and recovered and not assess_page_text(recovered):
+                        text, warnings = recovered, []
+                    else:
+                        recovery["accepted"] = False
+                        warnings = [*warnings, "ocr_quality_rejected"]
+                except (OSError, subprocess.SubprocessError, ValueError):
+                    recovery = {"accepted": False, "method": "ocr_execution_failed"}
+                    warnings = [*warnings, "ocr_execution_failed"]
             pages.append(
                 PageText(
                     document_id=paper.document_id,
                     pdf_sha256=digest,
                     page_number=number,
                     text=text,
-                    quality_warnings=assess_page_text(text),
+                    quality_warnings=warnings,
+                    ocr=recovery,
                 )
             )
     except Exception as exc:

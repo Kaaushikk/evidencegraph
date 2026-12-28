@@ -9,6 +9,7 @@ from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 from backend.ingestion import download
 from backend.ingestion.chunker import chunk_page
 from backend.ingestion.models import ChunkSettings, PageText, Paper
+from backend.ingestion.ocr import LocalOCR
 from backend.ingestion.parser import assess_page_text, extract_pages, file_sha256, normalize_text
 from backend.ingestion.pipeline import ingest, load_manifest
 
@@ -136,6 +137,65 @@ def test_image_only_pdf_requires_ocr(tmp_path, paper):
     write_pdf(path, [None])
     with pytest.raises(ValueError, match="OCR"):
         extract_pages(path, paper)
+
+
+def test_ocr_only_recovers_failed_pages_and_keeps_native_passages(tmp_path, paper):
+    write_pdf(tmp_path / paper.filename, ["Native evidence.", None, None])
+    calls = []
+
+    class FakeOCR:
+        signature = {"version": "test"}
+
+        def recover(self, path, number, native):
+            calls.append(number)
+            return "Recovered evidence.", {"accepted": number == 2}
+
+    output = tmp_path / "output"
+    original = ingest([paper], tmp_path, output, ChunkSettings())
+    candidate = ingest([paper], tmp_path, output, ChunkSettings(), FakeOCR())
+    assert calls == [2, 3]
+    assert candidate["corpus_id"] != original["corpus_id"]
+    assert candidate["ocr_recovered_page_count"] == 1
+    assert candidate["quarantined_page_count"] == 1
+    before = (output / original["corpus_id"] / "passages.jsonl").read_text()
+    after = (output / candidate["corpus_id"] / "passages.jsonl").read_text().splitlines()
+    assert json.loads(before) == json.loads(after[0])
+    recovered = json.loads(after[1])
+    assert recovered["ocr_recovered"] is True
+    assert recovered["page_number"] == 2
+    assert recovered["pdf_url"].endswith("#page=2")
+    assert recovered["pdf_sha256"] == file_sha256(tmp_path / paper.filename)
+
+
+def test_ocr_failure_keeps_page_quarantined(tmp_path, paper):
+    write_pdf(tmp_path / paper.filename, ["Native evidence.", None])
+
+    class FailedOCR:
+        def recover(self, path, number, native):
+            raise OSError("renderer unavailable")
+
+    native, failed = extract_pages(tmp_path / paper.filename, paper, FailedOCR())
+    assert native.ocr is None
+    assert failed.quality_warnings == ["ocr_execution_failed"]
+    assert failed.ocr == {"accepted": False, "method": "ocr_execution_failed"}
+    assert not chunk_page(failed, paper, ChunkSettings())
+
+
+def test_ocr_repeat_gate_requires_confidence_and_agreement(monkeypatch, tmp_path):
+    ocr = object.__new__(LocalOCR)
+    text = " ".join(f"word{number}" for number in range(40))
+    scores = [93.0] * 40
+    monkeypatch.setattr(ocr, "_recognize", lambda path, number, size: (text, scores))
+    result, quality = ocr.recover(tmp_path / "paper.pdf", 1, "broken native")
+    assert result == text
+    assert quality["accepted"] and quality["method"] == "repeat_raster_agreement"
+
+    def inconsistent(path, number, size):
+        return (text if size == 3000 else "different words " * 40), scores
+
+    monkeypatch.setattr(ocr, "_recognize", inconsistent)
+    _, quality = ocr.recover(tmp_path / "paper.pdf", 1, "broken native")
+    assert not quality["accepted"]
 
 
 def test_checksum_mismatch_is_rejected(tmp_path, paper):

@@ -44,6 +44,7 @@ class PageText(BaseModel):
     page_number: int = Field(ge=1)
     text: str
     quality_warnings: list[str] = Field(default_factory=list)
+    ocr: dict | None = None
 
 
 class Passage(BaseModel):
@@ -59,3 +60,4 @@ class Passage(BaseModel):
     char_end: int = Field(gt=0)
     word_count: int = Field(gt=0)
     text: str
+    ocr_recovered: bool | None = None

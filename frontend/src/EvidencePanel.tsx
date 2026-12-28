@@ -39,6 +39,7 @@ function SourceCard({ source, quotes, selected }: { source: Source; quotes: Quot
         <span className={`evidence-tag ${quotes.length ? "cited" : "context-only"}`}>{quotes.length ? "Cited" : "Context only"}</span>
       </div>
       <div className="source-links"><PdfLink passage={source} /><span className="subtle">{source.score_type.toUpperCase()} score {source.score.toFixed(4)}</span></div>
+      {passage.ocr_recovered && <p className="context-label">OCR-recovered text · check the PDF for exact wording, symbols and table layout.</p>}
       {quotes.length > 0 ? (
         <div className="quote-list">
           {quotes.map((entry, index) => (

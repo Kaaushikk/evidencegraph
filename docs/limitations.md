@@ -3,7 +3,7 @@
 ## Corpus and retrieval
 
 - The collection contains 30 curated AI papers. It does not automatically find new papers or search the web, and its answers cannot establish facts absent from the retrieved material.
-- PDF extraction is text based. Complex layouts, mathematical notation, tables and figures can be degraded or omitted. Nineteen pages were quarantined. Source links and physical PDF page numbers allow manual inspection.
+- PDF extraction is text based. Complex layouts, mathematical notation, tables and figures can be degraded or omitted. The native corpus quarantined 19 pages. The optional [OCR recovery](ocr-recovery.md) admits only pages passing quality gates; OCR passages retain their original PDF page and are labeled in the evidence UI. Quotation checks match the extracted text, which can differ from the PDF rendering.
 - MiniLM is a compact CPU encoder and the lexical coverage heuristic requires matching content terms. Relevant paraphrases can be missed. Paper-name resolution is based on the local catalogue and can miss aliases. BM25 and hybrid ranking can still fail to place an annotated span within the supplied context.
 - Hybrid ranking can vary at tied fusion scores. In repeated retrieval checks with identical index metadata, top-five hybrid coverage was 24–25 of 118 evidence groups while dense and keyword rankings reproduced exactly. See the [reproduction measurements](benchmark-methodology.md#reproduction-check).
 - The evidence assessor's `sufficient` field is provisional lexical coverage, and `contradictions_checked` remains false in that stage. Contradictory evidence is handled through the cited synthesis and claim-support assessment. There is no exhaustive corpus-wide contradiction detector.

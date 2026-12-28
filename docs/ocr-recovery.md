@@ -1,0 +1,103 @@
+# OCR recovery and evaluation
+
+The original native-text corpus and its benchmark remain reproducible. OCR is an
+optional ingestion mode using local Poppler (`pdftoppm`) and Tesseract with English
+language data, and it requires no GPU or model API. Install those executables separately
+and place them on PATH, or pass their absolute paths. For reproducibility, the snapshot
+records the executable versions, language-data hash, raster settings and quality gates.
+
+```powershell
+.\.venv\Scripts\python -m backend.ingestion --ocr --output-dir work/ocr-candidate-corpus
+$env:EG_CORPUS_DIR = 'work/ocr-candidate-corpus'
+$env:EG_RETRIEVAL_DIR = 'work/ocr-candidate-index'
+.\.venv\Scripts\python -m backend.retrieval index
+```
+
+Use independent output directories while evaluating a candidate and keep the prior
+corpus and Qdrant collection for rollback. Rebuilding directly into the active paths
+changes the pointers, so stop active API workers before switching them together.
+The default ingestion command still reproduces the original native-text benchmark.
+
+## Quality policy
+
+Native pages with usable text remain byte-for-byte unchanged in the page and passage
+exports. OCR is attempted only when native text is absent, extraction fails or the
+existing unmapped-control-character check flags a page. Rasterization is bounded to
+3000 pixels per side, with a 4000-pixel retry, 120-second subprocess timeouts and the
+original PDF size/page bounds. Tesseract's word-level confidence must average at least
+85 with at least 30 recognized words. Native-token multiset precision and recall must
+both be at least 0.80 when native text is present. If a corrupt font mapping prevents
+that comparison, two high-confidence raster passes must agree at at least 0.95 token
+overlap and 0.85 sequence similarity. Those two passes are correlated measurements,
+not independent transcriptions. A genuinely blank native page can only be checked
+against OCR confidence. Rejected pages retain their warnings and are not indexed.
+
+Every accepted OCR passage has the same PDF SHA-256, physical page number, source URL
+and offsets into the normalized OCR page. The API exposes `ocr_recovered` and the
+evidence panel labels OCR-derived passages. PDF layout, formulas, symbols, figures,
+and table associations may still be wrong. Exact citation validation compares quoted
+text with the indexed extraction; original PDF inspection remains important.
+
+## Measured recovery
+
+| Measure | Native | OCR candidate |
+| --- | ---: | ---: |
+| Pinned papers | 30 | 30 |
+| Physical pages | 571 | 571 |
+| Quarantined pages | 19 | 5 |
+| Searchable passages | 2,309 | 2,376 |
+| Search windows | 3,755 | 3,852 |
+
+Tesseract 5.4.0.20240606 with Poppler 26.11.0 admitted 14 of 19 flagged pages, 12
+using native-text agreement and two using raster-repeat agreement. The five remaining
+pages are Chain-of-Thought 18, ReAct 2 and 15, Reflexion 3, and WebGPT 27. Their
+quality checks did not pass. Five visually transcribed prose samples (BEIR 4,
+Chain-of-Thought 14, WebGPT 10, ReAct 14, Tree-of-Thoughts 7) contained 271 reference
+word tokens with two word edits (0.74%) and 1,656 reference characters with 12 character
+edits (0.72%). These selected samples are an accuracy check, not a corpus-wide OCR
+error rate. The first raster pass took roughly 1–4 seconds per flagged page on the
+local CPU; retrying seven pages adds work. The incremental index build encoded 97
+new search windows using the existing cache and retained the entire original index.
+
+The OCR candidate corpus ID is
+`34191c4473c2257513d57bb89fb273754ae29c0e661462c58eaa2c592d66d4c9` and its index ID is
+`1256cc50faf03ad34dcbecf30a4952fd834e1a15383715b96a998918402eebf6`.
+
+All 3,852 candidate windows were checked against parent passages, extracted page
+offsets, PDF hashes and the OCR provenance flag. Each of the 14 recovered pages
+was retrieved with a targeted keyword query within the top ten document-filtered
+results, with parent context attached.
+
+## Benchmark migration
+
+Run `evaluations.migrate_ocr_labels` with the original and candidate corpus directories,
+the existing dataset and a new output path. It verifies every existing passage and
+reference without changing any questions, annotations, passage IDs or offsets. New
+OCR passages are not annotated as additional evidence alternatives, so retrieval
+coverage scores remain conservative. The ten original abstentions concern missing
+external measurements, unspecified inputs or universal guarantees; the added source
+pages do not supply those required inputs.
+
+Evaluate the same development and comparison splits separately with the original
+and migrated dataset files. Compare dense, keyword and hybrid retrieval at identical
+cutoffs and fixed dense, fixed hybrid and adaptive generation under matched model
+settings. Use separate audit and report files for each corpus. See
+[benchmark methodology](benchmark-methodology.md) for the existing runners and graders.
+
+## Matched retrieval results
+
+The following evidence-group counts combine the unchanged development and comparison
+questions (143 labeled groups across 90 answerable questions).
+
+| Retrieval | Native top 5 | OCR top 5 | Native top 10 | OCR top 10 |
+| --- | ---: | ---: | ---: | ---: |
+| Dense | 12 | 12 | 25 | 24 |
+| BM25 | 46 | 45 | 63 | 61 |
+| Hybrid | 32 | 29 | 43 | 43 |
+
+The additional pages increased available evidence but sometimes displaced previously
+annotated passages in top-ranked results. Native hybrid fusion can also vary at
+equal-score boundaries. The [per-split retrieval report](ocr-retrieval-results.json)
+contains coverage, full-question coverage, mean reciprocal rank, and per-case
+evidence-group gains and losses. These results do not demonstrate improved retrieval
+on the existing benchmark. The matched answer evaluation is separate.

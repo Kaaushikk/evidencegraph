@@ -18,6 +18,7 @@ export interface Passage {
   char_start: number;
   char_end: number;
   text: string;
+  ocr_recovered?: boolean | null;
 }
 
 export interface SearchHit extends Passage {

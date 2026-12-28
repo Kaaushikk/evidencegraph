@@ -1,0 +1,785 @@
+{
+  "candidate": {
+    "corpus_id": "34191c4473c2257513d57bb89fb273754ae29c0e661462c58eaa2c592d66d4c9",
+    "document_count": 30,
+    "encoder": {
+      "device": "cpu",
+      "dimension": 384,
+      "max_tokens": 256,
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "normalize_embeddings": true,
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "sentence_transformers": "5.7.0",
+      "torch": "2.15.0",
+      "transformers": "5.25.1"
+    },
+    "index_id": "1256cc50faf03ad34dcbecf30a4952fd834e1a15383715b96a998918402eebf6",
+    "ingestion_configuration": {
+      "chunking": {
+        "max_words": 180,
+        "overlap_words": 30
+      },
+      "ocr": {
+        "dpi": 300,
+        "engine": "tesseract v5.4.0.20240606",
+        "language": "eng",
+        "language_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+        "max_render_pixels_per_side": 3000,
+        "min_mean_confidence": 85,
+        "min_native_token_agreement": 0.8,
+        "min_repeat_order_agreement": 0.85,
+        "min_repeat_token_agreement": 0.95,
+        "psm": 3,
+        "renderer": "pdftoppm version 26.11.0",
+        "retry_render_pixels_per_side": 4000,
+        "version": "tesseract-tsv-v1"
+      },
+      "pypdf_version": "7.2.0",
+      "version": "page-words-v1"
+    },
+    "ocr_pages": [
+      {
+        "accepted": true,
+        "document_id": "beir",
+        "mean_word_confidence": 90.538,
+        "method": "native_comparison",
+        "native_token_precision": 0.9084,
+        "native_token_recall": 0.961,
+        "page_number": 4,
+        "repeat_order_agreement": null,
+        "repeat_token_agreement": null,
+        "word_count": 688
+      },
+      {
+        "accepted": true,
+        "document_id": "chain-of-thought",
+        "mean_word_confidence": 94.788,
+        "method": "native_comparison",
+        "native_token_precision": 0.9699,
+        "native_token_recall": 0.9775,
+        "page_number": 4,
+        "repeat_order_agreement": null,
+        "repeat_token_agreement": null,
+        "word_count": 1020
+      },
+      {
+        "accepted": true,
+        "document_id": "chain-of-thought",
+        "mean_word_confidence": 96.049,
+        "method": "native_comparison",
+        "native_token_precision": 0.9835,
+        "native_token_recall": 0.9944,
+        "page_number": 14,
+        "repeat_order_agreement": null,
+        "repeat_token_agreement": null,
+        "word_count": 906
+      },
+      {
+        "accepted": true,
+        "document_id": "chain-of-thought",
+        "mean_word_confidence": 90.111,
+        "method": "native_comparison",
+        "native_token_precision": 0.8582,
+        "native_token_recall": 0.9394,
+        "page_number": 15,
+        "repeat_order_agreement": null,
+        "repeat_token_agreement": null,
+        "word_count": 762
+      },
+      {
+        "accepted": false,
+        "document_id": "chain-of-thought",
+        "mean_word_confidence": 94.595,
+        "method": "native_comparison",
+        "native_token_precision": 0.7753,
+        "native_token_recall": 0.9906,
+        "page_number": 18,
+        "repeat_order_agreement": 0.9119,
+        "repeat_token_agreement": 0.9159,
+        "word_count": 640
+      },
+      {
+        "accepted": true,
+        "document_id": "chain-of-thought",
+        "mean_word_confidence": 95.245,
+        "method": "native_comparison",
+        "native_token_precision": 0.9708,
+        "native_token_recall": 0.9934,
+        "page_number": 19,
+        "repeat_order_agreement": null,
+        "repeat_token_agreement": null,
+        "word_count": 583
+      },
+      {
+        "accepted": true,
+        "document_id": "dpr",
+        "mean_word_confidence": 93.811,
+        "method": "native_comparison",
+        "native_token_precision": 0.9354,
+        "native_token_recall": 0.9462,
+        "page_number": 6,
+        "repeat_order_agreement": null,
+        "repeat_token_agreement": null,
+        "word_count": 728
+      },
+      {
+        "accepted": true,
+        "document_id": "flare",
+        "mean_word_confidence": 91.119,
+        "method": "native_comparison",
+        "native_token_precision": 0.9345,
+        "native_token_recall": 0.9812,
+        "page_number": 16,
+        "repeat_order_agreement": null,
+        "repeat_token_agreement": null,
+        "word_count": 148
+      },
+      {
+        "accepted": false,
+        "document_id": "react",
+        "mean_word_confidence": 92.284,
+        "method": "native_comparison",
+        "native_token_precision": 0.4016,
+        "native_token_recall": 0.4316,
+        "page_number": 2,
+        "repeat_order_agreement": 0.9086,
+        "repeat_token_agreement": 0.9395,
+        "word_count": 989
+      },
+      {
+        "accepted": true,
+        "document_id": "react",
+        "mean_word_confidence": 91.94,
+        "method": "repeat_raster_agreement",
+        "native_token_precision": 0.5796,
+        "native_token_recall": 0.5992,
+        "page_number": 14,
+        "repeat_order_agreement": 0.9187,
+        "repeat_token_agreement": 0.9651,
+        "word_count": 706
+      },
+      {
+        "accepted": false,
+        "document_id": "react",
+        "mean_word_confidence": 87.605,
+        "method": "native_comparison",
+        "native_token_precision": 0.4032,
+        "native_token_recall": 0.4425,
+        "page_number": 15,
+        "repeat_order_agreement": 0.7923,
+        "repeat_token_agreement": 0.8873,
+        "word_count": 814
+      },
+      {
+        "accepted": false,
+        "document_id": "reflexion",
+        "mean_word_confidence": 88.91,
+        "method": "native_comparison",
+        "native_token_precision": 0.5956,
+        "native_token_recall": 0.6415,
+        "page_number": 3,
+        "repeat_order_agreement": 0.8044,
+        "repeat_token_agreement": 0.9176,
+        "word_count": 640
+      },
+      {
+        "accepted": true,
+        "document_id": "toolformer",
+        "mean_word_confidence": 93.696,
+        "method": "native_comparison",
+        "native_token_precision": 0.9572,
+        "native_token_recall": 0.9794,
+        "page_number": 10,
+        "repeat_order_agreement": null,
+        "repeat_token_agreement": null,
+        "word_count": 782
+      },
+      {
+        "accepted": true,
+        "document_id": "tree-of-thoughts",
+        "mean_word_confidence": 92.242,
+        "method": "native_comparison",
+        "native_token_precision": 0.9211,
+        "native_token_recall": 0.8592,
+        "page_number": 2,
+        "repeat_order_agreement": null,
+        "repeat_token_agreement": null,
+        "word_count": 537
+      },
+      {
+        "accepted": true,
+        "document_id": "tree-of-thoughts",
+        "mean_word_confidence": 89.954,
+        "method": "native_comparison",
+        "native_token_precision": 0.8326,
+        "native_token_recall": 0.817,
+        "page_number": 5,
+        "repeat_order_agreement": null,
+        "repeat_token_agreement": null,
+        "word_count": 699
+      },
+      {
+        "accepted": true,
+        "document_id": "tree-of-thoughts",
+        "mean_word_confidence": 92.289,
+        "method": "repeat_raster_agreement",
+        "native_token_precision": 0.6572,
+        "native_token_recall": 0.7316,
+        "page_number": 7,
+        "repeat_order_agreement": 0.9342,
+        "repeat_token_agreement": 0.9673,
+        "word_count": 827
+      },
+      {
+        "accepted": true,
+        "document_id": "tree-of-thoughts",
+        "mean_word_confidence": 92.337,
+        "method": "native_comparison",
+        "native_token_precision": 0.8984,
+        "native_token_recall": 0.8568,
+        "page_number": 8,
+        "repeat_order_agreement": null,
+        "repeat_token_agreement": null,
+        "word_count": 688
+      },
+      {
+        "accepted": true,
+        "document_id": "webgpt",
+        "mean_word_confidence": 94.977,
+        "method": "native_comparison",
+        "native_token_precision": 0.9828,
+        "native_token_recall": 0.9942,
+        "page_number": 10,
+        "repeat_order_agreement": null,
+        "repeat_token_agreement": null,
+        "word_count": 509
+      },
+      {
+        "accepted": false,
+        "document_id": "webgpt",
+        "mean_word_confidence": 84.982,
+        "method": "native_comparison",
+        "native_token_precision": 0.8677,
+        "native_token_recall": 0.8274,
+        "page_number": 27,
+        "repeat_order_agreement": 0.8358,
+        "repeat_token_agreement": 0.9171,
+        "word_count": 446
+      }
+    ],
+    "page_count": 571,
+    "passage_count": 2376,
+    "quarantined_page_count": 5,
+    "window_count": 3852
+  },
+  "first_raster_pass_seconds": {
+    "max": 3.62,
+    "median": 2.76,
+    "min": 1.17,
+    "total": 52.31
+  },
+  "native": {
+    "corpus_id": "10f64ccac63037d47b182f54a174aa378847d1a44b5543380ce692eda5d86b18",
+    "document_count": 30,
+    "encoder": {
+      "device": "cpu",
+      "dimension": 384,
+      "max_tokens": 256,
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "normalize_embeddings": true,
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "sentence_transformers": "5.7.0",
+      "torch": "2.15.0",
+      "transformers": "5.25.1"
+    },
+    "index_id": "d6c522bc6d3d08312f5209922b2fcc9ad829076b82730d7bbbf5136b5c0039d9",
+    "ingestion_configuration": {
+      "chunking": {
+        "max_words": 180,
+        "overlap_words": 30
+      },
+      "pypdf_version": "7.2.0",
+      "version": "page-words-v1"
+    },
+    "page_count": 571,
+    "passage_count": 2309,
+    "quarantined_page_count": 19,
+    "window_count": 3755
+  },
+  "provenance": {
+    "ocr_windows_checked": 97,
+    "targeted_pages": [
+      {
+        "document_id": "beir",
+        "page": 4,
+        "parent_attached": true,
+        "retrieved_in_top10": true
+      },
+      {
+        "document_id": "chain-of-thought",
+        "page": 4,
+        "parent_attached": true,
+        "retrieved_in_top10": true
+      },
+      {
+        "document_id": "chain-of-thought",
+        "page": 14,
+        "parent_attached": true,
+        "retrieved_in_top10": true
+      },
+      {
+        "document_id": "chain-of-thought",
+        "page": 15,
+        "parent_attached": true,
+        "retrieved_in_top10": true
+      },
+      {
+        "document_id": "chain-of-thought",
+        "page": 19,
+        "parent_attached": true,
+        "retrieved_in_top10": true
+      },
+      {
+        "document_id": "dpr",
+        "page": 6,
+        "parent_attached": true,
+        "retrieved_in_top10": true
+      },
+      {
+        "document_id": "flare",
+        "page": 16,
+        "parent_attached": true,
+        "retrieved_in_top10": true
+      },
+      {
+        "document_id": "react",
+        "page": 14,
+        "parent_attached": true,
+        "retrieved_in_top10": true
+      },
+      {
+        "document_id": "toolformer",
+        "page": 10,
+        "parent_attached": true,
+        "retrieved_in_top10": true
+      },
+      {
+        "document_id": "tree-of-thoughts",
+        "page": 2,
+        "parent_attached": true,
+        "retrieved_in_top10": true
+      },
+      {
+        "document_id": "tree-of-thoughts",
+        "page": 5,
+        "parent_attached": true,
+        "retrieved_in_top10": true
+      },
+      {
+        "document_id": "tree-of-thoughts",
+        "page": 7,
+        "parent_attached": true,
+        "retrieved_in_top10": true
+      },
+      {
+        "document_id": "tree-of-thoughts",
+        "page": 8,
+        "parent_attached": true,
+        "retrieved_in_top10": true
+      },
+      {
+        "document_id": "webgpt",
+        "page": 10,
+        "parent_attached": true,
+        "retrieved_in_top10": true
+      }
+    ],
+    "windows_checked": 3852
+  },
+  "retrieval": {
+    "benchmark-held-out-v9": {
+      "10": {
+        "dense": {
+          "changed_evidence_groups": [
+            {
+              "case_id": "eval-030",
+              "gained": [],
+              "lost": [
+                "tot-result"
+              ]
+            }
+          ],
+          "native": {
+            "answerable_questions": 74,
+            "evidence_groups_covered": 19,
+            "evidence_groups_total": 118,
+            "fully_covered_questions": 9,
+            "mean_paper_coverage": 0.8581081081081081,
+            "mean_reciprocal_rank": 0.07623337623337623,
+            "micro_evidence_coverage": 0.16101694915254236,
+            "unanswerable_questions_not_scored": 6
+          },
+          "ocr": {
+            "answerable_questions": 74,
+            "evidence_groups_covered": 18,
+            "evidence_groups_total": 118,
+            "fully_covered_questions": 8,
+            "mean_paper_coverage": 0.8716216216216216,
+            "mean_reciprocal_rank": 0.06767481767481767,
+            "micro_evidence_coverage": 0.15254237288135594,
+            "unanswerable_questions_not_scored": 6
+          }
+        },
+        "hybrid": {
+          "changed_evidence_groups": [],
+          "native": {
+            "answerable_questions": 74,
+            "evidence_groups_covered": 34,
+            "evidence_groups_total": 118,
+            "fully_covered_questions": 20,
+            "mean_paper_coverage": 0.918918918918919,
+            "mean_reciprocal_rank": 0.15048262548262548,
+            "micro_evidence_coverage": 0.288135593220339,
+            "unanswerable_questions_not_scored": 6
+          },
+          "ocr": {
+            "answerable_questions": 74,
+            "evidence_groups_covered": 34,
+            "evidence_groups_total": 118,
+            "fully_covered_questions": 20,
+            "mean_paper_coverage": 0.918918918918919,
+            "mean_reciprocal_rank": 0.13103818103818102,
+            "micro_evidence_coverage": 0.288135593220339,
+            "unanswerable_questions_not_scored": 6
+          }
+        },
+        "keyword": {
+          "changed_evidence_groups": [
+            {
+              "case_id": "eval-096",
+              "gained": [],
+              "lost": [
+                "web-ref"
+              ]
+            }
+          ],
+          "native": {
+            "answerable_questions": 74,
+            "evidence_groups_covered": 53,
+            "evidence_groups_total": 118,
+            "fully_covered_questions": 27,
+            "mean_paper_coverage": 0.9054054054054054,
+            "mean_reciprocal_rank": 0.30938974688974685,
+            "micro_evidence_coverage": 0.4491525423728814,
+            "unanswerable_questions_not_scored": 6
+          },
+          "ocr": {
+            "answerable_questions": 74,
+            "evidence_groups_covered": 52,
+            "evidence_groups_total": 118,
+            "fully_covered_questions": 27,
+            "mean_paper_coverage": 0.8986486486486487,
+            "mean_reciprocal_rank": 0.2949002574002574,
+            "micro_evidence_coverage": 0.4406779661016949,
+            "unanswerable_questions_not_scored": 6
+          }
+        }
+      },
+      "5": {
+        "dense": {
+          "changed_evidence_groups": [],
+          "native": {
+            "answerable_questions": 74,
+            "evidence_groups_covered": 10,
+            "evidence_groups_total": 118,
+            "fully_covered_questions": 4,
+            "mean_paper_coverage": 0.7635135135135135,
+            "mean_reciprocal_rank": 0.06126126126126126,
+            "micro_evidence_coverage": 0.0847457627118644,
+            "unanswerable_questions_not_scored": 6
+          },
+          "ocr": {
+            "answerable_questions": 74,
+            "evidence_groups_covered": 10,
+            "evidence_groups_total": 118,
+            "fully_covered_questions": 4,
+            "mean_paper_coverage": 0.7702702702702703,
+            "mean_reciprocal_rank": 0.05495495495495495,
+            "micro_evidence_coverage": 0.0847457627118644,
+            "unanswerable_questions_not_scored": 6
+          }
+        },
+        "hybrid": {
+          "changed_evidence_groups": [
+            {
+              "case_id": "eval-067",
+              "gained": [],
+              "lost": [
+                "tot-tasks"
+              ]
+            },
+            {
+              "case_id": "eval-088",
+              "gained": [],
+              "lost": [
+                "cot-difficulty"
+              ]
+            },
+            {
+              "case_id": "eval-100",
+              "gained": [],
+              "lost": [
+                "tot-result"
+              ]
+            }
+          ],
+          "native": {
+            "answerable_questions": 74,
+            "evidence_groups_covered": 25,
+            "evidence_groups_total": 118,
+            "fully_covered_questions": 13,
+            "mean_paper_coverage": 0.8040540540540541,
+            "mean_reciprocal_rank": 0.14662162162162162,
+            "micro_evidence_coverage": 0.211864406779661,
+            "unanswerable_questions_not_scored": 6
+          },
+          "ocr": {
+            "answerable_questions": 74,
+            "evidence_groups_covered": 22,
+            "evidence_groups_total": 118,
+            "fully_covered_questions": 12,
+            "mean_paper_coverage": 0.831081081081081,
+            "mean_reciprocal_rank": 0.11666666666666665,
+            "micro_evidence_coverage": 0.1864406779661017,
+            "unanswerable_questions_not_scored": 6
+          }
+        },
+        "keyword": {
+          "changed_evidence_groups": [
+            {
+              "case_id": "eval-067",
+              "gained": [],
+              "lost": [
+                "tot-tasks"
+              ]
+            }
+          ],
+          "native": {
+            "answerable_questions": 74,
+            "evidence_groups_covered": 38,
+            "evidence_groups_total": 118,
+            "fully_covered_questions": 22,
+            "mean_paper_coverage": 0.8716216216216216,
+            "mean_reciprocal_rank": 0.28783783783783784,
+            "micro_evidence_coverage": 0.3220338983050847,
+            "unanswerable_questions_not_scored": 6
+          },
+          "ocr": {
+            "answerable_questions": 74,
+            "evidence_groups_covered": 37,
+            "evidence_groups_total": 118,
+            "fully_covered_questions": 21,
+            "mean_paper_coverage": 0.8716216216216216,
+            "mean_reciprocal_rank": 0.2731981981981982,
+            "micro_evidence_coverage": 0.3135593220338983,
+            "unanswerable_questions_not_scored": 6
+          }
+        }
+      }
+    },
+    "development-expanded-v2": {
+      "10": {
+        "dense": {
+          "changed_evidence_groups": [],
+          "native": {
+            "answerable_questions": 16,
+            "evidence_groups_covered": 6,
+            "evidence_groups_total": 25,
+            "fully_covered_questions": 4,
+            "mean_paper_coverage": 0.84375,
+            "mean_reciprocal_rank": 0.07638888888888888,
+            "micro_evidence_coverage": 0.24,
+            "unanswerable_questions_not_scored": 4
+          },
+          "ocr": {
+            "answerable_questions": 16,
+            "evidence_groups_covered": 6,
+            "evidence_groups_total": 25,
+            "fully_covered_questions": 4,
+            "mean_paper_coverage": 0.84375,
+            "mean_reciprocal_rank": 0.06587301587301587,
+            "micro_evidence_coverage": 0.24,
+            "unanswerable_questions_not_scored": 4
+          }
+        },
+        "hybrid": {
+          "changed_evidence_groups": [],
+          "native": {
+            "answerable_questions": 16,
+            "evidence_groups_covered": 9,
+            "evidence_groups_total": 25,
+            "fully_covered_questions": 6,
+            "mean_paper_coverage": 1.0,
+            "mean_reciprocal_rank": 0.26160714285714287,
+            "micro_evidence_coverage": 0.36,
+            "unanswerable_questions_not_scored": 4
+          },
+          "ocr": {
+            "answerable_questions": 16,
+            "evidence_groups_covered": 9,
+            "evidence_groups_total": 25,
+            "fully_covered_questions": 6,
+            "mean_paper_coverage": 1.0,
+            "mean_reciprocal_rank": 0.23035714285714284,
+            "micro_evidence_coverage": 0.36,
+            "unanswerable_questions_not_scored": 4
+          }
+        },
+        "keyword": {
+          "changed_evidence_groups": [
+            {
+              "case_id": "dev-12",
+              "gained": [],
+              "lost": [
+                "rag"
+              ]
+            }
+          ],
+          "native": {
+            "answerable_questions": 16,
+            "evidence_groups_covered": 10,
+            "evidence_groups_total": 25,
+            "fully_covered_questions": 6,
+            "mean_paper_coverage": 0.96875,
+            "mean_reciprocal_rank": 0.26006944444444446,
+            "micro_evidence_coverage": 0.4,
+            "unanswerable_questions_not_scored": 4
+          },
+          "ocr": {
+            "answerable_questions": 16,
+            "evidence_groups_covered": 9,
+            "evidence_groups_total": 25,
+            "fully_covered_questions": 6,
+            "mean_paper_coverage": 0.96875,
+            "mean_reciprocal_rank": 0.24479166666666666,
+            "micro_evidence_coverage": 0.36,
+            "unanswerable_questions_not_scored": 4
+          }
+        }
+      },
+      "5": {
+        "dense": {
+          "changed_evidence_groups": [],
+          "native": {
+            "answerable_questions": 16,
+            "evidence_groups_covered": 2,
+            "evidence_groups_total": 25,
+            "fully_covered_questions": 2,
+            "mean_paper_coverage": 0.8125,
+            "mean_reciprocal_rank": 0.041666666666666664,
+            "micro_evidence_coverage": 0.08,
+            "unanswerable_questions_not_scored": 4
+          },
+          "ocr": {
+            "answerable_questions": 16,
+            "evidence_groups_covered": 2,
+            "evidence_groups_total": 25,
+            "fully_covered_questions": 2,
+            "mean_paper_coverage": 0.8125,
+            "mean_reciprocal_rank": 0.03333333333333333,
+            "micro_evidence_coverage": 0.08,
+            "unanswerable_questions_not_scored": 4
+          }
+        },
+        "hybrid": {
+          "changed_evidence_groups": [],
+          "native": {
+            "answerable_questions": 16,
+            "evidence_groups_covered": 7,
+            "evidence_groups_total": 25,
+            "fully_covered_questions": 5,
+            "mean_paper_coverage": 0.9375,
+            "mean_reciprocal_rank": 0.25416666666666665,
+            "micro_evidence_coverage": 0.28,
+            "unanswerable_questions_not_scored": 4
+          },
+          "ocr": {
+            "answerable_questions": 16,
+            "evidence_groups_covered": 7,
+            "evidence_groups_total": 25,
+            "fully_covered_questions": 5,
+            "mean_paper_coverage": 0.9375,
+            "mean_reciprocal_rank": 0.23333333333333334,
+            "micro_evidence_coverage": 0.28,
+            "unanswerable_questions_not_scored": 4
+          }
+        },
+        "keyword": {
+          "changed_evidence_groups": [],
+          "native": {
+            "answerable_questions": 16,
+            "evidence_groups_covered": 8,
+            "evidence_groups_total": 25,
+            "fully_covered_questions": 5,
+            "mean_paper_coverage": 0.9375,
+            "mean_reciprocal_rank": 0.246875,
+            "micro_evidence_coverage": 0.32,
+            "unanswerable_questions_not_scored": 4
+          },
+          "ocr": {
+            "answerable_questions": 16,
+            "evidence_groups_covered": 8,
+            "evidence_groups_total": 25,
+            "fully_covered_questions": 5,
+            "mean_paper_coverage": 0.9375,
+            "mean_reciprocal_rank": 0.23854166666666665,
+            "micro_evidence_coverage": 0.32,
+            "unanswerable_questions_not_scored": 4
+          }
+        }
+      }
+    }
+  },
+  "visual_sample": [
+    {
+      "char_errors": 0,
+      "document_id": "beir",
+      "page_number": 4,
+      "reference_chars": 274,
+      "reference_words": 43,
+      "word_errors": 0
+    },
+    {
+      "char_errors": 0,
+      "document_id": "chain-of-thought",
+      "page_number": 14,
+      "reference_chars": 230,
+      "reference_words": 40,
+      "word_errors": 0
+    },
+    {
+      "char_errors": 2,
+      "document_id": "webgpt",
+      "page_number": 10,
+      "reference_chars": 310,
+      "reference_words": 54,
+      "word_errors": 0
+    },
+    {
+      "char_errors": 4,
+      "document_id": "react",
+      "page_number": 14,
+      "reference_chars": 440,
+      "reference_words": 65,
+      "word_errors": 0
+    },
+    {
+      "char_errors": 6,
+      "document_id": "tree-of-thoughts",
+      "page_number": 7,
+      "reference_chars": 402,
+      "reference_words": 69,
+      "word_errors": 2
+    }
+  ]
+}

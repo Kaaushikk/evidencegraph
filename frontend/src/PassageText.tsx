@@ -16,7 +16,7 @@ export function PassageText({ passage, quotes = [] }: { passage: Passage; quotes
   return (
     <div className="passage-view">
       <div className="passage-meta">
-        <span>Page {passage.page_number} · characters {passage.char_start}–{passage.char_end}</span>
+        <span>Page {passage.page_number} · characters {passage.char_start}–{passage.char_end}{passage.ocr_recovered ? " · OCR text" : ""}</span>
         <PdfLink passage={passage} />
       </div>
       <p className="passage-text">{parts.map((text, index) => index % 2 ? <mark key={index}>{text}</mark> : text)}</p>

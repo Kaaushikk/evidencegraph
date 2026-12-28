@@ -11,6 +11,7 @@ from pydantic import TypeAdapter
 
 from backend.ingestion.chunker import chunk_page
 from backend.ingestion.models import ChunkSettings, Paper
+from backend.ingestion.ocr import LocalOCR
 from backend.ingestion.parser import PIPELINE_VERSION, extract_pages
 
 
@@ -35,14 +36,20 @@ def jsonl_text(records: list[dict]) -> str:
     )
 
 
-def ingest(papers: list[Paper], raw_dir: Path, output_dir: Path, settings: ChunkSettings) -> dict:
+def ingest(
+    papers: list[Paper],
+    raw_dir: Path,
+    output_dir: Path,
+    settings: ChunkSettings,
+    ocr: LocalOCR | None = None,
+) -> dict:
     if not papers or len({paper.document_id for paper in papers}) != len(papers):
         raise ValueError("Expected nonempty corpus with unique document IDs")
     documents, pages, passages = [], [], []
     for paper in sorted(papers, key=lambda entry: entry.document_id):
-        document_pages = extract_pages(raw_dir / paper.filename, paper)
+        document_pages = extract_pages(raw_dir / paper.filename, paper, ocr)
         document_passages = [
-            passage.model_dump()
+            passage.model_dump(exclude_none=True)
             for page in document_pages
             for passage in chunk_page(page, paper, settings)
         ]
@@ -68,7 +75,7 @@ def ingest(papers: list[Paper], raw_dir: Path, output_dir: Path, settings: Chunk
                 ],
             }
         )
-        pages.extend(page.model_dump() for page in document_pages)
+        pages.extend(page.model_dump(exclude_none=True) for page in document_pages)
         passages.extend(document_passages)
     if len({passage["passage_id"] for passage in passages}) != len(passages):
         raise ValueError("Duplicate passage IDs")
@@ -82,6 +89,8 @@ def ingest(papers: list[Paper], raw_dir: Path, output_dir: Path, settings: Chunk
         "pypdf_version": pypdf.__version__,
         "chunking": settings.model_dump(),
     }
+    if ocr is not None:
+        pipeline["ocr"] = ocr.signature
     identity = json_text(pipeline) + "".join(payloads.values())
     corpus_id = hashlib.sha256(identity.encode("utf-8")).hexdigest()
     report = {
@@ -95,6 +104,10 @@ def ingest(papers: list[Paper], raw_dir: Path, output_dir: Path, settings: Chunk
         "quarantined_page_count": sum(len(doc["quarantined_pages"]) for doc in documents),
         "documents": documents,
     }
+    if ocr is not None:
+        report["ocr_recovered_page_count"] = sum(
+            bool(page.get("ocr", {}).get("accepted")) for page in pages
+        )
     payloads["report.json"] = json_text(report)
     output_dir.mkdir(parents=True, exist_ok=True)
     snapshot = output_dir / corpus_id

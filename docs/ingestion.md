@@ -8,7 +8,7 @@ From the repository root, after installing the locked dependencies:
 .\.venv\Scripts\python -m backend.ingestion --download
 ```
 
-The command validates `corpus/seed.json`, downloads missing PDFs, checks SHA-256 hashes,
+The command validates `corpus/expanded.json`, downloads missing PDFs, checks SHA-256 hashes,
 extracts page text, and writes page-bounded passages. Downloads are sequential with
 at least three seconds between request starts. If a request fails, the command stops
 with an error; rerunning resumes from cached PDFs. A failed or incomplete download
@@ -88,7 +88,8 @@ with detected control-character artifacts are excluded from passages and recorde
 `quarantined_pages`; this deliberately reduces coverage. Other extraction defects may
 escape this heuristic. The original PDFs remain authoritative; table cells are not reconstructed, and
 figures are not interpreted. Small text pages are flagged for inspection. Entirely
-textless/scanned PDFs fail with an OCR-needed error; OCR is outside this milestone.
+textless/scanned PDFs require OCR. An optional local OCR fallback can attempt recovery of
+blank, failed or quarantined pages. See [OCR recovery and comparison](ocr-recovery.md).
 
 PDF size and page-count limits catch oversized inputs, but this command is intended
 for the curated local corpus, not as a hardened public PDF-upload service.

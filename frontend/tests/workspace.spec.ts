@@ -21,6 +21,7 @@ const otherSource = {
   document_id: "react", arxiv_id: "2210.03629v1", title: "ReAct: Synergizing Reasoning and Acting in Language Models",
   pdf_url: "https://arxiv.org/pdf/2210.03629v1#page=2", page_number: 2,
   context_passage: null, text: "ReAct interleaves thoughts and actions.",
+  ocr_recovered: true,
 };
 
 function result(question: string, answered = true) {
@@ -188,6 +189,8 @@ test("submits valid input, shows actual pending state, renders answer and citati
   await page.getByRole("button", { name: "All context (2)" }).click();
   const additional = page.getByRole("article", { name: `Source S2, ${otherSource.title}` });
   await expect(additional.getByText("Context only")).toBeVisible();
+  await expect(additional.getByText(/OCR-recovered text/)).toBeVisible();
+  await expect(card.getByText(/OCR-recovered text/)).toHaveCount(0);
   await page.getByRole("button", { name: "Answer", exact: true }).click();
   await expect(page.getByText("Reflexion stores reflective feedback in an episodic memory buffer.")).toBeVisible();
   await page.reload();
