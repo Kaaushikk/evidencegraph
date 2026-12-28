@@ -14,6 +14,7 @@ from backend.answers.models import (
     SourceRecord,
     StrictModel,
 )
+from backend.answers.table_evidence import table_rows
 from backend.retrieval.context import evidence_context
 
 EXCERPT_POLICY = "constrained-excerpt-ids-v2"
@@ -69,6 +70,8 @@ def excerpt_context(question: str, sources: list[SourceRecord], max_chars: int):
             "page_number": source.page_number,
             "excerpts": excerpts,
         }
+        if rows := table_rows(source):
+            evidence["verified_ocr_table_rows"] = rows
         candidate = {**payload, "evidence": [*payload["evidence"], evidence]}
         if not excerpts or len(json.dumps(candidate, ensure_ascii=False)) > max_chars:
             continue

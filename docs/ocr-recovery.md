@@ -122,3 +122,37 @@ The OCR experiment increased searchable material and slightly improved fixed hyb
 ## Index selection
 
 A targeted live research check on ReAct page 14 Table 5 returned both HotpotQA exact-match numbers with exact citations, but swapped their model attribution. The rendered table assigns 29.4 to PaLM-540B and 30.8 to GPT-3; the generated answer reversed them. This failure demonstrates that OCR recovery and exact quotation checks do not establish table-cell relationships. Together with the slightly weaker measured adaptive results and lower top-five annotated coverage, it supports retaining the native index as the default. The OCR snapshot and collection are available for isolated experiments, and no prior snapshot or benchmark artifact was removed. The separate corpus/index directory environment variables above select the OCR candidate; unset them to return to the original active paths. An activation can be reconsidered after table-aware evidence handling and further validation.
+
+## Coordinate-verified table correction
+
+The OCR table-aware version retains all 2,376 passages and 3,852 windows. It extracts only simple numeric matrices with aligned OCR word boxes, at least two contiguous numeric rows, and an identical header-to-cell mapping at both raster scales. The recovered ReAct table has two rows. The HotpotQA exact-match figures are PaLM-540B 29.4 and GPT-3 30.8; the ALFWorld success rates are PaLM-540B 70.9% and GPT-3 78.4%. The structured metadata is attached only to passages containing both the recognized header and row. Generation can inspect the named cells, and a deterministic claim guard withholds ambiguous or swapped known cell values even if the model calls them supported. Exact quotes continue to reference the normalized OCR text. Complex tables remain outside the conservative extraction rule.
+
+Two live runs using the recovered table correctly answered the original HotpotQA question and the separate ALFWorld question with exact cited text. A new immutable candidate was built without modifying the native or prior OCR collection. Corpus `d4d8faf3c1665204186e3e0065f983d23096a8c2ae4f06e33fd69cd736a49a0e`, index `6d7777997fbc875bb49a41f0b4d4bc9244f85d41daca86538e21efef992a88ea`.
+
+### Adaptive answer experiments
+
+The first experiment used a 0.9 OCR weight in the balanced context ranking. All 100 new adaptive attempts completed, and the corresponding saved native and prior OCR answers were blindly regraded together with the same local model and rubric. This produced the following results.
+
+| Metric | Native | Prior OCR | Table-aware OCR + weight |
+| --- | ---: | ---: | ---: |
+| Complete supported answers (90) | 54 | 57 | 53 |
+| Supported reference points (166) | 114 | 115 | 109 |
+| Answerable cases with unsupported claims | 12 | 12 | 15 |
+| Correct abstentions (10) | 10 | 10 | 10 |
+| Exact validated returned citations | 550 | 557 | 551 |
+| Median seconds | 20.55 | 21.27 | 20.62 |
+
+The weighting experiment was unsuccessful, so the setting defaults to 1.0. The table guard remains. The production paper-focused adaptive workflow was then tested on all 100 questions with the table-aware corpus. Saved native paper-focused outputs were regraded alongside the new outputs in anonymous pairs.
+
+| Metric | Native focused | Table-aware OCR focused |
+| --- | ---: | ---: |
+| Complete supported answers (90) | 72 | 66 |
+| Supported reference points (166) | 138 | 129 |
+| Answerable cases with unsupported claims | 3 | 5 |
+| Correct abstentions (10) | 9 | 9 |
+| Exact validated returned citations | 624 | 635 |
+| Median seconds | 20.61 | 29.07 |
+
+Both experiments had zero HTTP request errors. The [balanced report](ocr-table-adaptive-results.json) and [focused report](ocr-table-focused-results.json) retain per-case scores. Prior controls were regraded, so their scores can differ from earlier published evaluations. The model and corpus variants are recorded in the local audit checkpoints. The comparison does not establish an adaptive quality benefit from OCR; the native index remains the default, while the table-aware OCR candidate is retained for optional use. The table correction addresses the concrete misattribution independently of the overall benchmark performance.
+
+To repeat the benchmark in the existing isolated workspace, build the current OCR version with the commands above using `work/ocr-comparison/table-corpus` and `work/ocr-comparison/table-index`. Make the two migrated datasets using `evaluations.migrate_ocr_labels --table-metadata`, saving them as `development-expanded-v2-table.json` and `benchmark-held-out-v9-table.json` under `work/ocr-comparison`. The experiment also needs the original saved adaptive audits and native paper-focused audits, which were generated using the existing benchmark runners. Run `.venv\\Scripts\\python -m evaluations.run_ocr_adaptive --root work/ocr-comparison` for the balanced experiment or add `--focused` for the production workflow. Each attempt and grade is checkpointed.

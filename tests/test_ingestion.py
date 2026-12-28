@@ -185,13 +185,13 @@ def test_ocr_repeat_gate_requires_confidence_and_agreement(monkeypatch, tmp_path
     ocr = object.__new__(LocalOCR)
     text = " ".join(f"word{number}" for number in range(40))
     scores = [93.0] * 40
-    monkeypatch.setattr(ocr, "_recognize", lambda path, number, size: (text, scores))
+    monkeypatch.setattr(ocr, "_recognize", lambda path, number, size: (text, scores, []))
     result, quality = ocr.recover(tmp_path / "paper.pdf", 1, "broken native")
     assert result == text
     assert quality["accepted"] and quality["method"] == "repeat_raster_agreement"
 
     def inconsistent(path, number, size):
-        return (text if size == 3000 else "different words " * 40), scores
+        return (text if size == 3000 else "different words " * 40), scores, []
 
     monkeypatch.setattr(ocr, "_recognize", inconsistent)
     _, quality = ocr.recover(tmp_path / "paper.pdf", 1, "broken native")

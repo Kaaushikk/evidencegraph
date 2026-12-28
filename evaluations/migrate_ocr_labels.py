@@ -9,7 +9,14 @@ from backend.retrieval.index import load_snapshot
 from evaluations.development_support import DevelopmentSet, validate_labels
 
 
-def migrate(original: Path, candidate: Path, dataset_file: Path, output: Path):
+def migrate(
+    original: Path,
+    candidate: Path,
+    dataset_file: Path,
+    output: Path,
+    *,
+    table_metadata: bool = False,
+):
     old_id, old_passages = load_snapshot(original)
     new_id, new_passages = load_snapshot(candidate)
     old = {passage.passage_id: passage for passage in old_passages}
@@ -23,13 +30,18 @@ def migrate(original: Path, candidate: Path, dataset_file: Path, output: Path):
     validate_labels(dataset, old_id, old_passages)
     migrated = dataset.model_copy(
         update={
-            "version": f"{dataset.version}-ocr-v1",
+            "version": f"{dataset.version}-{'ocr-table-v2' if table_metadata else 'ocr-v1'}",
             "corpus_id": new_id,
             "annotation_notes": dataset.annotation_notes
             + (
                 " OCR corpus migration: all original passage IDs, offsets, text, questions and "
                 "reference points retained exactly. New OCR passages are not annotated "
                 "as alternatives."
+            )
+            + (
+                " Coordinate-verified table metadata added without changing reference points."
+                if table_metadata
+                else ""
             ),
         }
     )
@@ -54,8 +66,20 @@ def main():
     parser.add_argument("--candidate", type=Path, required=True)
     parser.add_argument("--dataset", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--table-metadata", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(migrate(args.original, args.candidate, args.dataset, args.output), indent=2))
+    print(
+        json.dumps(
+            migrate(
+                args.original,
+                args.candidate,
+                args.dataset,
+                args.output,
+                table_metadata=args.table_metadata,
+            ),
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":

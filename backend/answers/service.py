@@ -15,6 +15,7 @@ from backend.answers.models import (
 )
 from backend.answers.provider import create_generator
 from backend.answers.support import check_support
+from backend.answers.table_evidence import TABLE_INSTRUCTION, table_conflict, table_rows
 from backend.answers.verification import verify_and_filter
 from backend.config import Settings
 from backend.retrieval.context import evidence_context
@@ -59,6 +60,8 @@ def build_context(question: str, hits, max_chars: int) -> tuple[str, list[Source
             "page_number": hit.page_number,
             "text": context.text,
         }
+        if rows := table_rows(hit):
+            item["verified_ocr_table_rows"] = rows
         candidate = {**payload, "evidence": [*payload["evidence"], item]}
         if len(json.dumps(candidate, ensure_ascii=False)) > max_chars:
             continue
@@ -151,8 +154,23 @@ class AnswerService:
             with self.generator_lock:
                 if self.generator is None:
                     self.generator = create_generator(self.settings)
-            draft, usage, model = self.generator.generate(SYSTEM_PROMPT, user_payload)
+            prompt = SYSTEM_PROMPT
+            if any(table_rows(source) for source in sources):
+                prompt += TABLE_INSTRUCTION
+            draft, usage, model = self.generator.generate(prompt, user_payload)
             validate_draft(draft, sources)
+            if draft.claims and not verify_support:
+                by_id = {source.source_id: source for source in sources}
+                retained = [claim for claim in draft.claims if not table_conflict(claim, by_id)]
+                if len(retained) != len(draft.claims):
+                    draft = DraftAnswer(
+                        status="answered" if retained else "insufficient_evidence",
+                        claims=retained,
+                        limitations=[
+                            *draft.limitations[:4],
+                            "An ambiguous OCR table claim was withheld.",
+                        ],
+                    )
             generation_calls = 1
             if (verify_claims or verify_support) and draft.status == "answered":
                 draft, verification, verification_usage = verify_and_filter(

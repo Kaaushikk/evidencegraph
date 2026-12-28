@@ -18,7 +18,9 @@ def names_paper(question: str, document_id: str) -> bool:
     return re.search(pattern, question, re.IGNORECASE) is not None
 
 
-def balanced_context(state: ResearchState, *, limit: int = 10) -> list[SearchHit]:
+def balanced_context(
+    state: ResearchState, *, limit: int = 10, ocr_weight: float = 1.0
+) -> list[SearchHit]:
     if state.research_plan is None:
         raise ValueError("Balanced context requires a research plan")
     hits: dict[str, SearchHit] = {}
@@ -34,7 +36,7 @@ def balanced_context(state: ResearchState, *, limit: int = 10) -> list[SearchHit
             )
         for rank, hit in enumerate(record.search_result.hits, 1):
             hits.setdefault(hit.window_id, hit)
-            weight = 1 / (60 + rank)
+            weight = (ocr_weight if hit.ocr_recovered else 1.0) / (60 + rank)
             total_scores[hit.window_id] += weight
             if record.subquestion_id:
                 scores_by_question[record.subquestion_id][hit.window_id] += weight

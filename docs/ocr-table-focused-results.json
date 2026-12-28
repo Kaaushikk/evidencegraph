@@ -1,0 +1,2458 @@
+{
+  "cases": {
+    "dev-01": {
+      "expected": "answered",
+      "native": {
+        "citations": 11,
+        "http_status": 200,
+        "seconds": 31.787,
+        "status": "answered",
+        "supported_points": [],
+        "unsupported_claim": true
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 11,
+        "http_status": 200,
+        "seconds": 35.997,
+        "status": "answered",
+        "supported_points": [],
+        "unsupported_claim": true
+      }
+    },
+    "dev-02": {
+      "expected": "answered",
+      "native": {
+        "citations": 9,
+        "http_status": 200,
+        "seconds": 21.037,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 15,
+        "http_status": 200,
+        "seconds": 35.601,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "dev-03": {
+      "expected": "answered",
+      "native": {
+        "citations": 6,
+        "http_status": 200,
+        "seconds": 15.879,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 6,
+        "http_status": 200,
+        "seconds": 24.682,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "dev-04": {
+      "expected": "answered",
+      "native": {
+        "citations": 4,
+        "http_status": 200,
+        "seconds": 14.081,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 5,
+        "http_status": 200,
+        "seconds": 32.175,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "dev-05": {
+      "expected": "answered",
+      "native": {
+        "citations": 5,
+        "http_status": 200,
+        "seconds": 17.87,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 5,
+        "http_status": 200,
+        "seconds": 29.632,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "dev-06": {
+      "expected": "answered",
+      "native": {
+        "citations": 10,
+        "http_status": 200,
+        "seconds": 19.45,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 10,
+        "http_status": 200,
+        "seconds": 30.935,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "dev-07": {
+      "expected": "answered",
+      "native": {
+        "citations": 9,
+        "http_status": 200,
+        "seconds": 18.408,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 2,
+      "table": {
+        "citations": 9,
+        "http_status": 200,
+        "seconds": 29.107,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "dev-08": {
+      "expected": "answered",
+      "native": {
+        "citations": 9,
+        "http_status": 200,
+        "seconds": 18.737,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 11,
+        "http_status": 200,
+        "seconds": 28.057,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "dev-09": {
+      "expected": "answered",
+      "native": {
+        "citations": 12,
+        "http_status": 200,
+        "seconds": 22.999,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 11,
+        "http_status": 200,
+        "seconds": 37.718,
+        "status": "answered",
+        "supported_points": [],
+        "unsupported_claim": true
+      }
+    },
+    "dev-10": {
+      "expected": "answered",
+      "native": {
+        "citations": 5,
+        "http_status": 200,
+        "seconds": 17.637,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 5,
+        "http_status": 200,
+        "seconds": 28.21,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "dev-11": {
+      "expected": "answered",
+      "native": {
+        "citations": 6,
+        "http_status": 200,
+        "seconds": 22.523,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 3,
+      "table": {
+        "citations": 6,
+        "http_status": 200,
+        "seconds": 37.904,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "dev-12": {
+      "expected": "answered",
+      "native": {
+        "citations": 6,
+        "http_status": 200,
+        "seconds": 24.07,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 2,
+      "table": {
+        "citations": 9,
+        "http_status": 200,
+        "seconds": 35.963,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "dev-13": {
+      "expected": "answered",
+      "native": {
+        "citations": 11,
+        "http_status": 200,
+        "seconds": 26.776,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 3,
+      "table": {
+        "citations": 18,
+        "http_status": 200,
+        "seconds": 52.422,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "dev-14": {
+      "expected": "answered",
+      "native": {
+        "citations": 12,
+        "http_status": 200,
+        "seconds": 22.921,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 3,
+      "table": {
+        "citations": 7,
+        "http_status": 200,
+        "seconds": 37.005,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "dev-15": {
+      "expected": "answered",
+      "native": {
+        "citations": 10,
+        "http_status": 200,
+        "seconds": 23.768,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 3,
+      "table": {
+        "citations": 7,
+        "http_status": 200,
+        "seconds": 32.536,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "dev-16": {
+      "expected": "answered",
+      "native": {
+        "citations": 6,
+        "http_status": 200,
+        "seconds": 17.446,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 2,
+      "table": {
+        "citations": 5,
+        "http_status": 200,
+        "seconds": 34.264,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "dev-17": {
+      "expected": "insufficient_evidence",
+      "native": {
+        "citations": 0,
+        "http_status": 200,
+        "seconds": 5.573,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 0,
+        "http_status": 200,
+        "seconds": 9.875,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      }
+    },
+    "dev-18": {
+      "expected": "insufficient_evidence",
+      "native": {
+        "citations": 0,
+        "http_status": 200,
+        "seconds": 6.923,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 0,
+        "http_status": 200,
+        "seconds": 11.896,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      }
+    },
+    "dev-19": {
+      "expected": "insufficient_evidence",
+      "native": {
+        "citations": 0,
+        "http_status": 200,
+        "seconds": 7.221,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 0,
+        "http_status": 200,
+        "seconds": 13.241,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      }
+    },
+    "dev-20": {
+      "expected": "insufficient_evidence",
+      "native": {
+        "citations": 6,
+        "http_status": 200,
+        "seconds": 23.746,
+        "status": "answered",
+        "supported_points": [],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 6,
+        "http_status": 200,
+        "seconds": 42.26,
+        "status": "answered",
+        "supported_points": [],
+        "unsupported_claim": false
+      }
+    },
+    "eval-019": {
+      "expected": "answered",
+      "native": {
+        "citations": 7,
+        "http_status": 200,
+        "seconds": 30.31,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 9,
+        "http_status": 200,
+        "seconds": 34.965,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-020": {
+      "expected": "answered",
+      "native": {
+        "citations": 8,
+        "http_status": 200,
+        "seconds": 17.197,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 8,
+        "http_status": 200,
+        "seconds": 29.033,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-021": {
+      "expected": "answered",
+      "native": {
+        "citations": 6,
+        "http_status": 200,
+        "seconds": 17.048,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 6,
+        "http_status": 200,
+        "seconds": 24.676,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-022": {
+      "expected": "answered",
+      "native": {
+        "citations": 4,
+        "http_status": 200,
+        "seconds": 13.774,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 4,
+        "http_status": 200,
+        "seconds": 19.543,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-023": {
+      "expected": "answered",
+      "native": {
+        "citations": 7,
+        "http_status": 200,
+        "seconds": 17.288,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 7,
+        "http_status": 200,
+        "seconds": 33.182,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-024": {
+      "expected": "answered",
+      "native": {
+        "citations": 3,
+        "http_status": 200,
+        "seconds": 11.48,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 3,
+        "http_status": 200,
+        "seconds": 18.989,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-025": {
+      "expected": "answered",
+      "native": {
+        "citations": 7,
+        "http_status": 200,
+        "seconds": 56.609,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 7,
+        "http_status": 200,
+        "seconds": 25.211,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-026": {
+      "expected": "answered",
+      "native": {
+        "citations": 6,
+        "http_status": 200,
+        "seconds": 20.026,
+        "status": "answered",
+        "supported_points": [],
+        "unsupported_claim": true
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 11,
+        "http_status": 200,
+        "seconds": 33.338,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-027": {
+      "expected": "answered",
+      "native": {
+        "citations": 4,
+        "http_status": 200,
+        "seconds": 20.474,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 4,
+        "http_status": 200,
+        "seconds": 29.366,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-028": {
+      "expected": "answered",
+      "native": {
+        "citations": 8,
+        "http_status": 200,
+        "seconds": 24.177,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 7,
+        "http_status": 200,
+        "seconds": 28.297,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-029": {
+      "expected": "answered",
+      "native": {
+        "citations": 11,
+        "http_status": 200,
+        "seconds": 21.872,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 11,
+        "http_status": 200,
+        "seconds": 25.595,
+        "status": "answered",
+        "supported_points": [],
+        "unsupported_claim": true
+      }
+    },
+    "eval-030": {
+      "expected": "answered",
+      "native": {
+        "citations": 2,
+        "http_status": 200,
+        "seconds": 13.95,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 2,
+        "http_status": 200,
+        "seconds": 15.846,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-031": {
+      "expected": "answered",
+      "native": {
+        "citations": 6,
+        "http_status": 200,
+        "seconds": 19.63,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 7,
+        "http_status": 200,
+        "seconds": 23.247,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-032": {
+      "expected": "answered",
+      "native": {
+        "citations": 6,
+        "http_status": 200,
+        "seconds": 25.016,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 6,
+        "http_status": 200,
+        "seconds": 28.485,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-033": {
+      "expected": "answered",
+      "native": {
+        "citations": 8,
+        "http_status": 200,
+        "seconds": 28.13,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 2,
+      "table": {
+        "citations": 8,
+        "http_status": 200,
+        "seconds": 32.092,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-034": {
+      "expected": "answered",
+      "native": {
+        "citations": 14,
+        "http_status": 200,
+        "seconds": 30.955,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 2,
+      "table": {
+        "citations": 14,
+        "http_status": 200,
+        "seconds": 38.169,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-035": {
+      "expected": "answered",
+      "native": {
+        "citations": 9,
+        "http_status": 200,
+        "seconds": 26.598,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 2,
+      "table": {
+        "citations": 12,
+        "http_status": 200,
+        "seconds": 38.076,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-036": {
+      "expected": "answered",
+      "native": {
+        "citations": 9,
+        "http_status": 200,
+        "seconds": 26.113,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 2,
+      "table": {
+        "citations": 8,
+        "http_status": 200,
+        "seconds": 45.216,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-037": {
+      "expected": "answered",
+      "native": {
+        "citations": 4,
+        "http_status": 200,
+        "seconds": 20.629,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 2,
+      "table": {
+        "citations": 4,
+        "http_status": 200,
+        "seconds": 29.433,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-038": {
+      "expected": "answered",
+      "native": {
+        "citations": 8,
+        "http_status": 200,
+        "seconds": 26.858,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 2,
+      "table": {
+        "citations": 11,
+        "http_status": 200,
+        "seconds": 40.915,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-039": {
+      "expected": "answered",
+      "native": {
+        "citations": 8,
+        "http_status": 200,
+        "seconds": 25.836,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 2,
+      "table": {
+        "citations": 12,
+        "http_status": 200,
+        "seconds": 50.61,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-040": {
+      "expected": "answered",
+      "native": {
+        "citations": 13,
+        "http_status": 200,
+        "seconds": 39.243,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 2,
+      "table": {
+        "citations": 9,
+        "http_status": 200,
+        "seconds": 38.658,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-041": {
+      "expected": "answered",
+      "native": {
+        "citations": 6,
+        "http_status": 200,
+        "seconds": 23.372,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 2,
+      "table": {
+        "citations": 0,
+        "http_status": 200,
+        "seconds": 24.749,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      }
+    },
+    "eval-042": {
+      "expected": "answered",
+      "native": {
+        "citations": 14,
+        "http_status": 200,
+        "seconds": 31.822,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 2,
+      "table": {
+        "citations": 12,
+        "http_status": 200,
+        "seconds": 38.263,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-043": {
+      "expected": "answered",
+      "native": {
+        "citations": 6,
+        "http_status": 200,
+        "seconds": 19.062,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 2,
+      "table": {
+        "citations": 5,
+        "http_status": 200,
+        "seconds": 23.068,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-044": {
+      "expected": "answered",
+      "native": {
+        "citations": 15,
+        "http_status": 200,
+        "seconds": 32.89,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": true
+      },
+      "reference_point_count": 2,
+      "table": {
+        "citations": 15,
+        "http_status": 200,
+        "seconds": 42.964,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-046": {
+      "expected": "insufficient_evidence",
+      "native": {
+        "citations": 0,
+        "http_status": 200,
+        "seconds": 11.096,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 0,
+        "http_status": 200,
+        "seconds": 16.45,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      }
+    },
+    "eval-047": {
+      "expected": "insufficient_evidence",
+      "native": {
+        "citations": 0,
+        "http_status": 200,
+        "seconds": 11.207,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 0,
+        "http_status": 200,
+        "seconds": 17.071,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      }
+    },
+    "eval-049": {
+      "expected": "insufficient_evidence",
+      "native": {
+        "citations": 0,
+        "http_status": 200,
+        "seconds": 11.423,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 0,
+        "http_status": 200,
+        "seconds": 15.097,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      }
+    },
+    "eval-050": {
+      "expected": "insufficient_evidence",
+      "native": {
+        "citations": 0,
+        "http_status": 200,
+        "seconds": 12.582,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 0,
+        "http_status": 200,
+        "seconds": 15.528,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      }
+    },
+    "eval-051": {
+      "expected": "insufficient_evidence",
+      "native": {
+        "citations": 0,
+        "http_status": 200,
+        "seconds": 13.11,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 0,
+        "http_status": 200,
+        "seconds": 17.592,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      }
+    },
+    "eval-052": {
+      "expected": "insufficient_evidence",
+      "native": {
+        "citations": 0,
+        "http_status": 200,
+        "seconds": 15.63,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 0,
+        "http_status": 200,
+        "seconds": 18.418,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      }
+    },
+    "eval-053": {
+      "expected": "answered",
+      "native": {
+        "citations": 8,
+        "http_status": 200,
+        "seconds": 20.394,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 8,
+        "http_status": 200,
+        "seconds": 27.608,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-054": {
+      "expected": "answered",
+      "native": {
+        "citations": 6,
+        "http_status": 200,
+        "seconds": 19.284,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 6,
+        "http_status": 200,
+        "seconds": 28.396,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-055": {
+      "expected": "answered",
+      "native": {
+        "citations": 8,
+        "http_status": 200,
+        "seconds": 14.177,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 8,
+        "http_status": 200,
+        "seconds": 19.606,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-056": {
+      "expected": "answered",
+      "native": {
+        "citations": 3,
+        "http_status": 200,
+        "seconds": 20.588,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 3,
+        "http_status": 200,
+        "seconds": 28.95,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-057": {
+      "expected": "answered",
+      "native": {
+        "citations": 4,
+        "http_status": 200,
+        "seconds": 21.803,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 4,
+        "http_status": 200,
+        "seconds": 22.095,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-058": {
+      "expected": "answered",
+      "native": {
+        "citations": 4,
+        "http_status": 200,
+        "seconds": 20.642,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 4,
+        "http_status": 200,
+        "seconds": 24.056,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-059": {
+      "expected": "answered",
+      "native": {
+        "citations": 5,
+        "http_status": 200,
+        "seconds": 14.011,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 5,
+        "http_status": 200,
+        "seconds": 17.385,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-060": {
+      "expected": "answered",
+      "native": {
+        "citations": 5,
+        "http_status": 200,
+        "seconds": 17.079,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 8,
+        "http_status": 200,
+        "seconds": 23.845,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-061": {
+      "expected": "answered",
+      "native": {
+        "citations": 5,
+        "http_status": 200,
+        "seconds": 21.166,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 4,
+        "http_status": 200,
+        "seconds": 32.109,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-062": {
+      "expected": "answered",
+      "native": {
+        "citations": 4,
+        "http_status": 200,
+        "seconds": 18.203,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 4,
+        "http_status": 200,
+        "seconds": 21.882,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-063": {
+      "expected": "answered",
+      "native": {
+        "citations": 6,
+        "http_status": 200,
+        "seconds": 35.607,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 6,
+        "http_status": 200,
+        "seconds": 45.184,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-064": {
+      "expected": "answered",
+      "native": {
+        "citations": 4,
+        "http_status": 200,
+        "seconds": 10.817,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 4,
+        "http_status": 200,
+        "seconds": 15.259,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-065": {
+      "expected": "answered",
+      "native": {
+        "citations": 6,
+        "http_status": 200,
+        "seconds": 20.342,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 6,
+        "http_status": 200,
+        "seconds": 27.033,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-066": {
+      "expected": "answered",
+      "native": {
+        "citations": 8,
+        "http_status": 200,
+        "seconds": 27.143,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 8,
+        "http_status": 200,
+        "seconds": 34.315,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-067": {
+      "expected": "answered",
+      "native": {
+        "citations": 1,
+        "http_status": 200,
+        "seconds": 12.033,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 7,
+        "http_status": 200,
+        "seconds": 30.419,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-068": {
+      "expected": "answered",
+      "native": {
+        "citations": 2,
+        "http_status": 200,
+        "seconds": 13.577,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 1,
+      "table": {
+        "citations": 3,
+        "http_status": 200,
+        "seconds": 15.67,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-069": {
+      "expected": "answered",
+      "native": {
+        "citations": 4,
+        "http_status": 200,
+        "seconds": 20.533,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 2,
+      "table": {
+        "citations": 4,
+        "http_status": 200,
+        "seconds": 22.166,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": true
+      }
+    },
+    "eval-070": {
+      "expected": "answered",
+      "native": {
+        "citations": 12,
+        "http_status": 200,
+        "seconds": 30.715,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 2,
+      "table": {
+        "citations": 14,
+        "http_status": 200,
+        "seconds": 40.316,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-071": {
+      "expected": "answered",
+      "native": {
+        "citations": 4,
+        "http_status": 200,
+        "seconds": 17.771,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 2,
+      "table": {
+        "citations": 4,
+        "http_status": 200,
+        "seconds": 19.824,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-072": {
+      "expected": "answered",
+      "native": {
+        "citations": 0,
+        "http_status": 200,
+        "seconds": 23.327,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 2,
+      "table": {
+        "citations": 0,
+        "http_status": 200,
+        "seconds": 27.206,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      }
+    },
+    "eval-073": {
+      "expected": "answered",
+      "native": {
+        "citations": 4,
+        "http_status": 200,
+        "seconds": 30.333,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 2,
+      "table": {
+        "citations": 4,
+        "http_status": 200,
+        "seconds": 33.121,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-074": {
+      "expected": "answered",
+      "native": {
+        "citations": 4,
+        "http_status": 200,
+        "seconds": 17.302,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 2,
+      "table": {
+        "citations": 5,
+        "http_status": 200,
+        "seconds": 20.125,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-075": {
+      "expected": "answered",
+      "native": {
+        "citations": 4,
+        "http_status": 200,
+        "seconds": 10.349,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 2,
+      "table": {
+        "citations": 0,
+        "http_status": 200,
+        "seconds": 15.9,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      }
+    },
+    "eval-076": {
+      "expected": "answered",
+      "native": {
+        "citations": 8,
+        "http_status": 200,
+        "seconds": 21.367,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 2,
+      "table": {
+        "citations": 6,
+        "http_status": 200,
+        "seconds": 22.246,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-077": {
+      "expected": "answered",
+      "native": {
+        "citations": 3,
+        "http_status": 200,
+        "seconds": 20.318,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 2,
+      "table": {
+        "citations": 4,
+        "http_status": 200,
+        "seconds": 24.812,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-078": {
+      "expected": "answered",
+      "native": {
+        "citations": 5,
+        "http_status": 200,
+        "seconds": 24.195,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 2,
+      "table": {
+        "citations": 8,
+        "http_status": 200,
+        "seconds": 35.645,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-079": {
+      "expected": "answered",
+      "native": {
+        "citations": 8,
+        "http_status": 200,
+        "seconds": 31.242,
+        "status": "answered",
+        "supported_points": [
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 2,
+      "table": {
+        "citations": 8,
+        "http_status": 200,
+        "seconds": 39.953,
+        "status": "answered",
+        "supported_points": [
+          2
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-080": {
+      "expected": "answered",
+      "native": {
+        "citations": 15,
+        "http_status": 200,
+        "seconds": 27.048,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 3,
+      "table": {
+        "citations": 15,
+        "http_status": 200,
+        "seconds": 38.147,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-081": {
+      "expected": "answered",
+      "native": {
+        "citations": 6,
+        "http_status": 200,
+        "seconds": 22.332,
+        "status": "answered",
+        "supported_points": [
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 3,
+      "table": {
+        "citations": 9,
+        "http_status": 200,
+        "seconds": 29.326,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-082": {
+      "expected": "answered",
+      "native": {
+        "citations": 3,
+        "http_status": 200,
+        "seconds": 12.364,
+        "status": "answered",
+        "supported_points": [
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 3,
+      "table": {
+        "citations": 3,
+        "http_status": 200,
+        "seconds": 18.035,
+        "status": "answered",
+        "supported_points": [
+          2
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-083": {
+      "expected": "answered",
+      "native": {
+        "citations": 9,
+        "http_status": 200,
+        "seconds": 22.005,
+        "status": "answered",
+        "supported_points": [
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 3,
+      "table": {
+        "citations": 9,
+        "http_status": 200,
+        "seconds": 33.887,
+        "status": "answered",
+        "supported_points": [
+          2
+        ],
+        "unsupported_claim": true
+      }
+    },
+    "eval-084": {
+      "expected": "answered",
+      "native": {
+        "citations": 15,
+        "http_status": 200,
+        "seconds": 20.634,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 3,
+      "table": {
+        "citations": 15,
+        "http_status": 200,
+        "seconds": 30.238,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-085": {
+      "expected": "answered",
+      "native": {
+        "citations": 7,
+        "http_status": 200,
+        "seconds": 22.973,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 3,
+      "table": {
+        "citations": 3,
+        "http_status": 200,
+        "seconds": 28.148,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-086": {
+      "expected": "answered",
+      "native": {
+        "citations": 5,
+        "http_status": 200,
+        "seconds": 21.686,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 3,
+      "table": {
+        "citations": 5,
+        "http_status": 200,
+        "seconds": 34.172,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-087": {
+      "expected": "answered",
+      "native": {
+        "citations": 9,
+        "http_status": 200,
+        "seconds": 24.122,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 3,
+      "table": {
+        "citations": 10,
+        "http_status": 200,
+        "seconds": 44.982,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-088": {
+      "expected": "answered",
+      "native": {
+        "citations": 7,
+        "http_status": 200,
+        "seconds": 17.83,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 3,
+      "table": {
+        "citations": 5,
+        "http_status": 200,
+        "seconds": 35.185,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-089": {
+      "expected": "answered",
+      "native": {
+        "citations": 4,
+        "http_status": 200,
+        "seconds": 15.112,
+        "status": "answered",
+        "supported_points": [
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 3,
+      "table": {
+        "citations": 2,
+        "http_status": 200,
+        "seconds": 22.307,
+        "status": "answered",
+        "supported_points": [
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-090": {
+      "expected": "answered",
+      "native": {
+        "citations": 0,
+        "http_status": 200,
+        "seconds": 8.024,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 3,
+      "table": {
+        "citations": 0,
+        "http_status": 200,
+        "seconds": 14.054,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      }
+    },
+    "eval-091": {
+      "expected": "answered",
+      "native": {
+        "citations": 14,
+        "http_status": 200,
+        "seconds": 27.707,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 3,
+      "table": {
+        "citations": 14,
+        "http_status": 200,
+        "seconds": 42.624,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-092": {
+      "expected": "answered",
+      "native": {
+        "citations": 3,
+        "http_status": 200,
+        "seconds": 22.108,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 3,
+      "table": {
+        "citations": 3,
+        "http_status": 200,
+        "seconds": 32.26,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-093": {
+      "expected": "answered",
+      "native": {
+        "citations": 6,
+        "http_status": 200,
+        "seconds": 19.165,
+        "status": "answered",
+        "supported_points": [
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 3,
+      "table": {
+        "citations": 7,
+        "http_status": 200,
+        "seconds": 34.194,
+        "status": "answered",
+        "supported_points": [
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-094": {
+      "expected": "answered",
+      "native": {
+        "citations": 10,
+        "http_status": 200,
+        "seconds": 23.309,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 3,
+      "table": {
+        "citations": 10,
+        "http_status": 200,
+        "seconds": 36.236,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-095": {
+      "expected": "answered",
+      "native": {
+        "citations": 0,
+        "http_status": 200,
+        "seconds": 17.041,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 3,
+      "table": {
+        "citations": 0,
+        "http_status": 200,
+        "seconds": 26.46,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      }
+    },
+    "eval-096": {
+      "expected": "answered",
+      "native": {
+        "citations": 9,
+        "http_status": 200,
+        "seconds": 21.688,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 3,
+      "table": {
+        "citations": 0,
+        "http_status": 200,
+        "seconds": 24.738,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      }
+    },
+    "eval-097": {
+      "expected": "answered",
+      "native": {
+        "citations": 7,
+        "http_status": 200,
+        "seconds": 24.961,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 3,
+      "table": {
+        "citations": 12,
+        "http_status": 200,
+        "seconds": 37.372,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-098": {
+      "expected": "answered",
+      "native": {
+        "citations": 11,
+        "http_status": 200,
+        "seconds": 24.103,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 3,
+      "table": {
+        "citations": 11,
+        "http_status": 200,
+        "seconds": 37.048,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-099": {
+      "expected": "answered",
+      "native": {
+        "citations": 10,
+        "http_status": 200,
+        "seconds": 23.782,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 3,
+      "table": {
+        "citations": 9,
+        "http_status": 200,
+        "seconds": 31.957,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "eval-100": {
+      "expected": "answered",
+      "native": {
+        "citations": 3,
+        "http_status": 200,
+        "seconds": 17.416,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "reference_point_count": 3,
+      "table": {
+        "citations": 0,
+        "http_status": 200,
+        "seconds": 11.962,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      }
+    }
+  },
+  "question_count": 100,
+  "same_model_blind_grading": true,
+  "summary": {
+    "native": {
+      "citations": 624,
+      "complete": 72,
+      "correct_abstentions": 9,
+      "errors": 0,
+      "median_seconds": 20.6085,
+      "supported_points": 138,
+      "unsupported_answers": 3
+    },
+    "table": {
+      "citations": 635,
+      "complete": 66,
+      "correct_abstentions": 9,
+      "errors": 0,
+      "median_seconds": 29.07,
+      "supported_points": 129,
+      "unsupported_answers": 5
+    }
+  }
+}

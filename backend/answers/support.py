@@ -17,6 +17,7 @@ from backend.answers.models import (
     SupportDecision,
     TokenUsage,
 )
+from backend.answers.table_evidence import TABLE_INSTRUCTION, table_conflict, table_rows
 from backend.retrieval.context import evidence_context
 
 POLICY_VERSION = "cited-evidence-support-v1"
@@ -71,6 +72,13 @@ def check_support(
             source_id: evidence_context(sources_by_id[source_id]).text for source_id in used_ids
         },
     }
+    verified_tables = {
+        source_id: rows for source_id in used_ids if (rows := table_rows(sources_by_id[source_id]))
+    }
+    prompt = SYSTEM_PROMPT
+    if verified_tables:
+        payload["verified_ocr_table_rows"] = verified_tables
+        prompt += TABLE_INSTRUCTION
     decisions = {}
     usage, model, calls = TokenUsage(input_tokens=0, output_tokens=0), None, 0
     status = "attribution_blocked"
@@ -80,7 +88,7 @@ def check_support(
         usage = TokenUsage()  # A failed request may still consume tokens.
         try:
             result, usage, model = generator.generate_structured(
-                SYSTEM_PROMPT, json.dumps(payload, ensure_ascii=False), SupportDecisions
+                prompt, json.dumps(payload, ensure_ascii=False), SupportDecisions
             )
             result = SupportDecisions.model_validate(result)
             by_index = {item.claim_index: item for item in result.decisions}
@@ -107,7 +115,7 @@ def check_support(
         usage = TokenUsage()
         try:
             result, repair_usage, model = generator.generate_structured(
-                SYSTEM_PROMPT
+                prompt
                 + "\nReturn the required claim_N fields, where N is the supplied claim_index.",
                 json.dumps(payload, ensure_ascii=False),
                 repair_schema,
@@ -139,6 +147,11 @@ def check_support(
         else:
             verdict = decisions[index].verdict
             explanation = decisions[index].explanation
+            if table_conflict(claim, sources_by_id):
+                verdict = "contradicted"
+                explanation = (
+                    "The claim assigns an OCR table value to the wrong or ambiguous column."
+                )
             if verdict == "supported":
                 retained.append(index)
         assessments.append(

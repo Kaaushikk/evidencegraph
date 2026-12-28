@@ -1,0 +1,32 @@
+[
+  {
+    "citation_count": 2,
+    "claims": [
+      "In ReAct Table 5, the reported HotpotQA exact-match score for GPT-3 is 30.8.",
+      "In ReAct Table 5, the reported HotpotQA exact-match score for PaLM-540B is 29.4."
+    ],
+    "corpus_id": "d4d8faf3c1665204186e3e0065f983d23096a8c2ae4f06e33fd69cd736a49a0e",
+    "expected": {
+      "GPT-3": "30.8",
+      "PaLM-540B": "29.4"
+    },
+    "index_id": "6d7777997fbc875bb49a41f0b4d4bc9244f85d41daca86538e21efef992a88ea",
+    "passed": true,
+    "question": "In ReAct Table 5, what GPT-3 and PaLM-540B HotpotQA exact-match scores are reported in the additional experiments?"
+  },
+  {
+    "citation_count": 2,
+    "claims": [
+      "On ALFWorld, PaLM-540B achieved a success rate of 70.9%.",
+      "On ALFWorld, GPT-3 achieved a success rate of 78.4%."
+    ],
+    "corpus_id": "d4d8faf3c1665204186e3e0065f983d23096a8c2ae4f06e33fd69cd736a49a0e",
+    "expected": {
+      "GPT-3": "78.4",
+      "PaLM-540B": "70.9"
+    },
+    "index_id": "6d7777997fbc875bb49a41f0b4d4bc9244f85d41daca86538e21efef992a88ea",
+    "passed": true,
+    "question": "In ReAct Table 5, what are the PaLM-540B and GPT-3 success rates on ALFWorld?"
+  }
+]

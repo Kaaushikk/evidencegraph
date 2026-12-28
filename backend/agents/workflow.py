@@ -29,6 +29,7 @@ from backend.answers.models import (
 )
 from backend.answers.service import ABSTENTION, build_context, validate_draft
 from backend.answers.support import check_support
+from backend.answers.table_evidence import TABLE_INSTRUCTION, table_rows
 from backend.answers.verification import mentioned_methods, verify_and_filter
 from backend.retrieval.context import with_parent_context
 from backend.retrieval.index import load_snapshot
@@ -207,7 +208,11 @@ def run_research(
             )
         planner.publish(state)
     model = BudgetedAnswerModel(planner, state, deadline)
-    selected = focused_context(state, limit=30) if request.focus_papers else balanced_context(state)
+    selected = (
+        focused_context(state, limit=30)
+        if request.focus_papers
+        else balanced_context(state, ocr_weight=planner.settings.ocr_context_weight)
+    )
     passages = None
     draft = abstention("No usable evidence was retrieved within the research limits.")
     if request.expand_parent and selected:
@@ -238,6 +243,8 @@ def run_research(
     if excerpts:
         try:
             prompt = SYSTEM_PROMPT
+            if any(table_rows(source) for source in sources):
+                prompt += TABLE_INSTRUCTION
             if request.focus_papers:
                 prompt += """
 Answer the actual question first. Include requested quantities, experimental scope,

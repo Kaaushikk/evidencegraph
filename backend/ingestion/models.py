@@ -47,6 +47,13 @@ class PageText(BaseModel):
     ocr: dict | None = None
 
 
+class OCRTableRow(BaseModel):
+    header: str
+    row: str
+    label: str
+    cells: dict[str, str]
+
+
 class Passage(BaseModel):
     passage_id: str
     document_id: str
@@ -61,3 +68,4 @@ class Passage(BaseModel):
     word_count: int = Field(gt=0)
     text: str
     ocr_recovered: bool | None = None
+    ocr_table_rows: list[OCRTableRow] | None = None

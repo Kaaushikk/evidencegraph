@@ -10,6 +10,8 @@ from collections import Counter
 from difflib import SequenceMatcher
 from pathlib import Path
 
+from backend.ingestion.ocr_tables import WordBox, aligned_numeric_rows
+
 
 def tokens(text: str) -> Counter:
     return Counter(re.findall(r"[^\W_]+", text.casefold()))
@@ -20,7 +22,7 @@ class LocalOCR:
         self.renderer = renderer
         self.tesseract = tesseract
         self.signature = {
-            "version": "tesseract-tsv-v1",
+            "version": "tesseract-tsv-table-v2",
             "renderer": self._run([renderer, "-v"])[1].splitlines()[0],
             "engine": self._run([tesseract, "--version"])[0].splitlines()[0],
             "language": "eng",
@@ -48,7 +50,7 @@ class LocalOCR:
             "utf-8", errors="replace"
         )
 
-    def _recognize(self, path: Path, number: int, size: int) -> tuple[str, list[float]]:
+    def _recognize(self, path: Path, number: int, size: int):
         with tempfile.TemporaryDirectory(prefix="eg-ocr-") as directory:
             prefix = Path(directory) / "page"
             self._run(
@@ -82,6 +84,7 @@ class LocalOCR:
                 ]
             )
         lines = []
+        boxes = []
         previous = None
         scores = []
         for row in csv.DictReader(io.StringIO(tsv), delimiter="\t"):
@@ -90,10 +93,21 @@ class LocalOCR:
             key = tuple(row[name] for name in ("block_num", "par_num", "line_num"))
             if key != previous:
                 lines.append([])
+                boxes.append([])
                 previous = key
             lines[-1].append(row["text"])
             scores.append(float(row["conf"]))
-        return "\n".join(" ".join(line) for line in lines), scores
+            boxes[-1].append(
+                WordBox(
+                    row["text"].strip(),
+                    int(row["left"]),
+                    int(row["top"]),
+                    int(row["width"]),
+                    int(row["height"]),
+                    scores[-1],
+                )
+            )
+        return "\n".join(" ".join(line) for line in lines), scores, aligned_numeric_rows(boxes)
 
     @staticmethod
     def _agreement(left: str, right: str) -> tuple[float, float]:
@@ -102,7 +116,7 @@ class LocalOCR:
         return overlap / max(1, sum(observed.values())), overlap / max(1, sum(reference.values()))
 
     def recover(self, path: Path, number: int, native_text: str) -> tuple[str, dict]:
-        raw, scores = self._recognize(path, number, 3000)
+        raw, scores, first_tables = self._recognize(path, number, 3000)
         reference = tokens(native_text)
         precision, recall = self._agreement(native_text, raw)
         mean = sum(scores) / max(1, len(scores))
@@ -112,8 +126,9 @@ class LocalOCR:
         repeat_agreement = None
         repeat_order = None
         method = "native_comparison" if reference else "confidence_only"
+        retry_tables = []
         if not accepted:
-            retry, retry_scores = self._recognize(path, number, 4000)
+            retry, retry_scores, retry_tables = self._recognize(path, number, 4000)
             repeat_agreement = min(self._agreement(raw, retry))
             repeat_order = SequenceMatcher(
                 None, raw.casefold().split(), retry.casefold().split(), autojunk=False
@@ -143,6 +158,9 @@ class LocalOCR:
                 if retry_mean > mean:
                     raw, scores, mean = retry, retry_scores, retry_mean
                     precision, recall = retry_precision, retry_recall
+        elif first_tables:
+            _, _, retry_tables = self._recognize(path, number, 4000)
+        tables = [row.model_dump() for row in first_tables if row in retry_tables]
         return raw, {
             "accepted": accepted,
             "method": method,
@@ -154,4 +172,5 @@ class LocalOCR:
             if repeat_agreement is not None
             else None,
             "repeat_order_agreement": round(repeat_order, 4) if repeat_order is not None else None,
+            "table_rows": tables,
         }
