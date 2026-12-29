@@ -35,6 +35,7 @@ class Settings(BaseSettings):
     answer_max_output_tokens: int = Field(default=2000, ge=128, le=4096)
     answer_context_max_chars: int = Field(default=18000, ge=2000, le=30000)
     ocr_context_weight: float = Field(default=1.0, gt=0, le=1)
+    ocr_supplemental_context: bool = False
     generation_timeout_seconds: float = Field(default=60, gt=0, le=120)
     requests_per_minute: int = Field(default=120, ge=1, le=600)
     request_burst: int = Field(default=30, ge=1, le=120)

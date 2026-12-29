@@ -1,0 +1,366 @@
+{
+  "cases": {
+    "ocr-01": {
+      "expected_source": {
+        "document_id": "react",
+        "page_number": 14
+      },
+      "native": {
+        "cited_pages": [],
+        "claims": [],
+        "complete": false,
+        "ocr_citations": 0,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      },
+      "question": "In ReAct Table 5, what GPT-3 and PaLM-540B HotpotQA exact-match scores are reported in the additional experiments?",
+      "reference_points": [
+        "GPT-3 30.8",
+        "PaLM-540B 29.4"
+      ],
+      "supplemental": {
+        "cited_pages": [
+          "react:14"
+        ],
+        "claims": [
+          "In the additional experiments reported in Table 5, GPT-3 achieved an exact-match score of 30.8 on HotpotQA.",
+          "In the additional experiments reported in Table 5, PaLM-540B achieved an exact-match score of 29.4 on HotpotQA."
+        ],
+        "complete": true,
+        "ocr_citations": 4,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "ocr-02": {
+      "expected_source": {
+        "document_id": "react",
+        "page_number": 14
+      },
+      "native": {
+        "cited_pages": [],
+        "claims": [],
+        "complete": false,
+        "ocr_citations": 0,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      },
+      "question": "In ReAct Table 5, what are PaLM-540B and GPT-3 success rates on ALFWorld?",
+      "reference_points": [
+        "PaLM-540B 70.9%",
+        "GPT-3 78.4%"
+      ],
+      "supplemental": {
+        "cited_pages": [
+          "react:14"
+        ],
+        "claims": [
+          "On ALFWorld, PaLM-540B achieved a success rate of 70.9%.",
+          "On ALFWorld, GPT-3 achieved a success rate of 78.4%."
+        ],
+        "complete": true,
+        "ocr_citations": 2,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "ocr-03": {
+      "expected_source": {
+        "document_id": "chain-of-thought",
+        "page_number": 14
+      },
+      "native": {
+        "cited_pages": [
+          "chain-of-thought:3"
+        ],
+        "claims": [
+          "50 incorrect outputs were manually analyzed in Appendix A.2."
+        ],
+        "complete": false,
+        "ocr_citations": 0,
+        "status": "answered",
+        "supported_points": [],
+        "unsupported_claim": true
+      },
+      "question": "In Chain-of-Thought prompting, how many incorrect outputs were manually analyzed in Appendix A.2 and what percentage were calculator-error-only?",
+      "reference_points": [
+        "50 incorrect outputs",
+        "8% calculator error only"
+      ],
+      "supplemental": {
+        "cited_pages": [
+          "chain-of-thought:14"
+        ],
+        "claims": [
+          "In Appendix A.2, 50 randomly sampled incorrect outputs of the model were manually analyzed.",
+          "Of these incorrect outputs, 8% were classified as calculator-error-only."
+        ],
+        "complete": true,
+        "ocr_citations": 2,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "ocr-04": {
+      "expected_source": {
+        "document_id": "chain-of-thought",
+        "page_number": 14
+      },
+      "native": {
+        "cited_pages": [
+          "chain-of-thought:17",
+          "chain-of-thought:3"
+        ],
+        "claims": [
+          "The Chain-of-Thought paper reported that adding an external Python calculator improved the GSM8K solve rate from 14.8% to 19.5%."
+        ],
+        "complete": true,
+        "ocr_citations": 0,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      },
+      "question": "What change in GSM8K solve rate did the Chain-of-Thought paper report when adding an external Python calculator?",
+      "reference_points": [
+        "14.8% to 19.5%"
+      ],
+      "supplemental": {
+        "cited_pages": [
+          "chain-of-thought:14",
+          "chain-of-thought:17",
+          "chain-of-thought:3"
+        ],
+        "claims": [
+          "The Chain-of-Thought paper reported that adding an external Python calculator increased the GSM8K solve rate from 14.8% to 19.5%."
+        ],
+        "complete": true,
+        "ocr_citations": 1,
+        "status": "answered",
+        "supported_points": [
+          1
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "ocr-05": {
+      "expected_source": {
+        "document_id": "tree-of-thoughts",
+        "page_number": 7
+      },
+      "native": {
+        "cited_pages": [],
+        "claims": [],
+        "complete": false,
+        "ocr_citations": 0,
+        "status": "insufficient_evidence",
+        "supported_points": [],
+        "unsupported_claim": false
+      },
+      "question": "How many 5x5 crossword games does the Tree of Thoughts paper say GooBix contains, and how many were used for testing and prompting?",
+      "reference_points": [
+        "156 games",
+        "20 test games",
+        "5 prompting games"
+      ],
+      "supplemental": {
+        "cited_pages": [
+          "tree-of-thoughts:7"
+        ],
+        "claims": [
+          "The Tree of Thoughts paper states that GooBix contains 156 games of 5x5 mini crosswords.",
+          "For testing, the paper used 20 games with specific indices (1, 6, ..., 91, 96) from GooBix.",
+          "For prompting, the paper used 5 games with indices 136, 141, 146, 151, and 156 from GooBix."
+        ],
+        "complete": true,
+        "ocr_citations": 3,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2,
+          3
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "ocr-06": {
+      "expected_source": {
+        "document_id": "beir",
+        "page_number": 4
+      },
+      "native": {
+        "cited_pages": [
+          "beir:18",
+          "beir:8"
+        ],
+        "claims": [
+          "BEIR Section 3.2 quantifies domain similarity by calculating the proportion of n-grams shared between the source dataset (MSMARCO) and each target dataset.",
+          "The specific metric used to calculate this overlap is the Weighted Jaccard Similarity score, attributed to Ioffe (2010).",
+          "A heatmap in Figure 5 visualizes these pairwise weighted Jaccard similarity scores on unigram word overlap for all datasets in BEIR."
+        ],
+        "complete": true,
+        "ocr_citations": 0,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "question": "How does BEIR Section 3.2 quantify the domain similarity between datasets?",
+      "reference_points": [
+        "pairwise weighted Jaccard similarity",
+        "unigram word overlap"
+      ],
+      "supplemental": {
+        "cited_pages": [
+          "beir:18",
+          "beir:4"
+        ],
+        "claims": [
+          "BEIR Section 3.2 quantifies domain similarity by computing a pairwise weighted Jaccard similarity score on unigram word overlap between the document collections of all datasets.",
+          "The pairwise weighted Jaccard similarity results are visualized in a heatmap in Figure 5, which shows the unigram word overlap for all datasets in BEIR."
+        ],
+        "complete": true,
+        "ocr_citations": 1,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "ocr-07": {
+      "expected_source": {
+        "document_id": "react",
+        "page_number": 14
+      },
+      "native": {
+        "cited_pages": [
+          "react:5",
+          "react:6",
+          "react:7"
+        ],
+        "claims": [
+          "The ReAct experiments used 134 unseen evaluation games from ALFWorld.",
+          "The paper does not specify the exact number of HotpotQA validation questions used in the additional GPT-3 experiments, only that results are shown for HotpotQA."
+        ],
+        "complete": false,
+        "ocr_citations": 0,
+        "status": "answered",
+        "supported_points": [],
+        "unsupported_claim": true
+      },
+      "question": "In the ReAct additional GPT-3 experiments, how many HotpotQA validation questions and ALFWorld unseen validation task instances were used?",
+      "reference_points": [
+        "500 HotpotQA questions",
+        "134 unseen ALFWorld instances"
+      ],
+      "supplemental": {
+        "cited_pages": [
+          "react:14",
+          "react:7"
+        ],
+        "claims": [
+          "In the ReAct additional GPT-3 experiments, 500 HotpotQA validation questions were used.",
+          "In the ReAct additional GPT-3 experiments, all 134 ALFWorld unseen validation task instances were used."
+        ],
+        "complete": true,
+        "ocr_citations": 2,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      }
+    },
+    "ocr-08": {
+      "expected_source": {
+        "document_id": "webgpt",
+        "page_number": 10
+      },
+      "native": {
+        "cited_pages": [
+          "webgpt:11",
+          "webgpt:2",
+          "webgpt:6"
+        ],
+        "claims": [
+          "Collecting references makes it easier to specify an unambiguous procedure for evaluating how well a claim is supported by sources, compared to evaluating arbitrary factual accuracy.",
+          "Without references, assessing factual accuracy is difficult even with search engine help, often requiring expertise that references mitigate.",
+          "References allow end-users to follow up on sources to better judge factual accuracy for themselves.",
+          "WebGPT provides answers with references, which helps labelers judge factual accuracy without engaging in a difficult and subjective process.",
+          "References enable transparency by allowing the entire browsing process to be inspected, making it easier to understand how answers are composed."
+        ],
+        "complete": true,
+        "ocr_citations": 0,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      },
+      "question": "Why does WebGPT Section 6.4 say collecting references makes factual evaluation easier?",
+      "reference_points": [
+        "evaluating factual accuracy of arbitrary claims can be difficult",
+        "easier to evaluate how well a claim is supported by a set of sources"
+      ],
+      "supplemental": {
+        "cited_pages": [
+          "webgpt:10",
+          "webgpt:11",
+          "webgpt:2",
+          "webgpt:6"
+        ],
+        "claims": [
+          "Collecting references makes it easier to specify an unambiguous procedure for evaluating how well a claim is supported by sources, compared to evaluating arbitrary claims.",
+          "Without references, assessing factual accuracy is difficult even with search engine help because expertise is often required.",
+          "References allow labelers to judge the factual accuracy of answers without engaging in a difficult and subjective process.",
+          "Using references provides more accurate feedback for evaluating model performance."
+        ],
+        "complete": true,
+        "ocr_citations": 1,
+        "status": "answered",
+        "supported_points": [
+          1,
+          2
+        ],
+        "unsupported_claim": false
+      }
+    }
+  },
+  "question_count": 8,
+  "separate_diagnostic": true,
+  "variants": {
+    "native": {
+      "abstentions": 3,
+      "citations": 17,
+      "complete": 3,
+      "ocr_citations": 0
+    },
+    "supplemental": {
+      "abstentions": 0,
+      "citations": 24,
+      "complete": 8,
+      "ocr_citations": 16
+    }
+  }
+}

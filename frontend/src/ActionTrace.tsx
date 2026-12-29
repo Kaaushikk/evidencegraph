@@ -68,6 +68,10 @@ function ToolCard({ record, result, onInspect }: { record: ToolRecord; result: R
           {search.hits.length === 0 ? <p className="subtle">This search returned no passages.</p> : search.hits.map((hit, index) => (
             <RetrievedHit key={`${hit.window_id}-${index}`} hit={hit} rank={index + 1} sources={result.sources} onInspect={onInspect} />
           ))}
+          {Boolean(search.supplemental_hits?.length) && <p className="subtle">Supplemental OCR candidates</p>}
+          {search.supplemental_hits?.map((hit, index) => (
+            <RetrievedHit key={`ocr-${hit.window_id}-${index}`} hit={hit} rank={index + 1} sources={result.sources} onInspect={onInspect} />
+          ))}
         </details>
       )}
       {fetched && (

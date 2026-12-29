@@ -72,6 +72,8 @@ def excerpt_context(question: str, sources: list[SourceRecord], max_chars: int):
         }
         if rows := table_rows(source):
             evidence["verified_ocr_table_rows"] = rows
+        if source.ocr_recovered:
+            evidence["ocr_recovered"] = True
         candidate = {**payload, "evidence": [*payload["evidence"], evidence]}
         if not excerpts or len(json.dumps(candidate, ensure_ascii=False)) > max_chars:
             continue

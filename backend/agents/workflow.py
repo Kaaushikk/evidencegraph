@@ -7,7 +7,13 @@ from uuid import UUID
 
 from pydantic import Field, ValidationError
 
-from backend.agents.context import balanced_context, explicit_papers, focused_context, named_paper
+from backend.agents.context import (
+    balanced_context,
+    explicit_papers,
+    focused_context,
+    named_paper,
+    select_ocr_sidecars,
+)
 from backend.agents.models import ResearchRequest, ResearchState, StrictModel, TraceEvent
 from backend.agents.passage_selection import rerank_paper_context
 from backend.agents.service import PlanningService
@@ -214,6 +220,7 @@ def run_research(
         if request.focus_papers
         else balanced_context(state, ocr_weight=planner.settings.ocr_context_weight)
     )
+    sidecars = select_ocr_sidecars(state)
     # A coordinate-verified numeric row can be decisive despite ranking behind
     # native prose. Retain one explicitly matching table from the retrieval trace.
     table_hit = next(
@@ -221,7 +228,7 @@ def run_research(
             hit
             for record in state.tool_history
             if record.search_result is not None
-            for hit in record.search_result.hits
+            for hit in [*record.search_result.hits, *record.search_result.supplemental_hits]
             if record.search_result.ranking_policy == "native_anchored_ocr"
             and matching_table_row(state.question, hit)
         ),
@@ -234,14 +241,17 @@ def run_research(
         ][: 30 if request.focus_papers else 10]
     passages = None
     draft = abstention("No usable evidence was retrieved within the research limits.")
-    if request.expand_parent and selected:
+    if request.expand_parent and (selected or sidecars):
         try:
             corpus_id, passages = load_snapshot(planner.settings.corpus_dir)
             if corpus_id != state.corpus_id:
                 raise ValueError("The evidence corpus changed during this run")
-            selected = with_parent_context(selected, {p.passage_id: p for p in passages})
+            parents = {p.passage_id: p for p in passages}
+            selected = with_parent_context(selected, parents)
+            sidecars = with_parent_context(sidecars, parents)
         except (OSError, ValueError):
             selected = []
+            sidecars = []
             draft = abstention("The original passages could not be verified for this run.")
     if request.focus_papers and selected:
         catalog = {p.document_id for p in passages or []}
@@ -264,6 +274,10 @@ def run_research(
                 retained_table,
                 *[hit for hit in selected if hit.passage_id != retained_table.passage_id],
             ][:10]
+    # Supplemental passages follow the native context, so no native source is
+    # displaced. The existing character budget can omit extra passages.
+    selected_ids = {hit.passage_id for hit in selected}
+    selected.extend(hit for hit in sidecars if hit.passage_id not in selected_ids)
     _, hits = build_context(state.question, selected, planner.settings.answer_context_max_chars)
     payload, sources, excerpts = excerpt_context(
         state.question,
@@ -277,6 +291,12 @@ def run_research(
     if excerpts:
         try:
             prompt = SYSTEM_PROMPT
+            if any(source.ocr_recovered for source in sources):
+                prompt += (
+                    " Supplemental OCR excerpts may contain recognition errors. Use them "
+                    "only when they directly support a requested fact. Preserve accurate "
+                    "native evidence, and do not use OCR examples as general results."
+                )
             if any(table_rows(source) for source in sources):
                 prompt += TABLE_INSTRUCTION
             if request.focus_papers:

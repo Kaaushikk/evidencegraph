@@ -38,6 +38,7 @@ class SearchResponse(BaseModel):
     context_policy: Literal["matched_window", "parent_passage"] = "matched_window"
     ranking_policy: Literal["single_index", "native_anchored_ocr"] = "single_index"
     reference_index_id: str | None = None
+    supplemental_hits: list[SearchHit] = Field(default_factory=list, max_length=2)
 
 
 class SearchUnavailable(RuntimeError):

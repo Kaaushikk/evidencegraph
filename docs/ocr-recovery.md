@@ -188,3 +188,37 @@ All 100 new requests succeeded and all 604 citations and 997 supplied source win
 To use the experimental policy, set `EG_CORPUS_DIR` and `EG_RETRIEVAL_DIR` to the table-aware candidate directories and set `EG_OCR_REFERENCE_CORPUS_DIR` and `EG_OCR_REFERENCE_RETRIEVAL_DIR` to the corresponding preserved native corpus and index. In the existing evaluation workspace, run `python -m evaluations.run_ocr_adaptive --root work/ocr-comparison --anchored` to resume or repeat the full comparison. Use separate fresh output paths for independent experiments. Raw answer and retrieval audits remain local.
 
 A separate live check found that recovered table page 14 was retrieved but initially discarded by the final model-based passage selector. A narrow reservation now carries one explicitly matching coordinate-verified row into answer context, even when a later reranker would drop it. It requires a matching row and named column in the original question and is limited to native-anchored search results. The two live table questions then correctly returned the HotpotQA and ALFWorld values, with two exact OCR citations each. A direct check of all 100 benchmark questions confirmed zero matches to the new reservation condition; the completed benchmark is unchanged by this targeted fix. The aggregate report includes the two regression outcomes and per-split retrieval measures.
+
+## Separate supplemental OCR context
+
+The native-anchored comparison selected no recovered pages in its final 100 answer contexts, even though OCR candidates were retrieved. The original labels were authored from native-extracted pages; many recovered pages contain appendix examples, table rows, statistics or illustrations that the original benchmark never asks about. Of the papers represented by recovered pages, only eight have OCR additions, so OCR cannot supply missing primary evidence in the other papers. Merely replacing one native search result with a recovered candidate can also lose a useful native passage.
+
+The optional supplemental-context policy keeps all native top-k hits unchanged, returns up to two separately identified OCR candidates per search, and selects at most two relevant supplemental passages from papers explicitly requested by the question. Supplemental sources are appended after the normal paper-focused reranking, subject to the existing context budget. Exact OCR quotes, coordinate-verified tables and evidence support checks still apply. The action trace displays supplemental OCR candidates separately. To enable this experiment set `EG_OCR_SUPPLEMENTAL_CONTEXT=true` along with the candidate and native reference paths described above.
+
+The original 100 questions were rerun with the same local model and limits. Native and previous anchored outputs were anonymously regraded alongside the new outputs.
+
+| Metric | Native | Native-anchored OCR | Supplemental OCR |
+| --- | ---: | ---: | ---: |
+| Complete supported answers (90) | 72 | 72 | 68 |
+| Supported reference points (166) | 137 | 135 | 132 |
+| Answerable cases with unsupported claims | 4 | 3 | 9 |
+| Correct abstentions (10) | 9 | 9 | 9 |
+| Returned exact validated citations | 624 | 604 | 657 |
+| Median response time (s) | 20.61 | 25.46 | 27.21 |
+
+The new run had no HTTP errors. It included 28 OCR sources across 25 final answer contexts, and eight OCR citations across five answers. All 657 citations and 1,025 source windows were validated against indexed text and physical page offsets. In particular, eval-096 recovered a complete answer that the previous anchored workflow missed and included two OCR citations. The native workflow also answered it completely. The [matched report](ocr-supplemental-results.json) contains all case grades and OCR usage. The broader benchmark does not demonstrate superiority over the native index.
+
+### Separate recovered-page diagnostic
+
+Before running the diagnostic, eight questions and expected reference points were defined using the visually checked recovered pages. These targeted questions are separate from the existing 100, and intentionally probe information likely to be disadvantaged by native extraction. Both configurations answered the same questions with the same paper-focused workflow and local model. Their answers were paired and scored anonymously, with the returned claims inspected against the predefined expected facts. Abstentions count as incomplete rather than unsupported factual claims.
+
+| Metric | Native | Supplemental OCR |
+| --- | ---: | ---: |
+| Complete supported answers (8) | 3 | 8 |
+| Abstentions | 3 | 0 |
+| Exact validated citations | 17 | 24 |
+| OCR citations | 0 | 16 |
+
+The five gains involve the GPT-3 and PaLM-540B table results, Chain-of-Thought error analysis, Tree of Thoughts crossword counts, and ReAct validation sample sizes. Each gained answer contains OCR citations to the recovered material. The [diagnostic report](ocr-recovered-page-diagnostics.json) records the original questions, expected source pages, reference points, raw claim text, grades and OCR citation counts. These targeted results establish practical additional coverage for these tasks; they are not representative of all research questions.
+
+The native index remains the default for general research because the full 100-question result favors native evidence. The optional supplemental configuration is useful for questions about the recovered material. Reproduce the larger experiment with `python -m evaluations.run_ocr_adaptive --root work/ocr-comparison --supplemental`, and the separate paired diagnostic with `python -m evaluations.run_ocr_diagnostics --root work/ocr-comparison --output work/repeated-ocr-diagnostics.json`. The latter reads the published diagnostic questions and never supplies their reference points to answer generation. Both models are local; grading uses the same model and can vary between runs.

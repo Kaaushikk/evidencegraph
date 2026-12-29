@@ -20,6 +20,21 @@ def matching_table_row(query: str, hit: SearchHit) -> bool:
     )
 
 
+def supplemental_candidates(request: SearchRequest, recovered: list[SearchHit]) -> list[SearchHit]:
+    """Offer a small set of relevant OCR candidates separately from native rankings."""
+    terms = set(tokenize(request.query)) - QUESTION_WORDS
+    ranked = []
+    for rank, hit in enumerate(recovered):
+        if not hit.ocr_recovered:
+            continue
+        matched = terms & set(tokenize(evidence_context(hit).text))
+        table = matching_table_row(request.query, hit)
+        if table or len(matched) >= 2:
+            ranked.append((table, len(matched), -rank, hit))
+    ranked.sort(key=lambda row: row[:-1], reverse=True)
+    return [row[-1] for row in ranked[:2]]
+
+
 def supplement_native(
     request: SearchRequest, native: list[SearchHit], recovered: list[SearchHit]
 ) -> list[SearchHit]:

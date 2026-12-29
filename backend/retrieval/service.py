@@ -19,7 +19,7 @@ from backend.retrieval.models import (
     SearchResponse,
     SearchUnavailable,
 )
-from backend.retrieval.ocr_supplement import supplement_native
+from backend.retrieval.ocr_supplement import supplement_native, supplemental_candidates
 
 RRF_K = 60
 
@@ -69,6 +69,10 @@ class SearchEngine:
                 != self.report["window_count"]
             ):
                 raise ValueError("Indexed collection is incomplete")
+            if settings.ocr_supplemental_context and not (
+                settings.ocr_reference_corpus_dir and settings.ocr_reference_retrieval_dir
+            ):
+                raise ValueError("Supplemental OCR context requires both reference paths")
             if settings.ocr_reference_corpus_dir or settings.ocr_reference_retrieval_dir:
                 if (
                     not settings.ocr_reference_corpus_dir
@@ -81,6 +85,7 @@ class SearchEngine:
                         "retrieval_dir": settings.ocr_reference_retrieval_dir,
                         "ocr_reference_corpus_dir": None,
                         "ocr_reference_retrieval_dir": None,
+                        "ocr_supplemental_context": False,
                     }
                 )
                 native_id, native_passages = load_snapshot(reference_settings.corpus_dir)
@@ -138,12 +143,18 @@ class SearchEngine:
             self.native_engine._encoder = self.encoder
         native = self.native_engine._search(request)
         recovered = self._search(request, ocr_only=True)
-        hits = supplement_native(request, native.hits, recovered.hits)
+        sidecar = []
+        if self.settings.ocr_supplemental_context:
+            hits = native.hits
+            sidecar = supplemental_candidates(request, recovered.hits)
+        else:
+            hits = supplement_native(request, native.hits, recovered.hits)
         return recovered.model_copy(
             update={
                 "hits": hits,
                 "ranking_policy": "native_anchored_ocr",
                 "reference_index_id": native.index_id,
+                "supplemental_hits": sidecar,
             }
         )
 

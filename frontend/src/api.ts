@@ -49,7 +49,7 @@ export interface ToolRecord {
   status: "ok" | "error";
   elapsed_seconds: number;
   subquestion_id: string | null;
-  search_result: { mode: "dense" | "keyword" | "hybrid"; hits: SearchHit[] } | null;
+  search_result: { mode: "dense" | "keyword" | "hybrid"; hits: SearchHit[]; supplemental_hits?: SearchHit[] } | null;
   passage_result: { passage: Passage } | null;
   error: { code: string; message: string; http_status: number } | null;
 }

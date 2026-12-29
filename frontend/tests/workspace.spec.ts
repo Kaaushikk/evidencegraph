@@ -39,7 +39,8 @@ function result(question: string, answered = true) {
         {
           call_id: "t1", status: "ok", elapsed_seconds: 0.125, subquestion_id: "q1", error: null,
           call: { tool: "hybrid_search", arguments: { query: "reflexion episodic memory", top_k: 5, document_id: null, max_page: 2 } },
-          search_result: { mode: "hybrid", hits: [source, otherSource] }, passage_result: null,
+          search_result: { mode: "hybrid", hits: [source, otherSource],
+            supplemental_hits: [{ ...otherSource, passage_id: "ocr-fixture", window_id: "ocr-window", ocr_recovered: true }] }, passage_result: null,
         },
         {
           call_id: "t2", status: "error", elapsed_seconds: 0.5, subquestion_id: "q1",
@@ -219,6 +220,7 @@ test("inspects recorded search rounds, tool details, failures and fetched passag
   await fetched.getByText("Inspect fetched original passage").click();
   await expect(fetched.locator(".passage-text")).toContainText("episodic memory buffer");
   await hybrid.getByText("Inspect 2 retrieved passages").click();
+  await expect(hybrid.getByText("Supplemental OCR candidates")).toBeVisible();
   const hit = hybrid.locator(".retrieved-hit").filter({ hasText: source.title });
   await hit.getByText(source.title, { exact: true }).click();
   await expect(hit.locator(".passage-text")).toContainText("Reflexion maintains reflective text");

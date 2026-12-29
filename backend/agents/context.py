@@ -7,6 +7,7 @@ from backend.agents.assessment import QUESTION_WORDS
 from backend.agents.models import ResearchState
 from backend.retrieval.bm25 import tokenize
 from backend.retrieval.models import SearchHit, SearchRequest
+from backend.retrieval.ocr_supplement import matching_table_row
 
 CONTEXT_POLICY = "subquestion-balanced-v1"
 PAPER_SCOPE_POLICY = "paper-scoped-parents-v1"
@@ -136,6 +137,41 @@ def focused_context(state: ResearchState, *, limit: int = 10) -> list[SearchHit]
             break
         selected.setdefault(hit.passage_id, hit)
     return list(selected.values())
+
+
+def select_ocr_sidecars(state: ResearchState, *, limit: int = 2) -> list[SearchHit]:
+    """Keep supplementary passages from papers that the question explicitly requests."""
+    records = [record for record in state.tool_history if record.search_result is not None]
+    docs = {
+        hit.document_id
+        for record in records
+        for hit in [*record.search_result.hits, *record.search_result.supplemental_hits]
+    }
+    papers = set(explicit_papers(state.question, docs))
+    if not papers:
+        return []
+    questions = (
+        {q.id: q.question for q in state.research_plan.subquestions} if state.research_plan else {}
+    )
+    ranked = {}
+    for record in records:
+        query = questions.get(record.subquestion_id, state.question)
+        terms = set(tokenize(query)) - QUESTION_WORDS
+        for rank, hit in enumerate(record.search_result.supplemental_hits):
+            if hit.document_id not in papers or not hit.ocr_recovered:
+                continue
+            content_terms = terms - set(tokenize(hit.title))
+            matched = content_terms & set(tokenize(hit.text))
+            table = matching_table_row(state.question, hit)
+            if not table and len(matched) < 2:
+                continue
+            score = (table, len(matched), -rank)
+            previous = ranked.get(hit.document_id)
+            if previous is None or score > previous[0]:
+                ranked[hit.document_id] = (score, hit)
+    return [
+        hit for _, hit in sorted(ranked.values(), key=lambda item: item[0], reverse=True)[:limit]
+    ]
 
 
 def paper_scoped_context(

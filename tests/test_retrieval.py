@@ -14,7 +14,7 @@ from backend.ingestion.pipeline import json_text, jsonl_text
 from backend.main import create_app
 from backend.retrieval.index import build_index, load_snapshot
 from backend.retrieval.models import SearchHit, SearchRequest, SearchResponse, SearchUnavailable
-from backend.retrieval.ocr_supplement import supplement_native
+from backend.retrieval.ocr_supplement import supplement_native, supplemental_candidates
 from backend.retrieval.service import SearchEngine
 from backend.retrieval.windows import make_windows
 
@@ -51,6 +51,7 @@ def test_ocr_supplement_preserves_native_order_and_requires_novel_evidence():
     assert supplement_native(request, [first, second], [duplicate]) == [first, second]
     assert supplement_native(request, [first, second], [useful]) == [first, useful]
     assert supplement_native(request, [first], [useful]) == [first, useful]
+    assert supplemental_candidates(request, [first, duplicate, useful]) == [useful]
 
 
 def passage(

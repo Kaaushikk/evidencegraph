@@ -45,7 +45,7 @@ def identity_for(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def run(root, split, settings, focused=False, anchored=False):
+def run(root, split, settings, focused=False, anchored=False, supplemental=False):
     name = "benchmark-held-out-v9" if split == "held-out" else "development-expanded-v2"
     dataset_path = root / f"{name}-table.json"
     dataset = DevelopmentSet.model_validate_json(dataset_path.read_bytes())
@@ -64,6 +64,10 @@ def run(root, split, settings, focused=False, anchored=False):
     if anchored:
         original["table"] = root / f"table-{split}-focused-audit.json"
         mode = "anchored"
+    if supplemental:
+        original.pop("table")
+        original["anchored"] = root / f"table-{split}-anchored-audit.json"
+        mode = "supplemental"
     controls = {variant: read(path) for variant, path in original.items()}
     control_config = controls["native"]["metadata"]
     actual_config = {
@@ -93,6 +97,8 @@ def run(root, split, settings, focused=False, anchored=False):
         identity["reference_index_id"] = read(
             settings.ocr_reference_retrieval_dir / "current.json"
         )["index_id"]
+    if supplemental:
+        identity["policy"] = "native-ocr-sidecar-v1"
     audit_path = root / f"table-{split}-{mode}-audit.json"
     audit = load_checkpoint(audit_path, identity)
     with TestClient(create_app(settings)) as client:
@@ -109,7 +115,16 @@ def run(root, split, settings, focused=False, anchored=False):
 
 
 def grade(
-    root, split, dataset, controls, audit, audit_path, settings, focused=False, anchored=False
+    root,
+    split,
+    dataset,
+    controls,
+    audit,
+    audit_path,
+    settings,
+    focused=False,
+    anchored=False,
+    supplemental=False,
 ):
     mode = "focused" if focused else "adaptive"
     variants = ("native", "table") if focused else VARIANTS
@@ -118,6 +133,10 @@ def grade(
         mode = "anchored"
         variants = ("native", "table", "anchored")
         new_variant = "anchored"
+    if supplemental:
+        mode = "supplemental"
+        variants = ("native", "anchored", "supplemental")
+        new_variant = "supplemental"
     path = root / f"table-{split}-{mode}-grades.json"
     result = load_checkpoint(
         path,
@@ -135,7 +154,7 @@ def grade(
             attempts = {
                 v: (
                     d["cases"][case.id]
-                    if anchored and v == "table"
+                    if anchored and v in {"table", "anchored"}
                     else d["cases"][case.id][audit["identity"].get("control_arm", "adaptive")]
                 )
                 for v, d in controls.items()
@@ -223,7 +242,12 @@ def main():
     parser.add_argument(
         "--anchored", action="store_true", help="Use native-anchored focused retrieval"
     )
+    parser.add_argument(
+        "--supplemental", action="store_true", help="Use separate OCR answer context"
+    )
     args = parser.parse_args()
+    if args.supplemental:
+        args.anchored = True
     if args.anchored:
         args.focused = True
     settings = Settings(
@@ -234,17 +258,22 @@ def main():
         ocr_context_weight=1.0 if args.focused else 0.9,
         ocr_reference_corpus_dir=args.root / "native-corpus" if args.anchored else None,
         ocr_reference_retrieval_dir=args.root / "native-index" if args.anchored else None,
+        ocr_supplemental_context=args.supplemental,
     )
     all_cases = {}
     for split in ("development", "held-out"):
-        data = run(args.root, split, settings, args.focused, args.anchored)
-        graded = grade(args.root, split, *data, settings, args.focused, args.anchored)
+        data = run(args.root, split, settings, args.focused, args.anchored, args.supplemental)
+        graded = grade(
+            args.root, split, *data, settings, args.focused, args.anchored, args.supplemental
+        )
         all_cases.update(graded["cases"])
     report = {
         "question_count": len(all_cases),
         "summary": summarize(
             list(all_cases.values()),
-            ("native", "table", "anchored")
+            ("native", "anchored", "supplemental")
+            if args.supplemental
+            else ("native", "table", "anchored")
             if args.anchored
             else ("native", "table")
             if args.focused
@@ -256,7 +285,9 @@ def main():
     save(
         args.root
         / (
-            "table-anchored-comparison.json"
+            "table-supplemental-comparison.json"
+            if args.supplemental
+            else "table-anchored-comparison.json"
             if args.anchored
             else "table-focused-comparison.json"
             if args.focused
