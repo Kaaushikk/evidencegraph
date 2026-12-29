@@ -2,6 +2,8 @@
 
 EvidenceGraph is a local, evidence-grounded research assistant for AI papers. It plans research, searches a pinned collection of 30 papers, follows up when evidence is missing, and returns cited claims with an inspectable action trace. Users can open the original passage behind a citation, see gaps in the evidence, and resume interrupted research sessions.
 
+[Watch the 2-minute 38-second application demonstration](docs/evidencegraph-demo.webm) or see [how to reproduce the recording](docs/demo.md).
+
 ## What it does
 
 - **Adaptive research** with typed LangGraph planning, semantic, BM25 and hybrid search, bounded follow-up queries, and paper-focused retrieval.
@@ -135,6 +137,7 @@ This is a local, single-user system over a curated corpus. It uses bounded local
 | Retrieval | [dense retrieval](docs/dense-retrieval.md), [hybrid retrieval](docs/hybrid-retrieval.md) |
 | Benchmark datasets and runners | `evaluations/`, [benchmark results](docs/benchmark.md) |
 | Detailed experiments | [failure analysis](docs/three-way-failure-analysis.md), [paper-focused retrieval](docs/paper-focused-retrieval.md) |
+| OCR experiments | [OCR recovery, retrieval and answer evaluation](docs/ocr-recovery.md) |
 | Deployment and service checks | [deployment guide](docs/local-deployment.md), `compose.yaml`, `scripts/` |
 | Tests | `tests/`, `frontend/tests/` |
 
